@@ -112,7 +112,7 @@ void InstallItem::setItem( QString itemStr )
     setNameEdit->setMarkdown( header+m_name );
 
     QObject::connect( installButton, &QPushButton::clicked, [=](){ installClicked(); } );
-    QObject::connect( updtButton   , &QPushButton::clicked, [=](){ installClicked(); } );
+    QObject::connect( updtButton   , &QPushButton::clicked, [=](){ updateClicked(); } );
     QObject::connect( infoButton   , &QPushButton::clicked, [=](){ infoClicked(); } );
 }
 
@@ -127,27 +127,35 @@ void InstallItem::infoClicked()
     m_infoWidget->show();
 }
 
+void InstallItem::updateClicked()
+{
+    if( m_buttonState == bUpdate ) install();
+}
+
 void InstallItem::installClicked()
 {
     switch( m_buttonState )
     {
-        case bInstall:
+        case bInstall: install(); break;
         case bUpdate:
-            /*if( !m_depends.isEmpty() )
-            {
-                /// TODO: implement multiple dependencies. m_depends = CSV of depends
-                m_Installer->installItem( m_depends );
-                waitUntillInstalled();
-            }*/
-            m_Installer->installItem( m_name );
-            m_version = m_versionNext;
-            setButtonState( bUninstall );
-            break;
         case bUninstall:
             m_Installer->unInstallItem( m_name );
             setButtonState( bInstall );
             break;
     }
+}
+
+void InstallItem::install()
+{
+    /*if( !m_depends.isEmpty() )
+    {
+        /// TODO: implement multiple dependencies. m_depends = CSV of depends
+        m_Installer->installItem( m_depends );
+        waitUntillInstalled();
+    }*/
+    m_Installer->installItem( m_name );
+    m_version = m_versionNext;
+    setButtonState( bUninstall );
 }
 
 void InstallItem::updated()

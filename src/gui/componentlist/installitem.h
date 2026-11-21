@@ -35,8 +35,10 @@ class InstallItem : public QWidget, private Ui::installItem
 
     private:
         void installClicked();
+        void updateClicked();
         void infoClicked();
         void setButtonState( buttonState_t state );
+        void install();
 
         QString m_name;
         QString m_description;
