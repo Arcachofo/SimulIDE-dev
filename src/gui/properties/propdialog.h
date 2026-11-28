@@ -33,6 +33,8 @@ class PropDialog : public QDialog, private Ui::PropDialog
         void on_showButton_toggled( bool checked );
         void on_tabList_currentChanged( int );
         void on_helpButton_clicked();
+
+        void on_resetButton_clicked();
         void adjustWidgets();
 
     protected:
@@ -41,6 +43,7 @@ class PropDialog : public QDialog, private Ui::PropDialog
     private:
         CompBase* m_component;
 
+        bool m_isComp;
         bool m_helpExpanded;
 
         float m_scale;
@@ -48,4 +51,5 @@ class PropDialog : public QDialog, private Ui::PropDialog
         int m_minH;
 
         QList<PropVal*> m_propList;
+        QHash<QString,QString> m_original;   // values snapshotted on open, for Reset
 };

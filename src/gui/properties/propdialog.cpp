@@ -28,6 +28,7 @@ PropDialog::PropDialog( QWidget* parent, QString help )
                   | Qt::WindowSystemMenuHint | Qt::WindowCloseButtonHint );
 
     m_component = nullptr;
+    m_isComp    = false;
 
     m_helpExpanded = false;
     mainLayout->removeWidget( helpText );
@@ -41,8 +42,9 @@ void PropDialog::setComponent( CompBase* comp, bool isComp )
 {
     QFontMetrics fm( labelLabel->font() );
     m_scale = fm.horizontalAdvance(" ")/2.0;
-    m_minW  = 265*m_scale;
-    m_minH  = 100*m_scale;
+    m_minW  = 300*m_scale;
+    if( m_minW < 340 ) m_minW = 340;
+    m_minH  = 120*m_scale;
 
     QString title = isComp ? "Uid: " : "";
     this->setWindowTitle( title+comp->getUid() );
@@ -56,6 +58,8 @@ void PropDialog::setComponent( CompBase* comp, bool isComp )
     }
     tabList->clear();
     m_component = comp;
+    m_isComp    = isComp;
+
     showButton->setChecked( comp->getPropStr("Show_id") == "true" );
 
     int index=0;
@@ -127,6 +131,14 @@ void PropDialog::setComponent( CompBase* comp, bool isComp )
             tabList->addTab( groupWidget, group.name );
     }   }
     if( tabList->count() == 0 ) tabList->setVisible( false ); // Hide tab widget if empty
+
+    // Snapshot current values so Reset can revert (changes apply live).
+    for( PropVal* prop : m_propList )
+        m_original[ prop->propName() ] = comp->getPropStr( prop->propName() );
+    if( isComp ){
+        m_original["label"]   = comp->getPropStr("label");
+        m_original["Show_id"] = comp->getPropStr("Show_id");
+    }
 }
 
 PropVal* PropDialog::getPropWidget( QString propName )
@@ -186,6 +198,22 @@ void PropDialog::on_helpButton_clicked()
     adjustWidgets();
 }
 
+void PropDialog::on_resetButton_clicked()
+{
+    if( !m_component ) return;
+
+    for( auto it = m_original.cbegin(); it != m_original.cend(); ++it )
+        m_component->setPropStr( it.key(), it.value() );
+    m_component->setup();
+
+    if( m_isComp ){
+        labelBox->setText( m_component->getPropStr("label") );
+        showButton->setChecked( m_component->getPropStr("Show_id") == "true" );
+    }
+    for( PropVal* prop : m_propList ) prop->updtValues();
+    changed();
+}
+
 void PropDialog::adjustWidgets()
 {
     int h = 0;
@@ -200,7 +228,7 @@ void PropDialog::adjustWidgets()
             if( !widget->layout()->itemAt(i)->widget()->isHidden() )
                 count++;
 
-        h = count*24*m_scale+90*m_scale;
+        h = count*24*m_scale+100*m_scale+6;
     }
     if( h < m_minH ) h = m_minH;
 
