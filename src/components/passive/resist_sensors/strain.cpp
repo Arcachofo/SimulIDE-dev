@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2020 by Benoit ZERR                                     *
  *                                                                         *
+ *   License:  GPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 /*   Modified 2020 by Santiago González                                    *

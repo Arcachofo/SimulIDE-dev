@@ -28,8 +28,6 @@
    andreas@angelcode.com
 */
 
-// Modified 2023 by Santiago González
-
 //
 // as_datatype.cpp
 //

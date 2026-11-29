@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2012 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 // Based on Falstad Circuit Simulator Diode model: https://falstad.com
 

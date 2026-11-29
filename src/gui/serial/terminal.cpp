@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2026 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QTextStream>
