@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2021 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -24,6 +26,9 @@ class MemTable : public QWidget, private Ui::MemTable
         void setValue( int address, int val );
         void setCellBytes( int bytes );
         void setAddrSelected( int addr ,bool jump );
+
+        // Size needed to show every column (and a useful number of rows).
+        QSize sizeHint() const override;
 
     signals:
         void dataChanged( int address, int val );

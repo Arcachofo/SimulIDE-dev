@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2018 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QMenu>
@@ -211,7 +213,7 @@ void I2CRam::slotOpenMon()
 void I2CRam::slotShowTable()
 {
     MemData::showTable( m_size, 1 );
-    if( m_persistent ) m_memTable->setWindowTitle( "I2C ROM: "+m_idLabel->toPlainText());
-    else               m_memTable->setWindowTitle( "I2C RAM: "+m_idLabel->toPlainText() );
+    if( m_persistent ) m_memTable->window()->setWindowTitle( "I2C ROM: "+m_idLabel->toPlainText());
+    else               m_memTable->window()->setWindowTitle( "I2C RAM: "+m_idLabel->toPlainText() );
     m_memTable->setData( &m_ram );
 }

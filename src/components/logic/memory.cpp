@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2018 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <math.h>
@@ -334,7 +336,7 @@ void Memory::saveData() { MemData::saveData( &m_ram, m_dataBits ); }
 void Memory::slotShowTable()
 {
     MemData::showTable( m_ram.size(), m_dataBytes );
-    if( m_persistent ) m_memTable->setWindowTitle( "ROM: "+idLabel() );
-    else               m_memTable->setWindowTitle( "RAM: "+idLabel() );
+    if( m_persistent ) m_memTable->window()->setWindowTitle( "ROM: "+idLabel() );
+    else               m_memTable->window()->setWindowTitle( "RAM: "+idLabel() );
     m_memTable->setData( &m_ram, m_dataBytes );
 }

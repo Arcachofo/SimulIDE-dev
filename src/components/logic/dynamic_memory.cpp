@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2018 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <math.h>
@@ -385,6 +387,6 @@ void DynamicMemory::saveData() { MemData::saveData( &m_ram, m_dataBits ); }
 void DynamicMemory::slotShowTable()
 {
     MemData::showTable( m_ram.size(), m_dataBytes );
-    m_memTable->setWindowTitle( "DRAM: "+idLabel() );
+    m_memTable->window()->setWindowTitle( "DRAM: "+idLabel() );
     m_memTable->setData( &m_ram, m_dataBytes );
 }

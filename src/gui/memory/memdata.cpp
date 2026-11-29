@@ -1,11 +1,15 @@
 /***************************************************************************
  *   Copyright (C) 2018 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QTranslator>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QDialog>
+#include <QVBoxLayout>
 
 #include "mainwindow.h"
 #include "memdata.h"
@@ -21,25 +25,38 @@ eMcu* MemData::m_eMcu = nullptr;
 
 MemData::MemData()
 {
-    m_memTable = nullptr;
+    m_memTable  = nullptr;
+    m_memDialog = nullptr;
 }
 MemData::~MemData()
 {
-    if( !m_memTable ) return;
+    if( !m_memDialog ) return;
 
-    m_memTable->setParent( nullptr );
-    m_memTable->deleteLater();
+    // The table lives inside the dialog, so the dialog takes it along.
+    m_memDialog->deleteLater();
 }
 
 void MemData::showTable( int dataSize, int wordBytes )
 {
     if( !m_memTable )
     {
-        m_memTable = new MemTable( CircuitWidget::self(), dataSize, wordBytes );
-        m_memTable->setWindowFlags( Qt::Window | Qt::WindowTitleHint | Qt::Tool
-                                  | Qt::WindowSystemMenuHint | Qt::WindowCloseButtonHint );
+        // MemTable stays a plain widget (it is also a tab in the MCU monitor),
+        // so it is hosted in a QDialog here. A parented QDialog is centered over
+        // the circuit window on first show, which a plain window is not.
+        m_memDialog = new QDialog( CircuitWidget::self() );
+        m_memDialog->setWindowFlags( Qt::Window | Qt::WindowTitleHint | Qt::Tool
+                                   | Qt::WindowSystemMenuHint | Qt::WindowCloseButtonHint );
+
+        QVBoxLayout* layout = new QVBoxLayout( m_memDialog );
+        layout->setContentsMargins( 0, 0, 0, 0 );
+
+        m_memTable = new MemTable( m_memDialog, dataSize, wordBytes );
+        layout->addWidget( m_memTable );
     }
-    m_memTable->show();
+    // Fit the window to the table's current columns and rows before showing,
+    // so a table whose word size or length changed is not cut off.
+    m_memDialog->adjustSize();
+    m_memDialog->show();
 }
 
 bool MemData::loadData( QVector<int>* toData, bool resize, int bits )

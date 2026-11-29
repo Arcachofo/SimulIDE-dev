@@ -1,11 +1,19 @@
 /***************************************************************************
  *   Copyright (C) 2021 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <math.h>
 #include <QToolTip>
 #include <QMenu>
+#include <QDialog>
+#include <QHeaderView>
+#include <QStyle>
+#include <QLayout>
+#include <QGuiApplication>
+#include <QScreen>
 
 #include "memtable.h"
 #include "mainwindow.h"
@@ -37,6 +45,38 @@ MemTable::MemTable( QWidget* parent, int dataSize, int wordBytes )
     connect( this, &MemTable::customContextMenuRequested, this, &MemTable::on_context_menu_requested );
     connect( actionSave_Memory_Table, &QAction::triggered, this, &MemTable::saveTable );
     connect( actionLoad_Memory_Table, &QAction::triggered, this, &MemTable::loadTable );
+}
+
+QSize MemTable::sizeHint() const
+{
+    // Width: row header plus every column at the width its contents need.
+    // The table's own sizeHint only looks at a few rows and columns.
+    // Measured from the widgets, not their current geometry: before the first
+    // layout pass the header sizes are still defaults and too small.
+    QHeaderView* hh = table->horizontalHeader();
+    QHeaderView* vh = table->verticalHeader();
+
+    // Everything the table draws around its cells: frame, both scrollbars
+    // (reserved in case they are needed), and the layout margins of this widget.
+    const int extent = table->style()->pixelMetric( QStyle::PM_ScrollBarExtent, nullptr, table );
+    const int frame  = table->frameWidth()*2;
+    QMargins margins = contentsMargins();
+    if( layout() ) margins += layout()->contentsMargins();
+
+    int w = vh->sizeHint().width() + frame + extent;
+    for( int col=0; col<table->columnCount(); ++col )
+        w += table->columnWidth( col );     // set explicitly in resizeTable()
+
+    int h = hh->sizeHint().height() + frame + extent;
+    for( int row=0; row<table->rowCount(); ++row )
+        h += table->rowHeight( row );
+
+    // At least the original 340 px, and never more than the screen can show
+    // (the table scrolls beyond that).
+    const int screenH = QGuiApplication::primaryScreen()->availableGeometry().height();
+    h = qBound( 340, h, screenH*3/4 );
+
+    return QSize( w + margins.left()+margins.right(), h + margins.top()+margins.bottom() );
 }
 
 void MemTable::updateTable( QVector<int>* data )
@@ -183,6 +223,11 @@ void MemTable::resizeTable( int dataSize )
     table->setColumnWidth( 16, 5 );
 
     m_blocked = false;
+
+    // A visible host window (see MemData::showTable) must follow the new size.
+    // Hidden or embedded tables (MCU monitor tabs) are left alone.
+    QDialog* host = qobject_cast<QDialog*>( parentWidget() );
+    if( host && host->isVisible() ) host->adjustSize();
 }
 
 void MemTable::setAddrSelected( int addr, bool jump )

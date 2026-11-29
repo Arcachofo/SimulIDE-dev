@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2018 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -8,6 +10,7 @@
 #include <QVector>
 
 class MemTable;
+class QDialog;
 class eMcu;
 
 class MemData
@@ -31,6 +34,7 @@ class MemData
 
     protected:
         MemTable* m_memTable;
+        QDialog*  m_memDialog;   // window hosting m_memTable
         static eMcu* m_eMcu;
 
         static void saveDat( QVector<int>* data, int bits );
