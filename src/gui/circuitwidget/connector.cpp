@@ -25,10 +25,13 @@ Connector::Connector( QString type, QString id, Pin* startpin, Pin* endpin )
     if( id.isEmpty() ) qDebug() << "ERROR! Connector::Connector empty Id";
 
     m_step = 0;
+    m_current = 0;
+    m_currentSpeed = 0;
     m_actLine   = 0;
     m_lastindex = 0;
     m_freeLine = false;
     m_animate = Circuit::self()->animateCurr();
+    if( m_animate ) Simulator::self()->addToUpdateList( this ); // Interactive wires also need updateStep()
     m_startPin = startpin;
     setIsBus( m_startPin->isBus() );
 

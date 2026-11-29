@@ -16,6 +16,7 @@ ePin::ePin( QString id, int index )
     m_enodeComp = nullptr;
     m_circuitPin = nullptr;
     m_inverted = false;
+    m_hasCurrent = false;
 
     m_current = 0;
     m_sourceCurrent = 0;

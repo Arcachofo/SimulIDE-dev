@@ -133,21 +133,8 @@ void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (5
     }
     if( m_debug && m_state == SIM_PAUSED ) CircuitWidget::self()->debugPaused();
 
-    for( Updatable* el : m_updateList ) el->updateStep();
-    EditorWindow::self()->outPane()->updateStep(); // OutPanel in Editor can be created before this simulator.
-
-    // Calculate Simulation Load
-    double timer_ns = m_timerTick_ms*1e6;
-    uint64_t simLoop = 0;
-    if( m_loopTime > m_refTime ) simLoop = m_loopTime-m_refTime;
-    m_simLoad = (m_simLoad+100*simLoop/timer_ns)/2;
-
-
-
-    if( m_state == SIM_RUNNING ) // Run Circuit in a parallel thread
-        m_CircuitFuture = QtConcurrent::run( [=](){ runCircuit(); } );
-
-    if( Circuit::self()->animateLogic() ) // Moved here to be in parallel with runCircuit thread
+    // Animation reads node voltages/currents, so it must run before the solver thread is started
+    if( Circuit::self()->animateLogic() )
     {
         if( (m_timerTime-m_updtTime) >= 2e8 ){ // Animate at 5 FPS
             //Circuit::self()->updateConnectors();
@@ -183,11 +170,33 @@ void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (5
                 }
             }
         }
+        // Warn once per incomplete episode instead of on every timer tick
+        static bool currWarned = false;
         if( !nodeCompList.isEmpty() )
-            qWarning() << "Node current propagation incomplete:" << nodeCompList.size() << "nodes unresolved after" << passes << "passes";
+        {
+            if( !currWarned )
+            {
+                qWarning() << "Node current propagation incomplete:" << nodeCompList.size() << "nodes unresolved after" << passes << "passes";
+                currWarned = true;
+            }
+        }
+        else currWarned = false;
 
         Circuit::self()->update();                       // Diagonal wires don't update
     }
+
+    for( Updatable* el : m_updateList ) el->updateStep();
+    EditorWindow::self()->outPane()->updateStep(); // OutPanel in Editor can be created before this simulator.
+
+    // Calculate Simulation Load
+    double timer_ns = m_timerTick_ms*1e6;
+    uint64_t simLoop = 0;
+    if( m_loopTime > m_refTime ) simLoop = m_loopTime-m_refTime;
+    m_simLoad = (m_simLoad+100*simLoop/timer_ns)/2;
+
+
+    if( m_state == SIM_RUNNING ) // Run Circuit in a parallel thread
+        m_CircuitFuture = QtConcurrent::run( [=](){ runCircuit(); } );
 
     // Calculate Real Simulation Speed
     m_refTime  = m_RefTimer.nsecsElapsed();

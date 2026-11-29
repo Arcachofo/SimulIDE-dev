@@ -60,9 +60,10 @@ bool Node::hasCurrents() // calculate current when 2 pins already have current
     double current = 0;
     for( int i=0; i<3; i++ )
     {
-        if( m_pin[i]->conPin()->hasCurrent() )
+        Pin* conPin = m_pin[i]->conPin();
+        if( conPin && conPin->hasCurrent() )
         {
-            double curr = m_pin[i]->conPin()->getCurrent();
+            double curr = conPin->getCurrent();
             m_pin[i]->setHasCurrent( true );
             m_pin[i]->setCurrent( -curr );
             currents ++;
