@@ -638,6 +638,8 @@ void Circuit::clearCircuit() // Remove everything ( Clear Circuit )
 {
     if( m_conStarted ) return;
     m_deleting = true;
+    m_bckpTimer.stop();
+    m_changed = false;
     if( m_simulator->isRunning() ) CircuitWidget::self()->powerCircOff();
 
     for( Component* comp : m_compList )

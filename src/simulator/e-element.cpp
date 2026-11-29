@@ -17,6 +17,7 @@ eElement::eElement( QString id )
     eventTime = 0;
     m_pendingTime = 0;
     added = false;
+    m_changed = false;
     m_step = 0;
 
     if( Simulator::self() ) Simulator::self()->addToElementList( this );

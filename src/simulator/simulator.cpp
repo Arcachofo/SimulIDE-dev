@@ -168,16 +168,25 @@ void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (5
         for( eNode* node : m_eNodeList) node->updateCurrents();
 
         QList<Node*> nodeCompList = Circuit::self()->m_nodeList;
-        int counter = 0;
-        while( !nodeCompList.isEmpty() )
+        bool progress = true;
+        int passes = 0;
+        while( !nodeCompList.isEmpty() && progress && passes < 100 )
         {
-            for( Node* node : nodeCompList )
-                if( node->hasCurrents() )
-                    nodeCompList.removeOne( node );
-            counter++;
-            if( counter > 100 ) break;
+            progress = false;
+            passes++;
+            for( int i=nodeCompList.size()-1; i>=0; --i ) // Reverse: removeAt keeps remaining indexes valid
+            {
+                if( nodeCompList[i]->hasCurrents() )
+                {
+                    nodeCompList.removeAt( i );
+                    progress = true;
+                }
+            }
         }
-        Circuit::self()->update();                              // Diagonal wires don't update
+        if( !nodeCompList.isEmpty() )
+            qWarning() << "Node current propagation incomplete:" << nodeCompList.size() << "nodes unresolved after" << passes << "passes";
+
+        Circuit::self()->update();                       // Diagonal wires don't update
     }
 
     // Calculate Real Simulation Speed

@@ -153,7 +153,10 @@ void eDiode::updateValues()
     m_vScale = m_emCoef*m_vt;
     m_vdCoef = 1/m_vScale;
     m_vCriti = m_vScale*qLn( m_vScale/(qSqrt(2)*m_satCur) );
-    m_zOfset = m_bkDown - m_vt*qLn(-(1-0.005/m_satCur) );
+    //m_zOfset = m_bkDown - m_vt*qLn(-(1-0.005/m_satCur) );
+    double arg = -(1 - 0.005/m_satCur);
+    if (arg <= 0) arg = 1e-12;
+    m_zOfset = m_bkDown - m_vt*qLn(arg);
     m_vzCrit = m_vt*qLn( m_vt/(qSqrt(2)*m_satCur) );
     m_bAdmit = m_satCur*1e-2;
     m_changed = true;
