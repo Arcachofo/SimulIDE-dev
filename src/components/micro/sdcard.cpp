@@ -1,6 +1,8 @@
 /***************************************************************************
  *   Copyright (C) 2025 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QGraphicsProxyWidget>
@@ -9,8 +11,10 @@
 #include <QFileDialog>
 #include <QDir>
 #include <QAction>
+#include <QMessageBox>
 
 #include "sdcard.h"
+#include "sdexplorer.h"
 #include "simulator.h"
 #include "itemlibrary.h"
 #include "circuit.h"
@@ -22,6 +26,10 @@
 #include "stringprop.h"
 
 #define tr(str) simulideTr("SdCard",str)
+
+// Images currently open by any SdCard (canonical paths). Two cards on the same
+// file would write over each other's sectors.
+QStringList SdCard::m_usedFiles;
 
 Component* SdCard::construct( QString type, QString id )
 {
@@ -121,7 +129,7 @@ void SdCard::endTransaction()
     m_rxReg = m_srReg;
     m_srReg = 0xFF;
     m_rxBytes++;
-    qDebug() << "SdCard::endTransaction Command" << m_rxReg << m_rxBytes;
+    //qDebug() << "SdCard::endTransaction Command" << m_rxReg << m_rxBytes;
     switch( m_rxBytes ) {
         case 1:{                               // command
             if( m_replyBytes )
@@ -314,7 +322,12 @@ void SdCard::readDataBlock()
 {
     m_bytesToRead = 512;
     QByteArray data = m_diskImage->read(512);
-    std::copy( data.constData(), data.constData() + qMin(data.size(), 512 ), m_buffer );
+    const int read = qMin( data.size(), 512 );
+    std::copy( data.constData(), data.constData() + read, m_buffer );
+    // A read past the end of the image returns short: a real card answers with
+    // zeros, and leaving the previous block in the buffer would feed the host
+    // stale sectors.
+    if( read < 512 ) memset( m_buffer+read, 0, 512-read );
     //qDebug() << reinterpret_cast<const char*>(m_buffer);
     //qDebug() << m_buffer;
 }
@@ -352,6 +365,16 @@ void SdCard::setFile( QString fileName )
         qDebug() << "SdCard::setFile Error: file doesn't exist:\n"+fileNameAbs;
         return;
     }
+
+    // Re-opening the image this card already has is allowed; any other card
+    // holding it is not.
+    const QString canon = QFileInfo( fileNameAbs ).canonicalFilePath();
+    if( canon != m_usedPath && m_usedFiles.contains( canon ) ){
+        QMessageBox::warning( nullptr, tr("SD Card"),
+                              tr("Image already in use:")+"\n"+fileNameAbs );
+        return;
+    }
+
     removeCard();
     m_diskImage = new QFile( fileNameAbs );
 
@@ -360,6 +383,8 @@ void SdCard::setFile( QString fileName )
         removeCard();
         return;
     }
+    m_usedPath = canon;
+    m_usedFiles << canon;
     m_fileName = circuitDir.relativeFilePath( fileNameAbs );
 
     m_diskKb = m_diskImage->size() >> 10;  // Size in KB
@@ -398,11 +423,52 @@ void SdCard::resetCard()
 void SdCard::removeCard()
 {
     if( !m_diskImage ) return;
+    // Close the explorer before the image goes away. This also runs from the
+    // destructor, so deleting the component closes its window too.
+    if( m_explorer ){
+        m_explorer->cardGone();
+        m_explorer = nullptr;
+    }
+
     if( m_diskImage->isOpen() ) m_diskImage->close();
     delete m_diskImage;
     m_diskImage = nullptr;
     m_fileName = "";
+
+    m_usedFiles.removeAll( m_usedPath );
+    m_usedPath.clear();
     update();
+}
+
+void SdCard::createCard( int sizeMB )
+{
+    QDir circuitDir = QFileInfo( Circuit::self()->getFilePath() ).absoluteDir();
+    const QString defaultName = circuitDir.absoluteFilePath( idLabel()+".img" );
+
+    // DontConfirmOverwrite: an existing file is refused below, not replaced.
+    QString img = QFileDialog::getSaveFileName( nullptr, tr("Create SD Card Image"),
+                      defaultName, tr("img files (*.img)"), nullptr,
+                      QFileDialog::DontConfirmOverwrite );
+    if( img.isEmpty() ) return;
+    if( !img.endsWith( ".img", Qt::CaseInsensitive ) ) img += ".img";
+
+    if( QFileInfo::exists( img ) ){
+        QMessageBox::warning( nullptr, tr("Create SD Card Image"),
+                              tr("File already exists, choose another name:")+"\n"+img );
+        return;
+    }
+
+    if( Simulator::self()->isRunning() ) CircuitWidget::self()->powerCircOff();
+    removeCard();
+
+    QString error;
+    if( !SdFat::createImage( img, (qint64)sizeMB*1024*1024, &error ) ){
+        QMessageBox::warning( nullptr, tr("Create SD Card Image"),
+                              tr("Could not create image:")+"\n"+error );
+        return;
+    }
+
+    setFile( img );
 }
 
 void SdCard::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )
@@ -411,11 +477,41 @@ void SdCard::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )
     QObject::connect( loadAction, &QAction::triggered, [=](){ LoadFile(); } );
 
     if( m_diskImage ){
+        QAction* explorerAction = menu->addAction( m_theme->icon(":/files.svg"), tr("Open SD Explorer") );
+        QObject::connect( explorerAction, &QAction::triggered, [=](){ openExplorer(); } );
+
         QAction* loadAction = menu->addAction( m_theme->icon(":/detach.png"),tr("Eject SD card") );
         QObject::connect( loadAction, &QAction::triggered, [=](){ removeCard(); } );
     }
+    else
+    {
+        QMenu* formatMenu = menu->addMenu( m_theme->icon(":/new.svg"), tr("Format New Card") );
+        for( int mb : { 8, 32, 128 } ){
+            QAction* sizeAction = formatMenu->addAction( QString::number( mb )+" MB" );
+            QObject::connect( sizeAction, &QAction::triggered, [=](){ createCard( mb ); } );
+        }
+    }
     menu->addSeparator();
     Component::contextMenu( event, menu );
+}
+
+void SdCard::openExplorer()
+{
+    if( !m_diskImage ) return;
+
+    // Only one explorer per card: bring the open one forward instead.
+    if( m_explorer ){
+        m_explorer->show();
+        m_explorer->raise();
+        m_explorer->activateWindow();
+        return;
+    }
+
+    // Top-level window, deleted when the user closes it or the card is removed.
+    m_explorer = new SdExplorer( m_diskImage, CircuitWidget::self() );
+    m_explorer->setAttribute( Qt::WA_DeleteOnClose );
+    m_explorer->setWindowTitle( tr("SD Explorer")+": "+idLabel() );
+    m_explorer->show();
 }
 
 void SdCard::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )

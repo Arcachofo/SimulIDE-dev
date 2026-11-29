@@ -1,13 +1,18 @@
 /***************************************************************************
  *   Copyright (C) 2025 by Santiago González                               *
  *                                                                         *
+ *   License: AGPL-3.0                                                     *
+ *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
 
+#include <QPointer>
+
 #include "component.h"
 #include "spimodule.h"
 #include "iopin.h"
+#include "sdexplorer.h"
 
 class LibraryItem;
 class QFile;
@@ -41,13 +46,17 @@ class SdCard : public Component, public SpiModule
         void readDataBlock();
         void eraseBlocks();
 
+        void createCard( int sizeMB );
         void resetCard();
         void removeCard();
         void LoadFile();
+        void openExplorer();
 
         QString m_fileName;
+        QString m_usedPath;    // canonical path registered in m_usedFiles, if any
 
         QFile* m_diskImage;
+        QPointer<SdExplorer> m_explorer;   // window open on m_diskImage, if any
 
         uint8_t* m_repply;
 
@@ -77,6 +86,8 @@ class SdCard : public Component, public SpiModule
         IoPin m_pinDI;
         IoPin m_pinCK;
         IoPin m_pinDO;
+
+ static QStringList m_usedFiles;
 
         QPainterPath m_path;
 
