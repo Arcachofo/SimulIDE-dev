@@ -271,7 +271,7 @@ void MainWindow::createWidgets()
     listLayout->setSpacing( 6 );
     listLayout->setContentsMargins(0, 2, 0, 0);
 
-    QHBoxLayout* searchLayout = new QHBoxLayout( this );
+    QHBoxLayout* searchLayout = new QHBoxLayout();
     searchLayout->setSpacing(1);
 
     m_searchComponent = new QLineEdit( this );
