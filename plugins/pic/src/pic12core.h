@@ -17,7 +17,7 @@ class Pic12Core : public PicMrCore
         virtual void runStep() override;
 
     protected:
-        virtual void setBank( uint8_t bank ) override { PicMrCore::setBank( bank ); }
+        virtual void setBank( uint8_t bank ) override { m_bank = bank & 0xE0; }
         virtual void setPage( uint8_t page ) { m_page = page<<4; }
         virtual void decode( uint16_t instr ) override;
 
