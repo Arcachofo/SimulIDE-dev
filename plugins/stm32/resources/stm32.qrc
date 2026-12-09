@@ -1,0 +1,12 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/stm32">
+    <file>arm.xml</file>
+    <file>STM32/bluepill.sim2</file>
+    <file>STM32/stm32.package</file>
+    <file>STM32/stm32_dip36.package</file>
+    <file>STM32/stm32_dip48.package</file>
+    <file>STM32/stm32_dip64.package</file>
+    <file>STM32/stm32_dip100.package</file>
+    <file>bin/qemu-system-arm</file>
+</qresource>
+</RCC>

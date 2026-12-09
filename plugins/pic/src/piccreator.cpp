@@ -1,0 +1,211 @@
+/***************************************************************************
+ *   Copyright (C) 2026 by Santiago González                               *
+ *                                                                         *
+ ***( see copyright.txt file at root folder )*******************************/
+
+#include <QDebug>
+#include <QDomElement>
+
+#include "piccreator.h"
+#include "datautils.h"
+#include "regwatcher.h"
+
+//#include "mcu.h"
+//#include "e_mcu.h"
+//#include "mcucreator.h"          // only for the generic helpers we delegate to
+//#include "datautils.h"
+
+#include "pic12core.h"
+#include "pic14core.h"
+#include "pic14ecore.h"
+#include "picport.h"
+#include "pictimer.h"
+#include "picccpunit.h"
+#include "picicunit.h"
+#include "picinterrupt.h"
+#include "pic14einterrupt.h"
+#include "picusart.h"
+#include "picmssp.h"
+#include "pictwi.h"
+#include "picspi.h"
+#include "picadc.h"
+#include "picdac.h"
+#include "piccomparator.h"
+#include "picvref.h"
+#include "picwdt.h"
+#include "piceeprom.h"
+#include "picconfigword.h"
+#include "picintosc.h"
+#include "picsleep.h"
+
+
+PicCreator::PicCreator()
+{
+}
+PicCreator::~PicCreator() {}
+
+Cpu8bits* PicCreator::createCore( eMcu* eMcu )
+{
+    if( m_core == "Pic12" )  return new Pic12Core( eMcu );
+    if( m_core == "Pic14" )  return new Pic14Core( eMcu );
+    if( m_core == "Pic14e" ) return new Pic14eCore( eMcu );
+    return nullptr;
+}
+
+void PicCreator::createCfgWord( QDomElement* e )
+{
+    QString name = e->attribute("name");
+    QString type = e->attribute("type");
+
+    ConfigWord* cfgWord = PicConfigWord::createCfgWord( m_eMcu, name, type );
+    if( !cfgWord ) return;
+
+    m_eMcu->setCfgWord( cfgWord );
+
+    QDomNode node = e->firstChild();
+    while( !node.isNull() )
+    {
+        QDomElement el = node.toElement();
+        if( el.tagName() == "word" )
+        {
+            //QString name = el.attribute("name");
+            uint16_t addr  = el.attribute("address").toUInt( nullptr, 16 );
+            uint16_t value = el.attribute("value").toUInt( nullptr, 16 );
+            cfgWord->addCfgWord( addr, value );
+        }
+        node = node.nextSibling();
+    }
+}
+
+void PicCreator::createCcpUnit( QDomElement* c )
+{
+    PicCcpUnit* ccpUnit = nullptr;
+    if     ( m_core == "Pic14" ) ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
+    else if( m_core == "Pic14e") ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
+    if( !ccpUnit ) return;
+
+    m_eMcu->addModule( ccpUnit );
+
+    ccpUnit->setPin( m_eMcu->getMcuPin( c->attribute("pin") ) );
+
+    QStringList regs = c->attribute("ccpreg").split(",");
+    QString lowByte  = regs.value(0);
+    QString highByte = regs.value(1);
+
+    if( !lowByte.isEmpty() ){
+        uint8_t* regL = m_eMcu->getReg( lowByte );
+        ccpUnit->m_ccpRegL = regL;
+        ccpUnit->m_capUnit->seticRegL( regL );
+        watchRegNames( lowByte, R_WRITE, ccpUnit, &PicCcpUnit::ccprWriteL, m_eMcu );
+    }
+    if( !highByte.isEmpty() ){
+        uint8_t* regH = m_eMcu->getReg( highByte );
+        ccpUnit->m_ccpRegH = regH;
+        ccpUnit->m_capUnit->seticRegH( regH );
+        watchRegNames( highByte, R_WRITE, ccpUnit, &PicCcpUnit::ccprWriteH, m_eMcu );
+    }
+    setConfigRegs( c, ccpUnit );
+    setInterrupt( c->attribute("interrupt"), ccpUnit );
+}
+
+void PicCreator::createMsspUnit( QDomElement* c )
+{
+    PicMssp* msspUnit = new PicMssp( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
+
+    m_eMcu->addModule( msspUnit );
+    setConfigRegs( c, msspUnit );
+
+    QDomNode node = c->firstChild();
+    while( !node.isNull() )
+    {
+        QDomElement el = node.toElement();
+        if     ( el.tagName() == "twi") createTwi( &el );
+        else if( el.tagName() == "spi") createSpi( &el );
+        node = node.nextSibling();
+    }
+    msspUnit->m_twiUnit = static_cast<PicTwi*>( m_twi );
+    msspUnit->m_spiUnit = static_cast<PicSpi*>( m_spi );
+}
+
+int PicCreator::progMemValue()
+{
+    if     ( m_core == "Pic12" )  return 0x0FFF;
+    else if( m_core == "Pic14" )  return 0x3FFF;
+    else if( m_core == "Pic14e" ) return 0x3FFF;
+
+    return 0xFFFF;
+}
+
+McuEeprom* PicCreator::newEeprom( QString name )
+{
+    return new PicEeprom( m_eMcu, name );
+}
+
+McuIntOsc* PicCreator::newIntOsc( QString name, QString type )
+{
+    return PicIntOsc::createIntOsc( m_eMcu, name, type );
+}
+
+McuPort* PicCreator::newMcuPort( QString name )
+{
+    return new PicPort( m_eMcu, name );
+}
+
+McuTimer* PicCreator::newTimer( QString name, int type )
+{
+    return PicTimer::createTimer( m_eMcu, name, type );
+}
+
+McuUsart* PicCreator::newUsart( QString name, int number )
+{
+    return new PicUsart( m_eMcu, name, number );
+}
+
+McuTwi* PicCreator::newTwi( QString name )
+{
+    return new PicTwi( m_eMcu, name );
+}
+
+McuSpi* PicCreator::newSpi( QString name )
+{
+    return new PicSpi( m_eMcu, name );
+}
+
+McuAdc* PicCreator::newAdc( QString name, int type )
+{
+    return PicAdc::createAdc( m_eMcu, name, type );
+}
+
+McuDac* PicCreator::newDac( QString name )
+{
+    return new PicDac( m_eMcu, name );
+}
+
+McuComp* PicCreator::newAcomp( QString name, int type )
+{
+    return PicComp::createComparator( m_eMcu, name, type );
+}
+
+McuVref* PicCreator::newVref( QString name )
+{
+        if( m_core == "Pic14e" ) return new PicVrefE( m_eMcu, name );
+
+        return new PicVref( m_eMcu, name );
+}
+
+McuWdt* PicCreator::newWdt( QString name, int type )
+{
+    return PicWdt::createWdt( m_eMcu, name, type );
+}
+
+McuSleep* PicCreator::newSleep( QString name )
+{
+    return new PicSleep( m_eMcu, name );
+}
+
+Interrupt* PicCreator::newInterrupt( QString intName, uint16_t intVector )
+{
+    if     ( m_core == "Pic14" ) return new PicInterrupt( intName, intVector, m_eMcu );
+    else if( m_core == "Pic14e") return new Pic14eInterrupt( intName, intVector, m_eMcu );
+    return nullptr;
+}

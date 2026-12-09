@@ -13,7 +13,7 @@
 class McuPin;
 class McuTimer;
 
-class McuIcUnit : public McuModule, public eElement
+class MAINMODULE_EXPORT McuIcUnit : public McuModule, public eElement
 {
         friend class McuCreator;
 

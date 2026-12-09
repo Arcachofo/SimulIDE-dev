@@ -5,7 +5,7 @@
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
-//#include <QDebug>
+#include <QApplication>
 
 #include "thememanager.h"
 #include "mainwindow.h"

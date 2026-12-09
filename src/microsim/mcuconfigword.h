@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2023 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -11,7 +9,7 @@
 
 class eMcu;
 
-class ConfigWord
+class MAINMODULE_EXPORT ConfigWord
 {
         friend class McuCreator;
     public:
@@ -20,6 +18,7 @@ class ConfigWord
 
         virtual bool setCfgWord( uint16_t addr, uint16_t data );
         uint16_t getCfgWord( uint16_t addr=0 );
+        void addCfgWord( uint16_t addr, uint16_t value ){ m_cfgWords.insert( addr, value ); }
 
     protected:
         QString m_name;

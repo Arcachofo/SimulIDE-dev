@@ -11,7 +11,7 @@
 
 #include "usartmodule.h"
 
-class UartRx : public UartTR
+class MAINMODULE_EXPORT UartRx : public UartTR
 {
     public:
         UartRx( UsartModule* usart, eMcu* mcu, QString name );

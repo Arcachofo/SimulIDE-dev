@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2012 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -11,13 +9,13 @@
 #include <QDir>
 #include <QTreeWidget>
 
-#include "managecomps.h"
 #include "itemlibrary.h"
 
 class TreeItem;
 class QDomNode;
+class manCompDialog;
 
-class ComponentList : public QTreeWidget
+class MAINMODULE_EXPORT ComponentList : public QTreeWidget
 {
     public:
         ComponentList( QWidget* parent );
@@ -42,6 +40,8 @@ class ComponentList : public QTreeWidget
 
         void setTheme( bool dark );
 
+        void addLibraryItem( LibraryItem* item ); // Used by plugins
+
     public slots:
         void slotItemClicked( QTreeWidgetItem* item, int );
         void slotContextMenu( const QPoint& );
@@ -56,7 +56,6 @@ class ComponentList : public QTreeWidget
         void loadXml( QString xmlFile );
         void addItem( QString caption, TreeItem* catItem, QString icon, QString type );
         void addItem( QString caption, TreeItem* catItem, QPixmap &icon, QString type );
-        void addLibraryItem( LibraryItem* item );
 
         void LoadLibraryItems();
         void loadTest( QString userDir );
@@ -89,7 +88,7 @@ class ComponentList : public QTreeWidget
 
         QDir m_compSetDir;
 
-        manCompDialog m_mcDialog;
+        manCompDialog* m_mcDialog;
 
         ItemLibrary m_itemLibrary;
 

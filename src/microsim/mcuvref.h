@@ -14,7 +14,7 @@
 
 class McuPin;
 
-class McuVref : public McuModule, public eElement
+class MAINMODULE_EXPORT McuVref : public McuModule, public eElement
 {
         friend class McuCreator;
 

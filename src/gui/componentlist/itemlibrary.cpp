@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2012 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
  
 #include "itemlibrary.h"
@@ -41,6 +39,7 @@
 #include "elcapacitor.h"
 #include "ellipse.h"
 #include "esp01.h"
+#include "qemudevice.h"
 #include "fixedvolt.h"
 #include "flipflopd.h"
 #include "flipflopjk.h"
@@ -250,14 +249,8 @@ void ItemLibrary::loadItems()
     addItem( Lamp::libraryItem() );
     // Micro
     addItem( new LibraryItem( QObject::tr("Micro"), "", "","Micro", nullptr ) );
+    addItem( QemuDevice::libraryItem() );
     addItem( new LibraryItem("Arduino", "Micro", "board.png", "Arduino", nullptr) );
-    addItem( new LibraryItem("AVR"    , "Micro", "ic2.png", "AVR"  , nullptr) );
-    addItem( new LibraryItem("PIC"    , "Micro", "ic2.png", "PIC"  , nullptr) );
-    addItem( new LibraryItem("I51"    , "Micro", "ic2.png", "I51"  , nullptr) );
-    addItem( new LibraryItem("MCS65"  , "Micro", "ic2.png", "MCS65", nullptr) );
-    addItem( new LibraryItem("Z80"    , "Micro", "ic2.png", "Z80"  , nullptr) );
-    addItem( new LibraryItem("STM32"  , "Micro", "ic2.png", "STM32", nullptr) );
-    addItem( new LibraryItem("Espressif", "Micro", "ic2.png", "Espressif", nullptr) );
     addItem( new LibraryItem("Shields", "Micro", "ic2.png", "Shields"  , nullptr) );
 
     addItem( new LibraryItem( QObject::tr("Sensors"), "Micro", "1to2.png","Sensors", nullptr ) );

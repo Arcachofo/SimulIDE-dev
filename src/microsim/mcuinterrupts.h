@@ -18,7 +18,7 @@ class Interrupts;
 class McuModule;
 class IoPin;
 
-class Interrupt
+class MAINMODULE_EXPORT Interrupt
 {
         friend class McuCreator;
 
@@ -81,7 +81,7 @@ class Interrupt
 
 //------------------------               ------------------------
 //---------------------------------------------------------------
-class Interrupts
+class MAINMODULE_EXPORT Interrupts
 {
         friend class McuCreator;
 

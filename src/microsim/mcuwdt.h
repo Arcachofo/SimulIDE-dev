@@ -12,7 +12,7 @@
 
 class eMcu;
 
-class McuWdt : public McuPrescaled, public eElement
+class MAINMODULE_EXPORT McuWdt : public McuPrescaled, public eElement
 {
         friend class McuCreator;
 

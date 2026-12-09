@@ -15,7 +15,7 @@ uint8_t getBitMask( QStringList bitList, DataSpace* mcu ) // Get mask for a grou
     return bitMask;
 }
 
-regBits_t getRegBits( QString bitNames, DataSpace* mcu ) // Get a set of bits in a Register
+MAINMODULE_EXPORT regBits_t getRegBits( QString bitNames, DataSpace* mcu ) // Get a set of bits in a Register
 {
     regBits_t regBits;
     QStringList bitList = bitNames.split(",");

@@ -29,7 +29,7 @@ Installer::Installer( QWidget* parent )
 
     m_compsUrl = "https://simulide.com/p/direct_downloads/components/";
 
-    m_compsDir.setPath( MainWindow::self()->getConfigPath("components") );
+    m_compsDir.setPath( MainWindow::self()->getConfigPath("plugins") );
     if( !m_compsDir.exists() ) m_compsDir.mkpath(".");
 
     loadList();
@@ -61,7 +61,7 @@ Installer::Installer( QWidget* parent )
 
 void Installer::loadList()
 {
-    QString compFile = m_compsDir.filePath("components.txt");
+    QString compFile = m_compsDir.filePath("plugins.txt");
     QString replyStr = fileToString( compFile, "Installer::loadList" );
 
     QStringList setList = replyStr.split("\n"); // List of Component Sets
@@ -141,7 +141,7 @@ void Installer::checkForUpdates( QString url )
     //qDebug() << "version" << version;
     qDebug() << "Checking for Updates...";
 
-    if( url.isEmpty() ) url = m_compsUrl+"dloadset.php?file=components.txt";
+    if( url.isEmpty() ) url = m_compsUrl+"dloadset.php?file=plugins.txt";
     QNetworkRequest request( url );
 
     request.setAttribute( QNetworkRequest::RedirectPolicyAttribute
@@ -159,7 +159,7 @@ void Installer::updtReady()
 {
     if( m_reply->error() == QNetworkReply::NoError )
     {
-        QString compFile = m_compsDir.filePath( "components.txt" );
+        QString compFile = m_compsDir.filePath( "plugins.txt" );
         QFile file( compFile );
         if( file.exists() ) QFile::remove( compFile );
 

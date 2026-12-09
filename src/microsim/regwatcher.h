@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2021 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -10,6 +8,7 @@
 #include <QDebug>
 
 #include "mcudataspace.h"
+#include "datautils.h"
 
 template <class T>                // Add callback for Register changes by address
 void watchRegister( uint16_t addr, int write

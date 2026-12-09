@@ -13,7 +13,7 @@
 class eMcu;
 class McuPin;
 
-class McuIntOsc : public McuModule, public eElement
+class MAINMODULE_EXPORT McuIntOsc : public McuModule, public eElement
 {
         //friend class McuCreator;
     public:

@@ -1,6 +1,6 @@
 
-VERSION = "2.0.0"
-RELEASE = ""
+VERSION = "2.1.0"
+RELEASE = "RC1"
 
 TEMPLATE = app
 TARGET = simulide
@@ -40,6 +40,7 @@ INCLUDEPATH += $$PWD/src \
     $$PWD/src/components/subcircuits \
     $$PWD/src/components/switches \
     $$PWD/src/gui \
+    $$PWD/src/plugins \
     $$PWD/src/gui/appdialogs \
     $$PWD/src/gui/circuitwidget \
     $$PWD/src/gui/componentlist \
@@ -59,12 +60,8 @@ INCLUDEPATH += $$PWD/src \
     $$PWD/src/simulator/elements/passive \
     $$PWD/src/microsim \
     $$PWD/src/microsim/cores \
-    $$PWD/src/microsim/cores/avr \
-    $$PWD/src/microsim/cores/i51 \
-    $$PWD/src/microsim/cores/pic \
-    $$PWD/src/microsim/cores/mcs65 \
-    $$PWD/src/microsim/cores/z80 \
     $$PWD/src/microsim/cores/scripted \
+    $$PWD/src/microsim/cores/qemu \
     $$PWD/src/microsim/modules \
     $$PWD/src/microsim/modules/memory \
     $$PWD/src/microsim/modules/usart \
@@ -85,6 +82,7 @@ QMAKE_CXXFLAGS += -Wno-cast-function-type   #AngelScript
 QMAKE_CXXFLAGS += -Wno-deprecated-copy      #AngelScript
 QMAKE_CXXFLAGS += -Wno-invalid-offsetof     #AngelScript
 QMAKE_CXXFLAGS += -Ofast
+
 QMAKE_CXXFLAGS_DEBUG += -D_GLIBCXX_ASSERTIONS
 QMAKE_CXXFLAGS_DEBUG -= -O
 QMAKE_CXXFLAGS_DEBUG -= -O1
@@ -98,9 +96,12 @@ win32 {
     OS = Windows
     QMAKE_LIBS += -lwsock32
     RC_ICONS += $$PWD/resources/icons/simulide.ico
+    DEFINES += MAINMODULE_EXPORT=__declspec\\\(dllexport\\\)
 }
 linux {
     OS = Linux
+    QMAKE_LFLAGS += -Wl,-export-dynamic   # Plugins resolve host symbols
+    DEFINES += MAINMODULE_EXPORT=
 }
 macx {
     OS = MacOs
@@ -144,6 +145,12 @@ DEFINES += BUILDDATE=\\\"$$BUILD_DATE\\\"
 
 TARGET_NAME   = SimulIDE_$$VERSION-$$RELEASE
 TARGET_PREFIX = $$BUILD_DIR/executables/$$TARGET_NAME
+
+win32 {
+    # Import library so plugins can link against exported host symbols
+    mkpath($$PWD/lib)
+    QMAKE_LFLAGS += -Wl,--out-implib,$$PWD/lib/libsimulide.a
+}
 
 OBJECTS_DIR *= $$OUT_PWD/build/objects
 MOC_DIR     *= $$OUT_PWD/build/moc

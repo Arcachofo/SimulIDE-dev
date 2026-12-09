@@ -9,7 +9,7 @@
 
 #include "mcumodule.h"
 
-class McuPrescaled : public McuModule
+class MAINMODULE_EXPORT McuPrescaled : public McuModule
 {
         friend class McuCreator;
 

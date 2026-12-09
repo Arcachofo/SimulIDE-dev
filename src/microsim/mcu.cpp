@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2020 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QDomDocument>
@@ -32,6 +30,7 @@
 #include "mcuintosc.h"
 #include "utils.h"
 #include "watcher.h"
+#include "ramtable.h"
 
 #include "stringprop.h"
 #include "doubleprop.h"

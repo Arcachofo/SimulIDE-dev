@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2020 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "e_mcu.h"
@@ -17,10 +15,10 @@
 #include "usartmodule.h"
 #include "usartrx.h"
 #include "mcuvref.h"
-#include "mcudac.h"
 #include "simulator.h"
 #include "basedebugger.h"
 #include "editorwindow.h"
+#include "ramtable.h"
 
 eMcu* eMcu::m_pSelf = nullptr;
 
@@ -34,7 +32,6 @@ eMcu::eMcu( Mcu* comp, QString id )
     m_comparator = nullptr;
     m_cfgWord    = nullptr;
     m_vrefModule = nullptr;
-    m_dacModule  = nullptr;
     m_sleepModule = nullptr;
 
     m_vdd= 5;
@@ -290,5 +287,5 @@ bool eMcu::setCfgWord( uint16_t addr, uint16_t data )
 }
 
 McuVref* eMcu::vrefModule() { return m_vrefModule; }
-McuDac*  eMcu::dacModule()  { return m_dacModule; }
 //McuSleep* eMcu::sleepModule() { return m_sleepModule; }
+

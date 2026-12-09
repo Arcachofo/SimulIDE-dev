@@ -1,67 +1,115 @@
 /***************************************************************************
  *   Copyright (C) 2020 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
 
+#include <cstdint>
+
+#include <QString>
+#include <QList>
+
 class Mcu;
 class eMcu;
 class Component;
-class QString;
 class QDomElement;
 class McuPrescaled;
 class McuModule;
 class Interrupt;
+class McuPort;
 class McuTwi;
 class McuSpi;
+class McuEeprom;
+class McuIntOsc;
+class McuTimer;
+class McuUsart;
+class McuAdc;
+class McuDac;
+class McuComp;
+class McuVref;
+class McuWdt;
+class McuOcm;
+class McuOcUnit;
+class McuIcUnit;
+class McuSleep;
 class ScriptPerif;
 class DisplayArea;
+class Cpu8bits;
 
-class McuCreator
+class MAINMODULE_EXPORT McuCreator
 {
     public:
+        McuCreator();
+        virtual ~McuCreator();
 
         static int createMcu( Mcu* mcuComp, QString name );
+        static void registerMcuCreator( QString corePrefix, McuCreator* creator );
 
-    private:
-        static int  processFile( QString fileName );
-        static void createProgMem( uint32_t size );
-        static void createDataMem( uint32_t size );
-        static void createRomMem( uint32_t size );
-        static void createEeprom( QDomElement* e );
-        static void createCfgWord( QDomElement* e );
-        static void createDataBlock( QDomElement* d );
-        static void createRegisters( QDomElement* e );
-        static void getRegisters( QDomElement* e, uint16_t offset=0 );
-        static void createProgBlock( QDomElement* p );
-        static void createInterrupts( QDomElement* i );
-        static void createIntOsc( QDomElement* p );
-        static void createMcuPort( QDomElement* p );
-        static void createIoPort( QDomElement* p );
-        static void createTimer( QDomElement* t );
-        static void createOcm( QDomElement* e );
-        static void createCcpUnit( QDomElement* c );
-        static void createMsspUnit( QDomElement* c );
-        static void createUsart( QDomElement* u );
-        static void createTwi( QDomElement* e );
-        static void createSpi( QDomElement* e );
-        static void createTcp( QDomElement* e );
-        static void createUsi( QDomElement* e );
-        static void createAdc( QDomElement* e );
-        static void createDac( QDomElement* e );
-        static void createAcomp( QDomElement* e );
-        static void createVref( QDomElement* e );
-        static void createWdt( QDomElement* e );
-        static void createSleep( QDomElement* e );
-        static void createDisplay( QDomElement* e );
-        static void createStack( QDomElement* s );
-        static void createInterrupt( QDomElement* el );
-        static void setInterrupt( QString intName, McuModule* module );
-        static void setConfigRegs( QDomElement* u, McuModule* module );
-        static void setPrescalers( QString pr, McuPrescaled* module );
+    protected:
+        static int processFile( QString fileName );
+
+        static McuCreator* findMcuCreator( QString core );
+        virtual Cpu8bits* createCore( eMcu* eMcu );
+
+        virtual void createCfgWord( QDomElement* e ) {;}
+        virtual void createCcpUnit( QDomElement* c ) {;}
+        virtual void createMsspUnit( QDomElement* c ){;}
+
+        virtual void createDataBlock( QDomElement* d );
+        virtual void createRegisters( QDomElement* e );
+        virtual void getRegisters( QDomElement* e, uint16_t offset=0 );
+        virtual void createProgBlock( QDomElement* p );
+        virtual void createInterrupts( QDomElement* i );
+        virtual void createMcuPort( QDomElement* p );
+        virtual void createIoPort( QDomElement* p );
+        virtual void createTimer( QDomElement* t );
+        virtual void createOcm( QDomElement* e );
+        virtual void createUsart( QDomElement* u );
+        virtual void createTcp( QDomElement* e );
+        virtual void createUsi( QDomElement* e ){;}
+        virtual void createDisplay( QDomElement* e );
+        virtual void createStack( QDomElement* s );
+        virtual void createInterrupt( QDomElement* el );
+        virtual void setInterrupt( QString intName, McuModule* module );
+        virtual void setConfigRegs( QDomElement* u, McuModule* module );
+        virtual void setPrescalers( QString pr, McuPrescaled* module );
+        virtual void createProgMem( uint32_t size );
+        virtual void createDataMem( uint32_t size );
+        virtual void createRomMem( uint32_t size );
+        virtual void createEeprom( QDomElement* e );
+        virtual void createIntOsc( QDomElement* p );
+        virtual void createTwi( QDomElement* e );
+        virtual void createSpi( QDomElement* e );
+        virtual void createAdc( QDomElement* e );
+        virtual void createDac( QDomElement* e );
+        virtual void createAcomp( QDomElement* e );
+        virtual void createVref( QDomElement* e );
+        virtual void createWdt( QDomElement* e );
+        virtual void createSleep( QDomElement* e );
+
+
+        virtual int progMemValue(){ return 0xFFFF; }
+        virtual McuEeprom* newEeprom( QString name )              { return nullptr; }
+        virtual McuIntOsc* newIntOsc( QString name, QString type ){ return nullptr; }
+        virtual McuPort*   newMcuPort( QString name )             { return nullptr; }
+        virtual McuTimer*  newTimer( QString name, int type )     { return nullptr; }
+        virtual McuUsart*  newUsart( QString name, int number )   { return nullptr; }
+        virtual McuTwi*    newTwi( QString name )                 { return nullptr; }
+        virtual McuSpi*    newSpi( QString name )                 { return nullptr; }
+        virtual McuAdc*    newAdc( QString name, int type )       { return nullptr; }
+        virtual McuDac*    newDac( QString name )                 { return nullptr; }
+        virtual McuComp*   newAcomp( QString name , int type)     { return nullptr; }
+        virtual McuVref*   newVref( QString name )                { return nullptr; }
+        virtual McuWdt*    newWdt( QString name , int type)       { return nullptr; }
+        virtual McuSleep*  newSleep( QString name )               { return nullptr; }
+        virtual Interrupt* newInterrupt( QString iN, uint16_t iV ){ return nullptr; }
+        virtual McuOcm*    newOcm( QString name )                 { return nullptr; }
+        virtual McuOcUnit* newOcUnit( QString name )              { return nullptr; }
+        virtual McuIcUnit* newIcUnit( QString name )              { return nullptr; }
+
+        virtual void connectPortInReg( McuPort* port, uint16_t addr ){;}
+        virtual void watchIntFlag( Interrupt* iv, QString flag );
 
         static QString m_CompName;
         static QString m_basePath;
@@ -71,7 +119,7 @@ class McuCreator
         static bool m_newStack;
         static QDomElement m_stackEl;
         static Mcu* m_mcuComp;
-        static eMcu* mcu;
+        static eMcu* m_eMcu;
 
         static McuTwi* m_twi;
         static McuSpi* m_spi;
@@ -80,4 +128,7 @@ class McuCreator
         static bool m_console;
 
         static std::vector<ScriptPerif*> m_scriptPerif;
+
+        static McuCreator* m_creator;
+        static QMap<QString, McuCreator*> m_mcuCreators;
 };

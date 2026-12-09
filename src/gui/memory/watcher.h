@@ -18,7 +18,7 @@ class QStandardItemModel;
 class ScriptCpu;
 class Console;
 
-class Watcher : public QWidget, private Ui::Watcher
+class MAINMODULE_EXPORT Watcher : public QWidget, private Ui::Watcher
 {
     Q_OBJECT
 

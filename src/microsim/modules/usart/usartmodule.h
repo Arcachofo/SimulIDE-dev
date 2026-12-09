@@ -119,7 +119,7 @@ class UartSync : public eElement
 
 class Interrupt;
 
-class UartTR : public McuModule, public eElement
+class MAINMODULE_EXPORT UartTR : public McuModule, public eElement
 {
         friend class McuCreator;
 

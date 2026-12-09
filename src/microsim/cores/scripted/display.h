@@ -14,7 +14,7 @@
 
 #include "scriptarray.h"
 
-class DisplayArea : public QWidget, public Updatable, public eElement
+class MAINMODULE_EXPORT DisplayArea : public QWidget, public Updatable, public eElement
 {
     public:
         DisplayArea( uint width, uint height, QString name, QWidget* parent );

@@ -1,0 +1,73 @@
+<!DOCTYPE SimulIDE>
+
+<itemlib>
+
+  <itemset category="Micro/STM32/STM32F100/F101" type="QemuDevice" folder="STM32">
+    <item name="STM32F101T4" info="" />
+    <item name="STM32F101T6" info="" />
+    <item name="STM32F101T8" info="" />
+    <item name="STM32F101TB" info="" />
+    
+    <item name="STM32F101C4" info="" />
+    <item name="STM32F101C6" info="" />
+    <item name="STM32F101C8" info="" />
+    <item name="STM32F101CB" info="" />
+    
+    <item name="STM32F101R4" info="" />
+    <item name="STM32F101R6" info="" />
+    <item name="STM32F101R8" info="" />
+    <item name="STM32F101RB" info="" />
+    <item name="STM32F101RC" info="" />
+    <item name="STM32F101RD" info="" />
+    <item name="STM32F101RE" info="" />
+    
+    <item name="STM32F101V8" info="" />
+    <item name="STM32F101VB" info="" />
+    <item name="STM32F101VC" info="" />
+    <item name="STM32F101VD" info="" />
+    <item name="STM32F101VE" info="" />
+  </itemset>
+
+  <itemset category="Micro/STM32/STM32F100/F102" type="QemuDevice" folder="STM32">
+    <item name="STM32F102C4" info="" />
+    <item name="STM32F102C6" info="" />
+    <item name="STM32F102C8" info="" />
+    <item name="STM32F102CB" info="" />
+    
+    <item name="STM32F102R4" info="" />
+    <item name="STM32F102R6" info="" />
+    <item name="STM32F102R8" info="" />
+    <item name="STM32F102RB" info="" />
+  </itemset>
+
+  <itemset category="Micro/STM32/STM32F100/F103" type="QemuDevice" folder="STM32">
+    <item name="STM32F103T4" info="" />
+    <item name="STM32F103T6" info="" />
+    <item name="STM32F103T8" info="" />
+    <item name="STM32F103TB" info="" />
+
+    <item name="STM32F103C4" info="" />
+    <item name="STM32F103C6" info="" />
+    <item name="STM32F103C8" info="" />
+    <item name="STM32F103CB" info="" />
+
+    <item name="STM32F103R4" info="" />
+    <item name="STM32F103R6" info="" />
+    <item name="STM32F103R8" info="" />
+    <item name="STM32F103RB" info="" />
+    <item name="STM32F103RC" info="" />
+    <item name="STM32F103RD" info="" />
+    <item name="STM32F103RE" info="" />
+
+    <item name="STM32F103V8" info="" />
+    <item name="STM32F103VB" info="" />
+    <item name="STM32F103VC" info="" />
+    <item name="STM32F103VD" info="" />
+    <item name="STM32F103VE" info="" />
+  </itemset>
+
+  <itemset category="Micro/STM32" type="Subcircuit" folder="STM32" >
+    <item name="bluepill"  info="" />
+  </itemset>
+
+</itemlib>

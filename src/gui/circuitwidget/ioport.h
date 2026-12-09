@@ -19,7 +19,7 @@ class IoPin;
 class Component;
 class asIScriptEngine;
 
-class IoPort :public eElement
+class MAINMODULE_EXPORT IoPort :public eElement
 {
         friend class McuCreator;
 

@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2023 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -12,7 +10,7 @@
 class DisplayArea;
 class Watcher;
 
-class Watched
+class MAINMODULE_EXPORT Watched
 {
     public:
         Watched();
@@ -26,6 +24,9 @@ class Watched
 
         Watcher* getWatcher() { return m_watcher; }
         void createWatcher( bool proxy=false );
+        void setWatchedRegisters( QStringList regs );
+        void addWatchedVariable( QString name, QString type, QString unit="" );
+        void addWatchedRegister( QString name, QString type, QString unit="" );
 
     protected:
 

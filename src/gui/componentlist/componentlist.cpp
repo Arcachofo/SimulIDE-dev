@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2012 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QApplication>
@@ -17,6 +15,8 @@
 #include <QDir>
 
 #include "componentlist.h"
+#include "pluginmanager.h"
+#include "managecomps.h"
 #include "treeitem.h"
 #include "mainwindow.h"
 #include "circuit.h"
@@ -26,19 +26,18 @@
 #include "proputils.h"
 #include "utils.h"
 
+
 ComponentList* ComponentList::m_pSelf = nullptr;
 
 ComponentList::ComponentList( QWidget* parent )
              : QTreeWidget( parent )
-             , m_mcDialog( this )
              , m_itemLibrary()
 {
     m_pSelf = this;
 
     m_searchFilter = "";
     m_clickedItem = nullptr;
-
-    m_mcDialog.setVisible( false );
+    m_mcDialog = nullptr;
 
     setDragEnabled( true );
     viewport()->setAcceptDrops( true );
@@ -150,11 +149,7 @@ void ComponentList::LoadLibraryItems()
     for( LibraryItem* item : m_itemLibrary.items() ) addLibraryItem( item );
     m_customComp = true;
 
-    //addCategory("AVR"  , "AVR"  , "Micro", ":/ic2.png");
     //addCategory("PIC"  , "PIC"  , "Micro", ":/ic2.png");
-    //addCategory("I51"  , "I51"  , "Micro", ":/ic2.png");
-    //addCategory("MCS65", "MCS65", "Micro", ":/ic2.png");
-    //addCategory("Z80"  , "Z80"  , "Micro", ":/ic2.png");
     //addCategory("STM32", "STM32", "Micro", ":/ic2.png");
     //addCategory("Espressif", "Espressif", "Micro", ":/ic2.png");
     //addCategory("Arduino", "Arduino", "Micro", ":/ic2.png");
@@ -180,6 +175,8 @@ void ComponentList::addLibraryItem( LibraryItem* item )
 void ComponentList::LoadCompSetAt( QDir compSetDir )
 {
     m_compSetDir = compSetDir;
+
+    PluginManager::self()->loadPlugins( compSetDir );
 
     compSetDir.setNameFilters( QStringList( "*.xml" ) );
 
@@ -517,8 +514,10 @@ void ComponentList::slotContextMenu( const QPoint& point )
 
 void ComponentList::slotManageComponents()
 {
-    m_mcDialog.initialize( m_clickedItem );
-    m_mcDialog.setVisible( true );
+    if( !m_mcDialog ) m_mcDialog = new manCompDialog( this );
+
+    m_mcDialog->initialize( m_clickedItem );
+    m_mcDialog->setVisible( true );
     m_clickedItem = nullptr;
 }
 

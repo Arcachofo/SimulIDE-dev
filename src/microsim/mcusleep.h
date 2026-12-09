@@ -10,7 +10,7 @@
 #include "mcumodule.h"
 #include "e-element.h"
 
-class McuSleep : public McuModule, public eElement
+class MAINMODULE_EXPORT McuSleep : public McuModule, public eElement
 {
         friend class McuCreator;
 

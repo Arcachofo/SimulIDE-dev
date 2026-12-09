@@ -14,7 +14,7 @@ class McuPort;
 class eMcu;
 class Interrupt;
 
-class McuPin : public IoPin
+class MAINMODULE_EXPORT McuPin : public IoPin
 {
     friend class McuPort;
     friend class McuCreator;

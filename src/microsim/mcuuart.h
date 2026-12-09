@@ -10,7 +10,7 @@
 #include "usartmodule.h"
 #include "mcumodule.h"
 
-class McuUsart : public McuModule, public UsartModule
+class MAINMODULE_EXPORT McuUsart : public McuModule, public UsartModule
 {
         friend class McuCreator;
 

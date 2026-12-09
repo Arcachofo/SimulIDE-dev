@@ -17,7 +17,7 @@ class Mcu;
 class IoPort;
 class IoPin;
 
-class eIou : public eElement
+class MAINMODULE_EXPORT eIou : public eElement
 {
     public:
         eIou( Mcu* comp, QString id );

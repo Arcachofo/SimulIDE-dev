@@ -9,7 +9,7 @@
 
 #include "cpu8bits.h"
 
-class Mcu8bits : public Cpu8bits
+class MAINMODULE_EXPORT Mcu8bits : public Cpu8bits
 {
     public:
         Mcu8bits( eMcu* mcu );

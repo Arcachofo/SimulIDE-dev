@@ -17,7 +17,7 @@ class eMcu;
 class McuPin;
 class Component;
 
-class McuPort : public McuModule
+class MAINMODULE_EXPORT McuPort : public McuModule
 {
         friend class McuCreator;
         friend class McuPorts;

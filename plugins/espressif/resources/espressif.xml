@@ -1,0 +1,34 @@
+<!DOCTYPE SimulIDE>
+
+<itemlib>
+
+  <itemset category="Micro/Espressif/Esp32" type="QemuDevice" folder="ESP/esp32" >
+    <item name="Esp32"    icon=":/ic3.png" info="" />
+  </itemset>
+
+  <itemset category="Micro/Espressif/Esp32" type="Subcircuit" folder="ESP/esp32" >
+    <item name="DevkitC"  info="" />
+    <item name="Wroom32"  info="" />
+  </itemset>
+
+  <itemset category="Micro/Espressif/Esp32C3" type="QemuDevice" folder="ESP/esp32c3" >
+    <item name="Esp32C3"  icon=":/ic3.png" info="" />
+  </itemset>
+  <itemset category="Micro/Espressif/Esp32C3" type="Subcircuit" folder="ESP/esp32c3" >
+    <item name="Esp32C3_devkitC"  info="" />
+  </itemset>
+
+  <itemset category="Micro/Espressif/Esp32S3" type="QemuDevice" folder="ESP/esp32s3" >
+    <item name="Esp32S3"  icon=":/ic3.png" info="" />
+  </itemset>
+  <itemset category="Micro/Espressif/Esp32S3" type="Subcircuit" folder="ESP/esp32s3" >
+    <item name="Esp32S3_devkitC"  info="" />
+  </itemset>
+
+<itemset category="Micro/Espressif/Esp8266" type="QemuDevice" folder="ESP/esp8266" >
+    <item name="Esp8266"  icon=":/ic3.png" info="" />
+  </itemset>
+  <itemset category="Micro/Espressif/Esp8266" type="Subcircuit" folder="ESP/esp8266" >
+    <item name="Esp01"  info="" />
+  </itemset>
+</itemlib>

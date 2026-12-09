@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2020 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -36,13 +34,13 @@ class Mcu;
 class McuIntOsc;
 class McuPort;
 class McuVref;
-class McuDac;
 class Component;
 class ConfigWord;
 class McuComp;
 class CpuBase;
+class BaseDebugger;
 
-class eMcu : public DataSpace, public eIou
+class MAINMODULE_EXPORT eMcu : public DataSpace, public eIou
 {
         friend class McuCreator;
         friend class Mcu8bits;
@@ -104,11 +102,13 @@ class eMcu : public DataSpace, public eIou
 
         McuWdt* watchDog() { return m_wdt; }
         McuVref* vrefModule();
-        McuDac* dacModule();
 
         bool setCfgWord( uint16_t addr, uint16_t data );
         McuIntOsc* intOsc() { return m_intOsc; }
         McuComp* comparator() { return m_comparator; }
+
+        void addModule( McuModule* m ) { m_modules.emplace_back( m );}
+        void setCfgWord( ConfigWord* cfgWord ) { m_cfgWord = cfgWord; }
 
         void wdr();
 
@@ -149,7 +149,6 @@ class eMcu : public DataSpace, public eIou
         ConfigWord* m_cfgWord;
         McuSleep*   m_sleepModule;
         McuVref*    m_vrefModule;
-        McuDac*     m_dacModule;
         McuWdt*     m_wdt;
         McuIntOsc*  m_intOsc;
         McuComp*    m_comparator;

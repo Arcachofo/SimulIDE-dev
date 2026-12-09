@@ -1,8 +1,6 @@
 ﻿/***************************************************************************
  *   Copyright (C) 2021 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "mcumonitor.h"
@@ -10,6 +8,7 @@
 #include "e_mcu.h"
 #include "cpu8bits.h"
 #include "memtable.h"
+#include "ramtable.h"
 #include "mainwindow.h"
 #include "utils.h"
 

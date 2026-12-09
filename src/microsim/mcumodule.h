@@ -14,7 +14,7 @@
 class eMcu;
 class Interrupt;
 
-class McuModule
+class MAINMODULE_EXPORT McuModule
 {
         friend class McuCreator;
 

@@ -1,0 +1,22 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/espressif">
+    <file>espressif.xml</file>
+    <file>ESP/esp32/esp32.package</file>
+    <file>ESP/esp32/devkitC.sim2</file>
+    <file>ESP/esp32/Wroom32.sim2</file>
+    <file>ESP/esp32c3/esp32-c3.package</file>
+    <file>ESP/esp32c3/Esp32C3_devkitC.sim2</file>
+    <file>ESP/esp32s3/esp32-s3.package</file>
+    <file>ESP/esp8266/esp8266.package</file>
+    <file>bin/qemu-system-xtensa</file>
+    <file>bin/qemu-system-riscv32</file>
+    <file>bin/esp32/esp32.efuse</file>
+    <file>bin/esp32/rom/bin/esp32-v3-rom.bin</file>
+    <file>bin/esp32/rom/bin/esp32-v3-rom-app.bin</file>
+    <file>bin/esp32/rom/bin/esp32c3-rom.bin</file>
+    <file>bin/esp32/rom/bin/esp32s3_rom.bin</file>
+    <file>bin/esp32/rom/bin/esp8266.rom</file>
+    <file>bin/esp32/rom/bin/esp8266-call-user.rom</file>
+    <file>bin/esp32/rom/bin/esp8266_rom.bin</file>
+</qresource>
+</RCC>

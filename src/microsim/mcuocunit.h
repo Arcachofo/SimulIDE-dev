@@ -21,7 +21,7 @@ enum ocAct_t{
     ocSET,
 };
 
-class McuOcUnit : public McuModule, public eElement
+class MAINMODULE_EXPORT McuOcUnit : public McuModule, public eElement
 {
         friend class McuCreator;
 

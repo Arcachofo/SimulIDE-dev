@@ -12,7 +12,7 @@
 
 class McuPin;
 
-class McuComp : public McuModule, public eElement
+class MAINMODULE_EXPORT McuComp : public McuModule, public eElement
 {
         friend class McuCreator;
 

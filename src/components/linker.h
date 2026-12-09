@@ -12,7 +12,7 @@
 
 class Component;
 
-class Linker
+class MAINMODULE_EXPORT Linker
 {
     friend class Circuit;
 

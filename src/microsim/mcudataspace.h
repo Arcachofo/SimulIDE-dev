@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2021 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
@@ -11,11 +9,10 @@
 #include <vector>
 
 #include "mcutypes.h"
-#include "ramtable.h"
 
 class RamTable;
 
-class DataSpace
+class MAINMODULE_EXPORT DataSpace
 {
     public:
         DataSpace();

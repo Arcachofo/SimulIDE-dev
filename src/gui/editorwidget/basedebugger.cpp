@@ -1,8 +1,6 @@
 /***************************************************************************
  *   Copyright (C) 2012 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QFileInfo>
@@ -11,6 +9,7 @@
 #include "editorwindow.h"
 #include "simulator.h"
 #include "cpu8bits.h"
+#include "ramtable.h"
 #include "mcu.h"
 #include "utils.h"
 

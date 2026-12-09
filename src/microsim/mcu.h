@@ -1,11 +1,11 @@
 /***************************************************************************
  *   Copyright (C) 2020 by Santiago González                               *
  *                                                                         *
- *   License: AGPL-3.0                                                     *
- *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
 #pragma once
+
+#include <QMap>
 
 #include "e_mcu.h"
 #include "chip.h"
@@ -22,7 +22,7 @@ class LibraryItem;
 class MCUMonitor;
 class ScriptCpu;
 
-class Mcu : public Chip, public Linker
+class MAINMODULE_EXPORT Mcu : public Chip, public Linker
 {
         friend class McuCreator;
         friend class SubCircuit;

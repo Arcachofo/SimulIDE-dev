@@ -14,7 +14,7 @@
 #define REG_SPH      m_sph[0]
 #define STATUS(bit) (*m_STATUS & (1<<bit))
 
-class Cpu8bits : public Watched
+class MAINMODULE_EXPORT Cpu8bits : public Watched
 {
         friend class McuCreator;
 

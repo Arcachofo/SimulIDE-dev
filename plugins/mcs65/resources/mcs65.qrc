@@ -1,0 +1,23 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/mcs65">
+    <file>MCS65/6502/6502_LS.package</file>
+    <file>MCS65/6502/6502.mcu</file>
+    <file>MCS65/6502/6502.package</file>
+    <file>MCS65/6520/6520_core.as</file>
+    <file>MCS65/6520/6520_core.as.brk</file>
+    <file>MCS65/6520/6520_LS.package</file>
+    <file>MCS65/6520/6520.mcu</file>
+    <file>MCS65/6520/6520.package</file>
+    <file>MCS65/6522/6522_core.as</file>
+    <file>MCS65/6522/6522_core.as.brk</file>
+    <file>MCS65/6522/6522_LS.package</file>
+    <file>MCS65/6522/6522.mcu</file>
+    <file>MCS65/6522/6522.package</file>
+    <file>MCS65/6532/6532_core.as</file>
+    <file>MCS65/6532/6532_core.as.brk</file>
+    <file>MCS65/6532/6532_LS.package</file>
+    <file>MCS65/6532/6532.mcu</file>
+    <file>MCS65/6532/6532.package</file>
+    <file>mcs65.xml</file>
+</qresource>
+</RCC>

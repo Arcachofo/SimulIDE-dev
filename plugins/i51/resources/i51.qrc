@@ -1,0 +1,9 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/i51">
+    <file>i51.xml</file>
+    <file>MCS51/MCS51.mcu</file>
+    <file>MCS51/MCS51.package</file>
+    <file>MCS51/MCS51.xml</file>
+    <file>MCS51/MCS52.mcu</file>
+</qresource>
+</RCC>

@@ -1,0 +1,11 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/z80">
+    <file>Z80/ULA ZX48k/ULA ZX48k_LS.package</file>
+    <file>Z80/ULA ZX48k/ULA ZX48k.mcu</file>
+    <file>Z80/ULA ZX48k/ULA ZX48k.package</file>
+    <file>z80.xml</file>
+    <file>Z80/Z80/Z80_LS.package</file>
+    <file>Z80/Z80/Z80.mcu</file>
+    <file>Z80/Z80/Z80.package</file>
+</qresource>
+</RCC>
