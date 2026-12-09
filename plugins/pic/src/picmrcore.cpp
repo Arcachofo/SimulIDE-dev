@@ -15,6 +15,8 @@ PicMrCore::PicMrCore( eMcu* mcu )
 
     m_PCLaddr = mcu->getRegAddress("PCL");
     m_PCHaddr = mcu->getRegAddress("PCLATH");
+
+    m_OPTIONaddr = mcu->getRegAddress("OPTION");
 }
 PicMrCore::~PicMrCore() {}
 
@@ -55,7 +57,9 @@ void PicMrCore::RETURN() { RET(); }
 
 void PicMrCore::RETFIE() { RETI(); }
 
-void PicMrCore::OPTION() { *m_OPTION = *m_Wreg; }
+void PicMrCore::OPTION() {
+    m_mcu->writeReg( m_OPTIONaddr, *m_Wreg );
+}
 
 void PicMrCore::SLEEP()
 {
