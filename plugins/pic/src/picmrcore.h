@@ -25,7 +25,7 @@ class PicMrCore : public Mcu8bits
     protected:
         virtual void decode( uint16_t instr );
         uint8_t* m_Wreg;
-        uint8_t* m_OPTION;
+        uint16_t m_OPTIONaddr;
 
         uint8_t* m_FSR;
         uint8_t m_WregHidden;
@@ -116,8 +116,8 @@ class PicMrCore : public Mcu8bits
         void BTFSS( uint8_t f, uint8_t b );
 
         // Control transfers
-        void CALL( uint16_t k );
-        void GOTO( uint16_t k );
+        virtual void CALL( uint16_t k );
+        virtual void GOTO( uint16_t k );
 
         // Operations with W and 8-bit literal: W ← OP(k,W)
         void MOVLW( uint8_t k );

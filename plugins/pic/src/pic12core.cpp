@@ -15,8 +15,14 @@ Pic12Core::Pic12Core( eMcu* mcu )
     m_Wreg = &m_WregHidden;
 
     m_FSR    = m_mcu->getReg( "FSR" );
-    m_OPTION = m_mcu->getReg( "OPTION" );
     m_TRISaddr = m_mcu->getRegAddress( "TRISGPIO" );
+
+    m_pageBits = getRegBits( "PA0,PA1,PA2", mcu );
+    watchBitNames( "PA0,PA1,PA2", R_WRITE, this, &Pic12Core::setPage, mcu );
+    watchRegNames( "FSR", R_WRITE, this, &Pic12Core::setBank, mcu );
+
+    m_bank = 0;
+    m_page = 0;
 }
 Pic12Core::~Pic12Core() {}
 
@@ -110,3 +116,15 @@ void Pic12Core::decode( uint16_t instr )
     }
     //while( m_PC >= m_progSize ) m_PC -= m_progSize;
 }
+
+void Pic12Core::GOTO( uint16_t k )
+{
+    setPC( m_page + k );
+    m_mcu->cyclesDone = 2;
+}
+
+void Pic12Core::CALL( uint16_t k )
+{
+    CALL_ADDR( m_page + k );
+}
+
