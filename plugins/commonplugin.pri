@@ -33,7 +33,7 @@ INCLUDEPATH += $$PWD/../src/plugins
 win32 {
     # Host exports its API with __declspec(dllexport), plugins import it
     DEFINES += MAINMODULE_EXPORT=__declspec\\\(dllimport\\\)
-    LIBS += ../lib/libsimulide.a
+    LIBS += $$PWD/../lib/libsimulide.a
 }
 unix {
     DEFINES += MAINMODULE_EXPORT=

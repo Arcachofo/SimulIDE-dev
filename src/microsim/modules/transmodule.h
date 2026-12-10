@@ -11,7 +11,7 @@
 
 class SerialMonitor;
 
-class TransModule
+class MAINMODULE_EXPORT TransModule
 {
     public:
         TransModule( QString name );

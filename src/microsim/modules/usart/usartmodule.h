@@ -36,7 +36,7 @@ class UartRx;
 class UartSync;
 class SerialMonitor;
 
-class UsartModule : public TransModule
+class MAINMODULE_EXPORT UsartModule : public TransModule
 {
         friend class eMcu;
     public:

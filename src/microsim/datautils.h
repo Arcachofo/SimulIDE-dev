@@ -13,7 +13,7 @@
 
 class DataSpace;
 
-uint8_t getBitMask( QStringList bitList, DataSpace* mcu ); // Get mask for a group of bits in a Register
+MAINMODULE_EXPORT uint8_t getBitMask( QStringList bitList, DataSpace* mcu ); // Get mask for a group of bits in a Register
 
 MAINMODULE_EXPORT regBits_t getRegBits( QString bitNames, DataSpace* mcu ); // Get a set of consecutive bits in a Register
 
@@ -69,5 +69,5 @@ static inline void writeRegBits( regBits_t bits, bool value ) // Set/Clear bits 
     else        clearRegBits( bits );
 }
 
-void writeBitsToReg( regBits_t bits, bool value, DataSpace* mcu ); // Write bits in a Register calling watchers
+MAINMODULE_EXPORT void writeBitsToReg( regBits_t bits, bool value, DataSpace* mcu ); // Write bits in a Register calling watchers
 

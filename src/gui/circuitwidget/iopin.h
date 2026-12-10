@@ -24,7 +24,7 @@ enum pinMode_t{
 class eNode;
 class asIScriptEngine;
 
-class IoPin : public Pin, public eElement
+class MAINMODULE_EXPORT IoPin : public Pin, public eElement
 {
         friend class Function;
     public:

@@ -33,7 +33,7 @@ class ItemLibrary
 };
 
 typedef Component* (*createItemPtr)( QString type, QString id );
-class LibraryItem
+class MAINMODULE_EXPORT LibraryItem
 {
     public:
         LibraryItem( QString name, QString category, QString iconName,
