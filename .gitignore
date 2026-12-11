@@ -4,9 +4,9 @@ resources/qm/*.*
 qemu_qt/
 
 # Staged QEMU binaries embedded by the stm32/espressif plugins (see scripts/stage-qemu.sh)
-plugins/stm32/resources/bin/qemu-system-arm
-plugins/stm32/resources/bin/qemu-system-arm.exe
-plugins/espressif/resources/bin/qemu-system-xtensa
-plugins/espressif/resources/bin/qemu-system-xtensa.exe
-plugins/espressif/resources/bin/qemu-system-riscv32
-plugins/espressif/resources/bin/qemu-system-riscv32.exe
+plugins/stm32/resources/bin/linux/qemu-system-arm
+plugins/stm32/resources/bin/win/qemu-system-arm.exe
+plugins/espressif/resources/bin/linux/qemu-system-xtensa
+plugins/espressif/resources/bin/linux/qemu-system-riscv32
+plugins/espressif/resources/bin/win/qemu-system-xtensa.exe
+plugins/espressif/resources/bin/win/qemu-system-riscv32.exe
