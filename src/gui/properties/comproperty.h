@@ -14,7 +14,7 @@ enum propFlags{
     propNoCopy = 1<<1
 };
 
-class ComProperty
+class MAINMODULE_EXPORT ComProperty
 {
     public:
         ComProperty( QString name, QString caption, QString unit, QString type, uint8_t flags );

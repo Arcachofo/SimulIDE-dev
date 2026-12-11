@@ -9,7 +9,7 @@
 #include "qemumodule.h"
 
 
-class QemuSpi : public QemuModule, public SpiModule
+class MAINMODULE_EXPORT QemuSpi : public QemuModule, public SpiModule
 {
     public:
         QemuSpi( QemuDevice* mcu, QString name, int n, uint32_t* clk=nullptr, uint64_t memStart=0, uint64_t memEnd=0 );

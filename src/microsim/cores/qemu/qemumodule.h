@@ -8,7 +8,7 @@
 #include "qemudevice.h"
 
 
-class QemuModule
+class MAINMODULE_EXPORT QemuModule
 {
     friend class  QemuDevice;
 

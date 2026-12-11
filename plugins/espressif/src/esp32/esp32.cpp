@@ -21,6 +21,7 @@
 #include "esp32adc.h"
 #include "esp32pin.h"
 #include "utils.h"
+#include "espressifassets.h"
 
 #include "stringprop.h"
 
@@ -36,7 +37,6 @@ Esp32::Esp32( QString type, QString id, QString device )
     m_area = QRect( 0, 0, 15*8, 15*8 );
     m_color = QColor( 50, 50, 70 );
 
-    m_executable = "./data/bin/qemu-system-xtensa";
     m_firmware   = "";
 
     m_extraCh = 6;
@@ -49,7 +49,7 @@ Esp32::Esp32( QString type, QString id, QString device )
     m_iomux->setGpio( m_gpio );
 
     m_device = "ESP32";
-    setPackageFile("./data/ESP/esp32/esp32.package");
+    setPackageFile(":/espressif/ESP/esp32/esp32.package");
     Chip::setName( m_device );
 
     Esp32Pin* dummyP = m_gpio->m_dummyPin;
@@ -93,13 +93,16 @@ Esp32::~Esp32(){}
 
 bool Esp32::createArgs()
 {
+    m_executable = espressifQemuPath( "qemu-system-xtensa" );
+    if( m_executable.isEmpty() ) return false;
+
     int index = m_firmPath.lastIndexOf(".");
     QString firmware = m_firmPath.left( index );
 
     QString efuses = firmware+".efuse";
 
     if( !QFileInfo::exists( efuses ) )
-        efuses = "./data/bin/esp32/esp32.efuse";
+        efuses = espressifEfusePath();
 
     /// Only complete flash images are accepted: bootloader at 0x1000, app at 0x10000.
     static const QList<qint64> esp32Sizes = { 2*1024*1024, 4*1024*1024, 8*1024*1024, 16*1024*1024 };
@@ -127,8 +130,8 @@ bool Esp32::createArgs()
     m_arguments << "-M";
     m_arguments << "esp32-simul";
 
-    m_arguments << "-L";    /// TODO: embed files in Simulide
-    m_arguments << "./data/bin/esp32/rom/bin";
+    m_arguments << "-L";
+    m_arguments << espressifRomDir();
 
     m_arguments << "-drive";
     m_arguments << "file="+firmware+".bin,if=mtd,format=raw";

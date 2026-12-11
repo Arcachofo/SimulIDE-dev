@@ -9,7 +9,7 @@
 #include "qemumodule.h"
 
 
-class QemuTwi : public QemuModule, public TwiModule
+class MAINMODULE_EXPORT QemuTwi : public QemuModule, public TwiModule
 {
     friend class I2cRunner;
 

@@ -1,1 +1,12 @@
 resources/qm/*.*
+
+# QEMU fork checkout (kept outside this repo; nested copy ignored during transition)
+qemu_qt/
+
+# Staged QEMU binaries embedded by the stm32/espressif plugins (see scripts/stage-qemu.sh)
+plugins/stm32/resources/bin/qemu-system-arm
+plugins/stm32/resources/bin/qemu-system-arm.exe
+plugins/espressif/resources/bin/qemu-system-xtensa
+plugins/espressif/resources/bin/qemu-system-xtensa.exe
+plugins/espressif/resources/bin/qemu-system-riscv32
+plugins/espressif/resources/bin/qemu-system-riscv32.exe

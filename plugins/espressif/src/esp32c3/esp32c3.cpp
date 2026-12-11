@@ -19,6 +19,7 @@
 #include "itemlibrary.h"
 #include "circuit.h"
 #include "utils.h"
+#include "espressifassets.h"
 
 #include "stringprop.h"
 
@@ -34,8 +35,6 @@ Esp32C3::Esp32C3( QString type, QString id, QString device )
     m_area = QRect( 0, 0, 11*8, 11*8 );
     m_color = QColor( 50, 50, 70 );
 
-    m_executable = "./data/bin/qemu-system-riscv32";
-
     m_cpuFreq = 80000000;   // Reset: SOC_CLK = PLL, CPUPERIOD_SEL = 80 MHz
     m_apbFreq =  80000000;
 
@@ -46,7 +45,7 @@ Esp32C3::Esp32C3( QString type, QString id, QString device )
     m_iomux = new Esp32C3IoMux( this, id+"-IOMUX", m_gpio,  IOMUX_BASE, IOMUX_BASE+21*4+3 );
 
     m_device = "ESP32-C3";
-    setPackageFile( "./data/ESP/esp32c3/esp32-c3.package" );
+    setPackageFile( ":/espressif/ESP/esp32c3/esp32-c3.package" );
     Chip::setName( m_device );
 
     Esp32Pin* dummyP = m_gpio->m_dummyPin;
@@ -88,6 +87,9 @@ Esp32C3::~Esp32C3() {}
 
 bool Esp32C3::createArgs()
 {
+    m_executable = espressifQemuPath( "qemu-system-riscv32" );
+    if( m_executable.isEmpty() ) return false;
+
     m_arguments.clear();
     m_arguments << m_shMemKey;
     m_arguments << "qemu-system-riscv32";
@@ -99,7 +101,7 @@ bool Esp32C3::createArgs()
     m_arguments << "esp32c3";
 
     m_arguments << "-L";
-    m_arguments << "./data/bin/esp32/rom/bin";
+    m_arguments << espressifRomDir();
 
     /// Only complete flash images are accepted: bootloader at 0x0, app at 0x10000.
     static const QList<qint64> c3Sizes = { 2*1024*1024, 4*1024*1024, 8*1024*1024, 16*1024*1024 };
