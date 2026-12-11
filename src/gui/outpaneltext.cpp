@@ -37,6 +37,7 @@ OutPanelText::~OutPanelText(){}
 
 void OutPanelText::appendLine( const QString text )
 {
+    QMutexLocker lock( &m_bufferMutex );
     m_textBuffer.append( text+"\n" );
     if( !Simulator::self() || !Simulator::self()->isRunning() )
     {
