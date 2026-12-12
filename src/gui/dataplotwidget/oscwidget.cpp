@@ -26,6 +26,15 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
     m_channel = 4;
     QString color = m_oscope->getColor( m_channel ).name();
 
+    m_timeDivDialPos = timeDivDial->value();
+    m_timePosDialPos = timePosDial->value();
+    m_voltDivDialPos = voltDivDial->value();
+    m_voltPosDialPos = voltPosDial->value();
+    m_timeDivDialPos = timeDivDial->value();
+    m_timePosDialPos = timePosDial->value();
+    m_voltDivDialPos = voltDivDial->value();
+    m_voltPosDialPos = voltPosDial->value();
+
     channelGroup->setId( chButton1, 0 );
     channelGroup->setId( chButton2, 1 );
     channelGroup->setId( chButton3, 2 );
@@ -164,8 +173,8 @@ void OscWidget::on_timePosBox_valueChanged( double timePos )
 
 void OscWidget::updateTimePosBox( int ch, int64_t timePos)
 {
-    m_blocked = true;
     if( m_channel < 4 && m_channel != ch ) return;
+    m_blocked = true;
 
     double val = timePos;
     QString unit = " p";
@@ -218,8 +227,8 @@ void OscWidget::on_voltDivBox_valueChanged( double voltDiv )
 
 void OscWidget::updateVoltDivBox( int ch, double voltDiv )
 {
-    m_blocked = true;
     if( m_channel < 4 && m_channel != ch ) return;
+    m_blocked = true;
 
     double val  = voltDiv*1e12;
     QString unit = " p";
@@ -271,8 +280,9 @@ void OscWidget::on_voltPosBox_valueChanged( double voltPos )
 
 void OscWidget::updateVoltPosBox(int ch, double voltPos )
 {
-    m_blocked = true;
     if( m_channel < 4 && m_channel != ch ) return;
+    m_blocked = true;
+
     double  val  = voltPos*1e12;
     QString unit = " p";
     int Vdecimals = 0;

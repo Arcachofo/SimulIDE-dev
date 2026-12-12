@@ -61,6 +61,9 @@ ComponentList::~ComponentList(){}
 
 void ComponentList::createList()
 {
+    m_mcDialog->reset();          // TreeItems are deleted here: don't keep pointers to them
+    m_clickedItem = nullptr;
+
     this->clear();
     m_components.clear();
     m_categories.clear();
@@ -379,7 +382,7 @@ void ComponentList::addItem( QString caption, TreeItem* catItem, QPixmap &icon, 
 
         QString shortCut = MainWindow::self()->compSettings()->value( name+"/shortcut" ).toString();
         item->setShortCut( shortCut );
-        if( !shortCut.isEmpty() ) m_shortCuts[name] = shortCut;
+        if( !shortCut.isEmpty() ) m_shortCuts.insert( shortCut, name );
     }
 }
 

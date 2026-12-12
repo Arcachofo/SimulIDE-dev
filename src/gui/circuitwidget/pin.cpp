@@ -39,6 +39,7 @@ Pin::Pin( int angle, const QPoint pos, QString id, int index, Component* parent,
     m_unused  = false;
     m_animate = false;
     m_warning = false;
+    m_opCount = 0;
     
     m_dataCannel = nullptr;
     my_connector = nullptr;
@@ -196,6 +197,7 @@ void Pin::isMoved()
     else if( this->isVisible() && !my_connector )
     {                                       // Auto-Connect
         if( !Circuit::self()->isBusy()
+         && !Circuit::self()->is_constarted()
          && (QApplication::queryKeyboardModifiers() == Qt::ShiftModifier) )
             connectPin( true );
     }
@@ -220,8 +222,8 @@ void Pin::mousePressEvent( QGraphicsSceneMouseEvent* event )
             if( Circuit::self()->is_constarted() )
             {
                 Connector* con = Circuit::self()->getNewConnector();
-                if( con->isBus() != m_isBus ) // Avoid connect Bus with no-Bus
-                { event->ignore(); return; }
+                if( con->startPin() == this ) { event->accept(); return; } // Second click in start Pin (double click): don't connect Pin to itself
+                if( con->isBus() != m_isBus ) { event->ignore(); return; } // Avoid connect Bus with no-Bus
             }
             event->accept();
             if( Circuit::self()->is_constarted() ) Circuit::self()->closeconnector( this, true );

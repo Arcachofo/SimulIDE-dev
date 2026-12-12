@@ -38,6 +38,10 @@ ScriptCpu::ScriptCpu( eMcu* mcu )
     }
 
     // Script functions
+    m_runStep     = nullptr;
+    m_mousePress  = nullptr;
+    m_mouseRelease= nullptr;
+    m_mouseMoved  = nullptr;
     m_initialize  = nullptr;
     m_reset       = nullptr;
     m_updateStep  = nullptr;

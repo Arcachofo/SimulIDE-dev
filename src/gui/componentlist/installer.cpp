@@ -217,8 +217,7 @@ void Installer::installItem( QString itemName )
 void Installer::unInstallItem( QString itemName )
 {
     QDir compSetDir = m_compsDir;
-    compSetDir.cd( itemName );
-    compSetDir.removeRecursively();
+    if( !itemName.isEmpty() && compSetDir.cd( itemName ) ) compSetDir.removeRecursively();
     m_installed.remove( itemName );
 
     ComponentList::self()->createList();
