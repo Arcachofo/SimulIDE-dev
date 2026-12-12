@@ -67,6 +67,7 @@ void St77xx::displayReset()
 {
     TftController::displayReset();
     Spi5Pins::reset();
+    m_dataBytes = 3;
     //m_dataBytes = 2; //16bit mode
 }
 
@@ -137,10 +138,10 @@ void St77xx::writeRam()
                     m_data = (buffer & 0b11111100) << 16;   // RRRRRR--
                 }break;
                 case 2:{
-                    m_data = (buffer & 0b11111100) <<  8;   // GGGGGG--
+                    m_data |= (buffer & 0b11111100) <<  8;   // GGGGGG--
                 }break;
                 case 3:{
-                    m_data = (buffer & 0b11111100) <<  0;   // BBBBBB--
+                    m_data |= (buffer & 0b11111100) <<  0;   // BBBBBB--
                     TftController::writeRam();
                 }break;
             }
