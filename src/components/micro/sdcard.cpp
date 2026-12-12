@@ -288,7 +288,8 @@ void SdCard::readData()
 
 void SdCard::writeData()
 {
-    if( m_bytesToWrite == 515 )  // token
+    if( m_bytesToWrite == 516 ) { /* leading dummy byte: ignore */ }
+    else if( m_bytesToWrite == 515 )  // token
     {
         if( m_rxReg != 0xFE && m_rxReg != 0xFC )
             m_bytesToWrite = 515; // must be 0xFE
@@ -299,20 +300,19 @@ void SdCard::writeData()
         uint8_t resp = 0x05;
         if( m_doCRC && m_crc16 != CRC16( m_buffer, 512 ) )
             resp = 0x0B; // Data rejected due to a CRC error
+        else {
+            int64_t written = m_diskImage->write( reinterpret_cast<const char*>(m_buffer), 512 );
+            if( written != 512 ) resp = 0x0D; // Write error
+        }
 
         m_srReg = resp; // write response
     }
     else if( m_bytesToWrite == 2 )          // CRC High byte
         m_crc16 = (uint16_t)m_rxReg << 8;
-    else if( m_bytesToWrite == 3 ){          // Write data to Disk
-        int64_t writen = m_diskImage->write( reinterpret_cast<const char*>(m_buffer), 512 );
-        if( writen < 0 ) {;} /// TODO: write error
-        //qDebug() << "Writen" << writen ;
-        //qDebug() << reinterpret_cast<const char*>(m_buffer);
-        //qDebug() << m_buffer;
-    }
+    else if( m_bytesToWrite == 3 )
+        m_buffer[511] = m_rxReg;            // Last data byte
     else {
-        m_buffer[514-m_bytesToWrite] = m_rxReg; // Data
+        m_buffer[514-m_bytesToWrite] = m_rxReg; // Data bytes 0..510
     }
     m_bytesToWrite--;
     if( m_bytesToWrite == 0 && m_multi ) m_bytesToWrite = 515;
@@ -335,8 +335,8 @@ void SdCard::readDataBlock()
 void SdCard::eraseBlocks()
 {
     memset( m_buffer, 0, 512 );
-    if( !m_diskImage->seek( m_arg ) ){ qDebug() << "SdCard::eraseBlocks: File seek failed"; return; }
-    for( uint32_t i = m_start; i<m_end; i++ ) m_diskImage->write( reinterpret_cast<const char*>(m_buffer), 512 );
+    if( !m_diskImage->seek( (qint64)m_start * 512 ) ){ qDebug() << "SdCard::eraseBlocks: File seek failed"; return; }
+    for( uint32_t i=m_start; i<=m_end; i++ ) m_diskImage->write( reinterpret_cast<const char*>(m_buffer), 512 );
 }
 
 void SdCard::LoadFile()
