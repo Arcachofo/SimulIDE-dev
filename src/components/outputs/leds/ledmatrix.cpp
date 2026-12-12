@@ -107,7 +107,7 @@ void LedMatrix::createMatrix()
     if( m_verticalPins ) m_area = QRect( -4, -8, m_cols*8, m_rows*8+8 );
     else                 m_area = QRect( -8, -8, m_cols*8+8, m_rows*8+8 );
     
-    m_led.resize( m_rows, std::vector<LedSmd*>(m_cols) );
+    m_led.assign( m_rows, std::vector<LedSmd*>(m_cols) );
     m_rowPin.resize( m_rows );
     m_colPin.resize( m_cols );
     m_pin.resize( m_rows+m_cols );

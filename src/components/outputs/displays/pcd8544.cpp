@@ -79,6 +79,7 @@ void Pcd8544::stamp()
 
 void Pcd8544::initialize()
 {
+    m_lastScl = false;
     clearDDRAM();
     reset() ;
     Pcd8544::updateStep();

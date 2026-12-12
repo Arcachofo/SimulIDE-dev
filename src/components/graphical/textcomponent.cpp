@@ -42,6 +42,7 @@ TextComponent::TextComponent( QString type, QString id )
 {
     m_graphical = true;
     m_changed   = false;
+    m_fixedW = true;
     m_opac = 1;
     m_color = QColor( 255, 255, 220 );
     m_font  = "Helvetica [Cronyx]";
@@ -72,6 +73,7 @@ TextComponent::TextComponent( QString type, QString id )
     m_docMargin = m_text->document()->documentMargin();
     m_context = false;
     m_border = 1;
+
     updateGeometry( 0, 0, 0 );
     
     setFontSize( 10 );
@@ -249,7 +251,7 @@ void TextComponent::setLinkedValue( double v, int i )
     QString str = QString::number( v );
 
     if( i == 0 ) setText( str );
-    else         setText( m_textString+"/n"+str );
+    else         setText( m_textString+"\n"+str );
 }
 
 void TextComponent::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )

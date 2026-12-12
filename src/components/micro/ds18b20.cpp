@@ -67,11 +67,15 @@ Ds18b20::Ds18b20( QString type, QString id )
 
     generateROM( 0x28 );  // FAMILY CODE = 28h for DS18B20
 
+    m_TH  = 0x4B;
+    m_TL  = 0x46;
+    m_CFG = 0x7F;
+
     m_scratchpad[0] = 0xFF;
     m_scratchpad[1] = 0x07;
-    m_scratchpad[2] = 0x4B; /// TH  reg, default value
-    m_scratchpad[3] = 0x46; /// TL  reg, default value
-    m_scratchpad[4] = 0x7F; /// CFG reg, default value
+    m_scratchpad[2] = m_TH;  /// TH  reg, default value
+    m_scratchpad[3] = m_TL;  /// TL  reg, default value
+    m_scratchpad[4] = m_CFG; /// CFG reg, default value
     m_scratchpad[5] = 0xFF;
     m_scratchpad[6] = 0x01;
     m_scratchpad[7] = 0x10;

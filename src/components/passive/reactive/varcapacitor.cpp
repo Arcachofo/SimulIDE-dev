@@ -94,6 +94,8 @@ void VarCapacitor::initialize()
 
     m_midEnode = new eNode( m_elmId+"-mideNode");
 
+    m_capacitance = Dialed::m_value;
+
     m_needUpdate = true;
 }
 

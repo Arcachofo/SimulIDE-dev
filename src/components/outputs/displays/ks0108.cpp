@@ -88,6 +88,9 @@ Ks0108::~Ks0108()
 
 void Ks0108::initialize()
 {
+    m_Write   = false;
+    m_lastScl = false;
+
     clearDDRAM();
     reset() ;
     updateStep();
