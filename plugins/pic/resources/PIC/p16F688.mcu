@@ -1,0 +1,10 @@
+<!DOCTYPE SimulIDE>
+
+<mcu name="p16F688" core="Pic14" data="512" prog="4096" progword="2" eeprom="256"
+            inst_cycle="4" freq="20000000">
+            
+    <include file="pic/pic14_regs.xml" />
+    <include file="p16F688/p16F688_regs.xml" />
+    <include file="p16F688/p16F688_int.xml" />
+    <include file="p16F688/p16F688_perif.xml" />
+</mcu>

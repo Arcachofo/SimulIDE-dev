@@ -36,7 +36,7 @@ class PicMrCore : public Mcu8bits
         uint16_t m_PCLaddr;
         uint16_t m_PCHaddr;
 
-        uint32_t m_stack[8];
+        uint32_t m_stack[16];
         uint8_t  m_sp;
         uint8_t  m_stackSize;
 
@@ -78,8 +78,8 @@ class PicMrCore : public Mcu8bits
             write_S_Bit( Z, newV==0 );
         }
 
-        uint8_t add( uint8_t val1, uint8_t val2 );
-        uint8_t sub( uint8_t val1, uint8_t val2 );
+        uint8_t add( uint8_t val1, uint8_t val2, uint8_t cy );
+        uint8_t sub( uint8_t val1, uint8_t val2, uint8_t bw );
 
         virtual void exitSleep() override;
 

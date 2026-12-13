@@ -1,0 +1,34 @@
+<parts>
+    <progblock>
+        <progval addr="0x03FF" value="0x3430"/> <!-- OSCCAL -->
+    </progblock>
+    <!-- BANK 0 -->
+    <regblock name="SFR0" start="0x0000" end="0x0006" streg="STATUS">
+        <register name="STATUS"  addr="0x03" reset="00011000" mask="10100111"
+                  bits="C,DC,Z,PD,TO,PA0,0,GW"/>
+        <register name="OSCCAL"   addr="0x05" bits="0,CAL0,CAL1,CAL2,CAL3,CAL4,CAL5,CAL6" reset="11111110"/>
+        <register name="GPIO"    addr="0x06" mask="00111111"
+                  bits="GPIO0,GPIO1,GPIO2,GPI3,GPIO4,GPIO5"/>
+    </regblock>
+    <datablock name="GPR0" start="0x0007" end="0x001F"/>
+    
+    <!-- BANK 1 -->
+    <regblock name="SFR1" start="0x0020" end="0x0026">
+        <mapped                  addr="0x20" mapto="0x00"/><!-- INDF -->
+        <mapped                  addr="0x21" mapto="0x01"/><!-- TMR0 -->
+        <mapped                  addr="0x22" mapto="0x02"/><!-- PCL -->
+        <mapped                  addr="0x23" mapto="0x03"/><!-- STATUS -->
+        <mapped                  addr="0x24" mapto="0x04"/><!-- FSR -->
+        <mapped                  addr="0x25" mapto="0x05"/><!-- OSCCAL -->
+        <mapped                  addr="0x26" mapto="0x06"/><!-- GPIO -->
+    </regblock>
+
+    <datablock name="RAM1" start="0x0027" end="0x002F" mapto="0x0007"/>
+    <datablock name="GPR1" start="0x0030" end="0x003F"/>
+
+    <regblock name="" start="0x40" end="0x41" >
+        <register name="TRISGPIO" addr="0x40" bits="0-7" reset="00111111"/>
+        <register name="OPTION"   addr="0x41" bits="PS0,PS1,PS2,PSA,T0SE,T0CS,GPPU,GPWU" reset="11111111"/>
+    </regblock>
+
+</parts>

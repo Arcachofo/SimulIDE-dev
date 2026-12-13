@@ -75,7 +75,7 @@ PicConfigWord00::~PicConfigWord00(){}
 bool PicConfigWord00::setCfgWord( uint16_t addr, uint16_t data )
 {
     bool ok = ConfigWord::setCfgWord( addr, data );
-    if( !ok ) return false;
+    if( !ok ) return true;
 
     if( addr == 0x2007 )
     {
@@ -98,7 +98,7 @@ PicConfigWord01::~PicConfigWord01(){}
 bool PicConfigWord01::setCfgWord( uint16_t addr, uint16_t data )
 {
     bool ok = ConfigWord::setCfgWord( addr, data );
-    if( !ok ) return false;
+    if( !ok ) return true;
 
     if( addr == 0x2007 )
     {
@@ -121,7 +121,7 @@ PicConfigWord02::~PicConfigWord02(){}
 bool PicConfigWord02::setCfgWord( uint16_t addr, uint16_t data )
 {
     bool ok = ConfigWord::setCfgWord( addr, data );
-    if( !ok ) return false;
+    if( !ok ) return true;
 
     bool clO = false; // m_CLKOUT outputs clock signal?
 
@@ -155,10 +155,19 @@ PicConfigWord03::~PicConfigWord03(){}
 
 bool PicConfigWord03::setCfgWord( uint16_t addr, uint16_t data )
 {
-    bool ok = ConfigWord::setCfgWord( addr, data );
-    if( !ok ) return false;
 
-    if( addr == 0x2007 )
+/*
+p10F2xx:
+b0  IOSCFS  IntOsc frequency  0: 4MHz  1: 8MHz
+b1  MCPU    MCLR pull-up  0: enabled  1: disabled
+b2  WDTE    Watchdog Timer  0: disabled  1: enabled
+b3  CP      Code Protection  0: enabled  1: disabled 
+b4  MCLRE   MCLR   0: disabled, GP3 is I/O  1: enabled, GP3 is MCLR
+*/
+    bool ok = ConfigWord::setCfgWord( addr, data );
+    if( !ok ) return true;
+
+    if( addr == 0x1ff || addr == 0x3ff )
     {
         configWdt( data & 1<<2 );
         configRst( data & 1<<4 );
@@ -178,7 +187,7 @@ PicConfigWord04::~PicConfigWord04(){}
 bool PicConfigWord04::setCfgWord( uint16_t addr, uint16_t data )
 {
     bool ok = ConfigWord::setCfgWord( addr, data ); // Actually a cfg word address?
-    if( !ok ) return false;
+    if( !ok ) return true;
 
     McuIntOsc* intOsc = m_mcu->intOsc();
     if( !intOsc ) qDebug() <<"PicConfigWord04::setCfgWord Error: IntOsc does not exist";
@@ -216,6 +225,38 @@ bool PicConfigWord04::setCfgWord( uint16_t addr, uint16_t data )
             if( intOsc ) intOsc->setMultiplier( 4 );
         }
         else qDebug()<<"      PLL:      Disabled";
+    }
+    qDebug()<<"";
+    return true;
+}
+
+//-----------------------------
+
+PicConfigWord05::PicConfigWord05( eMcu* mcu, QString name )
+               : PicConfigWord( mcu, name )
+{
+}
+PicConfigWord05::~PicConfigWord05(){}
+
+bool PicConfigWord05::setCfgWord( uint16_t addr, uint16_t data )
+{
+
+/*
+p12F50x:
+b0  FOSC0  00: LP, 01: XT, 10: IntRC, 11: ExtRC
+b1  FOSC1
+b2  WDTE    Watchdog Timer  0: disabled  1: enabled
+b3  CP      Code Protection  0: enabled  1: disabled 
+b4  MCLRE   MCLR   0: disabled, GP3 is I/O  1: enabled, GP3 is MCLR
+*/
+    bool ok = ConfigWord::setCfgWord( addr, data );
+    if( !ok ) return true;
+
+    if( addr == 0x3ff || addr == 0x7ff )
+    {
+// Kell meg az orajel, 10 belso, egyebkent kulso
+        configWdt( data & 1<<2 );
+        configRst( data & 1<<4 );
     }
     qDebug()<<"";
     return true;

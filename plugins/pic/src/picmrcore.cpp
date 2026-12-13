@@ -33,21 +33,21 @@ void PicMrCore::setBank( uint8_t bank )
     m_bank <<= 7;
 }
 
-uint8_t PicMrCore::add( uint8_t val1, uint8_t val2 )
+uint8_t PicMrCore::add( uint8_t val1, uint8_t val2, uint8_t cy )
 {
-    uint16_t newV = val1 + val2;
+    uint16_t newV = val1 + val2 + cy;
     write_S_Bit( Z, (newV & 0xFF)==0 );
     write_S_Bit( C, newV & 0x100 );
-    write_S_Bit( DC, ((val1&0xF)+(val2 & 0xF)) > 0xF );
+    write_S_Bit( DC, ((val1&0xF)+(val2 & 0xF)+cy) > 0xF );
     return newV;
 }
 
-uint8_t PicMrCore::sub( uint8_t val1, uint8_t val2 )
+uint8_t PicMrCore::sub( uint8_t val1, uint8_t val2, uint8_t bw )
 {
-    int16_t newV = val1 - val2;
+    int16_t newV = val1 - val2 - bw;
     write_S_Bit( Z, (newV & 0xFF)==0 );
     write_S_Bit( C, newV >= 0 );
-    write_S_Bit( DC, ((int16_t)((val1&0xF)-(val2&0xF)) >= 0) ); // Carry and Half carry set when doing 0-0
+    write_S_Bit( DC, ((int16_t)((val1&0xF)-(val2&0xF)-bw) >= 0) ); // Carry and Half carry set when doing 0-0
     return newV;
 }
 
@@ -92,7 +92,7 @@ void PicMrCore::CLR( uint8_t f, uint8_t d )
 
 void PicMrCore::SUBWF( uint8_t f, uint8_t d )
 {
-    uint8_t newV = sub( GET_RAM( f ), *m_Wreg );
+    uint8_t newV = sub( GET_RAM( f ), *m_Wreg, 0 );
     setValue( newV, f, d );
 }
 
@@ -125,7 +125,7 @@ void PicMrCore::XORWF( uint8_t f, uint8_t d )
 
 void PicMrCore::ADDWF( uint8_t f, uint8_t d )
 {
-    uint8_t newV = add( GET_RAM( f ), *m_Wreg );
+    uint8_t newV = add( GET_RAM( f ), *m_Wreg, 0 );
     setValue( newV, f, d );
 }
 
@@ -261,12 +261,12 @@ void PicMrCore::XORLW( uint8_t k )
 
 void PicMrCore::SUBLW( uint8_t k ) //// C,DC,Z
 {
-    *m_Wreg = sub( k, *m_Wreg );
+    *m_Wreg = sub( k, *m_Wreg, 0 );
 }
 
 void PicMrCore::ADDLW( uint8_t k ) //// C,DC,Z
 {
-    *m_Wreg = add( k, *m_Wreg );
+    *m_Wreg = add( k, *m_Wreg, 0 );
 }
 
 void PicMrCore::runStep()

@@ -12,4 +12,7 @@
 
     <include file="p10F20x/p10F20x_perif.xml" />
 
+    <configwords name="cfgWord" type="03">
+      <word name="COINFIG1" address="0x3FF" value="0xFF" />
+    </configwords>
 </mcu>

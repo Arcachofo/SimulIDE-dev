@@ -7,11 +7,18 @@
         <item name="p10F202" package="PIC/p10F20x/p10F20x" data="PIC/p10F202"></item>
         <item name="p10F204" package="PIC/p10F20x/p10F20x" data="PIC/p10F204"></item>
         <item name="p10F206" package="PIC/p10F20x/p10F20x" data="PIC/p10F206"></item>
+        <item name="p10F220" package="PIC/p10F20x/p10F20x" data="PIC/p10F220"></item>
+        <item name="p10F222" package="PIC/p10F20x/p10F20x" data="PIC/p10F222"></item>
     </itemset>
     <itemset category="PIC/p12F" type="MCU">
+        <item name="p12F509" package="PIC/p12F50x/p12F50x" data="PIC/p12F509"></item>
         <item name="p12F629" package="PIC/p12F629/p12F629" data="PIC/p12F629"></item>
         <item name="p12F675" package="PIC/p12F629/p12F629" data="PIC/p12F675"></item>
         <item name="p12F683" package="PIC/p12F683/p12F683" data="PIC/p12F683"></item>
+    </itemset>
+    <itemset category="PIC/p12F (Enhanced)" type="MCU">
+        <item name="p12F1822" package="PIC/packages/8pin"   data="PIC/p12F1822"></item>
+        <item name="p12F1840" package="PIC/packages/8pin"   data="PIC/p12F1840"></item>
     </itemset>
     <itemset category="PIC/p16F" type="MCU">
         <item name="p16F72"  package="PIC/p16F72/p16F72"   data="PIC/p16F72" ></item>
@@ -28,6 +35,7 @@
         <item name="p16F684" package="PIC/p16F630/p16F630" data="PIC/p16F684"></item>
         <item name="p16F685" package="PIC/p16F685/p16F685" data="PIC/p16F685"></item>
         <item name="p16F687" package="PIC/p16F685/p16F685" data="PIC/p16F687"></item>
+        <item name="p16F688" package="PIC/packages/14pin"  data="PIC/p16F688"></item>
         <item name="p16F689" package="PIC/p16F685/p16F685" data="PIC/p16F689"></item>
         <item name="p16F690" package="PIC/p16F685/p16F685" data="PIC/p16F690"></item>
         
@@ -43,7 +51,14 @@
         <item name="p16F887" package="PIC/p16F88x/p16F887" data="PIC/p16F887"></item>
     </itemset>
     <itemset category="PIC/p16F (Enhanced)" type="MCU">
-        <item name="p16F1826" package="PIC/p16F627/p16F627" data="PIC/p16F1826"></item>
+        <item name="p16F1823" package="PIC/packages/14pin" data="PIC/p16F1823"></item>
+        <item name="p16F1824" package="PIC/packages/14pin" data="PIC/p16F1824"></item>
+        <item name="p16F1825" package="PIC/packages/14pin" data="PIC/p16F1824"></item>
+        <item name="p16F1826" package="PIC/packages/18pin" data="PIC/p16F1826"></item>
+        <item name="p16F1827" package="PIC/packages/18pin" data="PIC/p16F1827"></item>
+        <item name="p16F1828" package="PIC/packages/20pin" data="PIC/p16F1828"></item>
+        <item name="p16F1829" package="PIC/packages/20pin" data="PIC/p16F1829"></item>
+        <item name="p16F1847" package="PIC/packages/18pin" data="PIC/p16F1847"></item>
     </itemset>
     
 </itemlib>

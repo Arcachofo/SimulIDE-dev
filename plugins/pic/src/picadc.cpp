@@ -342,7 +342,7 @@ void PicAdc11::setup()
     PicAdc1::setup();
 
     m_ADSC = getRegBits("ADSC0,ADCS1,ADCS2", m_mcu );
-    m_CHS  = getRegBits("CHS0,CHS1", m_mcu );
+    m_CHS  = getRegBits("CHS0,CHS1,CHS2", m_mcu );
     m_VCFG = getRegBits("VCFG", m_mcu );
 }
 

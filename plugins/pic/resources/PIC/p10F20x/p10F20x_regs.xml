@@ -1,6 +1,8 @@
 <parts>
     <!-- BANK 0 -->
-    <regblock name="SFR0" start="0x00" end="0x07" >
+    <regblock name="SFR0" start="0x00" end="0x07" streg="STATUS">
+        <register name="STATUS"  addr="0x03" reset="00011000" mask="11000111"
+                  bits="C,DC,Z,PD,TO,-,CW,GW"/>
         <register name="OSCCAL"   addr="0x05" bits="FOSC4,CAL0,CAL1,CAL2,CAL3,CAL4,CAL5,CAL6" reset="11111110"/>
         <register name="GPIO"     addr="0x06" bits="GP0,GP1,GP2,GP3"/>
     </regblock>
