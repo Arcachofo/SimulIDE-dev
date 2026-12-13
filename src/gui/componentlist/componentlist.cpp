@@ -61,7 +61,7 @@ ComponentList::~ComponentList(){}
 
 void ComponentList::createList()
 {
-    m_mcDialog->reset();          // TreeItems are deleted here: don't keep pointers to them
+    if( m_mcDialog ) m_mcDialog->reset();          // TreeItems are deleted here: don't keep pointers to them
     m_clickedItem = nullptr;
 
     this->clear();
