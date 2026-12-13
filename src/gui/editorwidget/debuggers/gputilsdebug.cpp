@@ -45,13 +45,11 @@ bool GputilsDebug::getVariables( BaseDebugger* debugger )
     }
 
     debugger->outPane()->appendText( "\nSearching for variables... " );
-    gpvc    = addQuotes( gpvc );
-    codPath = addQuotes( QDir::toNativeSeparators( codPath ) );
+    codPath = QDir::toNativeSeparators( codPath );
 
     QProcess getVars( nullptr );      // Get var addresses from Symbol Table
     getVars.setWorkingDirectory( debugger->buildPath() );
-    QString command  = gpvc+" -s "+codPath;
-    getVars.start( command );
+    getVars.start( gpvc, { "-s", codPath } );
     getVars.waitForFinished(-1);
 
     QString  p_stdout = getVars.readAllStandardOutput();
@@ -108,13 +106,11 @@ bool GputilsDebug::mapFlashToSource( BaseDebugger* debugger )
     gpvc += ".exe";
 #endif
 
-    gpvc    = addQuotes( gpvc );
-    codPath = addQuotes( QDir::toNativeSeparators( codPath ) );
+    codPath = QDir::toNativeSeparators( codPath );
 
     QProcess flashToLine( nullptr );      // Get var addresses from Symbol Table
     flashToLine.setWorkingDirectory( debugger->buildPath() );
-    QString command  = gpvc+" -l "+codPath;
-    flashToLine.start( command );
+    flashToLine.start( gpvc, { "-l", codPath } );
     flashToLine.waitForFinished(-1);
     QString  p_stdout = flashToLine.readAllStandardOutput();
 
@@ -175,13 +171,11 @@ bool GputilsDebug::mapFlashToSource( BaseDebugger* debugger )
     gpvc += ".exe";
 #endif
 
-    gpvc    = addQuotes( gpvc );
-    codPath = addQuotes( QDir::toNativeSeparators( codPath ) );
+    codPath = QDir::toNativeSeparators( codPath );
 
     QProcess flashToLine( nullptr );      // Get var addresses from Symbol Table
     flashToLine.setWorkingDirectory( debugger->buildPath() );
-    QString command  = gpvc+" -l "+codPath;
-    flashToLine.start( command );
+    flashToLine.start( gpvc, { "-l", codPath } );
     flashToLine.waitForFinished(-1);
     QString  p_stdout = flashToLine.readAllStandardOutput();
 

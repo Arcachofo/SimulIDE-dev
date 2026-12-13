@@ -103,6 +103,43 @@ QString remQuotes( QString string )
     return string;
 }
 
+// Split a command-line string into tokens: whitespace separates tokens
+// unless inside double quotes; quotes are stripped and quoted/unquoted
+// segments of a token are joined (e.g. -o"path dir/"file.elf).
+// Single quotes and backslashes are treated literally.
+QStringList splitCommandLine( QString command )
+{
+    QStringList tokens;
+    QString token;
+    bool inQuotes = false;
+    bool inToken = false;
+
+    for( QChar c : command )
+    {
+        if( c == '"' )
+        {
+            inQuotes = !inQuotes;
+            inToken = true;
+        }
+        else if( !inQuotes && (c == ' ' || c == '\t' || c == '\n' || c == '\r') )
+        {
+            if( inToken )
+            {
+                tokens.append( token );
+                token.clear();
+                inToken = false;
+            }
+        }
+        else
+        {
+            token += c;
+            inToken = true;
+        }
+    }
+    if( inToken ) tokens.append( token );
+    return tokens;
+}
+
 QString getBareName( QString filepath ) // File name without extension
 {
     return QFileInfo( filepath ).completeBaseName();

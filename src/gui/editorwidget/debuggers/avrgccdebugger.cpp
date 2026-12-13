@@ -33,8 +33,6 @@ bool AvrGccDebugger::postProcess()
         m_outPane->appendLine( "\n"+QObject::tr("Warning: elf file doesn't exist:")+"\n"+m_elfPath );
         return false;
     }
-    m_elfPath = addQuotes( m_elfPath );
-
     bool ok = getVariables();
     if( !ok ) return false;
     ok = getFunctions();
@@ -63,11 +61,9 @@ bool AvrGccDebugger::getVariables()
             m_outPane->appendLine( "\nWarning: avr-objdump executable not detected:\n"+objdump );
     }
     m_outPane->appendText( "\nSearching for variables... " );
-    objdump = addQuotes( objdump );
 
     QProcess getBss( nullptr );      // Get var addresses from .bss section
-    QString command  = objdump+" -t -j.bss "+m_elfPath;
-    getBss.start( command );
+    getBss.start( objdump, { "-t", "-j.bss", m_elfPath } );
     getBss.waitForFinished(-1);
 
     QString  p_stdout = getBss.readAllStandardOutput();
@@ -130,11 +126,9 @@ bool AvrGccDebugger::getFunctions()
             m_outPane->appendLine( "\nWarning: avr-readelf executable not detected:\n"+readelf );
     }
     m_outPane->appendText( "\nSearching for Functions... " );
-    readelf = addQuotes( readelf );
 
     QProcess getFunctions( nullptr );      //
-    QString command  = readelf+" -s "+m_elfPath;
-    getFunctions.start( command );
+    getFunctions.start( readelf, { "-s", m_elfPath } );
     getFunctions.waitForFinished(-1);
 
     QString  p_stdout = getFunctions.readAllStandardOutput();
@@ -195,11 +189,9 @@ bool AvrGccDebugger::mapFlashToSource()
     }
 
     m_outPane->appendText( "\nMapping Flash to Source... " );
-    avrSize = addQuotes( avrSize );
-    addr2li = addQuotes( addr2li );
 
     QProcess getSize( 0 );  // Get Firmware size
-    getSize.start( avrSize + " " + m_elfPath );
+    getSize.start( avrSize, { m_elfPath } );
     getSize.waitForFinished();
     QString lines = getSize.readAllStandardOutput();
 
@@ -215,7 +207,7 @@ bool AvrGccDebugger::mapFlashToSource()
     if( !ok || flashSize == 0 ) flashSize = 35000;
 
     QProcess flashToLine( 0 );
-    flashToLine.start( addr2li + " -e " + m_elfPath );
+    flashToLine.start( addr2li, { "-e", m_elfPath } );
     ok = flashToLine.waitForStarted( 1000 );
     if( ok )
     {

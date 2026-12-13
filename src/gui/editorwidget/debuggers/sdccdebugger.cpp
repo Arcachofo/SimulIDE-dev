@@ -39,7 +39,7 @@ int SdccDebugger::compile( bool debug )
             packihx += ".exe";
         #endif
             m_compProcess.setWorkingDirectory( m_buildPath );
-            m_compProcess.start( packihx+" "+m_fileName+".ihx" );
+            m_compProcess.start( packihx, { m_fileName+".ihx" } );
             m_compProcess.waitForFinished(-1);
 
             QFile file( m_buildPath+m_fileName+".hex" );

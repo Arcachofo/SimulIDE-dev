@@ -152,11 +152,8 @@ void InoDebugger::setToolPath( QString path )
         #ifndef Q_OS_UNIX
         Scommand += "_debug.exe";
         #endif
-        Scommand = addQuotes( Scommand );
-        Scommand += " --get-pref sketchbook.path";
-
         QProcess getSkBook( this );  // Get sketchBook Path
-        getSkBook.start( Scommand );
+        getSkBook.start( Scommand, { "--get-pref", "sketchbook.path" } );
         getSkBook.waitForFinished();
         m_sketchBook = getSkBook.readAllStandardOutput();
         m_sketchBook = m_sketchBook.remove("\r").remove("\n");
@@ -175,12 +172,9 @@ void InoDebugger::setToolPath( QString path )
         if( QFile::exists( builder) )
         {
             m_version = 2;
-            QString command = builder;
-            command = addQuotes( command );
-            command += " config dump";
 
             QProcess getConfig( this );  // Get config
-            getConfig.start( command );
+            getConfig.start( builder, { "config", "dump" } );
             getConfig.waitForFinished();
             QString config = getConfig.readAllStandardOutput();
             getConfig.close();
@@ -215,12 +209,8 @@ void InoDebugger::setToolPath( QString path )
                 if( !dirList.isEmpty() ) m_toolPath += dirList[0]+"/bin/";
             }
 
-            command = builder;
-            command = addQuotes( command );
-            command += " board listall";
-
             QProcess getBoards( this );  // Get config
-            getBoards.start( command );
+            getBoards.start( builder, { "board", "listall" } );
             getBoards.waitForFinished();
             QString boards = getBoards.readAllStandardOutput();
             getBoards.close();
@@ -301,9 +291,6 @@ int InoDebugger::compile( bool debug )
         QApplication::restoreOverrideCursor();
         return -1;
     }
-    cBuildPath = addQuotes( cBuildPath );
-    cCachePath = addQuotes( cCachePath );
-
     QString boardSource;
     QString boardName = m_board.toLower();
 
@@ -316,62 +303,59 @@ int InoDebugger::compile( bool debug )
         boardSource = "Arduino";
     }
 
-    QString command = addQuotes( m_arduinoPath+m_builder );
+    QString program = m_arduinoPath+m_builder;
+    QStringList arguments;
     if( m_version == 1 )
     {
-        QString hardware   = addQuotes( m_arduinoPath+"hardware" );
-        QString toolsBuild = addQuotes( m_arduinoPath+"tools-builder" );
-        QString toolsAvr   = addQuotes( m_arduinoPath+"hardware/tools/avr" );
-        QString libraries  = addQuotes( m_arduinoPath+"libraries" );
+        QString hardware   = m_arduinoPath+"hardware";
+        QString toolsBuild = m_arduinoPath+"tools-builder";
+        QString toolsAvr   = m_arduinoPath+"hardware/tools/avr";
+        QString libraries  = m_arduinoPath+"libraries";
         QString userLibrar;
         QString userHardwa = "";
 
         if( !m_sketchBook.isEmpty() ){
-            if( m_inclPath.isEmpty() ) userLibrar = addQuotes( m_sketchBook+"/libraries" );
-            else                       userLibrar = addQuotes( m_inclPath );
+            if( m_inclPath.isEmpty() ) userLibrar = m_sketchBook+"/libraries";
+            else                       userLibrar = m_inclPath;
 
             if( QDir( m_sketchBook+"/hardware" ).exists() )
-                userHardwa = addQuotes( m_sketchBook+"/hardware" );
+                userHardwa = m_sketchBook+"/hardware";
         }
 
-        command += " -compile";
-        //if( debug ) command += " -prefs={compiler.optimization_flags=-Og"};
-        command += " -hardware "+hardware;
-        if( !userHardwa.isEmpty() ) command += " -hardware "+userHardwa;
+        arguments << "-compile";
+        //if( debug ) arguments << "-prefs={compiler.optimization_flags=-Og}";
+        arguments << "-hardware" << hardware;
+        if( !userHardwa.isEmpty() ) arguments << "-hardware" << userHardwa;
 
-        command += " -tools "+toolsBuild;
-        command += " -tools "+toolsAvr;
-        command += " -built-in-libraries "+libraries;
-        if( !userLibrar.isEmpty() ) command += " -libraries "+userLibrar;
+        arguments << "-tools" << toolsBuild;
+        arguments << "-tools" << toolsAvr;
+        arguments << "-built-in-libraries" << libraries;
+        if( !userLibrar.isEmpty() ) arguments << "-libraries" << userLibrar;
 
-        command += " -fqbn="+boardName;
-        command += " -build-path "+cBuildPath;
-        command += " -build-cache "+cCachePath;
+        arguments << "-fqbn="+boardName;
+        arguments << "-build-path" << cBuildPath;
+        arguments << "-build-cache" << cCachePath;
     }
     else if( m_version == 2 )
     {
-        command += " compile";
-        command += " --no-color";
-        /// if( debug ) command += " --optimize-for-debug"; // Maybe problems in Arduino 2.2.1: Mapping Flash to Source... 0 lines mapped
-        command += " --fqbn="+boardName;
-        command += " --build-path "+cBuildPath;
-        command += " --build-cache-path "+cCachePath;
+        arguments << "compile";
+        arguments << "--no-color";
+        /// if( debug ) arguments << "--optimize-for-debug"; // Maybe problems in Arduino 2.2.1: Mapping Flash to Source... 0 lines mapped
+        arguments << "--fqbn="+boardName;
+        arguments << "--build-path" << cBuildPath;
+        arguments << "--build-cache-path" << cCachePath;
         if( !m_inclPath.isEmpty() )
-            command += " --libraries "+addQuotes( m_inclPath );
+            arguments << "--libraries" << m_inclPath;
     }
-    command += " "+addQuotes( m_file );
+    arguments << m_file;
     m_firmware = "";
 
-    m_outPane->appendLine( "\nExecuting:\n"+command+"\n" );
-    m_compProcess.start( command );
-    m_compProcess.waitForFinished(-1);
+    int error = runBuildStep( program, arguments );
 
     m_outPane->appendLine( "Build folder: "+m_buildPath );
     m_outPane->appendLine( "SketchBook:   "+m_sketchBook );
     m_outPane->appendLine( boardSource+" Board "+addQuotes( boardName ) );
     m_outPane->appendLine( "" );
-
-    int error = getErrors();
     if( error == 0 ) compiled( m_buildPath+"/build/"+m_fileName+".ino.hex");
 
     QApplication::restoreOverrideCursor();
