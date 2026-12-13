@@ -23,12 +23,20 @@
 #include "avrwdt.h"
 #include "avrsleep.h"
 #include "e_mcu.h"
+#include "iopin.h"
 #include "regwatcher.h"
 
 AvrCreator::AvrCreator()
 {
 }
 AvrCreator::~AvrCreator() {}
+
+IoPin* AvrCreator::newResetPin( int angle, QPoint pos, QString id, int index, Component* parent )
+{
+    IoPin* pin = new IoPin( angle, pos, id, index, parent, input );
+    pin->setPullup( 1e5 ); // AVR Reset Pull-up Resistor (RRST)
+    return pin;
+}
 
 Cpu8bits* AvrCreator::createCore( eMcu* eMcu )
 {

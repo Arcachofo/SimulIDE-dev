@@ -21,7 +21,11 @@ class AvrPin : public McuPin
 
         virtual void setPortState( bool state ) override;
         virtual void ConfExtInt( uint8_t bits ) override;
+        virtual void stamp() override;
+        virtual void setResetPullup( bool on ) override;
 
     protected:
+        bool m_rstPu;   // Reset pull-up active (pin is used as Reset, not I/O)
+        bool m_gpioPu;  // I/O pull-up requested by PORT register bit
 
 };

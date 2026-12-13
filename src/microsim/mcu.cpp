@@ -337,9 +337,11 @@ void Mcu::stamp()
         {
             m_portRstPin->controlPin( true, true );
             m_portRstPin->setPinMode( input );
+            m_portRstPin->setResetPullup( true );
         }
-        bool resetWarning = !m_resetPin->isConnected();
+        bool resetWarning = !m_resetPin->isConnected() && !m_resetPin->hasPullup();
         m_resetPin->warning( resetWarning );
+        if( !m_resetPin->isConnected() ) voltChanged(); // Floating pin has no node, so no callback will ever fire
         if( resetWarning ) qDebug() << "    Warning!!"<<idLabel()<<"Reset pin not connected:\n";
     }
     else {
@@ -658,7 +660,7 @@ Pin* Mcu::addPin( QString id, QString type, QString label,
     if( type.contains("rst") )
     {
         if( !m_resetPin )
-            m_resetPin = new IoPin( angle, QPoint(xpos, ypos), m_id+"-"+id, pos-1, this, input );
+            m_resetPin = McuCreator::createResetPin( angle, QPoint(xpos, ypos), m_id+"-"+id, pos-1, this ); // Dispatched by the creator resolved at Mcu creation time
         pin = m_resetPin;
         m_resetPol = type.startsWith("!") ;
     }
@@ -716,9 +718,11 @@ void Mcu::enableRstPin( bool en ) // Called from Property or cfg word
     if( en ){
         m_resetPin = m_portRstPin;
         m_portRstPin->setPinMode( input );
+        m_portRstPin->setResetPullup( true );
     }
     else {
         m_resetPin = nullptr;
+        m_portRstPin->setResetPullup( false );
         m_portRstPin->warning( false );
     }
 }

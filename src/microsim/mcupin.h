@@ -50,6 +50,8 @@ class MAINMODULE_EXPORT McuPin : public IoPin
         virtual void setPullup( double p ) override;
 
         virtual void setAnalog( bool ) {;}
+
+        virtual void setResetPullup( bool on ) {;} // AVR reset pins have an internal pull-up (RRST)
         virtual void ConfExtInt( uint8_t bits );
 
         void setExtInt( uint mode );
