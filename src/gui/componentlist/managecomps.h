@@ -17,6 +17,7 @@ class manCompDialog : public QDialog, private Ui::manCompDialog
     public:
         manCompDialog( QWidget* parent );
 
+        void reset();
         void initialize( TreeItem* treeItem );
 
     private slots:

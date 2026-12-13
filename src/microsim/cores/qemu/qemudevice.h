@@ -7,8 +7,34 @@
 
 #include <QProcess>
 #include <QHash>
+#include <QFile>
+#include <QFileInfo>
 
 #include "chip.h"
+
+/// Returns true if the file is a complete SPI flash image for a device:
+///  - it is a .bin file whose size is one of the accepted flash sizes,
+///  - it has a bootloader header (0xE9) at bootOffset (0x1000 on ESP32, 0x0 otherwise),
+///  - it has an application header (0xE9) at 0x10000.
+/// QEMU checks the size again and assumes the content is valid.
+inline bool isFullFlashImage( const QString& path, qint64 bootOffset, const QList<qint64>& sizes )
+{
+    if( !path.endsWith( ".bin", Qt::CaseInsensitive ) ) return false;
+
+    QFileInfo fi( path );
+    if( !fi.exists() || !sizes.contains( fi.size() ) ) return false;
+
+    QFile file( path );
+    if( !file.open( QIODevice::ReadOnly ) ) return false;
+
+    auto headerAt = [&]( qint64 offset ) -> bool {
+        if( !file.seek( offset ) ) return false;
+        char byte = 0;
+        return file.read( &byte, 1 ) == 1 && static_cast<uint8_t>( byte ) == 0xE9;
+    };
+
+    return headerAt( bootOffset ) && headerAt( 0x10000 );
+}
 
 typedef struct qemuArena{
     uint64_t simuTime;    // in ps
@@ -83,6 +109,8 @@ class MAINMODULE_EXPORT QemuDevice : public Chip
         void slotOpenTerm( int num );
 
         void addModule( QemuModule* m ) { m_modules.append( m ); }
+
+        bool launched() { return m_qemuLaunched; }
 
   static QemuDevice* self() { return m_pSelf; }
  static Component* construct( QString type, QString id );

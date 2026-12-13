@@ -11,6 +11,7 @@
 #include <QSyntaxHighlighter>
 #include <QRegularExpression>
 #include <QObject>
+#include <QMutex>
 
 #include "updatable.h"
 
@@ -25,11 +26,13 @@ class OutPanelText : public QPlainTextEdit, public Updatable
 
         void updateStep() override;
 
-        void appendText( const QString text ) { m_textBuffer.append( text ); }
+        void appendText( const QString text ) { QMutexLocker lock( &m_bufferMutex ); m_textBuffer.append( text ); }
         void appendLine( const QString text );
 
     private:
         QString m_textBuffer;
+
+        QMutex  m_bufferMutex;
  
         OutHighlighter* m_highlighter;
 };

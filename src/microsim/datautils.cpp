@@ -8,7 +8,7 @@
 #include "datautils.h"
 #include "mcudataspace.h"
 
-uint8_t getBitMask( QStringList bitList, DataSpace* mcu ) // Get mask for a group of bits in a Register
+MAINMODULE_EXPORT uint8_t getBitMask( QStringList bitList, DataSpace* mcu ) // Get mask for a group of bits in a Register
 {
     uint8_t bitMask = 0;
     for( QString bitName : bitList ) bitMask |= mcu->bitMasks()->value( bitName.remove(" ") );
@@ -35,7 +35,7 @@ MAINMODULE_EXPORT regBits_t getRegBits( QString bitNames, DataSpace* mcu ) // Ge
     return regBits;
 }
 
-void writeBitsToReg( regBits_t bits, bool value, DataSpace* mcu ) // Set/Clear bits in a Register
+MAINMODULE_EXPORT void writeBitsToReg( regBits_t bits, bool value, DataSpace* mcu ) // Set/Clear bits in a Register
 {
     if( value ) mcu->writeReg( bits.regAddr, *bits.reg |  bits.mask);
     else        mcu->writeReg( bits.regAddr, *bits.reg & ~bits.mask);

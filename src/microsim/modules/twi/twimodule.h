@@ -19,7 +19,7 @@ enum twiMode_t{
 
 class eSource;
 
-class TwiModule : public eClockedDevice, public TransModule
+class MAINMODULE_EXPORT TwiModule : public eClockedDevice, public TransModule
 {
     public:
         TwiModule( QString name );

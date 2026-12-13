@@ -17,6 +17,7 @@
 #include "stm32afio.h"
 #include "stm32adc.h"
 #include "stm32dac.h"
+#include "stm32assets.h"
 
 #define tr(str) simulideTr("Stm32",str)
 
@@ -31,8 +32,8 @@
 
 Stm32::Stm32( QString type, QString id, QString device )
      : QemuDevice( type, id )
-      , m_afio( nullptr )
-      , m_dac( nullptr )
+     , m_afio( nullptr )
+     , m_dac( nullptr )
 {
     m_area = QRect(-32,-32, 64, 64 );
 
@@ -107,8 +108,6 @@ Stm32::Stm32( QString type, QString id, QString device )
     m_model = family << 16 | pkg << 8 | variant;
     qDebug() << "Stm32::Stm32 model" << device << m_model;
 
-    m_executable = "./data/bin/qemu-system-arm";
-
     m_firmware ="";
 
     m_ioMem.resize( IOMEM_SIZE, 0 );
@@ -165,6 +164,9 @@ Stm32::~Stm32()
 
 bool Stm32::createArgs()
 {
+    m_executable = stm32QemuPath();
+    if( m_executable.isEmpty() ) return false;
+
     //QFileInfo fi = QFileInfo( m_firmware );
 
     /*if( fi.size() != 1048576 )
@@ -278,7 +280,7 @@ void Stm32::createPorts()
         }
     }
 
-    setPackageFile("./data/STM32/"+m_packageFile);
+    setPackageFile(":/stm32/STM32/"+m_packageFile);
     Chip::setName( m_device );
 }
 

@@ -13,7 +13,7 @@ class ePin;
 class Node;
 class eElement;
 
-class eNode
+class MAINMODULE_EXPORT eNode
 {
     friend class IoPin;
 

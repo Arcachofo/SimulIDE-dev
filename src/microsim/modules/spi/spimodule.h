@@ -18,7 +18,7 @@ enum spiMode_t{
 
 class IoPin;
 
-class SpiModule : public eClockedDevice, public TransModule
+class MAINMODULE_EXPORT SpiModule : public eClockedDevice, public TransModule
 {
     public:
         SpiModule( QString name );

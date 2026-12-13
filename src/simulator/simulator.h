@@ -34,7 +34,7 @@ class eNode;
 class CircMatrix;
 class QemuDevice;
 
-class Simulator : public QObject
+class MAINMODULE_EXPORT Simulator : public QObject
 {
         friend class eNode;
 

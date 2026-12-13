@@ -22,6 +22,10 @@ LaWidget::LaWidget( QWidget* parent , LAnalizer* la )
     setWindowFlags( Qt::Window | Qt::WindowTitleHint | Qt::Tool
                    | Qt::WindowSystemMenuHint | Qt::WindowCloseButtonHint );
 
+    m_timeDivDialPos = timeDivDial->value();
+    m_timePosDialPos = timePosDial->value();
+    m_voltDivDialPos = 0;
+
     m_analizer = la;
     m_blocked = false;
     m_action = actNone;

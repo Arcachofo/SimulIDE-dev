@@ -64,13 +64,13 @@ bool MemData::loadData( QVector<int>* toData, bool resize, int bits )
     Simulator::self()->pauseSim();
 
     QString dir = changeExt( Circuit::self()->getFilePath(), ".data" );
-    QString fileName = QFileDialog::getOpenFileName( nullptr,
-                                                    "MemData::loadData", dir,
+    QString fileName = QFileDialog::getOpenFileName( nullptr, "MemData::loadData", dir,
                        simulideTr( "MemData", "All files (*.*);;.data (*.data);;.bin (*.bin)"));
 
-    if( fileName.isEmpty() ) return false; // User cancels loading
+    bool ok = false;
+    if( !fileName.isEmpty() )
+        ok = loadFile( toData, fileName, resize, bits );
 
-    bool ok = loadFile( toData, fileName, resize, bits );
     Simulator::self()->resumeSim();
 
     return ok;
@@ -148,6 +148,7 @@ bool MemData::loadHex( QVector<int>* toData, QString file, bool resize, int bits
     uint16_t data;
     int dataEnd = toData->size()-1;
     int WordSize = bits/8;
+    if( WordSize < 1 ) WordSize = 1;
 
     bool ok;
 
@@ -279,49 +280,50 @@ void MemData::saveData( QVector<int>* data, int bits )
                        simulideTr( "MemData", "Save Data" ), dir,
                        simulideTr( "MemData", "All files (*.*);;.data (*.data);;.bin (*.bin)"));
 
-    if( fileName.isEmpty() ) return; // User cancels saving
-
-    QFile outFile( fileName );
-    int bytes = (bits+7)/8;
-    int i = 0;
-
-    if( fileName.endsWith(".data") )
+    if( !fileName.isEmpty() )
     {
-        QString output = "";
-        for( int val : *data )
-        {
-            QString sval = QString::number( val );
-            while( sval.length() < 4) sval.prepend( " " );
-            output += sval;
+        QFile outFile( fileName );
+        int bytes = (bits+7)/8;
+        int i = 0;
 
-            if( i == 15 ) { output += "\n"; i = 0; }
-            else          { output += ",";  i++;  }
-        }
-        if( !outFile.open( QFile::WriteOnly | QFile::Text ) )
+        if( fileName.endsWith(".data") )
         {
-             QMessageBox::warning(nullptr, "MemData::saveData",
-             simulideTr( "MemData", "Cannot write file %1:\n%2.").arg(fileName).arg(outFile.errorString()));
-        }else{
-            QTextStream toFile( &outFile );
-            toFile << output;
-            outFile.close();
-    }   }
-    else                          // Binary Format
-    {
-        if( !outFile.open( QFile::WriteOnly ) )
+            QString output = "";
+            for( int val : *data )
+            {
+                QString sval = QString::number( val );
+                while( sval.length() < 4) sval.prepend( " " );
+                output += sval;
+
+                if( i == 15 ) { output += "\n"; i = 0; }
+                else          { output += ",";  i++;  }
+            }
+            if( !outFile.open( QFile::WriteOnly | QFile::Text ) )
+            {
+                 QMessageBox::warning(nullptr, "MemData::saveData",
+                 simulideTr( "MemData", "Cannot write file %1:\n%2.").arg(fileName).arg(outFile.errorString()));
+            }else{
+                QTextStream toFile( &outFile );
+                toFile << output;
+                outFile.close();
+        }   }
+        else                          // Binary Format
         {
-              QMessageBox::warning(nullptr, "MemData::saveData",
-              simulideTr( "MemData", "Cannot write file %1:\n%2.").arg(fileName).arg(outFile.errorString()));
-        }else{
-            for( int val : *data ){
-                for( int by=0; by<bytes; by++ ) // Separate bytes little-endian
-                {
-                    char byte = val & 0xFF;
-                    val >>= 8;
-                    outFile.write( &byte, 1 );
-            }   }
-            outFile.close();
-    }   }
+            if( !outFile.open( QFile::WriteOnly ) )
+            {
+                  QMessageBox::warning(nullptr, "MemData::saveData",
+                  simulideTr( "MemData", "Cannot write file %1:\n%2.").arg(fileName).arg(outFile.errorString()));
+            }else{
+                for( int val : *data ){
+                    for( int by=0; by<bytes; by++ ) // Separate bytes little-endian
+                    {
+                        char byte = val & 0xFF;
+                        val >>= 8;
+                        outFile.write( &byte, 1 );
+                }   }
+                outFile.close();
+        }   }
+    }
     Simulator::self()->resumeSim();
 }
 

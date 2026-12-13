@@ -12,7 +12,7 @@
 
 class ePin;
 
-class eElement
+class MAINMODULE_EXPORT eElement
 {
     public:
         eElement( QString id );

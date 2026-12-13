@@ -18,6 +18,7 @@
 #include "esp32usart.h"
 #include "itemlibrary.h"
 #include "utils.h"
+#include "espressifassets.h"
 
 #define tr(str) simulideTr("Esp32S3",str)
 
@@ -33,9 +34,6 @@ Esp32S3::Esp32S3( QString type, QString id, QString device )
     m_area = QRect( 0, 0, 13*8, 22*8 );
     m_color = QColor( 50, 50, 70 );
 
-    m_executable = "./data/bin/qemu-system-xtensa";
-
-
     m_cpuFreq = 80000000;   // Reset: SOC_CLK = PLL, CPUPERIOD_SEL = 80 MHz
     m_apbFreq = 80000000;
 
@@ -48,7 +46,7 @@ Esp32S3::Esp32S3( QString type, QString id, QString device )
     m_adc  = new EspS3Adc( this, id+"-SENS", 0, &m_apbFreq, 0x00008800, 0x000088FF );
 
     m_device = "ESP32-S3";
-    setPackageFile( "./data/ESP/esp32s3/esp32-s3.package" );
+    setPackageFile( ":/espressif/ESP/esp32s3/esp32-s3.package" );
     Chip::setName( m_device );
 
     m_usartN = 3;
@@ -85,11 +83,14 @@ Esp32S3::~Esp32S3() {}
 
 bool Esp32S3::createArgs()
 {
+    m_executable = espressifQemuPath( "qemu-system-xtensa" );
+    if( m_executable.isEmpty() ) return false;
+
     m_arguments.clear();
     m_arguments << m_shMemKey;
     m_arguments << "qemu-system-xtensa";
     m_arguments << "-M" << "esp32s3";
-    m_arguments << "-L" << "./data/bin/esp32/rom/bin";
+    m_arguments << "-L" << espressifRomDir();
 
     if( !m_firmPath.isEmpty() )
     {

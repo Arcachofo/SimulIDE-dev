@@ -35,6 +35,6 @@ class FindReplace : public QWidget, private Ui::FindReplace
     private:
         bool find( bool next );
 
-        QTextCursor m_textCursor;
+        //QTextCursor m_textCursor;
         CodeEditor* m_editor;
 };

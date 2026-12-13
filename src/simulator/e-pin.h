@@ -14,7 +14,7 @@
 class eElement;
 class Pin;
 
-class ePin
+class MAINMODULE_EXPORT ePin
 {
     friend class eNode;
 
@@ -70,7 +70,7 @@ class ePin
         bool m_inverted;
         bool m_hasCurrent;
 
-         ePin* m_circuitPin;
+        ePin* m_circuitPin;
 
         double m_current;
         double m_sourceCurrent;

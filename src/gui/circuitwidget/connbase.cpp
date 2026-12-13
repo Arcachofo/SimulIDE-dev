@@ -21,6 +21,8 @@ ConnBase::ConnBase( QString type, QString id )
     m_graphical = true;
     //this->setZValue(-1 );
 
+    m_pinType = Pin::pinNormal;
+
     m_size = 0;
     setSize( 8 );
     setLabelPos(-16,-44, 0);

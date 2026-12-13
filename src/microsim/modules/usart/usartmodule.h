@@ -36,7 +36,7 @@ class UartRx;
 class UartSync;
 class SerialMonitor;
 
-class UsartModule : public TransModule
+class MAINMODULE_EXPORT UsartModule : public TransModule
 {
         friend class eMcu;
     public:
@@ -83,12 +83,11 @@ class UsartModule : public TransModule
         uint8_t m_stopBits;
         parity_t m_parity;
 
-    private:
         uint8_t m_dataBits;
         uint8_t m_dataMask;
 };
 
-class UartSync : public eElement
+class MAINMODULE_EXPORT UartSync : public eElement
 {
     friend class UsartModule;
 

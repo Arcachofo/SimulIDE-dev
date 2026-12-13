@@ -31,7 +31,7 @@ struct propGroup{
 
 class PropDialog;
 
-class CompBase
+class MAINMODULE_EXPORT CompBase
 {
     public:
         CompBase( QString type, QString id );

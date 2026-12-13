@@ -8,7 +8,7 @@
 #include "usartmodule.h"
 #include "qemumodule.h"
 
-class QemuUsart : public QemuModule, public UsartModule
+class MAINMODULE_EXPORT QemuUsart : public QemuModule, public UsartModule
 {
     public:
         QemuUsart( QemuDevice* mcu, QString name, int n, uint32_t* clk=nullptr, uint64_t memStart=0, uint64_t memEnd=0 );

@@ -383,7 +383,7 @@ void AvrTimer810::updateMode()
 
 void AvrTimer810::topReg0Changed( uint8_t val )
 {
-    if( *m_topReg0L == val ) return;
+    //if( *m_topReg0L == val ) return;
     *m_topReg0L = val;
 
     updateMode();
@@ -611,7 +611,7 @@ void AvrTimer16bit::topReg0Changed( uint8_t val )
 
 void AvrTimer16bit::ICRXLchanged( uint8_t val )
 {
-    if( *m_topReg1L == val ) return;
+    //if( *m_topReg1L == val ) return;
     *m_topReg1L = val;
     updtWgm();
 }

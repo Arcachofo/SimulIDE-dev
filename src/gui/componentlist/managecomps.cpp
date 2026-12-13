@@ -65,6 +65,14 @@ void manCompDialog::addItem( TreeItem* treeItem )
     else listItem->setIcon( ThemeManager::self()->icon(":/blanc.png") );
 }
 
+void manCompDialog::reset()
+{
+    m_initialized = false;       // Also stops slotItemChanged using the maps
+    table->setRowCount( 0 );
+    m_treeToList.clear();
+    m_treeToShort.clear();
+}
+
 void manCompDialog::initialize( TreeItem* treeItem )
 {
     if( !m_initialized )
@@ -88,7 +96,7 @@ void manCompDialog::initialize( TreeItem* treeItem )
         else                                listItem->setBackground( QColor(255, 255, 255) );
     }
 
-    if( !treeItem ) return;
+    if( !treeItem || !item  ) return;
 
     if( item->flags() != 0 ) table->editItem( item );
 

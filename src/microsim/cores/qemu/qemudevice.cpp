@@ -173,6 +173,7 @@ void QemuDevice::initialize()
     else qDebug() << "QemuDevice: Qemu proccess finished";
     //updateStep();
 
+    m_qemuLaunched = false;
     for( QemuModule* module : m_modules )
     {
         //qDebug() << "QemuDevice::initialize" << module->name();

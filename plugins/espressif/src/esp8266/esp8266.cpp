@@ -16,6 +16,7 @@
 #include "qemumodule.h"
 #include "iopin.h"
 #include "utils.h"
+#include "espressifassets.h"
 
 #define tr(str) simulideTr("Esp8266",str)
 
@@ -45,8 +46,6 @@ Esp8266::Esp8266( QString type, QString id, QString device )
 {
     m_area = QRect( 0, 0, 11*8, 15*8 );
     m_color = QColor( 50, 50, 70 );
-    m_executable = "./data/bin/qemu-system-xtensa";
-
     m_ioMem.resize( IOMEM_SIZE, 0 );
     m_ioMemStart = 0x300;
 
@@ -56,7 +55,7 @@ Esp8266::Esp8266( QString type, QString id, QString device )
     m_iomux->setGpio( m_gpio );
 
     m_device = "ESP8266";
-    setPackageFile( "./data/ESP/esp8266/esp8266.package" );
+    setPackageFile( ":/espressif/ESP/esp8266/esp8266.package" );
     Chip::setName( m_device );
 
     // UART0 (0x60000000) and UART1 (0x60000f00). Both use the ESP32 UART
@@ -134,6 +133,9 @@ void Esp8266::stamp()
 
 bool Esp8266::createArgs()
 {
+    m_executable = espressifQemuPath( "qemu-system-xtensa" );
+    if( m_executable.isEmpty() ) return false;
+
     if( m_firmPath.isEmpty() || !QFileInfo::exists( m_firmPath ) )
     {
         qDebug() << "ESP8266: firmware file does not exist:" << m_firmPath;
@@ -145,8 +147,8 @@ bool Esp8266::createArgs()
     m_arguments << "qemu-system-xtensa";
     m_arguments << "-M" << "esp8266-simul";
 
-    m_arguments << "-L";    /// TODO: embed filesin Simulide
-    m_arguments << "./data/bin/esp32/rom/bin";
+    m_arguments << "-L";
+    m_arguments << espressifRomDir();
 
     /// Two accepted layouts:
     ///  - complete flash image (ESP-AT): E9 at 0x0 and at 0x10000, size 2/4/8/16 MB.

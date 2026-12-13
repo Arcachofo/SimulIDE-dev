@@ -27,7 +27,7 @@ enum trigger_t {
 class eElement;
 class IoPin;
 
-class eClockedDevice : public eElement
+class MAINMODULE_EXPORT eClockedDevice : public eElement
 {
     public:
         eClockedDevice( QString id );

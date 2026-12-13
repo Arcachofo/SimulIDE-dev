@@ -36,6 +36,7 @@ Compiler::Compiler( CodeEditor* editor, OutPanelText* outPane )
     m_firmware = "";
     m_buildPath = m_fileDir;
     m_fileProps = false;
+    m_uploadHex = true;
 
     clearCompiler();
 
@@ -201,8 +202,6 @@ int Compiler::compile( bool debug )
             error = -1;
             break;
         }
-        command = addQuotes( command );
-
         QString arguments = debug ? m_argsDebug.at(i) : m_arguments.at(i);
         arguments = replaceData( arguments );
 
@@ -226,7 +225,7 @@ int Compiler::compile( bool debug )
             }
             else arguments = arguments.replace( "$device", m_device );
         }
-        error = runBuildStep( command + arguments );
+        error = runBuildStep( command, splitCommandLine( arguments ) );
         if( error > 0 ) break;
     }
     if( error == 0 ) compiled( m_buildPath+m_fileName+".hex" );
@@ -235,11 +234,20 @@ int Compiler::compile( bool debug )
     return error;
 }
 
-int Compiler::runBuildStep( QString fullCommand )
+int Compiler::runBuildStep( QString program, QStringList arguments )
 {
+    QStringList displayArgs;
+    for( QString arg : arguments )
+    {
+        if( arg.contains(" ") || arg.contains("\t") ) displayArgs.append( addQuotes(arg) );
+        else displayArgs.append( arg );
+    }
+    QString fullCommand = program.contains(" ") ? addQuotes(program) : program;
+    if( !displayArgs.isEmpty() ) fullCommand += " " + displayArgs.join(" ");
+
     m_outPane->appendLine( "Executing:\n"+fullCommand+"\n" );
     m_compProcess.setWorkingDirectory( m_fileDir );
-    m_compProcess.start( fullCommand  );
+    m_compProcess.start( program, arguments );
     m_compProcess.waitForFinished(-1);
 
     return getErrors();
@@ -353,7 +361,7 @@ bool Compiler::checkCommand( QString executable )
     if( QFile::exists( executable ) ) return true;
 
     QProcess check;
-    check.start( executable  );
+    check.start( executable, QStringList() );
     bool started = check.waitForStarted();
     if( started && !check.waitForFinished(1000) ) check.kill();
     check.readAllStandardError();

@@ -10,7 +10,7 @@
 #include "component.h"
 #include "e-element.h"
 
-class Chip : public Component, public eElement
+class MAINMODULE_EXPORT Chip : public Component, public eElement
 {
     public:
         Chip( QString type, QString id, QString device=""  );

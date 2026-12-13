@@ -70,7 +70,7 @@ class Compiler : public QObject, public CompBase
         int getFirstNumber( QString txt );
         void compiled( QString firmware );
 
-        int runBuildStep( QString fullCommand );
+        int runBuildStep( QString program, QStringList arguments );
         QString replaceData( QString str );
         void toolChainNotFound();
 

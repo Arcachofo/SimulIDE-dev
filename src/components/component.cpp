@@ -72,6 +72,8 @@ Component::Component( QString type, QString id )
     m_circHflip = 1;
     m_circVflip = 1;
 
+    m_opCount = 0.0;
+
     QFont font;
     font.setFamily( MainWindow::self()->defaultFontName() );
     font.setPixelSize( 10 );

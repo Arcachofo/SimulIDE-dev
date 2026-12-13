@@ -9,6 +9,7 @@
 
 #include <QtMath>
 #include <QList>
+#include <QStringList>
 
 class QDomDocument;
 class QByteArray;
@@ -60,6 +61,7 @@ void MessageBoxNB( QString title, QString message );
 
 QString addQuotes( QString string );
 QString remQuotes( QString string );
+QStringList splitCommandLine( QString command );
 QString getBareName( QString filepath );
 QString getFileName( QString filepath );
 QString getFileDir( QString filepath );

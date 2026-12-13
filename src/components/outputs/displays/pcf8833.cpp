@@ -63,7 +63,8 @@ void PCF8833::displayReset()
 {
     TftController::displayReset();
     Spi3Pins::reset();
-    //m_dataBytes = 2; //16bit mode
+    m_dataBytes = 3;  // 12-bit/pixel (4/4/4) is the reset state (COLMOD default 0x03)
+    m_colorData = 0;
 }
 
 void PCF8833::endTransaction()
@@ -78,9 +79,9 @@ void PCF8833::setPixelMode()
 {
     switch( m_rxReg & 0b111 )
     {
-    case 2: m_dataBytes = 1; break; // 3/3/3
-    case 3: m_dataBytes = 2; break; // 5/6/5
-    case 5: m_dataBytes = 3; break; // 4/4/4
+    case 2: m_dataBytes = 1; break; // 8-bit/pixel  3/3/2
+    case 3: m_dataBytes = 3; break; // 12-bit/pixel 4/4/4
+    case 5: m_dataBytes = 2; break; // 16-bit/pixel 5/6/5
     }
 }
 
@@ -92,9 +93,9 @@ void PCF8833::writeRam()
     uint32_t buffer = m_rxReg;
     switch( m_dataBytes )
     {
-        case 1:  // RRRGGGBB 3/3/3
+        case 1:  // RRRGGGBB 3/3/2
         {
-            m_data = buffer & 0b11<<(0+6);
+            m_data = (buffer & 0b11)<<(0+6);
             buffer >>= 2;
             m_data |= (buffer & 0b111)<<(8+5);
             buffer >>= 3;
@@ -112,7 +113,7 @@ void PCF8833::writeRam()
             case 2:{
                 m_data |= (buffer & 0b11111)<<(0+3); // BBBBB
                 buffer >>= 5;
-                m_data = (buffer & 0b111)<<(8+2);    // ---GGG
+                m_data |= (buffer & 0b111)<<(8+2);   // ---GGG
                 TftController::writeRam();
             }break;
             }

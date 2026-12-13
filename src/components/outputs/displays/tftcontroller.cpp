@@ -81,7 +81,7 @@ void TftController::commandReceived()
 
     switch( m_rxReg )
     {
-    case 0x00: displayReset();           break; //   NOP
+    case 0x00:                           break; //   NOP
     case 0x01: displayReset();           break; //   Software Reset
     /*case 0x04: m_readBytes = 4; break; // Read Display identification information
         case 0x09: m_readBytes = 5; break; // Read Display Status

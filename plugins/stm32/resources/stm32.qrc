@@ -7,6 +7,5 @@
     <file>STM32/stm32_dip48.package</file>
     <file>STM32/stm32_dip64.package</file>
     <file>STM32/stm32_dip100.package</file>
-    <file>bin/qemu-system-arm</file>
 </qresource>
 </RCC>
