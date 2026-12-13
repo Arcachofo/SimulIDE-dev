@@ -37,6 +37,19 @@
     </widget>
    </item>
    <item>
+    <widget class="QProgressBar" name="downloadProgress">
+     <property name="visible">
+      <bool>false</bool>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>16</height>
+      </size>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QTableWidget" name="installTable">
      <property name="rowCount">
       <number>0</number>

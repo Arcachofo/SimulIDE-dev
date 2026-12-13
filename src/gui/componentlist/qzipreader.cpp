@@ -541,23 +541,33 @@ QByteArray qZipReader::fileData( const QString &fileName ) const
 
 bool qZipReader::extractAll( const QString &destinationDir ) const
 {
-    QDir baseDir( destinationDir ) ;
+    const QString dest = QDir::cleanPath( QDir(destinationDir).absolutePath() );
+    const QString prefix = dest.endsWith( "/" ) ? dest : dest + "/";
 
-    QList<FileInfo> allFiles = fileInfoList(); // create directories first
-    foreach( FileInfo fi, allFiles ) {
-        const QString absPath = destinationDir + QDir::separator() + fi.filePath;
+    QList<FileInfo> allFiles = fileInfoList();
+
+    // Reject the whole archive if any entry would escape the destination (Zip Slip).
+    foreach( const FileInfo& fi, allFiles ) {
+        const QString target = QDir::cleanPath( dest + "/" + fi.filePath );
+        if( target != dest && !target.startsWith( prefix ) ) return false;
+    }
+
+    QDir baseDir( destinationDir );
+
+    foreach( FileInfo fi, allFiles ) { // create directories first
+        const QString target = QDir::cleanPath( dest + "/" + fi.filePath );
         if( fi.isDir) {
-            if( !baseDir.mkpath( fi.filePath )) return false;
-            if( !QFile::setPermissions( absPath, fi.permissions )) return false;
+            if( !baseDir.mkpath( target )) return false;
+            if( !QFile::setPermissions( target, fi.permissions )) return false;
         }
     }
 
     foreach( FileInfo fi, allFiles )
     {
-        const QString absPath = destinationDir + QDir::separator() + fi.filePath;
+        const QString target = QDir::cleanPath( dest + "/" + fi.filePath );
         if( fi.isFile ) {
-            QFile f( absPath );
-            if( f.exists() ) QFile::remove( absPath );
+            QFile f( target );
+            if( f.exists() ) QFile::remove( target );
             if( !f.open( QIODevice::WriteOnly )) return false;
             f.write( fileData(fi.filePath) );
             f.setPermissions( fi.permissions );

@@ -23,19 +23,30 @@ InstallItem::InstallItem( Installer* parent, QString item )
     m_versionNext = 0;
 
     setupUi( this );
+
+    QObject::connect( installButton, &QPushButton::clicked, [=](){ installClicked(); } );
+    QObject::connect( updtButton   , &QPushButton::clicked, [=](){ updateClicked(); } );
+    QObject::connect( infoButton   , &QPushButton::clicked, [=](){ infoClicked(); } );
+
     setItem( item );
 }
 
-bool InstallItem::shouldUpdate( int64_t v )
+bool InstallItem::shouldUpdate( int64_t installedVersion )
 {
-    if( m_version == m_versionNext )
+    m_version = installedVersion;
+
+    if( installedVersion == 0 )
     {
-        setButtonState( bUninstall );
+        setButtonState( bInstall );
         return false;
     }
-    if( v == 0 ) setButtonState( bInstall );
-    else         setButtonState( bUpdate );
-    return true;
+    if( installedVersion < m_versionNext )
+    {
+        setButtonState( bUpdate );
+        return true;
+    }
+    setButtonState( bUninstall );
+    return false;
 }
 
 void InstallItem::setItem( QString itemStr )
@@ -59,7 +70,8 @@ void InstallItem::setItem( QString itemStr )
     updtButton->setIcon(ThemeManager::self()->icon(":/reset.svg"));
     updtButton->setToolTip( tr("Update") );
 
-    QStringList set = itemStr.split("; ");
+    QStringList set = itemStr.split(";");
+    for( QString& field : set ) field = field.trimmed();
 
     m_name = set.at(0);
 
@@ -113,10 +125,6 @@ void InstallItem::setItem( QString itemStr )
     //md.replace("<br>","\n");
 
     setNameEdit->setMarkdown( header+m_name );
-
-    QObject::connect( installButton, &QPushButton::clicked, [=](){ installClicked(); } );
-    QObject::connect( updtButton   , &QPushButton::clicked, [=](){ updateClicked(); } );
-    QObject::connect( infoButton   , &QPushButton::clicked, [=](){ infoClicked(); } );
 }
 
 void InstallItem::infoClicked()
@@ -143,6 +151,7 @@ void InstallItem::installClicked()
         case bUpdate:
         case bUninstall:
             m_Installer->unInstallItem( m_name );
+            m_version = 0;
             setButtonState( bInstall );
             break;
     }
@@ -157,13 +166,20 @@ void InstallItem::install()
         waitUntillInstalled();
     }*/
     m_Installer->installItem( m_name );
-    m_version = m_versionNext;
-    setButtonState( bUninstall );
+    // Installed state is only applied by Installer via updated() on confirmed success.
 }
 
 void InstallItem::updated()
 {
+    m_version = m_versionNext;
     setButtonState( bUninstall );
+}
+
+void InstallItem::setBusy( bool busy )
+{
+    installButton->setEnabled( !busy );
+    updtButton->setEnabled( !busy && m_buttonState == bUpdate );
+    infoButton->setEnabled( !busy );
 }
 
 void InstallItem::setButtonState( buttonState_t state )
@@ -206,18 +222,3 @@ void InstallItem::setButtonState( buttonState_t state )
     textEdit->setPalette( p );
 }
 
-QString InstallItem::toString()
-{
-    QString itemStr;
-    itemStr += m_name+";"+QString::number( m_version );
-
-    //itemStr += m_name+"; ";
-    //itemStr += m_description+"; ";
-    //itemStr += m_file+"; ";
-    //itemStr += QString::number( m_version )+"; ";
-    //itemStr += m_depends+"; ";
-    //itemStr += m_author+"; ";
-
-
-    return itemStr;
-}

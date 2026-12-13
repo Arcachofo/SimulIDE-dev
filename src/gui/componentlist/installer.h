@@ -7,6 +7,7 @@
 
 #include <QWidget>
 #include <QDir>
+#include <QSet>
 #include <QNetworkAccessManager>
 
 #include "ui_installer.h"
@@ -37,26 +38,23 @@ class Installer : public QWidget, private Ui::installer
 
     private:
         //void addItemInstaller( QString itemStr, int row );
-        void updtReady();
-        void itemDataReady();
+        void showDownloadProgress( QNetworkReply* reply );
+        void updtReady( QNetworkReply* reply );
+        void itemDataReady( QNetworkReply* reply, InstallItem* installingItem );
         void loadList();
 
-        bool m_checkUpdates;
-        bool m_listLoaded;
         bool m_changed;
 
         QDir m_compsDir;
         QString m_compsUrl;
-        uint64_t m_version;
+        QString m_pluginsFile;
 
         QString m_nextItem;
+        QSet<QString> m_downloading;
 
         QMap<QString, InstallItem*> m_items;
         QMap<QString, int64_t> m_installed;
         QMap<QString, QStringList>  m_groupItemList;
 
-        InstallItem* m_installItem;
-
-        QNetworkReply* m_reply;
         QNetworkAccessManager m_manager;
 };

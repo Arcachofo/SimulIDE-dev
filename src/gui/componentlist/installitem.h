@@ -29,9 +29,8 @@ class InstallItem : public QWidget, private Ui::installItem
 
         bool shouldUpdate( int64_t v );
 
-        //int64_t version() { return m_version; }
-        QString toString();// { return m_itemStr; }
         void updated();
+        void setBusy( bool busy );
 
     private:
         void installClicked();
