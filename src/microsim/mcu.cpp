@@ -342,7 +342,10 @@ void Mcu::stamp()
         m_resetPin->warning( resetWarning );
         if( resetWarning ) qDebug() << "    Warning!!"<<idLabel()<<"Reset pin not connected:\n";
     }
-    else m_eMcu.start();
+    else {
+        if( m_portRstPin ) m_portRstPin->warning( false );
+        m_eMcu.start();
+    }
 
     if( m_autoLoad )
     { if( !m_eMcu.m_firmware.isEmpty() ) load( m_eMcu.m_firmware ); }
@@ -714,7 +717,10 @@ void Mcu::enableRstPin( bool en ) // Called from Property or cfg word
         m_resetPin = m_portRstPin;
         m_portRstPin->setPinMode( input );
     }
-    else m_resetPin = nullptr;
+    else {
+        m_resetPin = nullptr;
+        m_portRstPin->warning( false );
+    }
 }
 
 bool Mcu::extOscEnabled()

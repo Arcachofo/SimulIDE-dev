@@ -370,6 +370,7 @@ void Pin::warning( bool w )
     if     (  m_warning ) Simulator::self()->addToUpdateList( this );
     else if( !m_animate ) Simulator::self()->remFromUpdateList( this );
     update();
+    if( !m_warning ) Circuit::self()->update(); // Warning rect exceeds boundingRect(), repaint whole scene to clear artifacts
 }
 
 void Pin::animate( bool an )
