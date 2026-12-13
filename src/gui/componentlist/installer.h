@@ -47,7 +47,9 @@ class Installer : public QWidget, private Ui::installer
 
         QDir m_compsDir;
         QString m_compsUrl;
-        QString m_pluginsFile;
+        QString m_compsFile;
+
+        QString m_osStr;
 
         QString m_nextItem;
         QSet<QString> m_downloading;

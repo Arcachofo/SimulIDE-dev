@@ -42,8 +42,18 @@ Installer::Installer( QWidget* parent )
     installTable->horizontalHeader()->setStretchLastSection( true );
     installTable->setEditTriggers( QAbstractItemView::NoEditTriggers );
 
+#ifdef Q_OS_LINUX
+    m_osStr = "linux/";
+#elif defined(Q_OS_WINDOWS)
+    m_osStr = "windows/";
+#elif defined(Q_OS_MACOS)
+    m_osStr = "macos/";
+#else
+    m_osStr = "";
+#endif
+
     m_compsUrl = "https://simulide.com/p/direct_downloads/components/";
-    m_pluginsFile = "components.txt";
+    m_compsFile = "components.txt";
 
     m_compsDir.setPath( MainWindow::self()->getConfigPath("components") );
     if( !m_compsDir.exists() ) m_compsDir.mkpath(".");
@@ -68,7 +78,7 @@ Installer::Installer( QWidget* parent )
 
 void Installer::loadList()
 {
-    QString compFile = m_compsDir.filePath(m_pluginsFile);
+    QString compFile = m_compsDir.filePath( m_compsFile );
     QString replyStr = fileToString( compFile, "Installer::loadList" );
 
     QStringList setList = replyStr.split("\n"); // List of Component Sets
@@ -174,7 +184,7 @@ void Installer::checkForUpdates( QString url )
     //qDebug() << "version" << version;
     qDebug() << "Checking for Updates...";
 
-    if( url.isEmpty() ) url = m_compsUrl+"dloadset.php?file="+m_pluginsFile;
+    if( url.isEmpty() ) url = m_compsUrl+"dloadset.php?file="+m_compsFile;
     QNetworkRequest request( url );
 
     request.setAttribute( QNetworkRequest::RedirectPolicyAttribute
@@ -211,7 +221,7 @@ void Installer::updtReady( QNetworkReply* reply )
 
     if( reply->error() == QNetworkReply::NoError && httpStatusOk( reply ) )
     {
-        QString compFile = m_compsDir.filePath( m_pluginsFile );
+        QString compFile = m_compsDir.filePath( m_compsFile );
         QString tmpFile  = compFile + ".tmp";
 
         QByteArray data = reply->readAll();
@@ -258,7 +268,7 @@ void Installer::installItem( QString itemName )
 
     qDebug() << "Installing Component Set:" << itemName;
 
-    QString url = m_compsUrl+"dloadset.php?file="+item->m_file;
+    QString url = m_compsUrl+"dloadset.php?file="+m_osStr+item->m_file;
     QNetworkRequest request( url );
 
     request.setAttribute( QNetworkRequest::RedirectPolicyAttribute
