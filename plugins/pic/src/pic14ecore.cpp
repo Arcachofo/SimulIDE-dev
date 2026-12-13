@@ -58,7 +58,7 @@ void Pic14eCore::restoreContext()
 
 inline void Pic14eCore::CALLW()
 {
-    CALL_ADDR( *m_Wreg | ((uint16_t)(m_dataMem[m_PCHaddr] & 0b00011000)<<8) );
+    CALL_ADDR( *m_Wreg | ((uint16_t)(m_dataMem[m_PCHaddr] & 0x7F)<<8) );
 }
 
 inline void Pic14eCore::BRW()
@@ -161,7 +161,7 @@ inline void Pic14eCore::MOVWI_Fd( uint8_t n )
 
 inline void Pic14eCore::MOVLB( uint8_t k )
 {
-    *m_BSR = k & 0x0F;
+    *m_BSR = k & 0x1F;
     setBank( *m_BSR );
 }
 
@@ -188,15 +188,15 @@ inline void Pic14eCore::ASRF( uint8_t f, uint8_t d )
 
 inline void Pic14eCore::SUBWFB( uint8_t f, uint8_t d )
 {
-    uint8_t carry = ( *m_STATUS & 1<<C ) ? 1 : 0;
-    uint8_t newV = add( GET_RAM( f )+carry, *m_Wreg );
+    uint8_t borrow = ( *m_STATUS & 1<<C ) ? 0 : 1;
+    uint8_t newV = sub( GET_RAM( f ), *m_Wreg, borrow );
     setValue( newV, f, d );
 }
 
 inline void Pic14eCore::ADDWFC( uint8_t f, uint8_t d )
 {
     uint8_t carry = ( *m_STATUS & 1<<C ) ? 1 : 0;
-    uint8_t newV = sub( GET_RAM( f )+carry, *m_Wreg );
+    uint8_t newV = add( GET_RAM( f ), *m_Wreg, carry );
     setValue( newV, f, d );
 }
 
@@ -204,8 +204,9 @@ inline void Pic14eCore::ADDWFC( uint8_t f, uint8_t d )
 
 inline void Pic14eCore::ADDFSR( uint8_t n, uint8_t k )
 {
-    if( n == 0 ) setFSR0( getFSR0()+k );
-    else         setFSR1( getFSR1()+k );
+    if( k & 0x20 ) k |= 0xC0;
+    if( n == 0 ) setFSR0( getFSR0()+(int8_t)k );
+    else         setFSR1( getFSR1()+(int8_t)k );
 }
 
 inline void Pic14eCore::MOVLP( uint8_t k )
@@ -221,25 +222,17 @@ inline void Pic14eCore::BRA( uint8_t k )
 
 inline void Pic14eCore::MOVIW( uint8_t n, uint8_t k )
 {
-    if( n == 0 ){
-        setFSR0( getFSR0()+k );
-        *m_Wreg = GET_RAM( 0 );
-    }else{
-        setFSR1( getFSR1()+k );
-        *m_Wreg = GET_RAM( 1 );
-    }
+    if( k & 0x20 ) k |= 0xC0;
+    uint16_t index = ( n ? getFSR1() : getFSR0() ) + (int8_t)k;
+    *m_Wreg = GET_RAM( index );
     write_S_Bit( Z, *m_Wreg==0 );
 }
 
 inline void Pic14eCore::MOVWI( uint8_t n, uint8_t k )
 {
-    if( n == 0 ){
-        *m_Wreg = GET_RAM( 0 );
-        setFSR0( getFSR0()+k );
-    }else{
-        *m_Wreg = GET_RAM( 1 );
-        setFSR1( getFSR1()+k );
-    }
+    if( k & 0x20 ) k |= 0xC0;
+    uint16_t index = ( n ? getFSR1() : getFSR0() ) + (int8_t)k;
+    SET_RAM( index, *m_Wreg );
 }
 
 void Pic14eCore::decode( uint16_t instr )
@@ -286,10 +279,10 @@ void Pic14eCore::decode( uint16_t instr )
         uint8_t n = instr & 1<<6;
         // Operations with literal k
         switch( instr & 0x3F80 ) {
-            case 0x3100: ADDFSR( n, instr & 0x7F ); return; // ADDFSR FSRn,k 11 0001 0nkk kkkk
-            case 0x3180: MOVLP( instr & 0x1F );     return; // MOVLP       k 11 0001 1kkk kkkk
-            case 0x3F00: MOVIW( n, instr & 0x7F );  return; // MOVIW k[FSRn] 11 1111 0nkk kkkk
-            case 0x3F80: MOVWI( n, instr & 0x7F );  return; // MOVWI k[FSRn] 11 1111 1nkk kkkk
+            case 0x3100: ADDFSR( n, instr & 0x3F ); return; // ADDFSR FSRn,k 11 0001 0nkk kkkk
+            case 0x3180: MOVLP( instr & 0x7F );     return; // MOVLP       k 11 0001 1kkk kkkk
+            case 0x3F00: MOVIW( n, instr & 0x3F );  return; // MOVIW k[FSRn] 11 1111 0nkk kkkk
+            case 0x3F80: MOVWI( n, instr & 0x3F );  return; // MOVWI k[FSRn] 11 1111 1nkk kkkk
         }
         if( (instr & 0x3C00) == 0x3200 ){ BRA( instr & 0x1FF); return; }// BRA k 11 001k kkkk kkkk
     }
