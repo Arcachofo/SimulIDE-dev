@@ -4,9 +4,17 @@
     <file>PIC/p10F202.mcu</file>
     <file>PIC/p10F204.mcu</file>
     <file>PIC/p10F206.mcu</file>
+    <file>PIC/p10F220.mcu</file>
+    <file>PIC/p10F222.mcu</file>
     <file>PIC/p10F20x/p10F20x.package</file>
     <file>PIC/p10F20x/p10F20x_perif.xml</file>
     <file>PIC/p10F20x/p10F20x_regs.xml</file>
+    <file>PIC/p10F20x/p10F22x_perif.xml</file>
+    <file>PIC/p10F20x/p10F22x_regs.xml</file>
+    <file>PIC/p12F509.mcu</file>
+    <file>PIC/p12F50x/p12F50x.package</file>
+    <file>PIC/p12F50x/p12F509_perif.xml</file>
+    <file>PIC/p12F50x/p12F509_regs.xml</file>
     <file>PIC/p12F629.mcu</file>
     <file>PIC/p12F629/p12F629_int.xml</file>
     <file>PIC/p12F629/p12F629.package</file>
@@ -18,10 +26,38 @@
     <file>PIC/p12F683/p12F683.package</file>
     <file>PIC/p12F683/p12F683_perif.xml</file>
     <file>PIC/p12F683/p12F683_regs.xml</file>
+    <file>PIC/p12F1822.mcu</file>
+    <file>PIC/p12F182x/p12F1822_int.xml</file>
+    <file>PIC/p12F182x/p12F1822_perif.xml</file>
+    <file>PIC/p12F182x/p12F1822_regs.xml</file>
+    <file>PIC/p12F1840.mcu</file>
+    <file>PIC/p12F182x/p12F1840_int.xml</file>
+    <file>PIC/p12F182x/p12F1840_perif.xml</file>
+    <file>PIC/p12F182x/p12F1840_regs.xml</file>
+    <file>PIC/p16F1823.mcu</file>
+    <file>PIC/p16F182x/p16F1823_int.xml</file>
+    <file>PIC/p16F182x/p16F1823_perif.xml</file>
+    <file>PIC/p16F182x/p16F1823_regs.xml</file>
+    <file>PIC/p16F1824.mcu</file>
+    <file>PIC/p16F182x/p16F1824_int.xml</file>
+    <file>PIC/p16F182x/p16F1824_perif.xml</file>
+    <file>PIC/p16F182x/p16F1824_regs.xml</file>
+    <file>PIC/p16F1825.mcu</file>
+    <file>PIC/p16F182x/p16F1825_regs.xml</file>
     <file>PIC/p16F1826.mcu</file>
-    <file>PIC/p16F182x/p16F182x_int.xml</file>
-    <file>PIC/p16F182x/p16F182x_perif.xml</file>
-    <file>PIC/p16F182x/p16F182x_regs.xml</file>
+    <file>PIC/p16F182x/p16F1826_int.xml</file>
+    <file>PIC/p16F182x/p16F1826_perif.xml</file>
+    <file>PIC/p16F182x/p16F1826_regs.xml</file>
+    <file>PIC/p16F1827.mcu</file>
+    <file>PIC/p16F182x/p16F1827_perif.xml</file>
+    <file>PIC/p16F182x/p16F1827_regs.xml</file>
+    <file>PIC/p16F1828.mcu</file>
+    <file>PIC/p16F182x/p16F1828_int.xml</file>
+    <file>PIC/p16F182x/p16F1828_perif.xml</file>
+    <file>PIC/p16F182x/p16F1828_regs.xml</file>
+    <file>PIC/p16F1829.mcu</file>
+    <file>PIC/p16F182x/p16F1829_int.xml</file>
+    <file>PIC/p16F182x/p16F1829_regs.xml</file>
     <file>PIC/p16F627.mcu</file>
     <file>PIC/p16F627/p16F627_int.xml</file>
     <file>PIC/p16F627/p16F627.package</file>
@@ -45,6 +81,10 @@
     <file>PIC/p16F685/p16F685_perif.xml</file>
     <file>PIC/p16F685/p16F685_regs.xml</file>
     <file>PIC/p16F687.mcu</file>
+    <file>PIC/p16F688.mcu</file>
+    <file>PIC/p16F688/p16F688_int.xml</file>
+    <file>PIC/p16F688/p16F688_perif.xml</file>
+    <file>PIC/p16F688/p16F688_regs.xml</file>
     <file>PIC/p16F689.mcu</file>
     <file>PIC/p16F690.mcu</file>
     <file>PIC/p16F72.mcu</file>
@@ -83,6 +123,12 @@
     <file>PIC/p16F8x/p16F88.package</file>
     <file>PIC/p16F8x/p16F88_perif.xml</file>
     <file>PIC/p16F8x/p16F88_regs.xml</file>
+    <file>PIC/packages/8pin.package</file>
+    <file>PIC/packages/14pin.package</file>
+    <file>PIC/packages/18pin.package</file>
+    <file>PIC/packages/20pin.package</file>
+    <file>PIC/packages/28pin.package</file>
+    <file>PIC/packages/40pin.package</file>
     <file>PIC/pic/pic12_regs.xml</file>
     <file>PIC/pic/pic14e_regs.xml</file>
     <file>PIC/pic/pic14_regs.xml</file>

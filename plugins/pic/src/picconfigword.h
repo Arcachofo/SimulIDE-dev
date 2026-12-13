@@ -68,3 +68,12 @@ class PicConfigWord04 : public PicConfigWord
 
         virtual bool setCfgWord( uint16_t addr, uint16_t data ) override;
 };
+
+class PicConfigWord05 : public PicConfigWord
+{
+    public:
+        PicConfigWord05( eMcu* mcu, QString name );
+        ~PicConfigWord05();
+
+        virtual bool setCfgWord( uint16_t addr, uint16_t data ) override;
+};

@@ -1,0 +1,109 @@
+<parts>
+    <!-- BANK 0 -->
+    <regblock name="SFR0" start="0x0000" end="0x001F" >
+        <register name="TMR0"    addr="0x01" />
+        <register name="PORTA"   addr="0x05" mask="00111111" />
+        <register name="PORTC"   addr="0x07" mask="00111111" />
+
+        <register name="PCLATH"  addr="0x0A" />
+        <register name="INTCON"  addr="0x0B" 
+                  bits="RAIF,INTF,T0IF,RAIE,INTE,T0IE,PEIE,GIE"/>
+                  
+        <register name="PIR1"    addr="0x0C" 
+                  bits="TMR1IF,TXIF,OSFIF,C1IF,C2IF,RCIF,ADIF,EEIF"/>
+                  
+        <register name="TMR1L"   addr="0x0E" />
+        <register name="TMR1H"   addr="0x0F" />
+        <register name="T1CON"   addr="0x10" 
+                  bits="TMR1ON,TMR1CS,T1SYNC,T1OSCEN,T1CKPS0,T1CKPS1,TMR1GE,T1GINV"/>
+                  
+        <register name="BAUDCTL" addr="0x11" reset="01000010" mask="11011011"
+                  bits="ABDEN,WUE,0,BRG16,SCKP,0,RCIDL,ABDOVF"/>
+        <register name="SPBRGH"  addr="0x12" />
+        <register name="SPBRG"   addr="0x13" />
+        <register name="RCREG"   addr="0x14" />
+        <register name="TXREG"   addr="0x15" />
+        <register name="TXSTA"   addr="0x16" reset="00000010" mask="11111101"
+                  bits="TX9D,TRMT,BRGH,SENDB,SYNC,TXEN,TX9,CSRC"/>
+        <register name="RCSTA"   addr="0x17" mask="11111000"
+                  bits="RX9D,OERR,FERR,ADEN,CREN,SREN,RX9,SPEN" />
+                  
+        <register name="WDTCON"  addr="0x18" mask="00111111" reset="00001000"
+                  bits="SWDTEN,WDTPS0,WDTPS1,WDTPS2,WDTPS3"/>
+                  
+        <register name="CMCON0"  addr="0x19"
+                  bits="CM0,CM1,CM2,CIS,C1INV,C2INV,C1OUT,C2OUT" />
+                  
+        <register name="CMCON1"  addr="0x1A" mask="00000011" reset="00000010"
+                  bits="C2SYNC,T1GSS" />
+                  
+        <register name="ADRESH"  addr="0x1E"  />
+        <register name="ADCON0"  addr="0x1F"  mask="11011111"
+                  bits="ADON,GO/DONE,CHS0,CHS1,CHS2,0,VCFG,ADFM"/>
+    </regblock>
+    <datablock name="GPR0" start="0x0020" end="0x007F" />
+    
+    <!-- BANK 1 -->
+    <regblock name="SFR1" start="0x0080" end="0x009F">
+        <mapped                 addr="0x80" mapto="0x00"/><!-- INDF -->
+        <register name="OPTION" addr="0x81" reset="11111111"
+                  bits="PS0,PS1,PS2,PSA,T0SE,T0CS,INTEDG,RAPU"/>
+                  
+        <mapped                 addr="0x82" mapto="0x02"/><!-- PCL -->
+        <mapped                 addr="0x83" mapto="0x03"/><!-- STATUS -->
+        <mapped                 addr="0x84" mapto="0x04"/><!-- FSR -->
+        <register name="TRISA"  addr="0x85"  mask="00110111" reset="00111111"/>
+        <register name="TRISC"  addr="0x87"  mask="00111111" reset="00111111"/>
+        <mapped                 addr="0x8A" mapto="0x0A"/><!-- PCLATH -->
+        <mapped                 addr="0x8B" mapto="0x0B"/><!-- INTCON -->
+        <register name="PIE1"   addr="0x8C" 
+                  bits="TMR1IE,TXIE,OSFIE,C1IE,C2IE,RCIE,ADIE,EEIE"/>
+                  
+        <register name="PCON"   addr="0x8E" reset="00010000" mask="00110011"
+                  bits="BOR,POR,0,0,SBOREN,ULPWUE" />
+                  
+        <register name="OSCCON" addr="0x8F" reset="01100000" mask="01111111"
+                  bits="SCS,LTS,HTS,OSTS,IRCF0,IRCF1,IRCF2" />
+                  
+        <register name="OSCTUNE" addr="0x90" mask="00011111" />
+                  
+        <register name="ANSEL"  addr="0x91" reset="11111111"  />
+        
+        <register name="WPUA"   addr="0x95" reset="11111111" mask="00110111" />
+        <register name="IOCA"   addr="0x96" mask="00111111" />
+                  
+        <register name="EEDATH" addr="0x97"  mask="00111111"/>
+        <register name="EEADRH" addr="0x98"  mask="00001111"/>
+
+        <register name="VRCON"  addr="0x99" mask="10101111"
+                  bits="VR0,VR1,VR2,VR3,0,VRR,0,VREN"/>
+                  
+        <register name="EEDAT"  addr="0x9A" />
+        <register name="EEADR"  addr="0x9B" />
+        <register name="EECON1" addr="0x9C" mask="00001111"
+                  bits="RD,WR,WREN,WRERR"/>
+                  
+        <register name="EECON2" addr="0x9D" />
+        <register name="ADRESL" addr="0x9E" />
+        <register name="ADCON1" addr="0x9F" mask="01110000" 
+                  bits="0,0,0,0,ADCS0,ADCS1,ADCS2,0"/>
+    </regblock>
+    <datablock name="GPR1" start="0x00A0" end="0x00EF"/>
+    <datablock name="RAM1" start="0x00F0" end="0x00FF" mapto="0x0070"/>
+
+    <!-- BANK 2 -->
+    <regblock name="SFR2" start="0x0100" end="0x011F">
+        <mapped                 addr="0x100" mapto="0x00"/><!-- INDF -->
+        <mapped                 addr="0x101" mapto="0x01"/><!-- TMR0 -->
+        <mapped                 addr="0x102" mapto="0x02"/><!-- PCL -->
+        <mapped                 addr="0x103" mapto="0x03"/><!-- STATUS -->
+        <mapped                 addr="0x104" mapto="0x04"/><!-- FSR -->
+        <mapped                 addr="0x105" mapto="0x05"/><!-- PORTA -->
+        <mapped                 addr="0x107" mapto="0x07"/><!-- PORTC -->
+        <mapped                 addr="0x10A" mapto="0x0A"/><!-- PCLATH -->
+        <mapped                 addr="0x10B" mapto="0x0B"/><!-- INTCON -->
+    </regblock>
+    <datablock name="GPR2" start="0x0120" end="0x016F"/>
+    <datablock name="RAM2" start="0x0170" end="0x017F" mapto="0x0070"/>
+    
+</parts>

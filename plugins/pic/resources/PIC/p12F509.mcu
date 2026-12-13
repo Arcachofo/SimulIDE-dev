@@ -1,0 +1,10 @@
+<!DOCTYPE SimulIDE>
+
+<mcu name="p12F509" core="Pic12" data="66" prog="1024" progword="2"
+            inst_cycle="4" freq="4000000">
+        
+    <include file="pic/pic12_regs.xml" />
+    <include file="p12F50x/p12F509_regs.xml" />
+    <include file="p12F50x/p12F509_perif.xml" />
+    
+</mcu>
