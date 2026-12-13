@@ -20,6 +20,7 @@ class AvrCreator : public McuCreator
         void connectPortInReg( McuPort* port, uint16_t addr ) override;
         void watchIntFlag( Interrupt* iv, QString flag ) override;
 
+        IoPin* newResetPin( int angle, QPoint pos, QString id, int index, Component* parent ) override;
         McuEeprom* newEeprom( QString name ) override;
         McuIntOsc* newIntOsc( QString name, QString type ) override;
         McuPort*   newMcuPort( QString name ) override;

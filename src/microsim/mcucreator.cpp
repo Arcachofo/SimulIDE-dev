@@ -115,6 +115,18 @@ McuCreator* McuCreator::findMcuCreator( QString core )
     return nullptr;
 }
 
+IoPin* McuCreator::createResetPin( int angle, QPoint pos, QString id, int index, Component* parent )
+{
+    // m_creator is resolved in processFile() during Mcu creation, before setupMcu() loads the package pins
+    if( m_creator ) return m_creator->newResetPin( angle, pos, id, index, parent );
+    return new IoPin( angle, pos, id, index, parent, input );
+}
+
+IoPin* McuCreator::newResetPin( int angle, QPoint pos, QString id, int index, Component* parent )
+{
+    return new IoPin( angle, pos, id, index, parent, input );
+}
+
 Cpu8bits* McuCreator::createCore( eMcu* eMcu )
 {
     if( m_core == "scripted" ) return new ScriptCpu( eMcu );

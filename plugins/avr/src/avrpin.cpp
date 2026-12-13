@@ -10,13 +10,28 @@
 AvrPin::AvrPin( McuPort* port, int i, QString id, Component* mcu )
       : McuPin( port, i, id, mcu )
 {
+    m_rstPu  = false;
+    m_gpioPu = false;
 }
 AvrPin::~AvrPin() {}
 
 void AvrPin::setPortState( bool state )
 {
-    setPullup( state ? 1e5 : 0 );
-    McuPin::setPortState( state );
+    m_gpioPu = state;
+    McuPin::setPortState( state ); // Saves m_portState
+    if( !m_rstPu ) setPullup( state ? 1e5 : 0 ); // While used as Reset pin, RRST pull-up is independent of PORT
+}
+
+void AvrPin::stamp()
+{
+    McuPin::stamp();
+    if( m_rstPu ) setPullup( 1e5 ); // McuPin::stamp() reapplies pull-up from m_puMask
+}
+
+void AvrPin::setResetPullup( bool on )
+{
+    m_rstPu = on;
+    setPullup( on ? 1e5 : (m_gpioPu ? 1e5 : 0) ); // Restore I/O pull-up when Reset pin is released
 }
 
 void AvrPin::ConfExtInt( uint8_t bits )

@@ -9,10 +9,12 @@
 
 #include <QString>
 #include <QList>
+#include <QPoint>
 
 class Mcu;
 class eMcu;
 class Component;
+class IoPin;
 class QDomElement;
 class McuPrescaled;
 class McuModule;
@@ -45,6 +47,7 @@ class MAINMODULE_EXPORT McuCreator
 
         static int createMcu( Mcu* mcuComp, QString name );
         static void registerMcuCreator( QString corePrefix, McuCreator* creator );
+        static IoPin* createResetPin( int angle, QPoint pos, QString id, int index, Component* parent );
 
     protected:
         static int processFile( QString fileName );
@@ -90,6 +93,7 @@ class MAINMODULE_EXPORT McuCreator
 
 
         virtual int progMemValue(){ return 0xFFFF; }
+        virtual IoPin*     newResetPin( int angle, QPoint pos, QString id, int index, Component* parent );
         virtual McuEeprom* newEeprom( QString name )              { return nullptr; }
         virtual McuIntOsc* newIntOsc( QString name, QString type ){ return nullptr; }
         virtual McuPort*   newMcuPort( QString name )             { return nullptr; }

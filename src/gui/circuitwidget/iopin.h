@@ -78,6 +78,7 @@ class MAINMODULE_EXPORT IoPin : public Pin, public eElement
 
         void setStateZ( bool z );
         virtual void setPullup( double p );
+        bool hasPullup() { return m_vddAdmEx > 0; }
         void setPulldown( double p );
 
         void setInverted( bool invert ) override;
