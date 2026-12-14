@@ -13,6 +13,7 @@
 #include <QDrag>
 #include <QMenu>
 #include <QDir>
+#include <QLibrary>
 
 #include "componentlist.h"
 #include "pluginmanager.h"
@@ -161,6 +162,8 @@ void ComponentList::LoadLibraryItems()
 
 void ComponentList::addLibraryItem( LibraryItem* item )
 {
+    m_itemLibrary.addItem( item ); // Keep plugin items across list rebuilds (no duplicates)
+
     QString category = item->category();
 
     QString icon = item->iconfile();
@@ -172,12 +175,32 @@ void ComponentList::addLibraryItem( LibraryItem* item )
         TreeItem* catItem = getCategory( category );
         if( catItem ) addItem( item->name(), catItem, iconFile, item->type() );
     }
-    else addCategory( item->name(), item->type(), category, iconFile );
+    else if( !getCategory( item->name() ) )
+        addCategory( item->name(), item->type(), category, iconFile );
 }
 
 void ComponentList::LoadCompSetAt( QDir compSetDir )
 {
     m_compSetDir = compSetDir;
+
+    // Plugins already loaded don't run initialize() again, so when the component
+    // list is rebuilt their items must be replayed from the embedded resources.
+    QStringList replayPrefixes;
+    {
+        QDir pluginDir = compSetDir;
+        pluginDir.setNameFilters( QStringList( {"*.so", "*.dll"} ) );
+
+        for( const QFileInfo& fi : pluginDir.entryInfoList( QDir::Files, QDir::Name ) )
+        {
+            if( !QLibrary::isLibrary( fi.fileName() ) ) continue;
+
+            QString name = fi.baseName();
+            if( !PluginManager::self()->isLoaded( name ) ) continue;
+
+            if( name.startsWith( "lib" ) ) name = name.mid( 3 );
+            replayPrefixes.append( name.toLower() );
+        }
+    }
 
     PluginManager::self()->loadPlugins( compSetDir );
 
@@ -185,16 +208,25 @@ void ComponentList::LoadCompSetAt( QDir compSetDir )
 
     QStringList xmlList = compSetDir.entryList( QDir::Files );
 
-    if( xmlList.isEmpty() ) return;                  // No component sets to load
-
-    qDebug() << "\n" << tr("    Loading Component sets at:")<< "\n" << compSetDir.absolutePath()<<"\n";
-
-    for( QString compSetName : xmlList )
+    if( !xmlList.isEmpty() )                        // Component sets to load
     {
-        QString compSetFilePath = compSetDir.absoluteFilePath( compSetName );
-        if( !compSetFilePath.isEmpty() ) loadXml( compSetFilePath );
+        qDebug() << "\n" << tr("    Loading Component sets at:")<< "\n" << compSetDir.absolutePath()<<"\n";
+
+        for( QString compSetName : xmlList )
+        {
+            QString compSetFilePath = compSetDir.absoluteFilePath( compSetName );
+            if( !compSetFilePath.isEmpty() ) loadXml( compSetFilePath );
+        }
+        qDebug() << "\n";
     }
-    qDebug() << "\n";
+
+    QDir savedDir = m_compSetDir;
+    for( const QString& prefix : replayPrefixes )
+    {
+        QDir resDir( ":/" + prefix );
+        if( resDir.exists() ) LoadCompSetAt( resDir );
+    }
+    m_compSetDir = savedDir;
 }
 
 void ComponentList::loadXml( QString xmlFile )

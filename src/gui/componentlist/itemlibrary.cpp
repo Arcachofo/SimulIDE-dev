@@ -332,7 +332,12 @@ void ItemLibrary::loadItems()
 
 void ItemLibrary::addItem( LibraryItem* item )
 {
-    if( item ) m_items.append( item );
+    if( !item ) return;
+    // Plugins may register the same item on every component list rebuild.
+    for( LibraryItem* existing : m_items )
+        if( existing->name() == item->name() && existing->type() == item->type() ) return;
+
+    m_items.append( item );
 }
 
 Component* ItemLibrary::createItem( QString type, QString id )
