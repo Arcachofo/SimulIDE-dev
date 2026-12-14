@@ -20,6 +20,7 @@ ConfigWord* PicConfigWord::createCfgWord( eMcu* mcu, QString name, QString type 
     else if( type == "02" ) return new PicConfigWord02( mcu, name ); // 16F87x
     else if( type == "03" ) return new PicConfigWord03( mcu, name ); // 10F20x
     else if( type == "04" ) return new PicConfigWord04( mcu, name ); // 16F182x
+    else if( type == "05" ) return new PicConfigWord05( mcu, name ); // 12F50x
     return nullptr;
 }
 
@@ -167,7 +168,7 @@ b4  MCLRE   MCLR   0: disabled, GP3 is I/O  1: enabled, GP3 is MCLR
     bool ok = ConfigWord::setCfgWord( addr, data );
     if( !ok ) return true;
 
-    if( addr == 0x1ff || addr == 0x3ff )
+    if( addr == 0xfff )
     {
         configWdt( data & 1<<2 );
         configRst( data & 1<<4 );
@@ -252,9 +253,8 @@ b4  MCLRE   MCLR   0: disabled, GP3 is I/O  1: enabled, GP3 is MCLR
     bool ok = ConfigWord::setCfgWord( addr, data );
     if( !ok ) return true;
 
-    if( addr == 0x3ff || addr == 0x7ff )
+    if( addr == 0xfff )
     {
-// Kell meg az orajel, 10 belso, egyebkent kulso
         configWdt( data & 1<<2 );
         configRst( data & 1<<4 );
     }

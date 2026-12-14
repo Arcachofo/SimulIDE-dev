@@ -8,8 +8,4 @@
     <include file="p10F20x/p10F22x_perif.xml" />
 
     <datablock name="GPR" start="0x09" end="0x01F"/>
-
-    <configwords name="cfgWord" type="03">
-      <word name="COINFIG1" address="0x3FF" value="0xFF" />
-    </configwords>
 </mcu>

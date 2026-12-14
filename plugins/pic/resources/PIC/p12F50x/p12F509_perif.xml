@@ -16,4 +16,8 @@
   <wdt name="WDT" configregsA="OPTION"
                   prescalers="1,2,4,8,16,32,64,128"/>
 
+  <configwords name="cfgWord" type="05">
+    <word name="CONFIG1" address="0xFFF" value="0xFF" />
+  </configwords>
+
 </parts>
