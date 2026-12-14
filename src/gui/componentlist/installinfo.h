@@ -13,8 +13,11 @@ class InstallItem;
 
 class InstallInfo : public QDialog, private Ui::installInfo
 {
-    //Q_OBJECT
-
     public:
-        InstallInfo( InstallItem* parent , QString tittle, QString author, QStringList items );
+        InstallInfo( InstallItem* parent );
+
+        void setHeader( const QString& name, const QString& status,
+                        const QString& description, const QString& author );
+
+        void setBodyText( const QString& text );
 };

@@ -8,6 +8,8 @@
 #include <QNetworkReply>
 #include <QSet>
 #include <QMessageBox>
+#include <QXmlStreamReader>
+#include <QUrl>
 
 #include "installer.h"
 #include "componentlist.h"
@@ -30,6 +32,20 @@ static bool httpStatusOk( QNetworkReply* reply )
     if( !status.isValid() ) return true;
     int code = status.toInt();
     return code >= 200 && code < 300;
+}
+
+// Append a component to a set contents list, replacing any previous entry
+// with the same name in place (last occurrence wins, first position kept).
+static void addSetItem( QVector<Installer::SetItemInfo>& items,
+                        const Installer::SetItemInfo& item )
+{
+    if( item.name.isEmpty() ) return;
+
+    for( Installer::SetItemInfo& existing : items )
+    {
+        if( existing.name == item.name ) { existing = item; return; }
+    }
+    items.append( item );
 }
 
 Installer::Installer( QWidget* parent )
@@ -164,8 +180,6 @@ void Installer::loadList()
 
 void Installer::loadInstalled()
 {
-    m_groupItemList.clear();
-
     for( QString item : m_installed.keys() )
     {
         if( !isValidItemName( item ) ) continue;
@@ -173,9 +187,217 @@ void Installer::loadInstalled()
         QDir compSetDir = m_compsDir;
         if( !compSetDir.cd( item ) ) continue;
         ComponentList::self()->LoadCompSetAt( compSetDir );
-        QStringList itemList = ComponentList::self()->getxmlItems();
-        m_groupItemList.insert( item, itemList );
     }
+}
+
+QVector<Installer::SetItemInfo> Installer::localSetContents( const QString& name ) const
+{
+    QVector<SetItemInfo> items;
+    if( !isValidItemName( name ) ) return items;
+
+    QDir compSetDir = m_compsDir;
+    if( !compSetDir.cd( name ) ) return items;
+
+    QStringList xmlList = compSetDir.entryList( QStringList() << "*.xml", QDir::Files, QDir::Name );
+
+    for( const QString& xmlName : xmlList )
+    {
+        QFile file( compSetDir.filePath( xmlName ) );
+        if( !file.open( QFile::ReadOnly | QFile::Text ) ) continue;
+
+        QXmlStreamReader reader( &file );
+        QString category;
+        while( !reader.atEnd() )
+        {
+            if( reader.readNext() != QXmlStreamReader::StartElement ) continue;
+
+            if( reader.name() == "itemset" )
+            {
+                category = reader.attributes().value( "category" ).toString().trimmed();
+            }
+            else if( reader.name() == "item" )
+            {
+                SetItemInfo item;
+                item.name = reader.attributes().value( "name" ).toString().trimmed();
+                item.category = category;
+                item.info = reader.attributes().value( "info" ).toString().trimmed();
+                addSetItem( items, item );
+            }
+        }
+    }
+    return items;
+}
+
+// Manifest format (generated server-side from each set's XML):
+//   #<name>;<version>          header, must match the requested set/version
+//   Author: <author>           optional metadata (until the first category)
+//   Home: <url>
+//   Description: <text>        description lines may continue on following lines
+//   ><category>                 items below belong to this category
+//   <item name><TAB><item info> info may be empty
+bool Installer::parseSetInfoData( const QString& text, const QString& expectedName,
+                                  int64_t expectedVersion, SetInfoData& out )
+{
+    out = SetInfoData();
+
+    QStringList lines = text.split( "\n" );
+    bool headerDone = false;
+    bool itemsStarted = false;
+    QString category;
+
+    for( QString line : lines )
+    {
+        line = line.trimmed();
+        if( line.isEmpty() ) continue;
+
+        if( !headerDone )
+        {
+            if( !line.startsWith( "#" ) ) return false;
+
+            QStringList fields = line.mid(1).split( ";" );
+            if( fields.size() < 2 ) return false;
+
+            out.name = fields.at(0).trimmed();
+            out.version = fields.at(1).trimmed().toLongLong();
+            if( out.name.isEmpty() || out.version == 0 ) return false;
+            if( !expectedName.isEmpty() && out.name != expectedName ) return false;
+            if( expectedVersion != 0 && out.version != expectedVersion ) return false;
+
+            headerDone = true;
+            continue;
+        }
+
+        if( line.startsWith( ">" ) )
+        {
+            category = line.mid(1).trimmed();
+            itemsStarted = true;
+            continue;
+        }
+
+        if( !itemsStarted && line.startsWith( "Author:" ) )
+        {
+            out.author = line.mid(7).trimmed();
+            continue;
+        }
+        if( !itemsStarted && line.startsWith( "Home:" ) )
+        {
+            out.home = line.mid(5).trimmed();
+            continue;
+        }
+        if( !itemsStarted && line.startsWith( "Description:" ) )
+        {
+            out.description = line.mid(12).trimmed();
+            continue;
+        }
+        if( !itemsStarted && !out.description.isEmpty() )
+        {
+            out.description += "\n" + line;
+            continue;
+        }
+
+        SetItemInfo item;
+        int tab = line.indexOf( '\t' );
+        if( tab >= 0 )
+        {
+            item.name = line.left( tab ).trimmed();
+            item.info = line.mid( tab + 1 ).trimmed();
+        }
+        else item.name = line;
+        item.category = category;
+        addSetItem( out.items, item );
+    }
+    return headerDone;
+}
+
+bool Installer::cachedSetInfo( const QString& name, int64_t version, SetInfoData& out )
+{
+    if( !isValidItemName( name ) || version == 0 ) return false;
+
+    const QString key = name + "@" + QString::number( version );
+
+    if( m_infoCache.contains( key ) )
+    {
+        out = m_infoCache.value( key );
+        return true;
+    }
+
+    const QString cacheFile = m_compsDir.filePath( ".info/" + name + "-" + QString::number(version) + ".txt" );
+    if( QFile::exists( cacheFile )
+        && parseSetInfoData( fileToString( cacheFile, "Installer::cachedSetInfo" ), name, version, out ) )
+    {
+        m_infoCache.insert( key, out );
+        return true;
+    }
+    return false;
+}
+
+void Installer::fetchSetInfo( const QString& name, int64_t version,
+                              const std::function<void( bool, const SetInfoData& )>& callback )
+{
+    if( !isValidItemName( name ) || version == 0 )
+    {
+        callback( false, SetInfoData() );
+        return;
+    }
+
+    const QString key = name + "@" + QString::number( version );
+    const QString cacheFile = m_compsDir.filePath( ".info/" + name + "-" + QString::number(version) + ".txt" );
+
+    SetInfoData cached;
+    if( cachedSetInfo( name, version, cached ) )
+    {
+        callback( true, cached );
+        return;
+    }
+
+    if( m_infoPending.contains( key ) )
+    {
+        m_infoPending[key].append( callback );
+        return;
+    }
+    m_infoPending.insert( key, QList<std::function<void( bool, const SetInfoData& )>>() << callback );
+
+    QString url = m_compsUrl + "dloadset.php?file=info/" + QUrl::toPercentEncoding( name + ".txt" );
+    QNetworkRequest request( url );
+    request.setAttribute( QNetworkRequest::RedirectPolicyAttribute
+                        , QNetworkRequest::NoLessSafeRedirectPolicy );
+    request.setTransferTimeout( 10000 );
+
+    QNetworkReply* reply = m_manager.get( request );
+
+    QObject::connect( reply, &QNetworkReply::finished, this,
+                     [=](){
+        QList<std::function<void( bool, const SetInfoData& )>> callbacks = m_infoPending.take( key );
+
+        SetInfoData data;
+        bool ok = reply->error() == QNetworkReply::NoError && httpStatusOk( reply );
+        QString text;
+        if( ok )
+        {
+            text = QString::fromUtf8( reply->readAll() );
+            ok = parseSetInfoData( text, name, version, data );
+        }
+        reply->deleteLater();
+
+        if( !ok )
+        {
+            qDebug() << "Installer::fetchSetInfo ERROR loading info for" << name;
+            for( auto& cb : callbacks ) cb( false, SetInfoData() );
+            return;
+        }
+
+        m_infoCache.insert( key, data );
+
+        m_compsDir.mkpath( ".info" );
+        QFile file( cacheFile );
+        if( file.open( QIODevice::WriteOnly | QIODevice::Text ) )
+        {
+            file.write( text.toUtf8() );
+            file.close();
+        }
+
+        for( auto& cb : callbacks ) cb( true, data );
+    } );
 }
 
 void Installer::checkForUpdates( QString url )
@@ -287,17 +509,72 @@ void Installer::installItem( QString itemName )
                      [=](){ itemDataReady( reply, item ); } );
 }
 
-void Installer::unInstallItem( QString itemName )
+void Installer::removeInstalledSet( const QString& itemName )
 {
-    if( !isValidItemName( itemName ) ) { m_installed.remove( itemName ); m_groupItemList.remove( itemName ); writeSettings(); return; }
-
     QDir compSetDir = m_compsDir;
     if( !itemName.isEmpty() && compSetDir.cd( itemName ) ) compSetDir.removeRecursively();
     m_installed.remove( itemName );
-    m_groupItemList.remove( itemName );
+}
+
+bool Installer::unInstallItem( QString itemName )
+{
+    if( !isValidItemName( itemName ) ) { m_installed.remove( itemName ); writeSettings(); return true; }
+
+    // Installed sets that (transitively) depend on this one would be left
+    // orphaned if it is removed, so offer to uninstall them together.
+    QStringList dependents;
+    {
+        QSet<QString> visited;
+        visited.insert( itemName );
+        QStringList queue;
+        queue.append( itemName );
+        while( !queue.isEmpty() )
+        {
+            QString current = queue.takeFirst();
+            for( InstallItem* item : m_items )
+            {
+                if( item->m_depends != current ) continue;
+                if( !m_installed.contains( item->m_name ) ) continue;
+                if( visited.contains( item->m_name ) ) continue;
+                visited.insert( item->m_name );
+                dependents.append( item->m_name );
+                queue.append( item->m_name );
+            }
+        }
+    }
+
+    if( !dependents.isEmpty() )
+    {
+        QMessageBox msg( QMessageBox::Question, tr( "Uninstall component set" ),
+                         tr( "The following installed component sets depend on '%1':\n\n%2\n\n"
+                             "Uninstall them as well?" ).arg( itemName, dependents.join( "\n" ) ),
+                         QMessageBox::NoButton, this );
+        QPushButton* uninstallAll = msg.addButton( tr( "Uninstall all" ), QMessageBox::AcceptRole );
+        msg.addButton( tr( "Cancel" ), QMessageBox::RejectRole );
+
+        msg.exec();
+        if( msg.clickedButton() != uninstallAll ) return false;
+    }
+
+    // Deepest dependents first (reverse of the discovery order).
+    for( int i = dependents.size() - 1; i >= 0; --i )
+    {
+        removeInstalledSet( dependents.at(i) );
+
+        InstallItem* dependent = m_items.value( dependents.at(i) );
+        if( dependent )
+        {
+            dependent->m_version = 0;
+            dependent->setButtonState( InstallItem::bInstall );
+            if( dependent->m_infoWidget ) dependent->infoClicked();
+        }
+    }
+
+    removeInstalledSet( itemName );
     writeSettings();
 
     ComponentList::self()->createList();
+    return true;
 }
 
 void Installer::itemDataReady( QNetworkReply* reply, InstallItem* installingItem )
@@ -368,6 +645,13 @@ void Installer::itemDataReady( QNetworkReply* reply, InstallItem* installingItem
 
                 m_installed.insert( itemName, installingItem->m_versionNext );
                 writeSettings();
+
+                // Cache this version's manifest now, so a future update
+                // can diff against it without needing the local XML
+                // (plugin sets ship no XML on disk).
+                fetchSetInfo( itemName, installingItem->m_versionNext,
+                              []( bool, const SetInfoData& ){} );
+
                 installingItem->updated();
                 qDebug() << itemName <<"Installed";
 

@@ -5,19 +5,51 @@
 
 #include "installinfo.h"
 
-#include <QLabel>
-InstallInfo::InstallInfo( InstallItem* parent , QString tittle, QString author, QStringList items )
+#include <QTextCursor>
+
+#include "mainwindow.h"
+
+InstallInfo::InstallInfo( InstallItem* parent )
            : QDialog( (QWidget*)parent )
 {
     setupUi( this );
 
-    tittleLabel->setText("**"+tittle+"**");
-    authorLabel->setText("**By:** "+author);
+    setAttribute( Qt::WA_DeleteOnClose );
+    setMinimumSize( 380, 420 );
 
-    QString list;
-    for( QString item : items )
-    {
-        list += item + "\n";
-    }
-    listEdit->setText( list );
+    float scale = MainWindow::self()->fontScale();
+    QFont font;
+    font.setFamily( MainWindow::self()->defaultFontName() );
+    font.setPixelSize( 14*scale );
+    font.setBold( true );
+    tittleLabel->setFont( font );
+    tittleLabel->setTextFormat( Qt::PlainText );
+
+    font.setPixelSize( 12*scale );
+    font.setBold( false );
+    statusLabel->setFont( font );
+    descLabel->setFont( font );
+    authorLabel->setFont( font );
+
+    font.setPixelSize( 11*scale );
+    listEdit->setFont( font );
+}
+
+void InstallInfo::setHeader( const QString& name, const QString& status,
+                             const QString& description, const QString& author )
+{
+    tittleLabel->setText( name );
+    statusLabel->setText( status );
+
+    descLabel->setText( description );
+    descLabel->setVisible( !description.trimmed().isEmpty() );
+
+    authorLabel->setText( "**By:** " + author );
+    authorLabel->setVisible( !author.trimmed().isEmpty() );
+}
+
+void InstallInfo::setBodyText( const QString& text )
+{
+    listEdit->setPlainText( text );
+    listEdit->moveCursor( QTextCursor::Start );
 }

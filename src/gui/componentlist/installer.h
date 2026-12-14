@@ -8,7 +8,10 @@
 #include <QWidget>
 #include <QDir>
 #include <QSet>
+#include <QVector>
 #include <QNetworkAccessManager>
+
+#include <functional>
 
 #include "ui_installer.h"
 
@@ -22,16 +25,36 @@ class Installer : public QWidget, private Ui::installer
     public:
         Installer( QWidget* parent );
 
+        struct SetItemInfo{
+            QString name;
+            QString category;
+            QString info;
+        };
+
+        struct SetInfoData{
+            QString name;
+            int64_t version = 0;
+            QString author;
+            QString home;
+            QString description;
+            QVector<SetItemInfo> items;
+        };
+
+        QVector<SetItemInfo> localSetContents( const QString& name ) const;
+
+        bool cachedSetInfo( const QString& name, int64_t version, SetInfoData& out );
+
+        void fetchSetInfo( const QString& name, int64_t version,
+                           const std::function<void( bool, const SetInfoData& )>& callback );
+
         void checkForUpdates( QString url="" );
 
         void loadInstalled();
 
         void installItem( QString itemName );
-        void unInstallItem( QString itemName );
+        bool unInstallItem( QString itemName );
 
         void writeSettings();
-
-        QStringList getGroupItems( QString group ) { return m_groupItemList.value( group ); }
 
     public slots:
         void on_updtButton_clicked();
@@ -42,6 +65,10 @@ class Installer : public QWidget, private Ui::installer
         void updtReady( QNetworkReply* reply );
         void itemDataReady( QNetworkReply* reply, InstallItem* installingItem );
         void loadList();
+        void removeInstalledSet( const QString& itemName );
+
+        static bool parseSetInfoData( const QString& text, const QString& expectedName,
+                                      int64_t expectedVersion, SetInfoData& out );
 
         bool m_changed;
 
@@ -56,7 +83,8 @@ class Installer : public QWidget, private Ui::installer
 
         QMap<QString, InstallItem*> m_items;
         QMap<QString, int64_t> m_installed;
-        QMap<QString, QStringList>  m_groupItemList;
+        QMap<QString, SetInfoData> m_infoCache;
+        QMap<QString, QList<std::function<void( bool, const SetInfoData& )>>> m_infoPending;
 
         QNetworkAccessManager m_manager;
 };
