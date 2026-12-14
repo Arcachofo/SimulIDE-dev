@@ -152,12 +152,6 @@ void ComponentList::LoadLibraryItems()
     m_customComp = false;
     for( LibraryItem* item : m_itemLibrary.items() ) addLibraryItem( item );
     m_customComp = true;
-
-    //addCategory("PIC"  , "PIC"  , "Micro", ":/ic2.png");
-    //addCategory("STM32", "STM32", "Micro", ":/ic2.png");
-    //addCategory("Espressif", "Espressif", "Micro", ":/ic2.png");
-    //addCategory("Arduino", "Arduino", "Micro", ":/ic2.png");
-    //addCategory("Shields", "Shields", "Micro", ":/ic2.png");
 }
 
 void ComponentList::addLibraryItem( LibraryItem* item )
