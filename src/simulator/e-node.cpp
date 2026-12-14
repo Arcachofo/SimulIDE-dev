@@ -50,6 +50,8 @@ void eNode::initialize()
     m_nodeGroup = -1;
     nextCH = nullptr;
     m_volt = 0;
+    m_totalAdmit = 0;
+    m_totalCurr = 0;
 
     clearElmList( m_voltChEl );
     m_voltChEl = nullptr;

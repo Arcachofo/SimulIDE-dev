@@ -353,6 +353,7 @@ void Simulator::resetSim()
     m_NLstep   = 0;
     ///m_pauseCirc = false;
     m_simPsPF = 1;
+    m_converged = true;
 
     InfoWidget::self()->setCircTime( 0 );
     clearEventList();

@@ -217,6 +217,7 @@ void Circuit::loadStrDoc( QString &doc )
 
         if( line.startsWith("<item") )
         {
+            if( properties.isEmpty() ) continue;
             propStr_t itemType = properties.takeFirst();
             if( itemType.name != "itemtype") continue;
             QString type = itemType.value;
@@ -285,6 +286,7 @@ void Circuit::loadStrDoc( QString &doc )
             }
             else          // Component
             {
+                if( properties.isEmpty() ) continue;
                 propStr_t circId = properties.takeFirst();
                 if( circId.name != "CircId") continue; /// ERROR
                 QString uid = circId.value;
@@ -401,9 +403,9 @@ void Circuit::loadStrDoc( QString &doc )
             }
         }
         else if( line.startsWith("</circuit") ) break;
-
-        setSize( m_sceneWidth, m_sceneHeight );
     }
+    setSize( m_sceneWidth, m_sceneHeight );
+
     if( m_pasting )
     {
         m_idMap.clear();

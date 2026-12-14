@@ -72,6 +72,9 @@ void ComponentList::createList()
     m_dataFileList.clear();
     m_dirFileList.clear();
 
+    m_listFile  = MainWindow::self()->getConfigPath("compList.xml");
+    m_oldConfig = !QFile::exists( m_listFile ); // xml file doesn't exist: read old config
+
     LoadLibraryItems();
 
     QString userDir = MainWindow::self()->userPath();
@@ -89,8 +92,6 @@ void ComponentList::createList()
 
     MainWindow::self()->installer()->loadInstalled(); // Load Installed components
 
-    m_listFile  = MainWindow::self()->getConfigPath("compList.xml");
-    m_oldConfig = !QFile::exists( m_listFile ); // xml file doesn't exist: read old config
     if( !m_oldConfig ) readConfig(); // Read new xml config file
 
     for( TreeItem* it : m_categoryList ) // Remove empty categories
