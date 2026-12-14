@@ -61,6 +61,6 @@
                   interrupt="EEPR" />
 
   <configwords name="cfgWord" type="01">
-    <word name="COINFIG1" address="0x2007" value="0xFF" />
+    <word name="CONFIG1" address="0x2007" value="0xFF" />
   </configwords>
 </parts>

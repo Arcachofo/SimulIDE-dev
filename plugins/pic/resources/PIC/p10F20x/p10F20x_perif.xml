@@ -5,7 +5,7 @@
                      resetpin="PORTP3">
   </port>
 
-  <intosc name="intosc" />
+  <intosc name="intosc"/>
 
   <timer name="TIMER0" type="800" configregsA="OPTION"
                        counter="TMR0"
@@ -15,4 +15,8 @@
   
   <wdt name="WDT" configregsA="OPTION"
                   prescalers="1,2,4,8,16,32,64,128"/>
+
+  <configwords name="cfgWord" type="03">
+    <word name="CONFIG1" address="0xFFF" value="0xFF" />
+  </configwords>
 </parts>
