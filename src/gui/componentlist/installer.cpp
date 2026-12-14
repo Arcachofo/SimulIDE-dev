@@ -10,6 +10,9 @@
 #include <QMessageBox>
 #include <QXmlStreamReader>
 #include <QUrl>
+#include <QDirIterator>
+#include <QLockFile>
+#include <QTextStream>
 
 #include "installer.h"
 #include "componentlist.h"
@@ -23,6 +26,16 @@ static bool isValidItemName( const QString& name )
 {
     return !name.isEmpty() && name != "." && name != ".."
         && !name.contains( '/' ) && !name.contains( '\\' );
+}
+
+// True if the dir contains at least one file (recursively). Unreadable dirs are
+// reported as non-empty, so reconciliation never drops their settings entry.
+static bool dirHasFiles( const QDir& dir )
+{
+    if( !QFileInfo( dir.path() ).isReadable() ) return true;
+
+    QDirIterator it( dir.path(), QDir::Files | QDir::Hidden, QDirIterator::Subdirectories );
+    return it.hasNext();
 }
 
 // Accept only 2xx HTTP responses; a missing status code leaves the decision to error().
@@ -89,7 +102,24 @@ Installer::Installer( QWidget* parent )
         m_installed.insert( list.first(), list.at(1).toLongLong() );
     }
 
+    // Destructive cleanup must not race another running instance's installs.
+    m_cleanupLock = new QLockFile( m_compsDir.filePath( ".cleanup.lock" ) );
+    bool canClean = m_cleanupLock->tryLock( 0 );
+    if( canClean ) reconcileInstalledSets();
+    else qDebug() << "Installer: another instance is running, skipping components cleanup";
+
     loadList();
+
+    if( canClean )
+    {
+        reportOrphanSets();
+        pruneInfoCache();
+    }
+}
+
+Installer::~Installer()
+{
+    delete m_cleanupLock;
 }
 
 void Installer::loadList()
@@ -187,6 +217,103 @@ void Installer::loadInstalled()
         QDir compSetDir = m_compsDir;
         if( !compSetDir.cd( item ) ) continue;
         ComponentList::self()->LoadCompSetAt( compSetDir );
+    }
+}
+
+void Installer::reconcileInstalledSets()
+{
+    QStringList entries = m_compsDir.entryList( QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden );
+
+    // Recover or remove leftovers of interrupted installs.
+    for( const QString& entry : entries )
+    {
+        QString path = m_compsDir.filePath( entry );
+
+        if( entry.startsWith( ".staging-" ) )
+        {
+            if( QDir( path ).removeRecursively() )
+                qDebug() << "Installer: removed unfinished extraction" << entry;
+        }
+        else if( entry.startsWith( ".backup-" ) )
+        {
+            QString setName = entry.mid( 8 );
+            QString target  = m_compsDir.filePath( setName );
+
+            // Swap never completed: restore the last good install.
+            if( !QDir( target ).exists() && m_installed.contains( setName ) )
+            {
+                if( QDir().rename( path, target ) )
+                    qDebug() << "Installer: restored previous install of" << setName;
+            }
+            else if( QDir( path ).removeRecursively() ) // Swap completed (or set uninstalled): backup is stale
+                qDebug() << "Installer: removed stale backup" << entry;
+        }
+        else if( entry.endsWith( ".zip" ) && QFileInfo( path ).isFile() )
+        {
+            if( QFile::remove( path ) )
+                qDebug() << "Installer: removed leftover download" << entry;
+        }
+    }
+
+    // Drop installed entries whose set no longer exists on disk.
+    bool changed = false;
+    for( QString name : m_installed.keys() )
+    {
+        if( isValidItemName( name ) )
+        {
+            QDir setDir = m_compsDir;
+            if( setDir.cd( name ) && dirHasFiles( setDir ) ) continue;
+
+            QDir dir( m_compsDir.filePath( name ) );
+            if( dir.exists() ) dir.removeRecursively();
+        }
+        m_installed.remove( name );
+        changed = true;
+        qDebug() << "Installer: dropped installed entry" << name << "(missing or empty on disk)";
+    }
+    if( changed ) writeSettings();
+}
+
+void Installer::reportOrphanSets()
+{
+    for( const QFileInfo& fi : m_compsDir.entryInfoList( QDir::Dirs | QDir::NoDotAndDotDot | QDir::Hidden ) )
+    {
+        QString name = fi.fileName();
+        if( name.startsWith( "." ) ) continue;
+        if( m_installed.contains( name ) ) continue;
+
+        if( m_items.contains( name ) )
+            qDebug() << "Installer:" << name << "found on disk but not marked installed (reinstall will replace it)";
+        else
+            qDebug() << "Installer: WARNING: unknown component set directory" << name;
+    }
+}
+
+void Installer::pruneInfoCache()
+{
+    QDir infoDir( m_compsDir.filePath( ".info" ) );
+    if( !infoDir.exists() ) return;
+
+    for( const QFileInfo& fi : infoDir.entryInfoList( QDir::Files ) )
+    {
+        const QString fileName = fi.fileName();
+        if( !fileName.endsWith( ".txt" ) ) continue;
+
+        int dash = fileName.lastIndexOf( '-' );
+        if( dash < 1 ) continue;
+
+        QString name = fileName.left( dash );
+        int64_t version = fileName.mid( dash+1, fileName.length()-dash-1-4 ).toLongLong();
+
+        int64_t installed = m_installed.value( name, 0 );
+        InstallItem* item = m_items.value( name );
+        int64_t latest = item ? item->m_versionNext : 0;
+
+        // Keep the installed baseline (used by update diffs) and the latest.
+        if( ( installed && version == installed ) || ( latest && version == latest ) ) continue;
+
+        if( QFile::remove( fi.absoluteFilePath() ) )
+            qDebug() << "Installer: removed stale info cache" << fileName;
     }
 }
 

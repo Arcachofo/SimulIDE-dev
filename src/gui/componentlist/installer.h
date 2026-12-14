@@ -17,6 +17,7 @@
 
 class InstallItem;
 class QNetworkReply;
+class QLockFile;
 
 class Installer : public QWidget, private Ui::installer
 {
@@ -24,6 +25,7 @@ class Installer : public QWidget, private Ui::installer
 
     public:
         Installer( QWidget* parent );
+        ~Installer();
 
         struct SetItemInfo{
             QString name;
@@ -67,6 +69,11 @@ class Installer : public QWidget, private Ui::installer
         void loadList();
         void removeInstalledSet( const QString& itemName );
 
+        // Startup reconciliation of the components folder with the installed settings.
+        void reconcileInstalledSets();
+        void reportOrphanSets();
+        void pruneInfoCache();
+
         static bool parseSetInfoData( const QString& text, const QString& expectedName,
                                       int64_t expectedVersion, SetInfoData& out );
 
@@ -85,6 +92,8 @@ class Installer : public QWidget, private Ui::installer
         QMap<QString, int64_t> m_installed;
         QMap<QString, SetInfoData> m_infoCache;
         QMap<QString, QList<std::function<void( bool, const SetInfoData& )>>> m_infoPending;
+
+        QLockFile* m_cleanupLock;
 
         QNetworkAccessManager m_manager;
 };
