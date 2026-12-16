@@ -10,3 +10,10 @@ plugins/espressif/resources/bin/linux/qemu-system-xtensa
 plugins/espressif/resources/bin/linux/qemu-system-riscv32
 plugins/espressif/resources/bin/win/qemu-system-xtensa.exe
 plugins/espressif/resources/bin/win/qemu-system-riscv32.exe
+
+# Deployment (scripts/deploy): release output and out-of-source build dirs
+/dist/
+/build_dist_L64/
+/build_dist_W64/
+plugins/*/build/
+plugins/*/build_w/
