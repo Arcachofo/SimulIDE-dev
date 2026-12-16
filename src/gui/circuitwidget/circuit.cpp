@@ -650,11 +650,19 @@ void Circuit::clearCircuit() // Remove everything ( Clear Circuit )
         if( comp->scene() ) removeItem( comp );
         delete comp;
     }
+    for( Connector* conn : m_connList ) // Connectors left (between Nodes)
+    {
+        conn->remLines();
+        if( !m_removedComps.contains( conn ) ) m_removedComps.append( conn );
+    }
+    m_connList.clear();
+
     for( Node* node : m_nodeList )
     {
         if( node->scene() ) removeItem( node );
         delete node;
     }
+    deleteRemoved(); // Connectors (removed by Components and above), and anything removed since last save
     SubCircuit::clearLocalData(); // Clear Data for Subcircuits in Circuit folder
     m_deleting = false;
 }

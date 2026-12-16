@@ -25,7 +25,17 @@ MechContact::MechContact( QString type, QString id )
 
     Simulator::self()->addToUpdateList( this );
 }
-MechContact::~MechContact(){}
+MechContact::~MechContact() // Delete internal ePins (Pins are child items, deleted with the Component)
+{
+    if( m_ButHidden ){ // SetupButton(): 2 ePins from setNumEpins()
+        for( ePin* p : m_ePin ) if( p && !dynamic_cast<Pin*>( p ) ) delete p;
+        return;
+    }
+    for( int tN=0; tN<m_numPoles*m_numthrows; ++tN ) // SetupSwitches(): one ePin per throw
+    {
+        uint i = m_pin0+tN*2;
+        if( i < m_ePin.size() && m_ePin[i] && !dynamic_cast<Pin*>( m_ePin[i] ) ) delete m_ePin[i];
+}   }
 
 void MechContact::stamp()
 {

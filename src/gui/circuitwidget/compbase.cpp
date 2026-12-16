@@ -40,7 +40,11 @@ void CompBase::remPropGroup( QString name )
     {
         if( m_propGroups.at(i).name == name )
         {
-            for( ComProperty* p : m_propGroups.at(i).propList ) m_propMap.remove( p->name() );
+            for( ComProperty* p : m_propGroups.at(i).propList ) // Removed properties: delete them
+            {
+                if( m_propMap.value( p->name() ) == p ) m_propMap.remove( p->name() );
+                delete p;
+            }
             m_propGroups.removeAt(i);
             break;
 }   }   }
