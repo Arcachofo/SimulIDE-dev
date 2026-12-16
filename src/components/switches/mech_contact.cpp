@@ -25,8 +25,11 @@ MechContact::MechContact( QString type, QString id )
 
     Simulator::self()->addToUpdateList( this );
 }
-MechContact::~MechContact() // Delete internal ePins (Pins are child items, deleted with the Component)
+MechContact::~MechContact() // Delete switches and internal ePins (Pins are child items, deleted with the Component)
 {
+    for( eResistor* res : m_switches ) delete res; // Not removed (ex: KeyPad deletes its buttons)
+    m_switches.clear();
+
     if( m_ButHidden ){ // SetupButton(): 2 ePins from setNumEpins()
         for( ePin* p : m_ePin ) if( p && !dynamic_cast<Pin*>( p ) ) delete p;
         return;
@@ -74,6 +77,7 @@ void MechContact::setSwitch( bool closed )
 void MechContact::remove()
 {
     for( eResistor* res : m_switches ) delete res;
+    m_switches.clear();
     Component::remove();
 }
 
