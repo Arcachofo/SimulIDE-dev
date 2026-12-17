@@ -41,7 +41,6 @@ With `--target win` the script stages the Windows executables instead:
 `<qemu_qt>/build_w/app-<arch>/release/qemu-system-<arch>.exe` →
 `plugins/*/resources/bin/win/qemu-system-<arch>.exe` (embedded via
 `qemu_win.qrc` on Windows plugin builds), stripped with the MXE strip.
-There is no sim2_pending bootstrap for Windows.
 
 These paths are gitignored (root `.gitignore`): never commit `qemu-system-*`
 files from `resources/bin/`. The ESP ROM images and default eFuse under
@@ -56,13 +55,8 @@ Per binary, first match wins:
 2. `$QEMU_QT_DIR/build/app-<arch>/...`, then `$QEMU_QT_DIR/app-<arch>/...`
 3. `../qemu_qt/build/app-<arch>/...` — `qemu_qt` as a sibling checkout of this repo
 4. `./qemu_qt/build/app-<arch>/...` — legacy nested checkout inside this repo
-5. **Bootstrap:** the sim2_pending binaries
-   (`$SIM2_PENDING_PLUGINS/stm32/...` and `$SIM2_PENDING_PLUGINS/xtensa/...`,
-   defaulting to `../../sim2_pending/simulide_plugins/plugins` relative to
-   this repo's root). Used only when no `qemu_qt` build output exists; the
-   script prints a `BOOTSTRAP:` line so this is never silent.
 
-Environment variables: `QEMU_QT_BUILD_DIR`, `QEMU_QT_DIR`, `SIM2_PENDING_PLUGINS`.
+Environment variables: `QEMU_QT_BUILD_DIR`, `QEMU_QT_DIR`.
 
 ## Manual workflow
 
@@ -93,9 +87,8 @@ Notes:
 
 ## Troubleshooting
 
-- `MISSING: qemu-system-arm ...` — no `qemu_qt` build output and no pending
-  bootstrap binary found. Build `qemu_qt`, or point `QEMU_QT_DIR` /
-  `SIM2_PENDING_PLUGINS` at the right place.
+- `MISSING: qemu-system-arm ...` — no `qemu_qt` build output found. Build
+  `qemu_qt`, or point `QEMU_QT_DIR` at the right place.
 - `ERROR: ... does not look like a SimulIDE QEMU fork binary` — the source
   found first in the search order is (probably upstream) QEMU without the
   simuliface arena. Point the env vars at your fork build.

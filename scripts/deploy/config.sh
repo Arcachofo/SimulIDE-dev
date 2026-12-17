@@ -12,12 +12,12 @@ FULL_VERSION="$VERSION${RELEASE:+-$RELEASE}"
 TARGET_NAME="SimulIDE_$FULL_VERSION"          # same as TARGET_NAME in SimulIDE.pri
 
 # Toolchains
-MXE_SHARED="${MXE_SHARED:-/home/user/mxe}"                        # SimulIDE + plugins (shared Qt)
-MXE_QEMU="${MXE_QEMU:-/media/user/240-data/mxe-last/mxe}"         # qemu_qt (static, needs slirp/gcrypt)
+MXE_SHARED="${MXE_SHARED:-$HOME/mxe-shared}"                # SimulIDE + plugins (shared Qt)
+MXE_QEMU="${MXE_QEMU:-$HOME/mxe-static}"                    # qemu_qt (static, needs slirp/gcrypt)
 MXE_HOST="x86_64-w64-mingw32.shared"
 MXE_QT="$MXE_SHARED/usr/$MXE_HOST/qt5"
-QMAKE="${QMAKE:-qmake}"                                            # Linux qmake
-TOOLS_DIR="${TOOLS_DIR:-$HOME/tools}"                              # linuxdeploy*.AppImage
+QMAKE="${QMAKE:-qmake}"                                     # Linux qmake
+TOOLS_DIR="${TOOLS_DIR:-$HOME/tools}"                       # linuxdeploy*.AppImage
 
 # Sources
 QEMU_QT_DIR="${QEMU_QT_DIR:-$REPO_ROOT/qemu_qt}"

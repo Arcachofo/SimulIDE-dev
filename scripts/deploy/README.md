@@ -39,7 +39,7 @@ at the first failure:
 ## Settings
 
 All settings are in `config.sh`, and each one can be overridden from the environment:
-`MXE_SHARED` (/home/user/mxe), `MXE_QEMU`, `QMAKE`, `QEMU_QT_DIR`,
+`MXE_SHARED` ($HOME/mxe-shared), `MXE_QEMU`, `QMAKE`, `QEMU_QT_DIR`,
 `TOOLS_DIR`, `EXAMPLES_DIR` (optional examples/ folder for the packages),
 `DIST_DIR`, `JOBS`, `PLUGIN_STAMP`.
 
