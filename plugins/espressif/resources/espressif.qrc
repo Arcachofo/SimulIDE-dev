@@ -2,13 +2,17 @@
 <qresource prefix="/espressif">
     <file>espressif.xml</file>
     <file>ESP/esp32/esp32.package</file>
-    <file>ESP/esp32/devkitC.sim2</file>
+    <file>ESP/esp32/DevkitC.sim2</file>
     <file>ESP/esp32/Wroom32.sim2</file>
+    <file>ESP/esp32/Esp32_DevKitV1.sim2</file>
     <file>ESP/esp32c3/esp32-c3.package</file>
     <file>ESP/esp32c3/Esp32C3_devkitC.sim2</file>
+    <file>ESP/esp32c3/Esp32C3_SuperMini.sim2</file>
     <file>ESP/esp32s3/esp32-s3.package</file>
     <file>ESP/esp32s3/Esp32S3_devkitC.sim2</file>
     <file>ESP/esp8266/esp8266.package</file>
+    <file>ESP/esp8266/NodeMCU.sim2</file>
+    <file>ESP/esp8266/D1_mini.sim2</file>
     <file>ESP/esp8266/Esp01_AT/Esp01_AT.sim2</file>
     <file>ESP/esp8266/Esp01_AT/factory_WROOM-02.bin</file>
     <file>ESP/esp8266/Esp01_AT/ESP-AT-NOTICE.txt</file>
