@@ -4,7 +4,7 @@
     <file>ESP/esp32/esp32.package</file>
     <file>ESP/esp32/DevkitC.sim2</file>
     <file>ESP/esp32/Wroom32.sim2</file>
-    <file>ESP/esp32/Esp32_DevKitV1.sim2</file>
+    <file>ESP/esp32/DevkitV1.sim2</file>
     <file>ESP/esp32c3/esp32-c3.package</file>
     <file>ESP/esp32c3/Esp32C3_devkitC.sim2</file>
     <file>ESP/esp32c3/Esp32C3_SuperMini.sim2</file>

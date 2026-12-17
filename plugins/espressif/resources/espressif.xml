@@ -9,7 +9,7 @@
   <itemset category="Micro/Espressif/Esp32" type="Subcircuit" folder="ESP/esp32" >
     <item name="DevkitC"  info="" />
     <item name="Wroom32"  info="" />
-    <item name="Esp32_DevKitV1"  info="" />
+    <item name="DevkitV1"  info="" />
   </itemset>
 
   <itemset category="Micro/Espressif/Esp32C3" type="QemuDevice" folder="ESP/esp32c3" >
