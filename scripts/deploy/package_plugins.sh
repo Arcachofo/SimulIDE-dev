@@ -48,6 +48,11 @@ package_os() { # <linux|win>
         cp "$bin" "$work/$set/"
         "$strip" --strip-unneeded "$work/$set/$(basename "$bin")"
 
+        # Third-party notices embedded in the plugin (e.g. ROM-NOTICE.txt, LICENSE-*.txt) also go in the zip
+        if [ -d "$REPO_ROOT/plugins/$p/resources" ]; then
+            find "$REPO_ROOT/plugins/$p/resources" \( -name '*NOTICE*.txt' -o -name 'LICENSE*.txt' \) -exec cp {} "$work/$set/" \;
+        fi
+
         if [ "$target" = win ]; then
             if [ -d "$winrel" ]; then pe_check "$winrel" "$work/$set/$(basename "$bin")"
             else echo "WARNING: $winrel missing, plugin DLL dependencies not checked"; fi

@@ -12,9 +12,9 @@
     <file>bin/esp32/rom/bin/esp32-v3-rom.bin</file>
     <file>bin/esp32/rom/bin/esp32-v3-rom-app.bin</file>
     <file>bin/esp32/rom/bin/esp32c3-rom.bin</file>
-    <file>bin/esp32/rom/bin/esp32s3_rom.bin</file>
+    <file>bin/esp32/rom/bin/esp32s3_rev0_rom.bin</file>
     <file>bin/esp32/rom/bin/esp8266.rom</file>
-    <file>bin/esp32/rom/bin/esp8266-call-user.rom</file>
-    <file>bin/esp32/rom/bin/esp8266_rom.bin</file>
+    <file>bin/esp32/rom/bin/ROM-NOTICE.txt</file>
+    <file>bin/esp32/rom/bin/LICENSE-Apache-2.0.txt</file>
 </qresource>
 </RCC>
