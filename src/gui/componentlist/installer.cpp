@@ -84,7 +84,7 @@ Installer::Installer( QWidget* parent )
     m_compsUrl = "https://simulide.com/p/direct_downloads/components/";
     m_compsFile = "components.txt";
 
-    m_compsDir.setPath( MainWindow::self()->getConfigPath("components") );
+    m_compsDir.setPath( MainWindow::self()->getConfigPath("components2") );
     if( !m_compsDir.exists() ) m_compsDir.mkpath(".");
 
     // Read installed state before loadList() so it knows what is installed.
