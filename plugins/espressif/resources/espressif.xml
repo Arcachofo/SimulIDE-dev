@@ -29,6 +29,6 @@
     <item name="Esp8266"  icon=":/ic3.png" info="" />
   </itemset>
   <itemset category="Micro/Espressif/Esp8266" type="Subcircuit" folder="ESP/esp8266" >
-    <item name="Esp01"  info="" />
+    <item name="Esp01_AT"  info="" />
   </itemset>
 </itemlib>
