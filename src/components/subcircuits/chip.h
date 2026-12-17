@@ -18,6 +18,8 @@ class MAINMODULE_EXPORT Chip : public Component, public eElement
 
         bool propNotFound( QString prop, QString val ) override;
 
+        virtual void remove() override;
+
         bool isBoard() { return m_isBoard; }
 
         QString package() { return m_package; }

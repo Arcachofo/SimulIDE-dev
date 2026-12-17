@@ -195,6 +195,14 @@ QString Chip::cleanPinName( QString name )
     return name;
 }
 
+void Chip::remove()
+{
+    // Unused ("nc") pins are not in m_pin: remove their connectors too,
+    // or they keep pointing to deleted pins when the Chip is deleted.
+    for( Pin* pin : m_ncPins ) if( pin ) pin->removeConnector();
+    Component::remove();
+}
+
 void Chip::setName( QString name )
 {
     m_name = name;
