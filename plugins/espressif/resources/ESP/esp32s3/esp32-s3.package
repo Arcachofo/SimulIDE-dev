@@ -25,6 +25,7 @@
     <pin type=""    xpos="96"   ypos="144"  angle="270" length="8"  space="0"   id="G19"  label="G19" />
     <pin type=""    xpos="104"  ypos="144"  angle="270" length="8"  space="0"   id="G20"  label="G20" />
     <pin type=""    xpos="112"  ypos="144"  angle="270" length="8"  space="0"   id="G21"  label="G21" />
+    <pin type=""    xpos="120"  ypos="144"  angle="270" length="8"  space="0"   id="G26"  label="G26" />
     <pin type=""    xpos="104"  ypos="-8"   angle="90"  length="8"  space="0"   id="G40"  label="G40" />
     <pin type=""    xpos="144"  ypos="56"   angle="0"   length="8"  space="0"   id="G47"  label="G47" />
     <pin type=""    xpos="88"   ypos="-8"   angle="90"  length="8"  space="0"   id="G41"  label="G41" />
