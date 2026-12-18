@@ -21,8 +21,23 @@ class Push : public PushBase
 
         void  SetupSwitches( int poles, int throws ) override;
 
+        void setPoles( int poles ) override;
+        void setDt( bool dt ) override;
+
+        QString variant() { return m_smd ? "SMD" : "Normal"; }
+        void setVariant( QString v );
+
+        void setHidden( bool hid, bool hidArea=false, bool hidLabel=false ) override;
+
  static Component* construct( QString type, QString id );
  static LibraryItem* libraryItem();
 
         void paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* widget ) override;
+
+    private:
+        void updateGeometry();
+        void paintSmd( QPainter* p );
+
+        bool m_smd;
+        bool m_hidArea;
 };

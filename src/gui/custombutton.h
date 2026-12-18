@@ -15,6 +15,11 @@ class CustomButton : public QToolButton
     public:
         CustomButton( QWidget* parent=nullptr );
 
+        void setRound( bool r ) { m_round = r; update(); }
+        bool isRound() { return m_round; }
+
     private:
         virtual void paintEvent( QPaintEvent* ) override;
+
+        bool m_round;
 };
