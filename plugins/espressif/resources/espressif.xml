@@ -8,6 +8,7 @@
 
   <itemset category="Micro/Espressif/Esp32" type="Subcircuit" folder="ESP/esp32" >
     <item name="DevkitC"  info="" />
+    <item name="DevkitV1"  info="" />
     <item name="Wroom32"  info="" />
   </itemset>
 
@@ -16,6 +17,7 @@
   </itemset>
   <itemset category="Micro/Espressif/Esp32C3" type="Subcircuit" folder="ESP/esp32c3" >
     <item name="Esp32C3_devkitC"  info="" />
+    <item name="Esp32C3_SuperMini"  info="" />
   </itemset>
 
   <itemset category="Micro/Espressif/Esp32S3" type="QemuDevice" folder="ESP/esp32s3" >
@@ -29,6 +31,8 @@
     <item name="Esp8266"  icon=":/ic3.png" info="" />
   </itemset>
   <itemset category="Micro/Espressif/Esp8266" type="Subcircuit" folder="ESP/esp8266" >
-    <item name="Esp01"  info="" />
+    <item name="Esp01_AT"  info="" />
+    <item name="NodeMCU"  info="" />
+    <item name="D1_mini"  info="" />
   </itemset>
 </itemlib>

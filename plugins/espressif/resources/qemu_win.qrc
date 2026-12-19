@@ -1,0 +1,6 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/espressif/bin">
+    <file alias="qemu-system-xtensa">bin/win/qemu-system-xtensa.exe</file>
+    <file alias="qemu-system-riscv32">bin/win/qemu-system-riscv32.exe</file>
+</qresource>
+</RCC>

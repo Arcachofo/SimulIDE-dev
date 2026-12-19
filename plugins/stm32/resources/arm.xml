@@ -68,6 +68,7 @@
 
   <itemset category="Micro/STM32" type="Subcircuit" folder="STM32" >
     <item name="bluepill"  info="" />
+    <item name="Nucleo_F103RB"  info="" />
   </itemset>
 
 </itemlib>

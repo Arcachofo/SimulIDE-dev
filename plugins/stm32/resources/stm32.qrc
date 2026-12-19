@@ -2,6 +2,7 @@
 <qresource prefix="/stm32">
     <file>arm.xml</file>
     <file>STM32/bluepill.sim2</file>
+    <file>STM32/Nucleo_F103RB.sim2</file>
     <file>STM32/stm32.package</file>
     <file>STM32/stm32_dip36.package</file>
     <file>STM32/stm32_dip48.package</file>

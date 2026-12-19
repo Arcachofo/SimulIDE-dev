@@ -1,0 +1,41 @@
+ESP-AT firmware for the ESP-01 subcircuit
+=========================================
+
+  File      factory_WROOM-02.bin
+  SHA-256   c13af3091b1e7fe97539f05e66ee318bd696ec0b1810e297f82de356de1e0ae2
+
+This file is a 2 MB flash image of Espressif's ESP-AT firmware for the ESP8266
+(ESP-WROOM-02 flash layout). Its version string is
+"v2.2.1.0_esp8266-143-g4274148-d", and it was compiled on 25 Mar 2025.
+
+It corresponds to commit 4274148 of Espressif's esp-at repository, on branch
+release/v2.2.0.0_esp8266:
+
+  https://github.com/espressif/esp-at/tree/4274148286087b5403149fcdf81d6fb75a2ae8bc
+
+Copyright (c) Espressif Systems (Shanghai) Co. Ltd.
+
+This file is NOT part of SimulIDE and is NOT covered by SimulIDE's GPL/AGPL
+license. ESP-AT at that commit is licensed under the ESPRESSIF MIT License,
+included in LICENSE-ESPRESSIF-MIT.txt. That license grants its permissions
+"for use on all ESPRESSIF SYSTEMS products".
+
+Espressif's official ESP-AT binaries, and their disclaimer:
+
+  https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/AT_Binary_Lists/ESP8266_AT_binaries.html
+  https://docs.espressif.com/projects/esp-at/en/latest/esp32/disclaimer.html
+
+Third-party software in the firmware
+------------------------------------
+The firmware is built on Espressif's ESP8266_RTOS_SDK (Apache License 2.0),
+including Espressif's precompiled SDK libraries:
+
+  https://github.com/espressif/ESP8266_RTOS_SDK
+
+It also includes third-party software under its own licenses, including:
+
+  - FreeRTOS (MIT License)         https://www.freertos.org
+  - lwIP (BSD 3-Clause License)    https://savannah.nongnu.org/projects/lwip/
+  - Mbed TLS (Apache License 2.0)  https://github.com/Mbed-TLS/mbedtls
+
+The license texts are in the ESP8266_RTOS_SDK source tree.

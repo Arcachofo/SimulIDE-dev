@@ -1,0 +1,59 @@
+Espressif chip ROM images
+=========================
+
+The following files are mask ROM images of Espressif chips. QEMU loads them to
+emulate the chips' boot ROM:
+
+  File                   SHA-256
+  esp32-v3-rom.bin       9115bbcd03da9f54d3baca5ad94d588a43da54ed332347137ba3dc9010df258b
+  esp32-v3-rom-app.bin   6d3240e7cdb1ec9c1d683515e0a8578e9fb8ece3e7736cb9a996512c656e8442
+  esp32c3-rom.bin        0de1e65020e803bea0d7443dca149d61895e01fca3bb9c82d073234eebd73f99
+  esp32s3_rev0_rom.bin   b5c7090cc22efce51c1323cef31ca96fcd673a5b1d1b1017e219d393f2659913
+
+These files are NOT part of SimulIDE and are NOT covered by SimulIDE's
+GPL/AGPL license.
+
+Copyright and license
+---------------------
+The ROMs of ESP32 series of chips are Copyright (c) 2015-2022 Espressif
+Systems (Shanghai) Co. Ltd.
+
+Espressif releases the ROM code as ELF files under the Apache License,
+Version 2.0 (see LICENSE-Apache-2.0.txt, the license file of that project):
+
+  https://github.com/espressif/esp-rom-elfs
+
+The images above are the ROM contents of these ELF files
+(esp-rom-elfs release 20260528):
+
+  esp32-v3-rom.bin       esp32_rev300_rom.elf
+  esp32-v3-rom-app.bin   esp32_rev300_rom.elf (modified, see below)
+  esp32c3-rom.bin        esp32c3_rev3_rom.elf
+  esp32s3_rev0_rom.bin   esp32s3_rev0_rom.elf
+
+They are distributed under the Apache License, Version 2.0, in the binary form
+that Espressif publishes in its QEMU fork:
+
+  https://github.com/espressif/qemu/tree/esp-develop/pc-bios
+
+Modified file: esp32-v3-rom-app.bin is the ROM image used by the ESP32 APP
+CPU (second core) in QEMU. It is esp32-v3-rom.bin with the ROM's pointers to
+its internal RAM data relocated to the APP CPU's data area (the "*_app"
+sections of esp32_rev300_rom.elf). This modification was made by Espressif in
+its QEMU fork; SimulIDE redistributes that file unchanged.
+
+Third-party code in the ROMs
+----------------------------
+Espressif states that its mask ROMs include binaries compiled from portions of
+the following third-party software, which keep their own licenses:
+
+  - Newlib (BSD License)
+  - Xtensa libhal, Copyright (C) Tensilica Inc. (MIT License)
+  - TinyBasic Plus, Copyright (C) Mike Field & Scott Lawrence (MIT License)
+  - miniz, by Rich Geldreich (public domain)
+  - TJpgDec, Copyright (C) 2011 ChaN (TJpgDec license)
+  - Parts of the Zephyr RTOS USB stack (Apache License 2.0 / BSD 3-Clause)
+
+The full license texts are at:
+
+  https://docs.espressif.com/projects/esp-idf/en/latest/esp32/COPYRIGHT.html#rom-source-code-copyrights

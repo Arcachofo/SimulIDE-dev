@@ -430,6 +430,12 @@ void QemuDevice::setFirmware( QString file )
 {
     if( Simulator::self()->isRunning() ) CircuitWidget::self()->powerCircOff();
 
+    if( file.startsWith(":/") ) // Firmware embedded in a plugin: keep the resource path as is
+    {
+        m_firmware = file;
+        m_firmPath = file;
+        return;
+    }
     QDir circuitDir  = QFileInfo( Circuit::self()->getFilePath() ).absoluteDir();
     m_firmware = circuitDir.relativeFilePath( file );
     m_firmPath = circuitDir.absoluteFilePath( file );

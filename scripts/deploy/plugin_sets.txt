@@ -1,0 +1,9 @@
+# Plugin -> component set mapping used by package_plugins.sh
+# plugin;set;description;category header in components.txt
+avr;AVR;avr microcontrollers.;MCUs and CPUs:
+pic;PIC;12/14 bit microcontrollers.;MCUs and CPUs:
+i51;MCS51;8051 MCU;MCUs and CPUs:
+mcs65;MCS65;6502 and family.;MCUs and CPUs:
+z80;Z80;Z80 CPU and family.;MCUs and CPUs:
+stm32;STM32;STM32 microcontrollers (QEMU).;MCUs and CPUs:
+espressif;ESP;ESP32, ESP32-S3, ESP32-C3 and ESP8266 (QEMU).;MCUs and CPUs:

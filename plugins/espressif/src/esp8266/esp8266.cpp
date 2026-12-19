@@ -6,7 +6,16 @@
 #include <QDebug>
 #include <QDir>
 #include <QFile>
+#include <QFileDialog>
 #include <QFileInfo>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QLabel>
+#include <QMenu>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QTimer>
+#include <QVBoxLayout>
 
 #include "esp8266.h"
 #include "esp8266gpio.h"
@@ -17,10 +26,58 @@
 #include "iopin.h"
 #include "utils.h"
 #include "espressifassets.h"
+#include "circuitwidget.h"
 
 #define tr(str) simulideTr("Esp8266",str)
 
 #define IOMEM_SIZE 0x00001000
+
+/// Asks for an ESP8266 ROM dump and installs it. Returns true if installed.
+static bool loadEsp8266Rom( const QString& dir )
+{
+    QString fileName = QFileDialog::getOpenFileName( nullptr, tr("Load ESP8266 ROM"), dir,
+                       tr("ROM dump (*.rom *.bin);;All files (*.*)") );
+    if( fileName.isEmpty() ) return false; // User cancels loading
+
+    QString message;
+    bool ok = espressifInstallEsp8266Rom( fileName, &message );
+    if( ok ) QMessageBox::information( nullptr, tr("Load ESP8266 ROM"), message );
+    else     QMessageBox::warning(     nullptr, tr("Load ESP8266 ROM"), message );
+    return ok;
+}
+
+/// Explains how to get the ESP8266 mask ROM, which is not bundled, and offers to load it.
+static void showMissingRomDialog( const QString& dir )
+{
+    static bool open = false;   // Several ESP8266 in the circuit: show it once
+    if( open ) return;
+    open = true;
+
+    QDialog dialog;
+    dialog.setWindowTitle( tr("ESP8266 ROM not installed") );
+
+    QLabel* text = new QLabel(
+        tr("<p>The ESP8266 needs the chip's mask ROM (64 KB) to run firmware.<br>"
+           "SimulIDE can not include it: it is Espressif's code and has no license that allows redistribution.</p>"
+           "<p>Load an ESP8266 ROM dump (64 KB).</p>"
+           "<p>The simulation has been stopped: start it again after loading the ROM.</p>"), &dialog );
+    text->setTextFormat( Qt::RichText );
+    text->setTextInteractionFlags( Qt::TextSelectableByMouse );
+    text->setWordWrap( true );
+
+    QDialogButtonBox* buttons = new QDialogButtonBox( QDialogButtonBox::Close, &dialog );
+    QPushButton* loadButton = buttons->addButton( tr("Load ROM..."), QDialogButtonBox::AcceptRole );
+    loadButton->setDefault( true );
+    QObject::connect( buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept );
+    QObject::connect( buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject );
+
+    QVBoxLayout* layout = new QVBoxLayout( &dialog );
+    layout->addWidget( text );
+    layout->addWidget( buttons );
+
+    if( dialog.exec() == QDialog::Accepted ) loadEsp8266Rom( dir );
+    open = false;
+}
 
 /// Arduino core layout: .bin up to 16 MB with E9 at 0x0 (eboot) and at 0x1000 (app).
 static bool isArduinoImage( const QString& path )
@@ -136,9 +193,19 @@ bool Esp8266::createArgs()
     m_executable = espressifQemuPath( "qemu-system-xtensa" );
     if( m_executable.isEmpty() ) return false;
 
-    if( m_firmPath.isEmpty() || !QFileInfo::exists( m_firmPath ) )
+    QString firmPath = m_firmPath;
+    if( firmPath.startsWith(":/") ) // Firmware embedded in the plugin: QEMU needs a real file
     {
-        qDebug() << "ESP8266: firmware file does not exist:" << m_firmPath;
+        firmPath = espressifResourceFile( m_firmPath );
+        if( firmPath.isEmpty() )
+        {
+            qDebug() << "ESP8266: embedded firmware not found:" << m_firmPath;
+            return false;
+        }
+    }
+    if( firmPath.isEmpty() || !QFileInfo::exists( firmPath ) )
+    {
+        qDebug() << "ESP8266: firmware file does not exist:" << firmPath;
         return false;
     }
 
@@ -150,25 +217,40 @@ bool Esp8266::createArgs()
     m_arguments << "-L";
     m_arguments << espressifRomDir();
 
+    /// The ESP8266 mask ROM is not bundled: the user installs a dump of their own chip's ROM.
+    if( !espressifHasEsp8266Rom() )
+    {
+        qDebug() << "ESP8266: mask ROM not installed";
+        // Stop the simulation and show the dialog once the start has completed, not in the middle of it
+        QString dir = m_lastFirmDir;
+        QTimer::singleShot( 0, [dir](){
+            CircuitWidget::self()->powerCircOff();
+            showMissingRomDialog( dir );
+        } );
+        return false;
+    }
+    m_arguments << "-L";
+    m_arguments << espressifUserRomDir();
+
     /// Two accepted layouts:
     ///  - complete flash image (ESP-AT): E9 at 0x0 and at 0x10000, size 2/4/8/16 MB.
     ///  - Arduino core image: E9 at 0x0 (eboot) and at 0x1000 (app), padded
     ///    with 0xFF to the smallest accepted size.
     /// The flash is read once by QEMU; writes are not saved back to the file.
     static const QList<qint64> esp8266Sizes = { 2*1024*1024, 4*1024*1024, 8*1024*1024, 16*1024*1024 };
-    QString flashPath = m_firmPath;
-    if( isFullFlashImage( m_firmPath, 0x0, esp8266Sizes ) )
+    QString flashPath = firmPath;
+    if( isFullFlashImage( firmPath, 0x0, esp8266Sizes ) )
     {
         // used as is
     }
-    else if( isArduinoImage( m_firmPath ) )
+    else if( isArduinoImage( firmPath ) )
     {
-        if( !padArduinoImage( QFileInfo( m_firmPath ).size() ) ) return false;
+        if( !padArduinoImage( QFileInfo( firmPath ).size() ) ) return false;
         flashPath = m_flashTmp;
     }
     else
     {
-        qDebug() << "ESP8266: not a flash image (.bin with E9 at 0x0 and 0x10000, or 0x0 and 0x1000):" << m_firmPath;
+        qDebug() << "ESP8266: not a flash image (.bin with E9 at 0x0 and 0x10000, or 0x0 and 0x1000):" << firmPath;
         return false;
     }
 
@@ -281,4 +363,19 @@ void Esp8266::createIoMux()
     m_gpio->pin(15)->setIoMuxFuncs( { label("MTDO") , label("I2SO_BCK") , HSPICs, GPIO, label("RTS0") } );
 
     // GPIO16 has no IO_MUX: it is controlled by the RTC GPIO registers.
+}
+
+void Esp8266::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )
+{
+    QString label = espressifHasEsp8266Rom() ? tr("Replace ESP8266 ROM...") : tr("Load ESP8266 ROM...");
+    QAction* romAction = menu->addAction( m_theme->icon(":/load.svg"), label );
+    QObject::connect( romAction, &QAction::triggered, [=](){ slotLoadRom(); } );
+    menu->addSeparator();
+
+    QemuDevice::contextMenu( event, menu );
+}
+
+void Esp8266::slotLoadRom()
+{
+    loadEsp8266Rom( m_lastFirmDir );
 }

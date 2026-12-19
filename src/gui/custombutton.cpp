@@ -14,6 +14,8 @@
 CustomButton::CustomButton( QWidget* parent )
             : QToolButton( parent )
 {
+    m_round = false;
+
     QFont f = this->font();
     f.setFamily( MainWindow::self()->defaultFontName() );
     f.setPixelSize(11);
@@ -28,6 +30,33 @@ void CustomButton::paintEvent( QPaintEvent* )
     QPainter painter(this);
     painter.setRenderHint( QPainter::Antialiasing ); // Smooth out the circle
     QPen pen = painter.pen();
+
+    if( m_round )                       // SMD tact switch cap: round black button
+    {
+        bool down = this->isDown() || isChecked();
+        double w = width();
+        double h = height();
+        double d = qMin( w, h )-1;
+        double off = down ? 0.7 : 0.25;
+        QRectF rect( (w-d)/2+off, (h-d)/2+off, d-off*2, d-off*2 );
+
+        QRadialGradient grad( rect.center()-QPointF( d/5, d/5 ), d*0.7 );
+        if( down ){
+            grad.setColorAt( 0, QColor( 45, 45, 45 ) );
+            grad.setColorAt( 1, QColor( 10, 10, 10 ) );
+        }else{
+            grad.setColorAt( 0, QColor( 80, 80, 80 ) );
+            grad.setColorAt( 1, QColor( 25, 25, 25 ) );
+        }
+        painter.setPen( QPen( QColor( 0, 0, 0 ), 0.8 ) );
+        painter.setBrush( grad );
+        painter.drawEllipse( rect );
+
+        pen.setColor( QColor( 200, 200, 200 ) );
+        painter.setPen( pen );
+        painter.drawText( rect, Qt::AlignCenter, text() );
+        return;
+    }
 
     int h = height()-2;
     int w = width();

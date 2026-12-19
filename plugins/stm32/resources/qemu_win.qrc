@@ -1,0 +1,5 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/stm32/bin">
+    <file alias="qemu-system-arm">bin/win/qemu-system-arm.exe</file>
+</qresource>
+</RCC>

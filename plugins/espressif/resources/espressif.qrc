@@ -2,19 +2,27 @@
 <qresource prefix="/espressif">
     <file>espressif.xml</file>
     <file>ESP/esp32/esp32.package</file>
-    <file>ESP/esp32/devkitC.sim2</file>
+    <file>ESP/esp32/DevkitC.sim2</file>
     <file>ESP/esp32/Wroom32.sim2</file>
+    <file>ESP/esp32/DevkitV1.sim2</file>
     <file>ESP/esp32c3/esp32-c3.package</file>
     <file>ESP/esp32c3/Esp32C3_devkitC.sim2</file>
+    <file>ESP/esp32c3/Esp32C3_SuperMini.sim2</file>
     <file>ESP/esp32s3/esp32-s3.package</file>
+    <file>ESP/esp32s3/Esp32S3_devkitC.sim2</file>
     <file>ESP/esp8266/esp8266.package</file>
+    <file>ESP/esp8266/NodeMCU.sim2</file>
+    <file>ESP/esp8266/D1_mini.sim2</file>
+    <file>ESP/esp8266/Esp01_AT/Esp01_AT.sim2</file>
+    <file>ESP/esp8266/Esp01_AT/factory_WROOM-02.bin</file>
+    <file>ESP/esp8266/Esp01_AT/ESP-AT-NOTICE.txt</file>
+    <file>ESP/esp8266/Esp01_AT/LICENSE-ESPRESSIF-MIT.txt</file>
     <file>bin/esp32/esp32.efuse</file>
     <file>bin/esp32/rom/bin/esp32-v3-rom.bin</file>
     <file>bin/esp32/rom/bin/esp32-v3-rom-app.bin</file>
     <file>bin/esp32/rom/bin/esp32c3-rom.bin</file>
-    <file>bin/esp32/rom/bin/esp32s3_rom.bin</file>
-    <file>bin/esp32/rom/bin/esp8266.rom</file>
-    <file>bin/esp32/rom/bin/esp8266-call-user.rom</file>
-    <file>bin/esp32/rom/bin/esp8266_rom.bin</file>
+    <file>bin/esp32/rom/bin/esp32s3_rev0_rom.bin</file>
+    <file>bin/esp32/rom/bin/ROM-NOTICE.txt</file>
+    <file>bin/esp32/rom/bin/LICENSE-Apache-2.0.txt</file>
 </qresource>
 </RCC>

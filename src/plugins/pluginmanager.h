@@ -24,6 +24,9 @@ class PluginManager : public QObject
         // Returns the number of plugins loaded by this call.
         int loadPlugins( QDir pluginsDir );
 
+        // True if the plugin with this library base name (e.g. "avr") is loaded.
+        bool isLoaded( const QString& name ) { return m_plugins.contains( name ); }
+
     private slots:
         void terminatePlugins();
 

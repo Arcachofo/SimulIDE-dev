@@ -9,3 +9,8 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 You should have received a copy of the GNU General Public License along with this program; 
 if not, see <http://www.gnu.org/licenses/>.
 
+
+Third-party binaries:
+Some plugins include binaries that are not part of SimulIDE and are not covered by its license.
+They keep their own copyright and terms, described in a notice file shipped with each plugin,
+for example ROM-NOTICE.txt in the Espressif plugin (Espressif chip ROM images).

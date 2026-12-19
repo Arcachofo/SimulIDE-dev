@@ -29,8 +29,11 @@ class Esp8266 : public QemuDevice
         QString serialPortName( int index ) const override
         { return index == 0 ? "UART0" : "UART"+QString::number(index); }
         void updtFrequency() override;
+        void contextMenu( QGraphicsSceneContextMenuEvent* e, QMenu* m ) override;
 
     private:
+        void slotLoadRom();
+
         void createIoMux();
         bool padArduinoImage( qint64 size );
 

@@ -14,6 +14,7 @@
 #include "circuit.h"
 #include "simulator.h"
 #include "pin.h"
+#include "custombutton.h"
 
 #include "stringprop.h"
 #include "boolprop.h"
@@ -37,12 +38,20 @@ LibraryItem* Push::libraryItem()
 Push::Push( QString type, QString id )
     : PushBase( type, id )
 {
+    m_smd     = false;
+    m_hidArea = false;
+
     m_area = QRectF(-11,-9, 22, 11 );
     m_proxy->setPos(-8, 4 );
 
     SetupSwitches( 1, 1 );
 
+    QString variants = "Normal,SMD;"+tr("Normal")+","+tr("SMD");
+
     addPropGroup( { tr("Main"), {
+        new StrProp <Push>("Variant", tr("Variant"), variants
+                          , this, &Push::variant, &Push::setVariant, 0,"enum" ),
+
         new BoolProp<Push>("Norm_Close", tr("Normally Closed"), ""
                           , this, &Push::nClose, &Push::setNClose ),
 
@@ -106,11 +115,83 @@ void Push::SetupSwitches( int poles, int throws )
             pinN++;
         }
     }
+    if( m_smd ) updateGeometry();
     Circuit::self()->update();
+}
+
+void Push::setPoles( int poles )
+{
+    if( m_smd ) poles = 1;
+    MechContact::setPoles( poles );
+}
+
+void Push::setDt( bool dt )
+{
+    if( m_smd ) dt = false;
+    MechContact::setDt( dt );
+}
+
+void Push::setVariant( QString v )
+{
+    bool smd = ( v == "SMD" );
+    if( smd == m_smd ) return;
+    m_smd = smd;
+
+    if( m_smd ){
+        setDt( false );
+        setPoles( 1 );
+    }
+    m_button->setRound( m_smd );
+
+    updateGeometry();
+    update();
+}
+
+void Push::setHidden( bool hid, bool hidArea, bool hidLabel )
+{
+    m_hidArea = hidArea;
+    SwitchBase::setHidden( hid, hidArea, hidLabel );
+    if( m_smd ) updateGeometry();
+}
+
+void Push::updateGeometry()
+{
+    prepareGeometryChange();
+
+    if( m_smd )
+    {
+        m_button->setMaximumSize( 11, 11 );
+        m_button->setMinimumSize( 11, 11 );
+        m_button->resize( 10, 10 );
+        m_proxy->setPos(-5.5,-5.5 );
+        m_proxy->setTransformOriginPoint( m_proxy->boundingRect().center() );
+
+        if( !m_hidArea ) m_area = QRectF(-8,-8, 16, 16 );
+        //for( Pin* pin : m_pin ) if( pin ) pin->setLength( 6 );
+    }else{
+        m_button->setMinimumSize( 0, 0 );
+        m_button->setMaximumSize( 16, 16 );
+        m_button->resize( 16, 16 );
+        m_proxy->setPos(-8, 4 );
+        m_proxy->setTransformOriginPoint( m_proxy->boundingRect().center() );
+
+        if( !m_hidArea ){
+            if( m_hidden ) m_area = QRectF(-6, 6, 12, 12 );
+            else           m_area = QRectF( -11, 8-16*m_numPoles, 22, 16*m_numPoles-4 );
+        }
+        //for( Pin* pin : m_pin ) if( pin ) pin->setLength( 8 );
+    }
 }
 
 void Push::paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* widget )
 {
+    if( m_smd ){
+        //if( m_hidArea ) return;
+        Component::paint( p, option, widget );
+        paintSmd( p );
+        Component::paintSelected( p );
+        return;
+    }
     if( m_hidden ) return;
 
     Component::paint( p, option, widget );
@@ -134,4 +215,29 @@ void Push::paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* 
         p->drawLine(-0, 4-4*m_pin0, 0,-3*m_pin0-16*m_numPoles+4 );
     }
     Component::paintSelected( p );
+}
+
+void Push::paintSmd( QPainter* p )
+{
+    p->setRenderHint( QPainter::Antialiasing );
+
+    if( !m_hidArea ){ // Metal tabs (hide in Subcircuits)
+        p->setPen( QPen( QColor( 120, 110, 90 ), 0.5 ) );
+        p->setBrush( QColor( 205, 195, 170 ) );
+        p->drawRect( QRectF(-10,-1.5, 3, 3 ) );
+        p->drawRect( QRectF( 7,-1.5, 3, 3 ) );
+    }
+    // Metal top plate
+    p->setPen( QPen( QColor( 10, 10, 10 ), 0.6 ) );
+    p->setBrush( QColor( 190, 190, 185 ) );
+    p->drawRoundedRect( QRectF(-7.0,-7.0, 14, 14 ), 1, 1 );
+
+    // Corner dots
+    p->setPen( Qt::NoPen );
+    p->setPen( QPen( QColor( 30, 30, 30 ), 0.6 ) );
+    p->setBrush( QColor( 30, 30, 30 ) );
+    p->drawEllipse( QPointF(-5.2,-5.2 ), 1, 1 );
+    p->drawEllipse( QPointF( 5.2,-5.2 ), 1, 1 );
+    p->drawEllipse( QPointF(-5.2, 5.2 ), 1, 1 );
+    p->drawEllipse( QPointF( 5.2, 5.2 ), 1, 1 );
 }

@@ -2,7 +2,7 @@
  *   Copyright (C) 2012 by Santiago González                               *
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
- 
+
 #include "itemlibrary.h"
 #include "circuit.h"
 
@@ -250,8 +250,6 @@ void ItemLibrary::loadItems()
     // Micro
     addItem( new LibraryItem( QObject::tr("Micro"), "", "","Micro", nullptr ) );
     addItem( QemuDevice::libraryItem() );
-    addItem( new LibraryItem("Arduino", "Micro", "board.png", "Arduino", nullptr) );
-    addItem( new LibraryItem("Shields", "Micro", "ic2.png", "Shields"  , nullptr) );
 
     addItem( new LibraryItem( QObject::tr("Sensors"), "Micro", "1to2.png","Sensors", nullptr ) );
     addItem( Mcu::libraryItem() );
@@ -332,7 +330,12 @@ void ItemLibrary::loadItems()
 
 void ItemLibrary::addItem( LibraryItem* item )
 {
-    if( item ) m_items.append( item );
+    if( !item ) return;
+    // Plugins may register the same item on every component list rebuild.
+    for( LibraryItem* existing : m_items )
+        if( existing->name() == item->name() && existing->type() == item->type() ) return;
+
+    m_items.append( item );
 }
 
 Component* ItemLibrary::createItem( QString type, QString id )

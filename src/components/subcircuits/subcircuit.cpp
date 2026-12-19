@@ -438,7 +438,7 @@ void SubCircuit::remove()
 {
     for( Component* comp : m_compList ) comp->remove();
     m_pin.clear();
-    Component::remove();
+    Chip::remove();
 }
 
 void SubCircuit::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )

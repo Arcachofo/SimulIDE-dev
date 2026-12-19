@@ -39,7 +39,7 @@ Node::~Node(){}
 
 void Node::pinMessage( int rem ) // Called by pin
 {
-    if     ( rem == 1 ) checkRemove();
+    if     ( rem == 1 ){ if( !Circuit::self()->deleting() ) checkRemove(); } // Clearing Circuit: no joins
     else if( rem == 2 ) // Propagate Is Bus
     {
         for( int i=0; i<3; i++) m_pin[i]->setIsBus( true );
