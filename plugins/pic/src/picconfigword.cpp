@@ -241,20 +241,19 @@ PicConfigWord05::~PicConfigWord05(){}
 
 bool PicConfigWord05::setCfgWord( uint16_t addr, uint16_t data )
 {
-
-/*
-p12F50x:
-b0  FOSC0  00: LP, 01: XT, 10: IntRC, 11: ExtRC
-b1  FOSC1
-b2  WDTE    Watchdog Timer  0: disabled  1: enabled
-b3  CP      Code Protection  0: enabled  1: disabled 
-b4  MCLRE   MCLR   0: disabled, GP3 is I/O  1: enabled, GP3 is MCLR
-*/
-    bool ok = ConfigWord::setCfgWord( addr, data );
+   bool ok = ConfigWord::setCfgWord( addr, data );
     if( !ok ) return true;
 
     if( addr == 0xfff )
     {
+        uint8_t fosc = data & 3;
+        switch( fosc )
+        {
+            case 0: configClk( 0 ); break; // LP
+            case 1: configClk( 1 ); break; // XT
+            case 2: configClk( 4 ); break; // IntRC IO
+            case 3: configClk( 7 ); break; // RC
+        }
         configWdt( data & 1<<2 );
         configRst( data & 1<<4 );
     }

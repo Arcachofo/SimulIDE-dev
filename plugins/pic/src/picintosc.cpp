@@ -17,6 +17,8 @@ PicIntOsc* PicIntOsc::createIntOsc( eMcu* mcu, QString name, QString type )
     else if( type == "00" ) return new PicIntOsc00( mcu, name ); //
     else if( type == "01" ) return new PicIntOsc01( mcu, name ); // 16F627
     else if( type == "02" ) return new PicIntOsc02( mcu, name ); // 16F1825
+    else if( type == "03" ) return new PicIntOsc03( mcu, name ); // 10F2xx
+    else if( type == "04" ) return new PicIntOsc04( mcu, name ); // 12F50x
     return nullptr;
 }
 
@@ -169,3 +171,34 @@ bool PicIntOsc02::freqChanged()
     m_psInst = m_mcu->psInst()/2;
     return true;
 }
+
+// -------------------------------------------
+
+PicIntOsc03::PicIntOsc03( eMcu* mcu, QString name )
+           : PicIntOsc( mcu, name )
+{
+}
+PicIntOsc03::~PicIntOsc03(){}
+
+void PicIntOsc03::initialize()
+{
+    m_intOscFreq = 4*1e6*m_multiplier;
+    m_mcu->setFreq( m_intOscFreq );
+    m_psInst = m_mcu->psInst()/2;
+}
+
+// -------------------------------------------
+
+PicIntOsc04::PicIntOsc04( eMcu* mcu, QString name )
+           : PicIntOsc( mcu, name )
+{
+}
+PicIntOsc04::~PicIntOsc04(){}
+
+void PicIntOsc04::initialize()
+{
+    double freq = m_clkInIO ? 4*1e6 : m_mcu->component()->uiFreq();
+    m_mcu->setFreq( freq );
+    m_psInst = m_mcu->psInst()/2;
+}
+

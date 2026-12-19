@@ -73,3 +73,26 @@ class PicIntOsc02 : public PicIntOsc
         regBits_t m_IRCF;
         regBits_t m_SPLLEN;
 };
+
+class PicIntOsc03 : public PicIntOsc
+{
+    public:
+        PicIntOsc03( eMcu* mcu, QString name );
+        ~PicIntOsc03();
+
+        virtual void initialize() override;
+
+    protected:
+};
+
+class PicIntOsc04 : public PicIntOsc
+{
+    public:
+        PicIntOsc04( eMcu* mcu, QString name );
+        ~PicIntOsc04();
+
+        virtual void initialize() override;
+
+    protected:
+};
+
