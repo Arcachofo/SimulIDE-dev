@@ -5,7 +5,7 @@
                      resetpin="PORTP3">
   </port>
 
-  <intosc name="intosc"/>
+  <intosc name="intosc" type="03"/>
 
   <timer name="TIMER0" type="800" configregsA="OPTION"
                        counter="TMR0"
