@@ -37,7 +37,6 @@ RamTable::RamTable( QWidget* parent, eMcu* processor ,bool cpuMonitor )
     float scale = MainWindow::self()->fontScale();
     int row_heigh = round( 22*scale );
     //int font_size = round(14*scale);
-    int numberColor = 0x202090;
 
     QTableWidgetItem* it;
     QFont fontS;
@@ -76,8 +75,6 @@ RamTable::RamTable( QWidget* parent, eMcu* processor ,bool cpuMonitor )
             if( col != 1 ){
                 it->setFlags( Qt::ItemIsEnabled );
                 it->setText("---");
-                if( col == 3 ) it->setForeground( QColor( 0x904020 ) );
-                else           it->setForeground( QColor( numberColor ) );
             }
             if( col == 0  || col == 3 ) it->setFont( fontS );
             else           it->setFont( font );
@@ -121,6 +118,16 @@ RamTable::RamTable( QWidget* parent, eMcu* processor ,bool cpuMonitor )
 
     connect( table, SIGNAL(itemChanged(QTableWidgetItem*)  ),
              this, SLOT(addToWatch(QTableWidgetItem*)), Qt::UniqueConnection );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager* tm = ThemeManager::self();
+        QColor numColor  = tm->color( QColor( 0x202090 ), QColor( 120, 170, 255 ) );
+        QColor typeColor = tm->color( QColor( 0x904020 ), QColor( 240, 160, 100 ) );
+        for( int row=0; row<table->rowCount(); ++row )
+            for( int col : { 0, 2, 3 } )
+                if( QTableWidgetItem* it = table->item( row, col ) )
+                    it->setForeground( col == 3 ? typeColor : numColor );
+    });
 }
 
 void RamTable::RegDoubleClick( const QModelIndex& index )

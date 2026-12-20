@@ -5,6 +5,7 @@
 
 #include "mcumonitor.h"
 #include "simulator.h"
+#include "thememanager.h"
 #include "e_mcu.h"
 #include "cpu8bits.h"
 #include "memtable.h"
@@ -120,14 +121,7 @@ void MCUMonitor::updateStep()
 
     if( m_statusReg )
     {
-        int status = *m_statusReg; //m_processor->cpu->getStatus();
-        for( int i=0; i<8; i++ )
-        {
-            int bit = status & 1;
-            if( bit ) m_status.item( 0, 7-i )->setBackground( QColor( 255, 150, 00 ) );
-            else      m_status.item( 0, 7-i )->setBackground( QColor( 120, 230, 255 ) );
-            status >>= 1;
-        }
+        updateStatus();
 
         if( byteButton->isChecked() ) pc *= m_processor->wordSize();
         m_pc.item( 0, 0 )->setData( 0, pc );
@@ -166,6 +160,20 @@ void MCUMonitor::updateStep()
     }
 }
 
+void MCUMonitor::updateStatus()
+{
+    ThemeManager* tm = ThemeManager::self();
+    QColor setColor   = tm->color( QColor( 255, 150, 0 ), QColor( 170,  90,   0 ) );
+    QColor clearColor = tm->color( QColor( 120, 230, 255 ), QColor(  30,  90, 130 ) );
+
+    int status = *m_statusReg; //m_processor->cpu->getStatus();
+    for( int i=0; i<8; i++ )
+    {
+        m_status.item( 0, 7-i )->setBackground( (status & 1) ? setColor : clearColor );
+        status >>= 1;
+    }
+}
+
 void MCUMonitor::updateRamTable()
 {
     if( m_ramTable ) m_ramTable->updateItems();
@@ -184,7 +192,6 @@ void MCUMonitor::createStatusPC()
     float scale = MainWindow::self()->fontScale()*0.8;
     int row_heigh = round( 22*scale );
     int font_size = round(14*scale);
-    int numberColor = 0x202090;
 
     QTableWidgetItem* it;
     QFont font;
@@ -229,19 +236,24 @@ void MCUMonitor::createStatusPC()
     it = new QTableWidgetItem(0);
     it->setFlags( Qt::ItemIsEnabled );
     it->setFont( font );
-    it->setForeground( QColor( numberColor ) );
     m_pc.setItem( 0, 0, it );
     m_pc.setColumnWidth( 0, round(45*scale) );
 
     it = new QTableWidgetItem(0);
     it->setFlags( Qt::ItemIsEnabled );
     it->setFont( font );
-    it->setForeground( QColor( 0x3030B8 ) );
     m_pc.setItem( 0, 1, it );
     m_pc.setColumnWidth( 1, round(60*scale) );
     wi = round(135*scale);
     m_pc.setMinimumWidth( wi );
     m_pc.setMaximumWidth( wi );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager* tm = ThemeManager::self();
+        m_pc.item( 0, 0 )->setForeground( tm->color( QColor( 0x202090 ), QColor( 120, 170, 255 ) ) );
+        m_pc.item( 0, 1 )->setForeground( tm->color( QColor( 0x3030B8 ), QColor( 140, 160, 255 ) ) );
+        updateStatus();
+    });
 
     horizontalLayout->insertWidget( 0, &m_pc);
     horizontalLayout->setStretchFactor( &m_pc, 30 );

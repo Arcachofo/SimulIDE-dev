@@ -118,6 +118,8 @@ InstallItem::InstallItem( Installer* parent, QString item )
 
     m_version     = 0;
     m_versionNext = 0;
+    m_buttonState = bInstall;
+    m_isHeader    = false;
 
     setupUi( this );
 
@@ -126,6 +128,8 @@ InstallItem::InstallItem( Installer* parent, QString item )
     QObject::connect( infoButton   , &QPushButton::clicked, [=](){ infoClicked(); } );
 
     setItem( item );
+
+    ThemeManager::self()->onThemeChange( this, [this](){ updateColors(); } );
 }
 
 bool InstallItem::shouldUpdate( int64_t installedVersion )
@@ -157,14 +161,7 @@ void InstallItem::setItem( QString itemStr )
     font.setPixelSize( 11*scale );
     textEdit->setFont( font );
 
-    infoButton->setIcon(ThemeManager::self()->icon(":/help.svg"));
     infoButton->setToolTip( tr("Information") );
-    QPalette pi = infoButton->palette();
-    pi.setColor( QPalette::Button, "#DDDDDD" );
-    infoButton->setPalette( pi );
-    //infoButton->setStyleSheet( "background-color:#CCCCCC" );
-
-    updtButton->setIcon(ThemeManager::self()->icon(":/reset.svg"));
     updtButton->setToolTip( tr("Update") );
 
     QStringList set = itemStr.split(";");
@@ -174,10 +171,9 @@ void InstallItem::setItem( QString itemStr )
 
     QString header = "#### ";
 
-    QPalette p = setNameEdit->palette();
+    m_isHeader = set.size() < 4;
 
-
-    if( set.size() < 4 )
+    if( m_isHeader )
     {
         installButton->hide();
         infoButton->hide();
@@ -187,13 +183,7 @@ void InstallItem::setItem( QString itemStr )
         font.setPixelSize( 13*scale );
         setNameEdit->setFont( font );
 
-        p.setColor( QPalette::Base, QColor( 220, 235, 240 ) );
-        p.setColor( QPalette::Window, QColor( 220, 235, 240 ) );
-        p.setColor( QPalette::Text, QColor( 50, 70, 100 ) );
-        setNameEdit->setPalette( p );
-
         this->setAutoFillBackground( true );
-        this->setPalette( p );
 
         textEdit->setVisible( false );
 
@@ -211,9 +201,6 @@ void InstallItem::setItem( QString itemStr )
         font.setPixelSize( 12*scale );
         setNameEdit->setFont( font );
 
-        p.setColor( QPalette::Text, QColor( 80, 90, 110 ) );
-        setNameEdit->setPalette( p );
-
         textEdit->setMarkdown( m_description );
 
         //setButtonState( bInstall );
@@ -222,6 +209,8 @@ void InstallItem::setItem( QString itemStr )
     //md.replace("<br>","\n");
 
     setNameEdit->setMarkdown( header+m_name );
+
+    updateColors();
 }
 
 QString InstallItem::infoStatusText() const
@@ -376,34 +365,51 @@ void InstallItem::setButtonState( buttonState_t state )
     bool update = (state == bUpdate);
     updtButton->setEnabled( update );
     //qDebug() << "InstallItem::setButtonState" << m_name << update;
-    QPalette pb = updtButton->palette();
-    if( update ) pb.setColor( QPalette::Button, "#DDDD55" );
-    else         pb.setColor( QPalette::Button, "#EEEEEE" );
-    updtButton->setPalette( pb );
-
-    QString color = "#CCCCCC";
-
-    pb = installButton->palette();
 
     bool installed =(state != bInstall);
-    if( installed )
+    installButton->setToolTip( installed ? tr("Uninstall") : tr("Install") );
+
+    updateColors();
+}
+
+void InstallItem::updateColors()
+{
+    ThemeManager* tm = ThemeManager::self();
+
+    QColor backColor, textColor;
+    if( m_isHeader )
     {
-        installButton->setToolTip( tr("Uninstall") );
-        installButton->setIcon( ThemeManager::self()->icon(":/remove.svg") );
-        pb.setColor( QPalette::Button, "#FF8070" );
-        if( update ) color = "#CCFFCC";
-        else         color = "#EAFFEA";
+        backColor = tm->color( QColor( 220, 235, 240 ), QColor(  30,  45,  55 ) );
+        textColor = tm->color( QColor(  50,  70, 100 ), QColor( 170, 200, 230 ) );
     }else{
-        installButton->setToolTip( tr("Install") );
-        installButton->setIcon( ThemeManager::self()->icon(":/load.svg") );
-        pb.setColor( QPalette::Button, "#30DD40" );
-        color = "#F8F8FF";
+        bool update    = (m_buttonState == bUpdate);
+        bool installed = (m_buttonState != bInstall);
+
+        textColor = tm->color( QColor( 80, 90, 110 ), QColor( 185, 195, 215 ) );
+
+        if( installed ) backColor = update ? tm->color( QColor( 0xCCFFCC ), QColor( 0x284628 ) )
+                                           : tm->color( QColor( 0xEAFFEA ), QColor( 0x1E3223 ) );
+        else            backColor = tm->color( QColor( 0xF8F8FF ), QColor( 0x23232D ) );
+
+        auto setButtonColor = []( QWidget* button, QColor color ){
+            QPalette pb = button->palette();
+            pb.setColor( QPalette::Button, color );
+            button->setPalette( pb );
+        };
+        setButtonColor( infoButton, tm->color( QColor( 0xDDDDDD ), QColor( 0x505050 ) ) );
+        setButtonColor( updtButton, update ? tm->color( QColor( 0xDDDD55 ), QColor( 0x8C8C28 ) )
+                                           : tm->color( QColor( 0xEEEEEE ), QColor( 0x464646 ) ) );
+        setButtonColor( installButton, installed ? tm->color( QColor( 0xFF8070 ), QColor( 0xA04538 ) )
+                                                 : tm->color( QColor( 0x30DD40 ), QColor( 0x208C2A ) ) );
+
+        infoButton->setIcon( tm->icon(":/help.svg") );
+        updtButton->setIcon( tm->icon(":/reset.svg") );
+        installButton->setIcon( tm->icon( installed ? ":/remove.svg" : ":/load.svg" ) );
     }
-    installButton->setPalette( pb );
-    //this->setStyleSheet( "background-color:"+color );
     QPalette p = setNameEdit->palette();
-    p.setColor( QPalette::Base, color );
-    p.setColor( QPalette::Window, color );
+    p.setColor( QPalette::Base  , backColor );
+    p.setColor( QPalette::Window, backColor );
+    p.setColor( QPalette::Text  , textColor );
     this->setPalette( p );
     setNameEdit->setPalette( p );
     textEdit->setPalette( p );

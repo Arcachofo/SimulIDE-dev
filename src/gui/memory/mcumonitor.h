@@ -37,6 +37,7 @@ class MCUMonitor : public QDialog, private Ui::McuMonitor
 
     private:
         void createStatusPC();
+        void updateStatus();
 
         eMcu* m_processor;
 

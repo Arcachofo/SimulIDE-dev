@@ -8,6 +8,7 @@
 #include "infowidget.h"
 #include "mainwindow.h"
 #include "mcu.h"
+#include "thememanager.h"
 
 InfoWidget* InfoWidget::m_pSelf = nullptr;
 
@@ -40,6 +41,15 @@ InfoWidget::InfoWidget( QWidget* parent )
     mainMcuName->setFont( font );
 
     overLoadVal->setVisible( false );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager* tm = ThemeManager::self();
+        tm->setTextColor( simTime    , QColor( 170, 0, 0 ), QColor( 255, 110, 100 ) );
+        tm->setTextColor( overLoadVal, QColor( 255, 0, 0 ), QColor( 255,  80,  80 ) );
+
+        for( QLabel* label : { targetSpeed, realSpeed, simLoadVal, guiLoadVal, fpsVal, mainMcu, mainMcuName } )
+            tm->setTextColor( label, QColor( 0, 0, 150 ), QColor( 120, 170, 255 ) );
+    });
 }
 
 void InfoWidget::setTargetSpeed( double s )

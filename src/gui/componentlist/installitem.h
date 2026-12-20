@@ -38,6 +38,7 @@ class InstallItem : public QWidget, private Ui::installItem
         void infoClicked();
         QString infoStatusText() const;
         void setButtonState( buttonState_t state );
+        void updateColors();
         void install();
 
         QString m_name;
@@ -51,6 +52,8 @@ class InstallItem : public QWidget, private Ui::installItem
         QString m_itemStr;
 
         buttonState_t m_buttonState;
+
+        bool m_isHeader; // Category header, not an installable set
 
         Installer* m_Installer;
 

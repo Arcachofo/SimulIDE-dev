@@ -17,6 +17,7 @@
 
 #include "memtable.h"
 #include "mainwindow.h"
+#include "thememanager.h"
 #include "simulator.h"
 #include "utils.h"
 #include "memdata.h"
@@ -38,6 +39,15 @@ MemTable::MemTable( QWidget* parent, int dataSize, int wordBytes )
 
     resizeTable( dataSize );
 
+    ThemeManager::self()->onThemeChange( this, [this](){ // Recolor existing cells
+        m_blocked = true;
+        QColor color = valueColor();
+        for( int row=0; row<table->rowCount(); ++row )
+            for( int col=0; col<16; ++col )
+                if( QTableWidgetItem* it = table->item( row, col ) ) it->setForeground( color );
+        m_blocked = false;
+    });
+
     table->setMouseTracking( true );
 
     setContextMenuPolicy( Qt::CustomContextMenu );
@@ -45,6 +55,11 @@ MemTable::MemTable( QWidget* parent, int dataSize, int wordBytes )
     connect( this, &MemTable::customContextMenuRequested, this, &MemTable::on_context_menu_requested );
     connect( actionSave_Memory_Table, &QAction::triggered, this, &MemTable::saveTable );
     connect( actionLoad_Memory_Table, &QAction::triggered, this, &MemTable::loadTable );
+}
+
+QColor MemTable::valueColor()
+{
+    return ThemeManager::self()->color( QColor( 0x202090 ), QColor( 120, 170, 255 ) );
 }
 
 QSize MemTable::sizeHint() const
@@ -204,7 +219,7 @@ void MemTable::resizeTable( int dataSize )
                 if( col < 16 )
                 {
                     font.setWeight( QFont::DemiBold );
-                    it->setForeground( QColor( 0x202090 ) );
+                    it->setForeground( valueColor() );
                 }
                 else font.setWeight( QFont::Medium );
                 it->setFlags( Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsEditable );

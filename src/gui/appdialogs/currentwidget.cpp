@@ -10,6 +10,7 @@
 
 #include "currentwidget.h"
 #include "mainwindow.h"
+#include "thememanager.h"
 
 CurrentWidget* CurrentWidget::m_pSelf = nullptr;
 
@@ -24,6 +25,10 @@ CurrentWidget::CurrentWidget( QWidget* parent )
     font.setPixelSize( 12*fontScale );
 
     currSpeedLabel->setFont( font );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager::self()->setTextColor( currSpeedLabel, QColor( 0, 0, 0 ), QColor( 240, 240, 240 ) );
+    });
 
     currSpeedSlider->setValue( 500 );
     on_currSpeedSlider_valueChanged( 500 );

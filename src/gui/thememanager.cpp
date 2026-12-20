@@ -5,6 +5,7 @@
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
+#include <algorithm>
 #include <QApplication>
 
 #include "thememanager.h"
@@ -92,7 +93,36 @@ void ThemeManager::setTheme( Theme theme )
     for( uint i=0; i<m_colors.size(); ++i )
         m_colors[i] = m_isDark? m_darkColors[i] : m_lightColors[i];
 
+    for( auto it = m_themeCallbacks.begin(); it != m_themeCallbacks.end(); )
+    {
+        if( it->first.isNull() ) { it = m_themeCallbacks.erase( it ); continue; } // Owner deleted
+        it->second();
+        ++it;
+    }
     Circuit::self()->update();
+}
+
+void ThemeManager::setTextColor( QWidget* w, QColor light, QColor dark )
+{
+    QColor c = color( light, dark );
+    QPalette p = w->palette();
+    for( QPalette::ColorGroup g : { QPalette::Active, QPalette::Inactive } )
+    {
+        p.setColor( g, QPalette::WindowText, c );
+        p.setColor( g, QPalette::Text      , c );
+    }
+    w->setPalette( p );
+}
+
+void ThemeManager::onThemeChange( QObject* owner, std::function<void()> f )
+{
+    // Remove callbacks of deleted owners
+    auto isDead = []( const ThemeCallback& cb ){ return cb.first.isNull(); };
+    m_themeCallbacks.erase( std::remove_if( m_themeCallbacks.begin(), m_themeCallbacks.end(), isDead ),
+                            m_themeCallbacks.end() );
+
+    m_themeCallbacks.push_back( { QPointer<QObject>( owner ), f } );
+    f();
 }
 
 uint32_t* ThemeManager::getColorPtr( uint index )

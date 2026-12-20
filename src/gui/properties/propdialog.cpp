@@ -18,6 +18,7 @@
 #include "boolval.h"
 #include "colorval.h"
 #include "mainwindow.h"
+#include "thememanager.h"
 
 #include "comproperty.h"
 
@@ -38,6 +39,10 @@ PropDialog::PropDialog( QWidget* parent, QString help )
     helpText->setMarkdown( help.replace("<br>", "<br/>") );
     helpText->adjustSize();
     helpText->setVisible( false );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager::self()->setTextColor( type, QColor( 0, 0, 127 ), QColor( 120, 170, 255 ) );
+    });
 }
 
 void PropDialog::setComponent( CompBase* comp, bool isComp )

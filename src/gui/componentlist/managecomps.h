@@ -26,9 +26,12 @@ class manCompDialog : public QDialog, private Ui::manCompDialog
     private:
         //void reject();
         void addItem( TreeItem* treeItem );
+        void updateColors();
 
         QMap<QTableWidgetItem*, TreeItem*> m_treeToList;
         QMap<QTableWidgetItem*, TreeItem*> m_treeToShort;
+
+        QTableWidgetItem* m_selected; // Component item highlighted
 
         bool m_initialized;
 };

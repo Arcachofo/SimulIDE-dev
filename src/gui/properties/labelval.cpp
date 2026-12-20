@@ -7,11 +7,16 @@
 
 #include "labelval.h"
 #include "mainwindow.h"
+#include "thememanager.h"
 
 LabelVal::LabelVal( QWidget* parent )
         : QWidget( parent )
 {
     setupUi( this );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager::self()->setTextColor( label, QColor( 85, 0, 127 ), QColor( 200, 150, 255 ) );
+    });
 
     //float scale = MainWindow::self()->fontScale();
     //QFont font = label->font();

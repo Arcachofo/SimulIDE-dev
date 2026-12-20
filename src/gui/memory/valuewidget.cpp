@@ -11,6 +11,7 @@
 #include "mainwindow.h"
 #include "watched.h"
 #include "utils.h"
+#include "thememanager.h"
 
 ValueWidget::ValueWidget( QString name, QString type, QString unit, Watched* core, QWidget* parent )
            : QWidget( parent )
@@ -41,6 +42,13 @@ ValueWidget::ValueWidget( QString name, QString type, QString unit, Watched* cor
     valueLine->setFont( font );
     valueLine->setFixedWidth( valueWidth );
     valueLine->setReadOnly( true );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager* tm = ThemeManager::self();
+        tm->setTextColor( valueLine, QColor( 32, 32, 144 ), QColor( 120, 170, 255 ) );
+        valueLine->setStyleSheet( "background-color : "+tm->color( QColor( 0xFFFFFC ), QColor( 0x1E1E28 ) ).name()+";" );
+        typeLabel->setStyleSheet( "color : "+tm->color( QColor( 0x904020 ), QColor( 240, 160, 100 ) ).name()+";" );
+    });
 }
 
 void ValueWidget::updateValue()

@@ -17,6 +17,7 @@ manCompDialog::manCompDialog( QWidget* parent )
     setupUi(this);
 
     m_initialized = false;
+    m_selected = nullptr;
 
     float scale = MainWindow::self()->fontScale();
 
@@ -28,6 +29,8 @@ manCompDialog::manCompDialog( QWidget* parent )
 
     connect( table, &QTableWidget::itemChanged,
               this, &manCompDialog::slotItemChanged, Qt::UniqueConnection );
+
+    ThemeManager::self()->onThemeChange( this, [this](){ updateColors(); } );
 }
 
 void manCompDialog::addItem( TreeItem* treeItem )
@@ -57,9 +60,6 @@ void manCompDialog::addItem( TreeItem* treeItem )
         listItem->setFlags( Qt::NoItemFlags );
         shortItem->setFlags( Qt::NoItemFlags );
 
-        listItem->setBackground( QColor(240, 235, 245) );
-        listItem->setForeground( QBrush( QColor( 110, 95, 50 )));
-
         for( int i=0; i<childCount; i++ ) addItem( (TreeItem*)treeItem->child( i ) );
     }
     else listItem->setIcon( ThemeManager::self()->icon(":/blanc.png") );
@@ -68,6 +68,7 @@ void manCompDialog::addItem( TreeItem* treeItem )
 void manCompDialog::reset()
 {
     m_initialized = false;       // Also stops slotItemChanged using the maps
+    m_selected = nullptr;
     table->setRowCount( 0 );
     m_treeToList.clear();
     m_treeToShort.clear();
@@ -89,18 +90,36 @@ void manCompDialog::initialize( TreeItem* treeItem )
     QTableWidgetItem* item = m_treeToShort.key( treeItem );
     QTableWidgetItem* lItem = m_treeToList.key( treeItem );
 
-    for( QTableWidgetItem* listItem : m_treeToList.keys() )
-    {
-        if( listItem->flags() == 0 ) continue;
-        if( treeItem && listItem == lItem ) listItem->setBackground( QColor(255, 235, 155) );
-        else                                listItem->setBackground( QColor(255, 255, 255) );
-    }
+    m_selected = treeItem ? lItem : nullptr;
+    updateColors();
 
     if( !treeItem || !item  ) return;
 
     if( item->flags() != 0 ) table->editItem( item );
 
     table->scrollToItem( item );
+}
+
+void manCompDialog::updateColors()
+{
+    ThemeManager* tm = ThemeManager::self();
+    QColor catBack  = tm->color( QColor( 240, 235, 245 ), QColor(  45,  40,  55 ) );
+    QColor catFore  = tm->color( QColor( 110,  95,  50 ), QColor( 210, 190, 130 ) );
+    QColor compBack = tm->color( QColor( 255, 255, 255 ), QColor(  30,  30,  40 ) );
+    QColor compFore = tm->color( QColor(   0,   0,   0 ), QColor( 230, 230, 220 ) );
+    QColor selBack  = tm->color( QColor( 255, 235, 155 ), QColor( 100,  85,  30 ) );
+
+    for( QTableWidgetItem* listItem : m_treeToList.keys() )
+    {
+        if( listItem->flags() == 0 )  // Category
+        {
+            listItem->setBackground( catBack );
+            listItem->setForeground( catFore );
+        }else{
+            listItem->setBackground( listItem == m_selected ? selBack : compBack );
+            listItem->setForeground( compFore );
+        }
+    }
 }
 
 void manCompDialog::slotItemChanged( QTableWidgetItem* item )

@@ -10,6 +10,7 @@
 #include "vallabelwidget.h"
 #include "watched.h"
 #include "utils.h"
+#include "thememanager.h"
 
 ValLabelWidget::ValLabelWidget( QString name, QString type, QString unit, Watched* core, QWidget* parent )
               : QWidget( parent )
@@ -40,6 +41,12 @@ ValLabelWidget::ValLabelWidget( QString name, QString type, QString unit, Watche
     valueLabel->setFixedWidth( 50 );
     valueLabel->setFixedHeight( 11 );
     valueLabel->setText("...");
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        ThemeManager* tm = ThemeManager::self();
+        tm->setTextColor( valueLabel, QColor( 115, 35, 143 ), QColor( 200, 150, 255 ) );
+        typeLabel->setStyleSheet( "color : "+tm->color( QColor( 0x904020 ), QColor( 240, 160, 100 ) ).name()+";" );
+    });
 }
 
 void ValLabelWidget::updateValue()
