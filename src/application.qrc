@@ -8,6 +8,7 @@
         <file alias="UbuntuMono-R.ttf">../resources/fonts/UbuntuMono-R.ttf</file>
         <file alias="UbuntuMono-RI.ttf">../resources/fonts/UbuntuMono-RI.ttf</file>
         
+        <file alias="simulide_az.qm">../resources/qm/simulide_az.qm</file>
         <file alias="simulide_cz.qm">../resources/qm/simulide_cz.qm</file>
         <file alias="simulide_de.qm">../resources/qm/simulide_de.qm</file>
         <file alias="simulide_en.qm">../resources/qm/simulide_en.qm</file>
@@ -15,6 +16,13 @@
         <file alias="simulide_pt_BR.qm">../resources/qm/simulide_pt_BR.qm</file>
         <file alias="simulide_zh_TW.qm">../resources/qm/simulide_zh_TW.qm</file>
         <file alias="simulide_zh_CN.qm">../resources/qm/simulide_zh_CN.qm</file>
+        <file alias="simulide_nl.qm">../resources/qm/simulide_nl.qm</file>
+        <file alias="simulide_fr.qm">../resources/qm/simulide_fr.qm</file>
+        <file alias="simulide_it.qm">../resources/qm/simulide_it.qm</file>
+        <file alias="simulide_ru.qm">../resources/qm/simulide_ru.qm</file>
+        <file alias="simulide_pt_PT.qm">../resources/qm/simulide_pt_PT.qm</file>
+        <file alias="simulide_sk.qm">../resources/qm/simulide_sk.qm</file>
+        <file alias="simulide_tr.qm">../resources/qm/simulide_tr.qm</file>
 
         <file alias="qt_cz.qm">../resources/qm/qt_cz.qm</file>
         <file alias="qt_de.qm">../resources/qm/qt_de.qm</file>
@@ -23,6 +31,13 @@
         <file alias="qt_pt_BR.qm">../resources/qm/qt_pt_BR.qm</file>
         <file alias="qt_zh_TW.qm">../resources/qm/qt_zh_TW.qm</file>
         <file alias="qt_zh_CN.qm">../resources/qm/qt_zh_CN.qm</file>
+        <file alias="qt_nl.qm">../resources/qm/qt_nl.qm</file>
+        <file alias="qt_fr.qm">../resources/qm/qt_fr.qm</file>
+        <file alias="qt_it.qm">../resources/qm/qt_it.qm</file>
+        <file alias="qt_ru.qm">../resources/qm/qt_ru.qm</file>
+        <file alias="qt_pt_PT.qm">../resources/qm/qt_pt_PT.qm</file>
+        <file alias="qt_sk.qm">../resources/qm/qt_sk.qm</file>
+        <file alias="qt_tr.qm">../resources/qm/qt_tr.qm</file>
 
         <file alias="angelscript.xml">../resources/data/codeeditor/compilers/compilers/angelscript.xml</file>
         <file alias="arduino.xml">../resources/data/codeeditor/compilers/compilers/arduino.xml</file>

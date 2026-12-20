@@ -24,19 +24,20 @@ class ThemeManager;
 
 enum Langs {
     English = 0,
+    Azerbaijani,
     Chinese,
     Traditional_Chinese,
     Czech,
-//    Dutch,
-//    French,
+    Dutch,
+    French,
     German,
-//    Italian,
-//    Russian,
+    Italian,
+    Russian,
+    Slovak,
     Spanish,
-//    Portuguese,
+    Portuguese,
     Pt_Brasil,
-//    Slovak,
-//    Turkish
+    Turkish
 };
 
 class MainWindow : public QMainWindow

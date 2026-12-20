@@ -4,33 +4,33 @@
 <context>
     <name>ADC</name>
     <message>
-        <location filename="../../src/components/logic/adc.cpp" line="25"/>
+        <location filename="../../src/components/logic/adc.cpp" line="27"/>
         <source>ADC</source>
         <translation>模数转换器ADC</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/adc.cpp" line="44"/>
-        <location filename="../../src/components/logic/adc.cpp" line="52"/>
+        <location filename="../../src/components/logic/adc.cpp" line="46"/>
+        <location filename="../../src/components/logic/adc.cpp" line="54"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/adc.cpp" line="45"/>
+        <location filename="../../src/components/logic/adc.cpp" line="47"/>
         <source>Size</source>
         <translation>位宽</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/adc.cpp" line="48"/>
+        <location filename="../../src/components/logic/adc.cpp" line="50"/>
         <source>Reference Voltage</source>
         <translation>参考电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/adc.cpp" line="54"/>
+        <location filename="../../src/components/logic/adc.cpp" line="56"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/adc.cpp" line="58"/>
+        <location filename="../../src/components/logic/adc.cpp" line="60"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -111,40 +111,45 @@
 <context>
     <name>Aip31068_i2c</name>
     <message>
-        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="23"/>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="27"/>
         <source>Aip31068 I2C</source>
         <translation>Aip31068 I2C</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="52"/>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="56"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="53"/>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="57"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="56"/>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="60"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="59"/>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="63"/>
         <source>I2C Address</source>
         <translation>I2C 地址</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="62"/>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="66"/>
         <source>I2C Frequency</source>
         <translation>I2C 频率</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="124"/>
+        <source>Open I2C Monitor.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Amperimeter</name>
     <message>
-        <location filename="../../src/components/meters/ampmeter.cpp" line="17"/>
+        <location filename="../../src/components/meters/ampmeter.cpp" line="19"/>
         <source>Ampmeter</source>
         <translation>电流表</translation>
     </message>
@@ -152,42 +157,42 @@
 <context>
     <name>AndGate</name>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="20"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="22"/>
         <source>And Gate</source>
         <translation>与门</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="34"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="36"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="40"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="42"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="37"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="39"/>
         <source>Input Size</source>
         <translation>输入数量</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="32"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="34"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="45"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="47"/>
         <source>Outputs</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="49"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="51"/>
         <source>Invert Output by Right-Click on Pin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_and.cpp" line="53"/>
+        <location filename="../../src/components/logic/gate_and.cpp" line="55"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -205,64 +210,79 @@
         <translation>程序</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="114"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="112"/>
         <source>App Settings</source>
         <translation>程序设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="130"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="515"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1190"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="128"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="550"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1099"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="177"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="173"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="287"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="244"/>
+        <source>Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="270"/>
+        <source>Light</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="275"/>
+        <source>Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="326"/>
         <source>Font Scale</source>
         <translation>字体大小</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="340"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="379"/>
         <source>User data folder:</source>
         <translation>用户数据目录：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="368"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="407"/>
         <source>Select tool path</source>
         <translation type="unfinished">选择目录</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="422"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="459"/>
         <source>Updates:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="432"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="469"/>
         <source>Check for updates at start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="453"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="490"/>
         <source>Circuit</source>
         <translation>电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="499"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="534"/>
         <source>Circuit Canvas</source>
         <translation>电路画板</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="527"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="562"/>
         <source>Draw Grid</source>
         <translation>绘制网格</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="534"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="569"/>
         <source>Show ScrollBars</source>
         <translation>显示滚动条</translation>
     </message>
@@ -271,133 +291,133 @@
         <translation type="vanished">动画</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="685"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="720"/>
         <source>Canvas Refresh</source>
         <translation>画布刷新率</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="738"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="773"/>
         <source>FPS</source>
         <translation>FPS</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="777"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="810"/>
         <source>Components</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="787"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="820"/>
         <source>ANSI Symbols</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="800"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="833"/>
         <source>Component Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="837"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="868"/>
         <source>Other</source>
         <translation>其它</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="849"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="880"/>
         <source>Auto Backup</source>
         <translation>自动备份</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="899"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="930"/>
         <source>Seconds</source>
         <translation>秒</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="910"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="941"/>
         <source>Undo Steps</source>
         <translation>撤销步数</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="983"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1014"/>
         <source>Simulation</source>
         <translation>模拟</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1029"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1058"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1293"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1202"/>
         <source>Steps per Second    </source>
         <translation>每秒步长    </translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1440"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1347"/>
         <source>Target Step</source>
         <translation>目标步长</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1526"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1433"/>
         <source>Real Step</source>
         <translation>实际步长</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1634"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1539"/>
         <source>NonLinear</source>
         <translation>非线性</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1655"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1560"/>
         <source>Max. Iterations</source>
         <translation>最大迭代次数</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1416"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1323"/>
         <source>Reactive</source>
         <translation type="unfinished">感抗元器件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1731"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1634"/>
         <source>Logic Outputs Edges</source>
         <translation>逻辑输出边沿</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1743"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1646"/>
         <source>Slope Steps</source>
         <translation type="unfinished">斜坡步长</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="248"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="287"/>
         <source>Font</source>
         <translation>字体</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="159"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="155"/>
         <source>Restart required to apply new settings.</source>
         <translation>重启以应用新设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="541"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="576"/>
         <source>Animate Logic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="548"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="583"/>
         <source>Animate Currents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="557"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="592"/>
         <source>Canvas Width</source>
         <translation>画布宽度</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="610"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="674"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="645"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="709"/>
         <source>pixels</source>
         <translation>像素</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="621"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="656"/>
         <source>Canvas Height</source>
         <translation>画布高度</translation>
     </message>
@@ -405,27 +425,27 @@
 <context>
     <name>AudioOut</name>
     <message>
-        <location filename="../../src/components/outputs/audio_out.cpp" line="31"/>
+        <location filename="../../src/components/outputs/audio_out.cpp" line="33"/>
         <source>Audio Out</source>
         <translation>音频输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/audio_out.cpp" line="102"/>
+        <location filename="../../src/components/outputs/audio_out.cpp" line="104"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/audio_out.cpp" line="103"/>
+        <location filename="../../src/components/outputs/audio_out.cpp" line="105"/>
         <source>Buzzer</source>
         <translation>蜂鸣器</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/audio_out.cpp" line="106"/>
+        <location filename="../../src/components/outputs/audio_out.cpp" line="108"/>
         <source>Impedance</source>
         <translation>阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/audio_out.cpp" line="109"/>
+        <location filename="../../src/components/outputs/audio_out.cpp" line="111"/>
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
@@ -433,27 +453,27 @@
 <context>
     <name>BJT</name>
     <message>
-        <location filename="../../src/components/active/bjt.cpp" line="27"/>
+        <location filename="../../src/components/active/bjt.cpp" line="29"/>
         <source>BJT</source>
         <translation>双极结型晶体管（BJT）</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/bjt.cpp" line="51"/>
+        <location filename="../../src/components/active/bjt.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/bjt.cpp" line="52"/>
+        <location filename="../../src/components/active/bjt.cpp" line="54"/>
         <source>PNP</source>
         <translation>PNP晶体管</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/bjt.cpp" line="55"/>
+        <location filename="../../src/components/active/bjt.cpp" line="57"/>
         <source>Gain</source>
         <translation>增益</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/bjt.cpp" line="58"/>
+        <location filename="../../src/components/active/bjt.cpp" line="60"/>
         <source>Threshold</source>
         <translation>阈值</translation>
     </message>
@@ -461,27 +481,27 @@
 <context>
     <name>BaseDebugger</name>
     <message>
-        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="35"/>
+        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="36"/>
         <source>Error: Hex file doesn&apos;t exist:</source>
         <translation>错误：Hex文件不存在：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="40"/>
+        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="41"/>
         <source>Error: No Mcu in Simulator... </source>
         <translation>错误：模拟中没有Mcu... </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="47"/>
+        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
         <source>FirmWare Uploaded to </source>
         <translation>固件上传到 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
+        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="49"/>
         <source>Error uploading firmware to </source>
         <translation>固件上传失败到 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="77"/>
+        <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="78"/>
         <source>Warning: lst file doesn&apos;t exist:</source>
         <translation>警告：lst文件不存在：</translation>
     </message>
@@ -489,22 +509,22 @@
 <context>
     <name>Battery</name>
     <message>
-        <location filename="../../src/components/sources/battery.cpp" line="22"/>
+        <location filename="../../src/components/sources/battery.cpp" line="24"/>
         <source>Battery</source>
         <translation>电池</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/battery.cpp" line="48"/>
+        <location filename="../../src/components/sources/battery.cpp" line="50"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/battery.cpp" line="49"/>
+        <location filename="../../src/components/sources/battery.cpp" line="51"/>
         <source>Voltage</source>
         <translation>电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/battery.cpp" line="52"/>
+        <location filename="../../src/components/sources/battery.cpp" line="54"/>
         <source>Resistance</source>
         <translation>内阻</translation>
     </message>
@@ -512,48 +532,48 @@
 <context>
     <name>BcdTo7S</name>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="23"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="25"/>
         <source>Bcd To 7S.</source>
         <translation>BCD 码到七段码.</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="64"/>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="72"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="66"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="74"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="65"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="67"/>
         <source>Custom Characters CSV</source>
         <translation>自定义字符 CSV 文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="68"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="70"/>
         <source>Reset Pin</source>
         <translation>复位引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="74"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="76"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="77"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="79"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="81"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="83"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="85"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="87"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdto7s.cpp" line="90"/>
+        <location filename="../../src/components/logic/bcdto7s.cpp" line="92"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -561,43 +581,43 @@
 <context>
     <name>BcdToDec</name>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="23"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="25"/>
         <source>Decoder(4 to 10/16)</source>
         <translation>译码器 (4输入到 10/16 输出)</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="43"/>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="48"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="45"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="50"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="44"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="46"/>
         <source>16 Bits</source>
         <translation>16 位（Bits）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="50"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="52"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="53"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="55"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="57"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="59"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="66"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="68"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bcdtodec.cpp" line="61"/>
+        <location filename="../../src/components/logic/bcdtodec.cpp" line="63"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
@@ -605,58 +625,58 @@
 <context>
     <name>BinCounter</name>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="24"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="26"/>
         <source>Binary Counter</source>
         <translation>二进制计数器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="72"/>
-        <location filename="../../src/components/logic/bincounter.cpp" line="96"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="74"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="98"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="74"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="76"/>
         <source>Size</source>
         <translation type="unfinished">大小/位数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="77"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="79"/>
         <source>Top Value</source>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="80"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="82"/>
         <source>Parallel Input</source>
         <translation>并行输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="83"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="85"/>
         <source>Use RCO &amp; RBO</source>
         <translation>使用RCO（纹波进位输出）和RBO（纹波借位输出）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="86"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="88"/>
         <source>Bidirectional</source>
         <translation>双向</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="98"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="100"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="101"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="103"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="106"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="108"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bincounter.cpp" line="110"/>
+        <location filename="../../src/components/logic/bincounter.cpp" line="112"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -664,28 +684,28 @@
 <context>
     <name>Buffer</name>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="21"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="23"/>
         <source>Buffer</source>
         <translation>缓冲器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="38"/>
-        <location filename="../../src/components/logic/buffer.cpp" line="43"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="40"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="45"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="39"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="41"/>
         <source>Small size</source>
         <translation>小尺寸</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="45"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="47"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="48"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="50"/>
         <source>Invert Input by Right-Click on Pin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -694,22 +714,22 @@
         <translation type="vanished">反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="52"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="54"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="56"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="58"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="58"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="60"/>
         <source>Invert Output by Right-Click on Pin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/buffer.cpp" line="62"/>
+        <location filename="../../src/components/logic/buffer.cpp" line="64"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -717,23 +737,23 @@
 <context>
     <name>Bus</name>
     <message>
-        <location filename="../../src/components/logic/bus.cpp" line="26"/>
+        <location filename="../../src/components/logic/bus.cpp" line="28"/>
         <source>Bus</source>
         <translation>总线</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bus.cpp" line="51"/>
+        <location filename="../../src/components/logic/bus.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bus.cpp" line="52"/>
+        <location filename="../../src/components/logic/bus.cpp" line="54"/>
         <source>Size</source>
         <translatorcomment>位数</translatorcomment>
         <translation type="unfinished">大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/bus.cpp" line="55"/>
+        <location filename="../../src/components/logic/bus.cpp" line="57"/>
         <source>Start Bit</source>
         <translation>起始位</translation>
     </message>
@@ -741,7 +761,7 @@
 <context>
     <name>Capacitor</name>
     <message>
-        <location filename="../../src/components/passive/reactive/capacitor.cpp" line="19"/>
+        <location filename="../../src/components/passive/reactive/capacitor.cpp" line="21"/>
         <source>Capacitor</source>
         <translation>电容器</translation>
     </message>
@@ -749,23 +769,23 @@
 <context>
     <name>CapacitorBase</name>
     <message>
-        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="24"/>
+        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="26"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="25"/>
+        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="27"/>
         <source>Capacitance</source>
         <translation>电容</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="28"/>
+        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="30"/>
         <source>Resistance</source>
         <translatorcomment>电阻</translatorcomment>
         <translation type="unfinished">等效串联电阻 (ESR)</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="31"/>
+        <location filename="../../src/components/passive/reactive/capacitorbase.cpp" line="33"/>
         <source>Initial Voltage</source>
         <translation>初始电压</translation>
     </message>
@@ -773,19 +793,19 @@
 <context>
     <name>Circuit</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuit.cpp" line="474"/>
+        <location filename="../../src/gui/circuitwidget/circuit.cpp" line="487"/>
         <source>Cannot write file %1:
 %2.</source>
         <translation>无法写入文件 %1：
 %2.</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuit.cpp" line="512"/>
+        <location filename="../../src/gui/circuitwidget/circuit.cpp" line="525"/>
         <source>Import Circuit</source>
         <translation>导入电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuit.cpp" line="513"/>
+        <location filename="../../src/gui/circuitwidget/circuit.cpp" line="526"/>
         <source>Circuits (*.sim*);;All files (*.*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -797,32 +817,32 @@
 <context>
     <name>CircuitView</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="253"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="257"/>
         <source>Paste</source>
         <translation>粘贴</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="257"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="261"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="261"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="265"/>
         <source>Redo</source>
         <translation>重做</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="267"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="271"/>
         <source>Import Circuit</source>
         <translation>导入电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="271"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="275"/>
         <source>Save Circuit as Image</source>
         <translation>将电路保存为图片</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="316"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="320"/>
         <source>Save as Image</source>
         <translation>保存为图片</translation>
     </message>
@@ -830,126 +850,126 @@
 <context>
     <name>CircuitWidget</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="133"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="136"/>
         <source>New C&amp;ircuit	Ctrl+N</source>
         <translation>新&amp;电路	Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="134"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="137"/>
         <source>Create a new Circuit</source>
         <translation>创建新电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="138"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="141"/>
         <source>&amp;Open Circuit	Ctrl+O</source>
         <translation>&amp;打开电路	Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="139"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="142"/>
         <source>Open an existing Circuit</source>
         <translation>打开一个现有电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="143"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="146"/>
         <source>&amp;Save Circuit	Ctrl+S</source>
         <translation>&amp;保存电路	Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="144"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="147"/>
         <source>Save the Circuit to disk</source>
         <translation>将电路保存到磁盘</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="148"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="151"/>
         <source>Save Circuit &amp;As...	Ctrl+Shift+S</source>
         <translation>电路另存&amp;为..	Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="149"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="152"/>
         <source>Save the Circuit under a new name</source>
         <translation>以新名称保存电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="153"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="156"/>
         <source>Zoom to fit</source>
         <translation>缩放以适应</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="154"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="157"/>
         <source>Zoom Circuit to fit all components</source>
         <translation>缩放电路以适应所有组件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="158"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="161"/>
         <source>Zoom to selected</source>
         <translation>缩放至选中部分</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="159"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="162"/>
         <source>Zoom Circuit to fit all selected components</source>
         <translation>缩放电路以适应所有选中的组件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="163"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="166"/>
         <source>Zoom to Scale 1</source>
         <translation>缩放至 1 比例</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="164"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="167"/>
         <source>Zoom Circuit to Scale 1:1</source>
         <translation>以 1:1 比例缩放电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="168"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="169"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="410"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="171"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="172"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="413"/>
         <source>Start Simulation</source>
         <translation>开始模拟</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="174"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="175"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="414"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="477"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="177"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="178"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="417"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="480"/>
         <source>Pause Simulation</source>
         <translation>暂停模拟</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="179"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="180"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="182"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="183"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="184"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="185"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="187"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="188"/>
         <source>SimulIDE Website</source>
         <translation>SimulIDE 官网</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="189"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="190"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="192"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="193"/>
         <source>About SimulIDE</source>
         <translation>关于SimulIDE</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="194"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="195"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="197"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="198"/>
         <source>About Qt</source>
         <translation>关于 QT</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="215"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="218"/>
         <source>Last Circuits</source>
         <translation>最近的电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="258"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="261"/>
         <source>Info</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="276"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="279"/>
         <source>
 Circuit has been modified.
 Do you want to save your changes?
@@ -960,12 +980,12 @@ Do you want to save your changes?
 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="290"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="293"/>
         <source>New Circuit</source>
         <translation>新电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="307"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="310"/>
         <source>
 Can&apos;t find file:
 </source>
@@ -974,24 +994,23 @@ Can&apos;t find file:
 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="309"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="312"/>
         <source>Do you want to remove it from Recent Circuits?
 </source>
         <translation>您想将其从最近的电路中移除吗？</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="325"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="328"/>
         <source>Load Circuit</source>
         <translation>加载电路</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="326"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="362"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="329"/>
         <source>Circuits (*.sim*);;All files (*.*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="361"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="364"/>
         <source>Save Circuit</source>
         <translation>保存电路</translation>
     </message>
@@ -1000,35 +1019,40 @@ Can&apos;t find file:
         <translation type="vanished">Circuits (*.sim1);;All files (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="394"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="397"/>
         <source>Stop Simulation</source>
         <translation>停止模拟</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="431"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="449"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="455"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="434"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="452"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="458"/>
         <source>Debug</source>
         <translation>调试</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="465"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="468"/>
         <source>Paused</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="467"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="470"/>
         <source>Resume Simulation</source>
         <translation>恢复模拟</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="400"/>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="475"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="403"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="478"/>
         <source>Running</source>
         <translation>正在运行</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="416"/>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="365"/>
+        <source>Circuits (*.sim2);;All files (*.*)</source>
+        <translation type="unfinished">Circuits (*.sim1);;All files (*.*) {2)?}</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="419"/>
         <source>Stopped</source>
         <translation>已停止</translation>
     </message>
@@ -1036,28 +1060,28 @@ Can&apos;t find file:
 <context>
     <name>Clock</name>
     <message>
-        <location filename="../../src/components/sources/clock.cpp" line="24"/>
+        <location filename="../../src/components/sources/clock.cpp" line="26"/>
         <source>Clock</source>
         <translation>时钟</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/clock.cpp" line="34"/>
         <location filename="../../src/components/sources/clock.cpp" line="36"/>
+        <location filename="../../src/components/sources/clock.cpp" line="40"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/clock.cpp" line="37"/>
+        <location filename="../../src/components/sources/clock.cpp" line="41"/>
         <source>Voltage</source>
         <translation>电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/clock.cpp" line="40"/>
+        <location filename="../../src/components/sources/clock.cpp" line="44"/>
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/clock.cpp" line="43"/>
+        <location filename="../../src/components/sources/clock.cpp" line="47"/>
         <source>Always On</source>
         <translation>常开</translation>
     </message>
@@ -1065,102 +1089,102 @@ Can&apos;t find file:
 <context>
     <name>CodeEditor</name>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="399"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="404"/>
         <source> File: </source>
         <translation> 文件： </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="435"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="440"/>
         <source>File recognized as: </source>
         <translation>文件识别为： </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="552"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="562"/>
         <source>     WARNING: Compilation Not Done</source>
         <translation>     警告：编译未完成</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="716"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="730"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="720"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="734"/>
         <source>Redo</source>
         <translation>重做</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="726"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="740"/>
         <source>Cut</source>
         <translation>剪切</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="730"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="744"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="734"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="748"/>
         <source>Paste</source>
         <translation>粘贴</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="738"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="752"/>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="746"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="760"/>
         <source>Reload Document</source>
         <translation>重新加载文档</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="773"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="787"/>
         <source>Found Compiler definition in file: </source>
         <translation>在文件中找到编译器定义： </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="104"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="107"/>
         <source>None</source>
         <translation>！</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="106"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="109"/>
         <source>File Settings</source>
         <translation>文件设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="107"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="110"/>
         <source>Compiler</source>
         <translation>编译器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="110"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="113"/>
         <source>Save Settings at file close</source>
         <translation>关闭文件时保存设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="115"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="118"/>
         <source>Actions after opening this file:</source>
         <translation>打开此文件后的操作：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="117"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="120"/>
         <source>Load Compiler</source>
         <translation>加载编译器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="120"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="123"/>
         <source>Load Breakpoints</source>
         <translation>加载断点</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="123"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="126"/>
         <source>Restore files</source>
         <translation>恢复文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="822"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="836"/>
         <source>Cannot write file</source>
         <translation>无法写入文件</translation>
     </message>
@@ -1168,7 +1192,7 @@ Can&apos;t find file:
 <context>
     <name>ColorVal</name>
     <message>
-        <location filename="../../src/gui/properties/colorval.cpp" line="57"/>
+        <location filename="../../src/gui/properties/colorval.cpp" line="59"/>
         <source>Select Color</source>
         <translation>选择颜色</translation>
     </message>
@@ -1176,17 +1200,17 @@ Can&apos;t find file:
 <context>
     <name>Comparator</name>
     <message>
-        <location filename="../../src/components/active/comparator.cpp" line="29"/>
+        <location filename="../../src/components/active/comparator.cpp" line="31"/>
         <source>Comparator</source>
         <translation>比较器</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/comparator.cpp" line="61"/>
+        <location filename="../../src/components/active/comparator.cpp" line="63"/>
         <source>Electric</source>
         <translation type="unfinished">电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/comparator.cpp" line="66"/>
+        <location filename="../../src/components/active/comparator.cpp" line="68"/>
         <source>Timing</source>
         <translation type="unfinished">时序</translation>
     </message>
@@ -1194,85 +1218,85 @@ Can&apos;t find file:
 <context>
     <name>Compiler</name>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="166"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="169"/>
         <source> Compiler successfully loaded.
 </source>
         <translation>编译器已成功加载。
 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="183"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="186"/>
         <source>     No Compiler Defined</source>
         <translation>     未定义编译器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="184"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="187"/>
         <source>     No command Defined</source>
         <translation>     未定义命令</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="211"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="212"/>
         <source>     Error: Family not defined</source>
         <translation>     错误：系列未定义</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="221"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="222"/>
         <source>     Error: Device not defined</source>
         <translation>     错误：设备未定义</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="323"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="333"/>
         <source>Executable not found</source>
         <translation>找不到可执行文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="324"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="334"/>
         <source>Check that Tool Path is correct</source>
         <translation>检查工具路径是否正确</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="48"/>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="133"/>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="140"/>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="147"/>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="154"/>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="174"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="51"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="136"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="143"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="150"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="157"/>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="177"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="180"/>
         <source>Compiler Settings</source>
         <translation>编译器设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="49"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="52"/>
         <source>For this compiler type:</source>
         <translation>对于此编译器类型：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="51"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="54"/>
         <source>Tool Path</source>
         <translation>工具路径</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="134"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="137"/>
         <source>Include Path</source>
         <translation>包含路径</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="148"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="151"/>
         <source>Device</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="155"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="158"/>
         <source>Family</source>
         <translation>系列</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="178"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="181"/>
         <source>For this file:</source>
         <translation>对于此文件：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/compiler.cpp" line="141"/>
+        <location filename="../../src/gui/editorwidget/compiler.cpp" line="144"/>
         <source>Extra build arguments</source>
         <translation>额外构建参数</translation>
     </message>
@@ -1280,48 +1304,48 @@ Can&apos;t find file:
 <context>
     <name>Component</name>
     <message>
-        <location filename="../../src/components/component.cpp" line="330"/>
-        <location filename="../../src/components/component.cpp" line="349"/>
+        <location filename="../../src/components/component.cpp" line="343"/>
+        <location filename="../../src/components/component.cpp" line="362"/>
         <source>Properties</source>
         <translation>属性</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="337"/>
+        <location filename="../../src/components/component.cpp" line="350"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="340"/>
+        <location filename="../../src/components/component.cpp" line="353"/>
         <source>Cut</source>
         <translation>剪切</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="343"/>
+        <location filename="../../src/components/component.cpp" line="356"/>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="353"/>
+        <location filename="../../src/components/component.cpp" line="366"/>
         <source>Rotate CW</source>
         <translation>顺时针旋转</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="356"/>
+        <location filename="../../src/components/component.cpp" line="369"/>
         <source>Rotate CCW</source>
         <translation>逆时针旋转</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="359"/>
+        <location filename="../../src/components/component.cpp" line="372"/>
         <source>Rotate 180</source>
         <translation>旋转180</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="362"/>
+        <location filename="../../src/components/component.cpp" line="375"/>
         <source>Horizontal Flip</source>
         <translation>水平反转</translation>
     </message>
     <message>
-        <location filename="../../src/components/component.cpp" line="365"/>
+        <location filename="../../src/components/component.cpp" line="378"/>
         <source>Vertical Flip</source>
         <translation>垂直反转</translation>
     </message>
@@ -1329,18 +1353,22 @@ Can&apos;t find file:
 <context>
     <name>ComponentList</name>
     <message>
-        <location filename="../../src/gui/componentlist/componentlist.cpp" line="110"/>
-        <location filename="../../src/gui/componentlist/componentlist.cpp" line="187"/>
+        <location filename="../../src/gui/componentlist/componentlist.cpp" line="117"/>
+        <source>    Loading Tests at:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/componentlist.cpp" line="208"/>
         <source>    Loading Component sets at:</source>
         <translation>    正在从以下位置加载组件集：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/componentlist.cpp" line="336"/>
+        <location filename="../../src/gui/componentlist/componentlist.cpp" line="368"/>
         <source>        Loaded Component set:           </source>
         <translation>        已加载的组件集:           </translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/componentlist.cpp" line="480"/>
+        <location filename="../../src/gui/componentlist/componentlist.cpp" line="538"/>
         <source>Manage Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1352,12 +1380,12 @@ Can&apos;t find file:
 <context>
     <name>ConnBase</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/connbase.cpp" line="26"/>
+        <location filename="../../src/gui/circuitwidget/connbase.cpp" line="30"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/connbase.cpp" line="27"/>
+        <location filename="../../src/gui/circuitwidget/connbase.cpp" line="31"/>
         <source>Size</source>
         <translation type="unfinished">位宽</translation>
     </message>
@@ -1365,7 +1393,7 @@ Can&apos;t find file:
 <context>
     <name>ConnectorLine</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/connectorline.cpp" line="324"/>
+        <location filename="../../src/gui/circuitwidget/connectorline.cpp" line="329"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
@@ -1373,38 +1401,38 @@ Can&apos;t find file:
 <context>
     <name>Counter</name>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="21"/>
+        <location filename="../../src/components/logic/counter.cpp" line="23"/>
         <source>Simple Counter</source>
         <translation>简单计数器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="52"/>
-        <location filename="../../src/components/logic/counter.cpp" line="66"/>
+        <location filename="../../src/components/logic/counter.cpp" line="54"/>
+        <location filename="../../src/components/logic/counter.cpp" line="68"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="53"/>
+        <location filename="../../src/components/logic/counter.cpp" line="55"/>
         <source>Use Set Pin</source>
         <translation>使用置位引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="62"/>
+        <location filename="../../src/components/logic/counter.cpp" line="64"/>
         <source>Count to</source>
         <translation>计数到</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="68"/>
+        <location filename="../../src/components/logic/counter.cpp" line="70"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="69"/>
+        <location filename="../../src/components/logic/counter.cpp" line="71"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/counter.cpp" line="70"/>
+        <location filename="../../src/components/logic/counter.cpp" line="72"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -1412,42 +1440,42 @@ Can&apos;t find file:
 <context>
     <name>Csource</name>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="26"/>
+        <location filename="../../src/components/sources/csource.cpp" line="28"/>
         <source>Controlled Source</source>
         <translation>可控源</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="71"/>
+        <location filename="../../src/components/sources/csource.cpp" line="73"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="75"/>
+        <location filename="../../src/components/sources/csource.cpp" line="77"/>
         <source>Current Source</source>
         <translation>电流源</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="78"/>
+        <location filename="../../src/components/sources/csource.cpp" line="80"/>
         <source>Current Controlled</source>
         <translation>电流控制</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="72"/>
+        <location filename="../../src/components/sources/csource.cpp" line="74"/>
         <source>Use Control Pins</source>
         <translation>使用控制引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="81"/>
+        <location filename="../../src/components/sources/csource.cpp" line="83"/>
         <source>Gain</source>
         <translation>增益</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="84"/>
+        <location filename="../../src/components/sources/csource.cpp" line="86"/>
         <source>Voltage</source>
         <translation>电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/csource.cpp" line="87"/>
+        <location filename="../../src/components/sources/csource.cpp" line="89"/>
         <source>Current</source>
         <translation>电流</translation>
     </message>
@@ -1455,27 +1483,27 @@ Can&apos;t find file:
 <context>
     <name>CurrSource</name>
     <message>
-        <location filename="../../src/components/sources/currsource.cpp" line="23"/>
+        <location filename="../../src/components/sources/currsource.cpp" line="25"/>
         <source>Current Source</source>
         <translation>电流源</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/currsource.cpp" line="38"/>
+        <location filename="../../src/components/sources/currsource.cpp" line="40"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/currsource.cpp" line="39"/>
+        <location filename="../../src/components/sources/currsource.cpp" line="41"/>
         <source>Current Value</source>
         <translation>电流值</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/currsource.cpp" line="42"/>
+        <location filename="../../src/components/sources/currsource.cpp" line="44"/>
         <source>Max. Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/currsource.cpp" line="45"/>
+        <location filename="../../src/components/sources/currsource.cpp" line="47"/>
         <source>Min. Current</source>
         <translation>最小电流</translation>
     </message>
@@ -1483,38 +1511,38 @@ Can&apos;t find file:
 <context>
     <name>DAC</name>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="25"/>
+        <location filename="../../src/components/logic/dac.cpp" line="27"/>
         <source>DAC</source>
         <translation>数模转换器（DAC）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="43"/>
-        <location filename="../../src/components/logic/dac.cpp" line="51"/>
+        <location filename="../../src/components/logic/dac.cpp" line="45"/>
+        <location filename="../../src/components/logic/dac.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="44"/>
+        <location filename="../../src/components/logic/dac.cpp" line="46"/>
         <source>Size</source>
         <translation>位数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="47"/>
+        <location filename="../../src/components/logic/dac.cpp" line="49"/>
         <source>Reference Voltage</source>
         <translation>参考电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="53"/>
+        <location filename="../../src/components/logic/dac.cpp" line="55"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="56"/>
+        <location filename="../../src/components/logic/dac.cpp" line="58"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dac.cpp" line="60"/>
+        <location filename="../../src/components/logic/dac.cpp" line="62"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -1522,12 +1550,17 @@ Can&apos;t find file:
 <context>
     <name>DS1307</name>
     <message>
-        <location filename="../../src/components/micro/ds1307.cpp" line="59"/>
+        <location filename="../../src/components/micro/ds1307.cpp" line="62"/>
         <source>Set current time at start</source>
         <translation>启动时设置当前时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ds1307.cpp" line="58"/>
+        <location filename="../../src/components/micro/ds1307.cpp" line="197"/>
+        <source>Open I2C Monitor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/ds1307.cpp" line="61"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
@@ -1535,24 +1568,29 @@ Can&apos;t find file:
 <context>
     <name>DS1621</name>
     <message>
-        <location filename="../../src/components/micro/ds1621.cpp" line="32"/>
+        <location filename="../../src/components/micro/ds1621.cpp" line="35"/>
         <source>DS1621</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ds1621.cpp" line="109"/>
+        <location filename="../../src/components/micro/ds1621.cpp" line="112"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ds1621.cpp" line="110"/>
+        <location filename="../../src/components/micro/ds1621.cpp" line="113"/>
         <source>Temperature</source>
         <translation>温度</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ds1621.cpp" line="113"/>
+        <location filename="../../src/components/micro/ds1621.cpp" line="116"/>
         <source>Temp. increment</source>
         <translation type="unfinished">温度增量</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/ds1621.cpp" line="296"/>
+        <source>Open I2C Monitor.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1574,32 +1612,32 @@ Can&apos;t find file:
 <context>
     <name>DcMotor</name>
     <message>
-        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="30"/>
+        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="32"/>
         <source>Dc Motor</source>
         <translation>直流电机</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="70"/>
+        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="72"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="71"/>
+        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="73"/>
         <source>Nominal Speed</source>
         <translation>额定转速</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="74"/>
+        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="76"/>
         <source>Nominal Voltage</source>
         <translation>额定电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="77"/>
+        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="79"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="188"/>
+        <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="191"/>
         <source>Open Monitor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1607,43 +1645,43 @@ Can&apos;t find file:
 <context>
     <name>DecToBcd</name>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="21"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="23"/>
         <source>Encoder(10/16 to 4)</source>
         <translation>编码器 (10/16 输入到 4 输出)</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="52"/>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="57"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="54"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="59"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="53"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="55"/>
         <source>16 Bits</source>
         <translation>16 位（Bits）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="59"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="61"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="62"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="64"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="67"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="69"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="76"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="78"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dectobcd.cpp" line="71"/>
+        <location filename="../../src/components/logic/dectobcd.cpp" line="73"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
@@ -1651,38 +1689,38 @@ Can&apos;t find file:
 <context>
     <name>Demux</name>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="27"/>
+        <location filename="../../src/components/logic/demux.cpp" line="29"/>
         <source>Demux</source>
         <translation>解复用器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="57"/>
-        <location filename="../../src/components/logic/demux.cpp" line="62"/>
+        <location filename="../../src/components/logic/demux.cpp" line="59"/>
+        <location filename="../../src/components/logic/demux.cpp" line="64"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="58"/>
+        <location filename="../../src/components/logic/demux.cpp" line="60"/>
         <source>Address Size</source>
         <translation>地址大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="64"/>
+        <location filename="../../src/components/logic/demux.cpp" line="66"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="68"/>
+        <location filename="../../src/components/logic/demux.cpp" line="70"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="77"/>
+        <location filename="../../src/components/logic/demux.cpp" line="79"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/demux.cpp" line="72"/>
+        <location filename="../../src/components/logic/demux.cpp" line="74"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
@@ -1690,32 +1728,32 @@ Can&apos;t find file:
 <context>
     <name>Dht22</name>
     <message>
-        <location filename="../../src/components/micro/dht22.cpp" line="91"/>
+        <location filename="../../src/components/micro/dht22.cpp" line="93"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/dht22.cpp" line="92"/>
+        <location filename="../../src/components/micro/dht22.cpp" line="94"/>
         <source>Model</source>
         <translation>型号</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/dht22.cpp" line="95"/>
+        <location filename="../../src/components/micro/dht22.cpp" line="97"/>
         <source>Tempature</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/dht22.cpp" line="98"/>
+        <location filename="../../src/components/micro/dht22.cpp" line="100"/>
         <source>Temp. increment</source>
         <translation type="unfinished">温度增量</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/dht22.cpp" line="101"/>
+        <location filename="../../src/components/micro/dht22.cpp" line="103"/>
         <source>Humidity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/dht22.cpp" line="104"/>
+        <location filename="../../src/components/micro/dht22.cpp" line="106"/>
         <source>Humid. increment</source>
         <translation type="unfinished">湿度增量</translation>
     </message>
@@ -1723,33 +1761,33 @@ Can&apos;t find file:
 <context>
     <name>Diac</name>
     <message>
-        <location filename="../../src/components/active/diac.cpp" line="28"/>
+        <location filename="../../src/components/active/diac.cpp" line="30"/>
         <source>Diac</source>
         <translation>双向触发二极管</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diac.cpp" line="71"/>
+        <location filename="../../src/components/active/diac.cpp" line="73"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diac.cpp" line="72"/>
+        <location filename="../../src/components/active/diac.cpp" line="74"/>
         <source>On Resistance</source>
         <translation>导通电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diac.cpp" line="75"/>
+        <location filename="../../src/components/active/diac.cpp" line="77"/>
         <source>Off Resistance</source>
         <translation>截止电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diac.cpp" line="78"/>
+        <location filename="../../src/components/active/diac.cpp" line="80"/>
         <source>Breakdown Voltage</source>
         <translatorcomment>触发电压</translatorcomment>
         <translation type="unfinished">击穿电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diac.cpp" line="81"/>
+        <location filename="../../src/components/active/diac.cpp" line="83"/>
         <source>Hold Current</source>
         <translation>保持电流</translation>
     </message>
@@ -1757,23 +1795,23 @@ Can&apos;t find file:
 <context>
     <name>Dial</name>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="30"/>
-        <location filename="../../src/components/other/dial.cpp" line="73"/>
+        <location filename="../../src/components/other/dial.cpp" line="32"/>
+        <location filename="../../src/components/other/dial.cpp" line="76"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="61"/>
+        <location filename="../../src/components/other/dial.cpp" line="64"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="63"/>
+        <location filename="../../src/components/other/dial.cpp" line="66"/>
         <source>Minimum Value</source>
         <translation>最小值</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="66"/>
+        <location filename="../../src/components/other/dial.cpp" line="69"/>
         <source>Maximum Value</source>
         <translation>最大值</translation>
     </message>
@@ -1783,32 +1821,32 @@ Can&apos;t find file:
         <translation type="unfinished">链接到元件</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="69"/>
+        <location filename="../../src/components/other/dial.cpp" line="72"/>
         <source>Steps</source>
         <translation>步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="76"/>
+        <location filename="../../src/components/other/dial.cpp" line="79"/>
         <source>Body</source>
         <translation>主体/本体</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="77"/>
+        <location filename="../../src/components/other/dial.cpp" line="80"/>
         <source>Width</source>
         <translation>宽度</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="80"/>
+        <location filename="../../src/components/other/dial.cpp" line="83"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="83"/>
+        <location filename="../../src/components/other/dial.cpp" line="86"/>
         <source>Border</source>
         <translation>边框</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/dial.cpp" line="86"/>
+        <location filename="../../src/components/other/dial.cpp" line="89"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
@@ -1816,12 +1854,12 @@ Can&apos;t find file:
 <context>
     <name>Dialed</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/dialed.cpp" line="54"/>
+        <location filename="../../src/gui/circuitwidget/dialed.cpp" line="56"/>
         <source>Slider</source>
         <translation>滑块</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/dialed.cpp" line="56"/>
+        <location filename="../../src/gui/circuitwidget/dialed.cpp" line="58"/>
         <source>Scale</source>
         <translation>刻度</translation>
     </message>
@@ -1829,75 +1867,137 @@ Can&apos;t find file:
 <context>
     <name>Diode</name>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="26"/>
+        <location filename="../../src/components/active/diode.cpp" line="28"/>
         <source>Diode</source>
         <translation>二极管</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="64"/>
+        <location filename="../../src/components/active/diode.cpp" line="66"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="65"/>
+        <location filename="../../src/components/active/diode.cpp" line="67"/>
         <source>Model</source>
         <translation>型号/模型</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="69"/>
+        <location filename="../../src/components/active/diode.cpp" line="71"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="70"/>
+        <location filename="../../src/components/active/diode.cpp" line="72"/>
         <source>Forward Voltage</source>
         <translation>正向电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="73"/>
+        <location filename="../../src/components/active/diode.cpp" line="75"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="76"/>
+        <location filename="../../src/components/active/diode.cpp" line="78"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="80"/>
+        <location filename="../../src/components/active/diode.cpp" line="82"/>
         <source>Advanced</source>
         <translation>高级</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="81"/>
+        <location filename="../../src/components/active/diode.cpp" line="83"/>
         <source>Breakdown Voltage</source>
         <translation>击穿电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="84"/>
+        <location filename="../../src/components/active/diode.cpp" line="86"/>
         <source>Saturation Current</source>
         <translation>饱和电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/diode.cpp" line="87"/>
+        <location filename="../../src/components/active/diode.cpp" line="89"/>
         <source>Emission Coefficient</source>
         <translation>发射系数</translation>
     </message>
 </context>
 <context>
+    <name>DocPage</name>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="36"/>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="37"/>
+        <source>Reload the file from disk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="40"/>
+        <source>Keep Current</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="41"/>
+        <source>Keep the current editor content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="44"/>
+        <source>Close Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="45"/>
+        <source>Close this tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="48"/>
+        <source>Keep Open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="49"/>
+        <source>Keep the tab open without the file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="66"/>
+        <source>File has been modified on disk:
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="67"/>
+        <source>The document has unsaved changes.
+Reloading will discard them.
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/docpage.cpp" line="79"/>
+        <source>File no longer exists on disk:
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Ds18b20</name>
     <message>
-        <location filename="../../src/components/micro/ds18b20.cpp" line="99"/>
+        <location filename="../../src/components/micro/ds18b20.cpp" line="105"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ds18b20.cpp" line="103"/>
+        <location filename="../../src/components/micro/ds18b20.cpp" line="109"/>
         <source>Temperature</source>
         <translation>温度</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ds18b20.cpp" line="106"/>
+        <location filename="../../src/components/micro/ds18b20.cpp" line="112"/>
         <source>Temp. increment</source>
         <translation>温度增量</translation>
     </message>
@@ -1905,68 +2005,68 @@ Can&apos;t find file:
 <context>
     <name>DynamicMemory</name>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="31"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="33"/>
         <source>Dynamic Ram</source>
         <translation>动态随机存取存储器（DRAM）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="83"/>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="97"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="85"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="99"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="84"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="86"/>
         <source>Row Address Size</source>
         <translation>行地址大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="87"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="89"/>
         <source>Column Address Size</source>
         <translation>列地址大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="90"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="92"/>
         <source>Data Size</source>
         <translation>数据大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="93"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="95"/>
         <source>Refresh period</source>
         <translation>刷新周期</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="99"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="101"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="102"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="104"/>
         <source>Invert Inputs</source>
         <translation type="unfinished">反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="107"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="109"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="364"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="366"/>
         <source>Load data</source>
         <translation>加载数据</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="367"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="369"/>
         <source>Save data</source>
         <translation>保存数据</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="370"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="372"/>
         <source>Show Memory Table</source>
         <translation>显示内存视图</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/dynamic_memory.cpp" line="112"/>
+        <location filename="../../src/components/logic/dynamic_memory.cpp" line="114"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -1974,67 +2074,67 @@ Can&apos;t find file:
 <context>
     <name>EditDialog</name>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="736"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="750"/>
         <source>Pin Name:</source>
         <translation>引脚名称：</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="744"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="758"/>
         <source>Pin Id:   </source>
         <translation>引脚ID：   </translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="764"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="778"/>
         <source>Pin Angle:</source>
         <translation>引脚角度：</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="766"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Right</source>
         <translation>右</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="766"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Left</source>
         <translation>左</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="766"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Top</source>
         <translation>上</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="766"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Bottom</source>
         <translation>下</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="772"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="786"/>
         <source>Invert Pin</source>
         <translation>反转引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="774"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="788"/>
         <source>Unused Pin</source>
         <translation>未使用的引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="777"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="791"/>
         <source>Point Pin</source>
         <translation>点状引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="807"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="821"/>
         <source>Edit Pin </source>
         <translation>编辑引脚 </translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="752"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="766"/>
         <source>Space to Label:</source>
         <translation>到标签的间隔/距离：</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="780"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="794"/>
         <source>Bus Pin</source>
         <translation>总线引脚</translation>
     </message>
@@ -2042,19 +2142,19 @@ Can&apos;t find file:
 <context>
     <name>EditorWidget</name>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="242"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="259"/>
         <source>Load File</source>
         <translation>加载文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="243"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="372"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="373"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="260"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="415"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="416"/>
         <source>All files</source>
         <translation>所有文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="259"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="276"/>
         <source>
 Can&apos;t find file:
 </source>
@@ -2063,32 +2163,32 @@ Can&apos;t find file:
 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="261"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="278"/>
         <source>Do you want to remove it from Recent Files?
 </source>
         <translation>是否要从最近使用的文件中移除？
 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="315"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="327"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="332"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="344"/>
         <source>File doesn&apos;t exist</source>
         <translation>文件不存在</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="375"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="418"/>
         <source>Save Document As</source>
         <translation>文档另存为</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="390"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="439"/>
         <source>Cannot write file %1:
 %2.</source>
         <translation>无法写入文件 %1：
 %2.</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="422"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="474"/>
         <source>
 The Document has been modified.
 Do you want to save your changes?
@@ -2099,272 +2199,272 @@ Do you want to save your changes?
 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="45"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="686"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="687"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="55"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="751"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="752"/>
         <source>Editor Settings</source>
         <translation>编辑器设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="691"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="695"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="696"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="756"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="760"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="761"/>
         <source>Compiler Settings</source>
         <translation>编译设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="708"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="773"/>
         <source>&amp;New	Ctrl+N</source>
         <translation>&amp;新建→Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="709"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="774"/>
         <source>Create a new file</source>
         <translation>创建新文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="712"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="777"/>
         <source>&amp;Open...	Ctrl+O</source>
         <translation>&amp;打开...→Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="713"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="778"/>
         <source>Open an existing file</source>
         <translation>打开现有文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="716"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="781"/>
         <source>&amp;Save	Ctrl+S</source>
         <translation>&amp;保存→Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="717"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="782"/>
         <source>Save the document to disk</source>
         <translation>将文档保存到磁盘</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="721"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="786"/>
         <source>Save &amp;As...	Ctrl+Shift+S</source>
         <translation>另存 &amp;为...→Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="722"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="787"/>
         <source>Save the document under a new name</source>
         <translation>将文档保存为新名称</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="726"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="791"/>
         <source>Cu&amp;t	Ctrl+X</source>
         <translation>剪切&amp;t→Ctrl+X</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="727"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="792"/>
         <source>Cut the current selection&apos;s contents to the clipboard</source>
         <translation>将当前选中内容剪切到剪贴板</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="731"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="796"/>
         <source>&amp;Copy	Ctrl+C</source>
         <translation>&amp;复制→Ctrl+C</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="732"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="797"/>
         <source>Copy the current selection&apos;s contents to the clipboard</source>
         <translation>将当前选中内容复制到剪贴板</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="736"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="801"/>
         <source>&amp;Paste	Ctrl+V</source>
         <translation>&amp;粘贴→Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="737"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="802"/>
         <source>Paste the clipboard&apos;s contents into the current selection</source>
         <translation>将剪贴板内容粘贴到当前选中项</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="741"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="806"/>
         <source>Undo	Ctrl+Z</source>
         <translation>撤销→Ctrl+Z</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="742"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="807"/>
         <source>Undo the last action</source>
         <translation>撤销上一个操作</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="746"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="811"/>
         <source>Redo	Ctrl+Shift+Z</source>
         <translation>重做→Ctrl+Shift+Z</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="747"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="812"/>
         <source>Redo the last action</source>
         <translation>重做上一步操作</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="751"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="816"/>
         <source>Run To Breakpoint</source>
         <translation>运行到断点</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="752"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="817"/>
         <source>Run to next breakpoint</source>
         <translation>运行到下一断点</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="756"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="821"/>
         <source>Step</source>
         <translation>步进</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="757"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="822"/>
         <source>Step debugger</source>
         <translation>单步调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="761"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="826"/>
         <source>StepOver</source>
         <translation>步过</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="762"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="827"/>
         <source>Step Over</source>
         <translation>步过</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="767"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="832"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="768"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="833"/>
         <source>Pause debugger</source>
         <translation>暂停调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="772"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="837"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="773"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="838"/>
         <source>Reset debugger</source>
         <translation>重置调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="777"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="842"/>
         <source>Stop Debugger</source>
         <translation>停止调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="778"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="843"/>
         <source>Stop debugger</source>
         <translation>停止调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="782"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="847"/>
         <source>Compile</source>
         <translation>编译</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="783"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="848"/>
         <source>Compile Source</source>
         <translation>编译源文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="787"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="852"/>
         <source>UpLoad</source>
         <translation>上传</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="788"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="853"/>
         <source>Load Firmware</source>
         <translation>加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="792"/>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="793"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="857"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="858"/>
         <source>Find Replace</source>
         <translation>查找替换</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="797"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="862"/>
         <source>Debug</source>
         <translation>调试</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="798"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="863"/>
         <source>Start Debugger</source>
         <translation>启动调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="810"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="875"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="817"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="882"/>
         <source>Last Files</source>
         <translation>最近使用的文件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="46"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="56"/>
         <source>Font Size</source>
         <translation>字体大小</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="49"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="59"/>
         <source>Tab Size</source>
         <translation>制表符（Tab）大小</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="52"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="62"/>
         <source>Tabs as spaces</source>
         <translation>将制表符视为空格</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="55"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="65"/>
         <source>Show Spaces and Tabs</source>
         <translation>显示空格和制表符</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="211"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="227"/>
         <source>NEW</source>
         <translation>新建</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="690"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="755"/>
         <source>File Settings</source>
         <translation>文件设置</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="58"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="68"/>
         <source>Auto close pairs:</source>
         <translation>自动补全配对符号：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="60"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="70"/>
         <source>Auto close Parenthesis ( )</source>
         <translation>自动补全小括号 ( )</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="63"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="73"/>
         <source>Auto close Braces { }</source>
         <translation>自动补全大括号 { }</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="66"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="76"/>
         <source>Auto close Brackets [ ]</source>
         <translation>自动补全中括号 [ ]</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="69"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="79"/>
         <source>Auto close Quotes &quot; &quot;</source>
         <translation>自动补全双引号 &quot; &quot;</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="72"/>
+        <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="82"/>
         <source>Auto close Single Quotes &apos; &apos;</source>
         <translation>自动补全单引号 &apos; &apos;</translation>
     </message>
@@ -2372,52 +2472,52 @@ Do you want to save your changes?
 <context>
     <name>EditorWindow</name>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="99"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
         <source>Starting Debbuger...</source>
         <translation>启动调试器...</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="149"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="152"/>
         <source>Debugger Stopped </source>
         <translation>调试器已关闭</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="174"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="177"/>
         <source>Debugger Started</source>
         <translation>调试器已启动</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="187"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="190"/>
         <source>Error Starting Debugger</source>
         <translation>启动调试器时发送错误</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="61"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="64"/>
         <source>Line </source>
         <translation>行 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="62"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="65"/>
         <source>Clock Cycles: </source>
         <translation>时钟周期数： </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="63"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="66"/>
         <source>Time us: </source>
         <translation>时间 (微秒)： </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="296"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="299"/>
         <source>    Loading Compilers at:</source>
         <translation type="unfinished">    正在加载编译器位于：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="319"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="322"/>
         <source>        Found Compiler: </source>
         <translation>        找到编译器： </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="321"/>
+        <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="324"/>
         <source>Error Loading Compiler at:</source>
         <translation type="unfinished">加载编译器时发生错误在：</translation>
     </message>
@@ -2425,7 +2525,7 @@ Do you want to save your changes?
 <context>
     <name>Ellipse</name>
     <message>
-        <location filename="../../src/components/graphical/ellipse.cpp" line="19"/>
+        <location filename="../../src/components/graphical/ellipse.cpp" line="21"/>
         <source>Ellipse</source>
         <translation>椭圆</translation>
     </message>
@@ -2433,22 +2533,22 @@ Do you want to save your changes?
 <context>
     <name>Esp01</name>
     <message>
-        <location filename="../../src/components/micro/esp01.cpp" line="70"/>
+        <location filename="../../src/components/micro/esp01.cpp" line="72"/>
         <source>Baudrate</source>
         <translation>波特率</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/esp01.cpp" line="79"/>
+        <location filename="../../src/components/micro/esp01.cpp" line="81"/>
         <source>Show Debug messages</source>
         <translation>显示调试信息</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/esp01.cpp" line="420"/>
+        <location filename="../../src/components/micro/esp01.cpp" line="422"/>
         <source>Open Serial Monitor.</source>
         <translation>打开串口监视器.</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/esp01.cpp" line="69"/>
+        <location filename="../../src/components/micro/esp01.cpp" line="71"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
@@ -2456,27 +2556,27 @@ Do you want to save your changes?
 <context>
     <name>FileBrowser</name>
     <message>
-        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="156"/>
+        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="159"/>
         <source>Add Bookmark</source>
         <translation>添加书签</translation>
     </message>
     <message>
-        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="162"/>
+        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="165"/>
         <source>Open in editor</source>
         <translation>在编辑器里打开</translation>
     </message>
     <message>
-        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="168"/>
+        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="171"/>
         <source>Open externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="171"/>
+        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="174"/>
         <source>Open Parent Dir externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="175"/>
+        <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="178"/>
         <source>Show Hidden</source>
         <translation>显示隐藏项</translation>
     </message>
@@ -2484,12 +2584,12 @@ Do you want to save your changes?
 <context>
     <name>FileWidget</name>
     <message>
-        <location filename="../../src/gui/filebrowser/filewidget.cpp" line="35"/>
+        <location filename="../../src/gui/filebrowser/filewidget.cpp" line="38"/>
         <source>cd Up</source>
         <translation>返回上一级目录</translation>
     </message>
     <message>
-        <location filename="../../src/gui/filebrowser/filewidget.cpp" line="181"/>
+        <location filename="../../src/gui/filebrowser/filewidget.cpp" line="184"/>
         <source>Remove Bookmark</source>
         <translation>删除书签</translation>
     </message>
@@ -2497,79 +2597,83 @@ Do you want to save your changes?
 <context>
     <name>FindReplace</name>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="20"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="26"/>
         <source>Search and Replace</source>
         <translation>查找和替换</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="54"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="138"/>
         <source>Previous</source>
         <translation>上一个</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="73"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="119"/>
         <source>Next</source>
         <translation>下一个</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="92"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="55"/>
+        <source>X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="157"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="134"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="240"/>
         <source>Replace</source>
         <translation>替换</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="153"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="221"/>
         <source>Replace + Find </source>
         <translation>替换并查找</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="172"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="259"/>
         <source>Replace All</source>
         <translation>全部替换</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="198"/>
         <source>Close</source>
-        <translation>关闭</translation>
+        <translation type="vanished">关闭</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="211"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="84"/>
         <source>Find:</source>
         <translation>查找：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="224"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="186"/>
         <source>Replace:</source>
         <translation>替换为：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="231"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="41"/>
         <source>Case sensitive.</source>
         <translation>区分大小写。</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="238"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="34"/>
         <source>Whole words only.</source>
         <translation>仅全词匹配。</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="245"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="48"/>
         <source>Regular Expression.</source>
         <translation>正则表达式。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.cpp" line="52"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.cpp" line="55"/>
         <source>Found %n occurrence(s)</source>
         <translation>
             <numerusform>找到 %n 个匹配项</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/gui/editorwidget/dialogs/findreplace.cpp" line="92"/>
+        <location filename="../../src/gui/editorwidget/dialogs/findreplace.cpp" line="96"/>
         <source>Replaced %n occurrence(s)</source>
         <translation>
             <numerusform>已替换 %n 个匹配项</numerusform>
@@ -2579,22 +2683,22 @@ Do you want to save your changes?
 <context>
     <name>FixedVolt</name>
     <message>
-        <location filename="../../src/components/sources/fixedvolt.cpp" line="61"/>
+        <location filename="../../src/components/sources/fixedvolt.cpp" line="63"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/fixedvolt.cpp" line="62"/>
+        <location filename="../../src/components/sources/fixedvolt.cpp" line="64"/>
         <source>Voltage</source>
         <translation>电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/fixedvolt.cpp" line="27"/>
+        <location filename="../../src/components/sources/fixedvolt.cpp" line="29"/>
         <source>Fixed Voltage</source>
         <translation type="unfinished">固定电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/fixedvolt.cpp" line="65"/>
+        <location filename="../../src/components/sources/fixedvolt.cpp" line="67"/>
         <source>Small size</source>
         <translation>小尺寸</translation>
     </message>
@@ -2602,33 +2706,33 @@ Do you want to save your changes?
 <context>
     <name>FlipFlopBase</name>
     <message>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="23"/>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="37"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="25"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="39"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="24"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="26"/>
         <source>Use Set/Reset Pins</source>
         <translation>使用置位/复位引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="33"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="35"/>
         <source>Trigger Type</source>
         <translation>触发类型</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="39"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="41"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="40"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="42"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/flipflopbase.cpp" line="41"/>
+        <location filename="../../src/components/logic/flipflopbase.cpp" line="43"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -2636,7 +2740,7 @@ Do you want to save your changes?
 <context>
     <name>FlipFlopD</name>
     <message>
-        <location filename="../../src/components/logic/flipflopd.cpp" line="18"/>
+        <location filename="../../src/components/logic/flipflopd.cpp" line="20"/>
         <source>FlipFlopD</source>
         <translation>D 型触发器</translation>
     </message>
@@ -2644,7 +2748,7 @@ Do you want to save your changes?
 <context>
     <name>FlipFlopJK</name>
     <message>
-        <location filename="../../src/components/logic/flipflopjk.cpp" line="18"/>
+        <location filename="../../src/components/logic/flipflopjk.cpp" line="20"/>
         <source>FlipFlop JK</source>
         <translation>JK触发器</translation>
     </message>
@@ -2652,7 +2756,7 @@ Do you want to save your changes?
 <context>
     <name>FlipFlopRS</name>
     <message>
-        <location filename="../../src/components/logic/flipfloprs.cpp" line="19"/>
+        <location filename="../../src/components/logic/flipfloprs.cpp" line="21"/>
         <source>FlipFlop RS</source>
         <translation>RS触发器</translation>
     </message>
@@ -2660,7 +2764,7 @@ Do you want to save your changes?
 <context>
     <name>FlipFlopT</name>
     <message>
-        <location filename="../../src/components/logic/flipflopt.cpp" line="18"/>
+        <location filename="../../src/components/logic/flipflopt.cpp" line="20"/>
         <source>FlipFlop T</source>
         <translation>T 型触发器</translation>
     </message>
@@ -2668,17 +2772,17 @@ Do you want to save your changes?
 <context>
     <name>FreqMeter</name>
     <message>
-        <location filename="../../src/components/meters/freqmeter.cpp" line="25"/>
+        <location filename="../../src/components/meters/freqmeter.cpp" line="27"/>
         <source>Frequency Meter</source>
         <translation>频率计</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/freqmeter.cpp" line="61"/>
+        <location filename="../../src/components/meters/freqmeter.cpp" line="63"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/freqmeter.cpp" line="62"/>
+        <location filename="../../src/components/meters/freqmeter.cpp" line="64"/>
         <source>Filter</source>
         <translatorcomment>过滤器？</translatorcomment>
         <translation type="unfinished">滤波器</translation>
@@ -2687,33 +2791,33 @@ Do you want to save your changes?
 <context>
     <name>FullAdder</name>
     <message>
-        <location filename="../../src/components/logic/fulladder.cpp" line="21"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="23"/>
         <source>Full Adder</source>
         <translation type="unfinished">全加器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/fulladder.cpp" line="51"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="53"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/fulladder.cpp" line="52"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="54"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/fulladder.cpp" line="54"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="56"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/fulladder.cpp" line="44"/>
-        <location filename="../../src/components/logic/fulladder.cpp" line="49"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="46"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="51"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/fulladder.cpp" line="45"/>
+        <location filename="../../src/components/logic/fulladder.cpp" line="47"/>
         <source>Size</source>
         <translation>尺寸</translation>
     </message>
@@ -2721,75 +2825,75 @@ Do you want to save your changes?
 <context>
     <name>Function</name>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="34"/>
+        <location filename="../../src/components/logic/function.cpp" line="36"/>
         <source>Function</source>
         <translation>函数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="80"/>
-        <location filename="../../src/components/logic/function.cpp" line="85"/>
+        <location filename="../../src/components/logic/function.cpp" line="82"/>
+        <location filename="../../src/components/logic/function.cpp" line="87"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="87"/>
+        <location filename="../../src/components/logic/function.cpp" line="89"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="91"/>
+        <location filename="../../src/components/logic/function.cpp" line="93"/>
         <source>Input Size</source>
         <translation>输入大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="102"/>
+        <location filename="../../src/components/logic/function.cpp" line="104"/>
         <source>Output Size</source>
         <translation>输出大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="81"/>
+        <location filename="../../src/components/logic/function.cpp" line="83"/>
         <source>Functions</source>
         <translation>功能</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="94"/>
+        <location filename="../../src/components/logic/function.cpp" line="96"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="98"/>
+        <location filename="../../src/components/logic/function.cpp" line="100"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="240"/>
+        <location filename="../../src/components/logic/function.cpp" line="242"/>
         <source>Load Functions</source>
         <translation>载入函数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="243"/>
+        <location filename="../../src/components/logic/function.cpp" line="245"/>
         <source>Save Functions</source>
         <translation>保存函数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="278"/>
+        <location filename="../../src/components/logic/function.cpp" line="280"/>
         <source>Cannot write file %1:
 %2.</source>
         <translation>无法写入文件 %1：
 %2。</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="392"/>
+        <location filename="../../src/components/logic/function.cpp" line="394"/>
         <source>Set Function</source>
         <translation>设置函数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="393"/>
+        <location filename="../../src/components/logic/function.cpp" line="395"/>
         <source> Function:</source>
         <translation> 函数：</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/function.cpp" line="108"/>
+        <location filename="../../src/components/logic/function.cpp" line="110"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -2797,7 +2901,7 @@ Do you want to save your changes?
 <context>
     <name>Gate</name>
     <message>
-        <location filename="../../src/components/logic/gate.cpp" line="43"/>
+        <location filename="../../src/components/logic/gate.cpp" line="45"/>
         <source>Initial High State</source>
         <translation>初始高电平状态</translation>
     </message>
@@ -2805,7 +2909,7 @@ Do you want to save your changes?
 <context>
     <name>Ground</name>
     <message>
-        <location filename="../../src/components/sources/ground.cpp" line="20"/>
+        <location filename="../../src/components/sources/ground.cpp" line="22"/>
         <source>Ground (0 V)</source>
         <translation>地（0V）</translation>
     </message>
@@ -2813,17 +2917,17 @@ Do you want to save your changes?
 <context>
     <name>Hd44780</name>
     <message>
-        <location filename="../../src/components/outputs/displays/hd44780.cpp" line="59"/>
+        <location filename="../../src/components/outputs/displays/hd44780.cpp" line="61"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/hd44780.cpp" line="60"/>
+        <location filename="../../src/components/outputs/displays/hd44780.cpp" line="62"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/hd44780.cpp" line="63"/>
+        <location filename="../../src/components/outputs/displays/hd44780.cpp" line="65"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
@@ -2831,18 +2935,18 @@ Do you want to save your changes?
 <context>
     <name>Header</name>
     <message>
-        <location filename="../../src/components/connectors/header.cpp" line="19"/>
+        <location filename="../../src/components/connectors/header.cpp" line="21"/>
         <source>Header</source>
         <translatorcomment>排针 / 排母 / 连接器</translatorcomment>
         <translation>排针</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/header.cpp" line="36"/>
+        <location filename="../../src/components/connectors/header.cpp" line="38"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/header.cpp" line="37"/>
+        <location filename="../../src/components/connectors/header.cpp" line="39"/>
         <source>Downwards</source>
         <translation>向下</translation>
     </message>
@@ -2868,47 +2972,52 @@ Do you want to save your changes?
 <context>
     <name>I2CRam</name>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="28"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="30"/>
         <source>I2C Ram</source>
         <translation>I2C 接口随机存取存储器（Ram）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="66"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="68"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="67"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="69"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="73"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="75"/>
         <source>I2C Frequency</source>
         <translation>I2C 频率</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="76"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="78"/>
         <source>Persistent</source>
         <translation>非易失性</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="188"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="190"/>
         <source>Load data</source>
         <translation>加载数据</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="191"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="193"/>
         <source>Save data</source>
         <translation>保存数据</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="194"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="196"/>
         <source>Show Memory Table</source>
         <translation>显示内存视图</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2cram.cpp" line="70"/>
+        <location filename="../../src/components/logic/i2cram.cpp" line="201"/>
+        <source>Open I2C Monitor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/logic/i2cram.cpp" line="72"/>
         <source>I2C Address</source>
         <translation>I2C 地址</translation>
     </message>
@@ -2916,22 +3025,27 @@ Do you want to save your changes?
 <context>
     <name>I2CToParallel</name>
     <message>
-        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="23"/>
+        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="27"/>
         <source>I2C to Parallel</source>
         <translation type="unfinished">I2C转并行</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="65"/>
+        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="69"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="69"/>
+        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="73"/>
         <source>I2C Frequency</source>
         <translation>I2C 频率</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="66"/>
+        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="158"/>
+        <source>Open I2C Monitor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/logic/i2ctoparallel.cpp" line="70"/>
         <source>I2C Address</source>
         <translation>I2C 地址</translation>
     </message>
@@ -2939,39 +3053,39 @@ Do you want to save your changes?
 <context>
     <name>Image</name>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="29"/>
+        <location filename="../../src/components/graphical/image.cpp" line="31"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="48"/>
+        <location filename="../../src/components/graphical/image.cpp" line="50"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="49"/>
+        <location filename="../../src/components/graphical/image.cpp" line="51"/>
         <source>Embeed background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="53"/>
+        <location filename="../../src/components/graphical/image.cpp" line="55"/>
         <source>Image File</source>
         <translation>图像文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="67"/>
-        <location filename="../../src/components/graphical/image.cpp" line="85"/>
+        <location filename="../../src/components/graphical/image.cpp" line="69"/>
+        <location filename="../../src/components/graphical/image.cpp" line="87"/>
         <source>Load Image</source>
         <translation>加载图像</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="71"/>
-        <location filename="../../src/components/graphical/image.cpp" line="98"/>
+        <location filename="../../src/components/graphical/image.cpp" line="73"/>
+        <location filename="../../src/components/graphical/image.cpp" line="100"/>
         <source>Save Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/image.cpp" line="86"/>
+        <location filename="../../src/components/graphical/image.cpp" line="88"/>
         <source>All files (*.*)</source>
         <translation>所有文件 （*.*）</translation>
     </message>
@@ -2979,27 +3093,27 @@ Do you want to save your changes?
 <context>
     <name>Inductor</name>
     <message>
-        <location filename="../../src/components/passive/reactive/inductor.cpp" line="23"/>
+        <location filename="../../src/components/passive/reactive/inductor.cpp" line="25"/>
         <source>Inductor</source>
         <translation>电感器</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/inductor.cpp" line="40"/>
+        <location filename="../../src/components/passive/reactive/inductor.cpp" line="42"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/inductor.cpp" line="41"/>
+        <location filename="../../src/components/passive/reactive/inductor.cpp" line="43"/>
         <source>Inductance</source>
         <translation>电感</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/inductor.cpp" line="44"/>
+        <location filename="../../src/components/passive/reactive/inductor.cpp" line="46"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/inductor.cpp" line="47"/>
+        <location filename="../../src/components/passive/reactive/inductor.cpp" line="49"/>
         <source>Initial Current</source>
         <translation>初始电流</translation>
     </message>
@@ -3007,12 +3121,12 @@ Do you want to save your changes?
 <context>
     <name>InfoWidget</name>
     <message>
-        <location filename="../../src/gui/appdialogs/infowidget.cpp" line="83"/>
+        <location filename="../../src/gui/appdialogs/infowidget.cpp" line="85"/>
         <source>Speed: Debugger</source>
         <translation>速度：调试器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/infowidget.cpp" line="84"/>
+        <location filename="../../src/gui/appdialogs/infowidget.cpp" line="86"/>
         <source>Circuit ERROR!!!</source>
         <translation>电路错误！！！</translation>
     </message>
@@ -3020,30 +3134,30 @@ Do you want to save your changes?
 <context>
     <name>InoDebugger</name>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="122"/>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="128"/>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="132"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="124"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="130"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="134"/>
         <source>Compiler Settings</source>
         <translation>编译选项</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="129"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="131"/>
         <source>Board</source>
         <translation>开发板</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="133"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="135"/>
         <source>Custom Board</source>
         <translation>自定义开发板</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="123"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="125"/>
         <source>Custom Library Path</source>
         <translation>自定义库路径</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="129"/>
-        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="402"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="131"/>
+        <location filename="../../src/gui/editorwidget/debuggers/inodebugger.cpp" line="388"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
@@ -3051,110 +3165,196 @@ Do you want to save your changes?
 <context>
     <name>InstallItem</name>
     <message>
-        <location filename="../../src/gui/componentlist/installitem.cpp" line="49"/>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="161"/>
         <source>Information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/installitem.cpp" line="56"/>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="168"/>
         <source>Update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/installitem.cpp" line="175"/>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="231"/>
+        <source>Not installed - latest version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="232"/>
+        <source>Update available - installed %1 -&gt; latest %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="234"/>
+        <source>Installed - up to date (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="250"/>
+        <source>Loading contents...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="271"/>
+        <source>Home: %1
+
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="277"/>
+        <source>Could not load the contents of this set.
+
+The component list for this version may not be published yet, or you may be offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="286"/>
+        <source>Could not load the latest contents.
+
+The component list for this version may not be published yet, or you may be offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="292"/>
+        <source>Could not load the latest contents to compare.
+Installed contents:
+
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="391"/>
         <source>Uninstall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/installitem.cpp" line="181"/>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="397"/>
         <source>Install</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Installer</name>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.cpp" line="675"/>
+        <source>Uninstall component set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.cpp" line="676"/>
+        <source>The following installed component sets depend on &apos;%1&apos;:
+
+%2
+
+Uninstall them as well?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.cpp" line="679"/>
+        <source>Uninstall all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.cpp" line="680"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.cpp" line="804"/>
+        <source>Install failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.cpp" line="805"/>
+        <source>Failed to install component set &apos;%1&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>IoComponent</name>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="58"/>
+        <location filename="../../src/components/iocomponent.cpp" line="60"/>
         <source>Low to High Threshold</source>
         <translation>低到高阈值</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="61"/>
+        <location filename="../../src/components/iocomponent.cpp" line="63"/>
         <source>High to Low Threshold</source>
         <translation>高到低阈值</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="64"/>
+        <location filename="../../src/components/iocomponent.cpp" line="66"/>
         <source>Input Impedance</source>
         <translation>输入阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="67"/>
+        <location filename="../../src/components/iocomponent.cpp" line="69"/>
         <source>Input pullups</source>
         <translation>输入上拉电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="79"/>
+        <location filename="../../src/components/iocomponent.cpp" line="81"/>
         <source>Output High Voltage</source>
         <translation>输出高电平电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="82"/>
+        <location filename="../../src/components/iocomponent.cpp" line="84"/>
         <source>Output Low Voltage</source>
         <translation>输出低电平电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="85"/>
+        <location filename="../../src/components/iocomponent.cpp" line="87"/>
         <source>Output Impedance</source>
         <translation>输出阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="88"/>
+        <location filename="../../src/components/iocomponent.cpp" line="90"/>
         <source>Output Z Impedance</source>
         <translation>输出 Z 阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="97"/>
+        <location filename="../../src/components/iocomponent.cpp" line="99"/>
         <source>Ouput pullups</source>
         <translation>输出上拉电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="100"/>
+        <location filename="../../src/components/iocomponent.cpp" line="102"/>
         <source>Invert Outputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="103"/>
+        <location filename="../../src/components/iocomponent.cpp" line="105"/>
         <source>Open Drain</source>
         <translation>开漏</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="116"/>
+        <location filename="../../src/components/iocomponent.cpp" line="118"/>
         <source>Rise Time</source>
         <translation>上升时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="119"/>
+        <location filename="../../src/components/iocomponent.cpp" line="121"/>
         <source>Fall Time</source>
         <translation>下降时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="45"/>
+        <location filename="../../src/components/iocomponent.cpp" line="47"/>
         <source>Logic Family</source>
         <translation>逻辑系列</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="48"/>
+        <location filename="../../src/components/iocomponent.cpp" line="50"/>
         <source>Supply Voltage</source>
         <translation>电源电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="110"/>
+        <location filename="../../src/components/iocomponent.cpp" line="112"/>
         <source>Delay Multiplier</source>
         <translation>延迟倍增器</translation>
     </message>
     <message>
-        <location filename="../../src/components/iocomponent.cpp" line="113"/>
+        <location filename="../../src/components/iocomponent.cpp" line="115"/>
         <source>Family Delay</source>
         <translation>系列延迟</translation>
     </message>
@@ -3162,27 +3362,27 @@ Do you want to save your changes?
 <context>
     <name>Jfet</name>
     <message>
-        <location filename="../../src/components/active/jfet.cpp" line="24"/>
+        <location filename="../../src/components/active/jfet.cpp" line="26"/>
         <source>Jfet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/active/jfet.cpp" line="48"/>
+        <location filename="../../src/components/active/jfet.cpp" line="50"/>
         <source>Electric</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/active/jfet.cpp" line="49"/>
+        <location filename="../../src/components/active/jfet.cpp" line="51"/>
         <source>Idss</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/active/jfet.cpp" line="52"/>
+        <location filename="../../src/components/active/jfet.cpp" line="54"/>
         <source>Vp</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/active/jfet.cpp" line="55"/>
+        <location filename="../../src/components/active/jfet.cpp" line="57"/>
         <source>1/Lambda</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3190,7 +3390,7 @@ Do you want to save your changes?
 <context>
     <name>KY023</name>
     <message>
-        <location filename="../../src/components/micro/ky023.cpp" line="33"/>
+        <location filename="../../src/components/micro/ky023.cpp" line="35"/>
         <source>Joystick Dual Axis</source>
         <translation>双轴摇杆</translation>
     </message>
@@ -3198,18 +3398,18 @@ Do you want to save your changes?
 <context>
     <name>KY040</name>
     <message>
-        <location filename="../../src/components/micro/ky040.cpp" line="37"/>
+        <location filename="../../src/components/micro/ky040.cpp" line="39"/>
         <source>Rotary Encoder (relative)</source>
         <translatorcomment>相对式/增量式</translatorcomment>
         <translation type="unfinished">旋转编码器</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ky040.cpp" line="96"/>
+        <location filename="../../src/components/micro/ky040.cpp" line="98"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/ky040.cpp" line="97"/>
+        <location filename="../../src/components/micro/ky040.cpp" line="99"/>
         <source>Steps per Rotation</source>
         <translation>每转步数</translation>
     </message>
@@ -3217,37 +3417,37 @@ Do you want to save your changes?
 <context>
     <name>KeyPad</name>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="25"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="27"/>
         <source>KeyPad</source>
         <translation>键盘</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="47"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="49"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="54"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="56"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="57"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="59"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="60"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="62"/>
         <source>Key Labels</source>
         <translation>按键标签</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="48"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="50"/>
         <source>Diodes</source>
         <translation>二极管</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/keypad.cpp" line="51"/>
+        <location filename="../../src/components/switches/keypad.cpp" line="53"/>
         <source>Diodes Direction</source>
         <translation>二极管方向</translation>
     </message>
@@ -3255,12 +3455,12 @@ Do you want to save your changes?
 <context>
     <name>Ks0108</name>
     <message>
-        <location filename="../../src/components/outputs/displays/ks0108.cpp" line="78"/>
+        <location filename="../../src/components/outputs/displays/ks0108.cpp" line="80"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ks0108.cpp" line="79"/>
+        <location filename="../../src/components/outputs/displays/ks0108.cpp" line="81"/>
         <source>CS Active Low</source>
         <translation>片选低电平有效</translation>
     </message>
@@ -3268,22 +3468,22 @@ Do you want to save your changes?
 <context>
     <name>LAnalizer</name>
     <message>
-        <location filename="../../src/components/meters/logicanalizer.cpp" line="35"/>
+        <location filename="../../src/components/meters/logicanalizer.cpp" line="37"/>
         <source>Logic Analyzer</source>
         <translation>逻辑分析仪</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/logicanalizer.cpp" line="96"/>
+        <location filename="../../src/components/meters/logicanalizer.cpp" line="98"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/logicanalizer.cpp" line="97"/>
+        <location filename="../../src/components/meters/logicanalizer.cpp" line="99"/>
         <source>Base Time Step</source>
         <translation>基准时间步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/logicanalizer.cpp" line="100"/>
+        <location filename="../../src/components/meters/logicanalizer.cpp" line="102"/>
         <source>Export at pause</source>
         <translation>暂停时导出</translation>
     </message>
@@ -3347,7 +3547,7 @@ Do you want to save your changes?
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="194"/>
-        <location filename="../../src/gui/dataplotwidget/lawidget.cpp" line="166"/>
+        <location filename="../../src/gui/dataplotwidget/lawidget.cpp" line="172"/>
         <source>Export Data</source>
         <translation>导出数据</translation>
     </message>
@@ -3372,7 +3572,7 @@ Do you want to save your changes?
         <translation>阈值</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/lawidget.cpp" line="167"/>
+        <location filename="../../src/gui/dataplotwidget/lawidget.cpp" line="173"/>
         <source>VCD files (*.vcd);;All files (*.*)</source>
         <translation>VCD 文件 (*.vcd);;所有文件 (*.*)</translation>
     </message>
@@ -3380,22 +3580,22 @@ Do you want to save your changes?
 <context>
     <name>Lamp</name>
     <message>
-        <location filename="../../src/components/outputs/lamp.cpp" line="24"/>
+        <location filename="../../src/components/outputs/lamp.cpp" line="26"/>
         <source>Incandescent lamp</source>
         <translation>Incandescent lamp</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/lamp.cpp" line="47"/>
+        <location filename="../../src/components/outputs/lamp.cpp" line="49"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/lamp.cpp" line="48"/>
+        <location filename="../../src/components/outputs/lamp.cpp" line="50"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/lamp.cpp" line="51"/>
+        <location filename="../../src/components/outputs/lamp.cpp" line="53"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
@@ -3403,53 +3603,53 @@ Do you want to save your changes?
 <context>
     <name>LatchD</name>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="25"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="27"/>
         <source>Latch</source>
         <translation>锁存器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="55"/>
-        <location filename="../../src/components/logic/latchd.cpp" line="66"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="57"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="68"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="56"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="58"/>
         <source>Size</source>
         <translation>位宽/位数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="59"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="61"/>
         <source>Trigger Type</source>
         <translation>触发类型</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="68"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="70"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="76"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="78"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="80"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="82"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="71"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="73"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="85"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="87"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/latchd.cpp" line="62"/>
+        <location filename="../../src/components/logic/latchd.cpp" line="64"/>
         <source>Reset Pin</source>
         <translation>复位引脚</translation>
     </message>
@@ -3457,52 +3657,52 @@ Do you want to save your changes?
 <context>
     <name>Ldr</name>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="25"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="27"/>
         <source>LDR</source>
         <translation>光敏电阻（LDR）</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="40"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="42"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="41"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="43"/>
         <source>Current Value</source>
         <translation>当前值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="44"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="46"/>
         <source>Minimum Value</source>
         <translation>最小值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="47"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="49"/>
         <source>Maximum Value</source>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="50"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="52"/>
         <source>Dial Step</source>
         <translation>旋钮步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="53"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="55"/>
         <source>Parameters</source>
         <translation>参数</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="54"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="56"/>
         <source>Gamma</source>
         <translation>伽马</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="57"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="59"/>
         <source>R1</source>
         <translation>R1</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="60"/>
+        <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="62"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
@@ -3510,12 +3710,12 @@ Do you want to save your changes?
 <context>
     <name>Led</name>
     <message>
-        <location filename="../../src/components/outputs/leds/led.cpp" line="23"/>
+        <location filename="../../src/components/outputs/leds/led.cpp" line="25"/>
         <source>Led</source>
         <translation>发光二极管（LED）</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/led.cpp" line="69"/>
+        <location filename="../../src/components/outputs/leds/led.cpp" line="71"/>
         <source>Link to Component</source>
         <translation type="unfinished">链接到元件</translation>
     </message>
@@ -3523,47 +3723,47 @@ Do you want to save your changes?
 <context>
     <name>LedBar</name>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="27"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="29"/>
         <source>Led Bar</source>
         <translation>LED 灯条</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="49"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="51"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="53"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="55"/>
         <source>Size</source>
         <translation>尺寸</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="50"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="52"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="56"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="58"/>
         <source>Grounded</source>
         <translation>接地</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="60"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="62"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="61"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="63"/>
         <source>Forward Voltage</source>
         <translation>正向电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="64"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="66"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="67"/>
+        <location filename="../../src/components/outputs/leds/ledbar.cpp" line="69"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -3571,72 +3771,72 @@ Do you want to save your changes?
 <context>
     <name>LedBase</name>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="23"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="25"/>
         <source>Yellow</source>
         <translation>黄色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="23"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="25"/>
         <source>Red</source>
         <translation>红色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="23"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="25"/>
         <source>Green</source>
         <translation>绿色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="23"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="25"/>
         <source>Blue</source>
         <translation>蓝色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="24"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="26"/>
         <source>Orange</source>
         <translation>橙色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="24"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="26"/>
         <source>Purple</source>
         <translation>紫色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="24"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="26"/>
         <source>White</source>
         <translation>白色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="39"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="41"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="40"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="42"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="43"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="45"/>
         <source>Grounded</source>
         <translation>接地</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="47"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="49"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="48"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="50"/>
         <source>Forward Voltage</source>
         <translation>正向电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="51"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="53"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="54"/>
+        <location filename="../../src/components/outputs/leds/ledbase.cpp" line="56"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -3644,52 +3844,52 @@ Do you want to save your changes?
 <context>
     <name>LedMatrix</name>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="27"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="29"/>
         <source>LedMatrix</source>
         <translation>LED 矩阵</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="51"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="55"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="57"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="58"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="60"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="52"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="54"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="61"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="63"/>
         <source>Vertical Pins</source>
         <translation>垂直排列引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="65"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="67"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="66"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="68"/>
         <source>Forward Voltage</source>
         <translation>正向电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="69"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="71"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="72"/>
+        <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="74"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -3697,53 +3897,53 @@ Do you want to save your changes?
 <context>
     <name>LedRgb</name>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="27"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="29"/>
         <source>Led Rgb</source>
         <translation>Led Rgb</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="64"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="66"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="65"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="67"/>
         <source>Common Cathode</source>
         <translation>共阴极</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="68"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="70"/>
         <source>Red:</source>
         <translation>红色：</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="70"/>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="81"/>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="92"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="72"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="83"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="94"/>
         <source>Forward Voltage</source>
         <translation>正向电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="73"/>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="84"/>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="95"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="75"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="86"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="97"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="76"/>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="87"/>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="98"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="78"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="89"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="100"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="79"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="81"/>
         <source>Green:</source>
         <translation>绿色：</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="90"/>
+        <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="92"/>
         <source>Blue:</source>
         <translation>蓝色：</translation>
     </message>
@@ -3751,7 +3951,7 @@ Do you want to save your changes?
 <context>
     <name>Line</name>
     <message>
-        <location filename="../../src/components/graphical/line.cpp" line="19"/>
+        <location filename="../../src/components/graphical/line.cpp" line="21"/>
         <source>Line</source>
         <translation>线条</translation>
     </message>
@@ -3759,17 +3959,17 @@ Do you want to save your changes?
 <context>
     <name>LineNumberArea</name>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="1084"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="1081"/>
         <source>Add BreakPoint</source>
         <translation>增加断点</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="1088"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="1085"/>
         <source>Remove BreakPoint</source>
         <translation>移除断点</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="1094"/>
+        <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="1091"/>
         <source>Clear All BreakPoints</source>
         <translation>清除所有断点</translation>
     </message>
@@ -3777,7 +3977,7 @@ Do you want to save your changes?
 <context>
     <name>LinkerComponent</name>
     <message>
-        <location filename="../../src/components/linkercomponent.cpp" line="51"/>
+        <location filename="../../src/components/linkercomponent.cpp" line="53"/>
         <source>Link to Component</source>
         <translation type="unfinished">关联到元件</translation>
     </message>
@@ -3785,17 +3985,17 @@ Do you want to save your changes?
 <context>
     <name>LogicComponent</name>
     <message>
-        <location filename="../../src/components/logiccomponent.cpp" line="15"/>
+        <location filename="../../src/components/logiccomponent.cpp" line="17"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../../src/components/logiccomponent.cpp" line="15"/>
+        <location filename="../../src/components/logiccomponent.cpp" line="17"/>
         <source>Clock</source>
         <translation>时钟</translation>
     </message>
     <message>
-        <location filename="../../src/components/logiccomponent.cpp" line="15"/>
+        <location filename="../../src/components/logiccomponent.cpp" line="17"/>
         <source>Enable</source>
         <translation>使能</translation>
     </message>
@@ -3803,67 +4003,67 @@ Do you want to save your changes?
 <context>
     <name>LogicSubc</name>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="28"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="30"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="29"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="31"/>
         <source>Inputs:</source>
         <translation>输入：</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="31"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="33"/>
         <source>Low to High Threshold</source>
         <translation>低到高阈值</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="34"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="36"/>
         <source>High to Low Threshold</source>
         <translation>高到低阈值</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="37"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="39"/>
         <source>Input Impedance</source>
         <translation>输入阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="40"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="42"/>
         <source>Outputs:</source>
         <translation>输出：</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="42"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="44"/>
         <source>Output High Voltage</source>
         <translation>输出高电平</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="45"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="47"/>
         <source>Output Low Voltage</source>
         <translation>输出低电平</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="48"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="50"/>
         <source>Output Impedance</source>
         <translation>输出阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="53"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="55"/>
         <source>Gate Delay </source>
         <translation>门延迟 / 传播延迟 </translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="56"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="58"/>
         <source>Rise Time</source>
         <translation>上升时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="59"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="61"/>
         <source>Fall Time</source>
         <translation>下降时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="52"/>
+        <location filename="../../src/components/subcircuits/logicsubc.cpp" line="54"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -3871,9 +4071,9 @@ Do you want to save your changes?
 <context>
     <name>MCUMonitor</name>
     <message>
-        <location filename="../../src/gui/memory/mcumonitor.cpp" line="49"/>
-        <location filename="../../src/gui/memory/mcumonitor.cpp" line="51"/>
-        <location filename="../../src/gui/memory/mcumonitor.cpp" line="61"/>
+        <location filename="../../src/gui/memory/mcumonitor.cpp" line="50"/>
+        <location filename="../../src/gui/memory/mcumonitor.cpp" line="52"/>
+        <location filename="../../src/gui/memory/mcumonitor.cpp" line="62"/>
         <source>Watch</source>
         <translation>监视</translation>
     </message>
@@ -3881,34 +4081,34 @@ Do you want to save your changes?
 <context>
     <name>MagnitudeComp</name>
     <message>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="20"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="22"/>
         <source>Magnitude Comparator</source>
         <translatorcomment>大小比较器</translatorcomment>
         <translation>数值比较器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="46"/>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="51"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="48"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="47"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="49"/>
         <source>Size</source>
         <translation>位数</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="53"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="55"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="55"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="57"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/magnitudecomp.cpp" line="59"/>
+        <location filename="../../src/components/logic/magnitudecomp.cpp" line="61"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -3916,49 +4116,49 @@ Do you want to save your changes?
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="102"/>
+        <location filename="../../src/mainwindow.cpp" line="107"/>
         <source>Looks like SimulIDE crashed...</source>
         <translation>看起来SimulIDE崩溃了...</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="103"/>
+        <location filename="../../src/mainwindow.cpp" line="108"/>
         <source>There is an auto-saved copy of the Circuit
 </source>
         <translation>存在一个电路的自动保存副本
 </translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="104"/>
+        <location filename="../../src/mainwindow.cpp" line="109"/>
         <source>You must save it with any other name if you want to keep it</source>
         <translation>如果您想保留它，您必须将其保存为其他名称</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="105"/>
+        <location filename="../../src/mainwindow.cpp" line="110"/>
         <source>This file will be auto-deleted!!</source>
         <translation>该文件将被自动删除！！</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="106"/>
+        <location filename="../../src/mainwindow.cpp" line="111"/>
         <source>Do you want to open the auto-saved copy of the Circuit?</source>
         <translation>您想打开这个电路的自动保存的副本吗？</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="271"/>
+        <location filename="../../src/mainwindow.cpp" line="282"/>
         <source>Search Components</source>
         <translation type="unfinished">搜索元件</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="298"/>
+        <location filename="../../src/mainwindow.cpp" line="309"/>
         <source>Components</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="299"/>
+        <location filename="../../src/mainwindow.cpp" line="310"/>
         <source>Libraries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="300"/>
+        <location filename="../../src/mainwindow.cpp" line="311"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3967,17 +4167,17 @@ Do you want to save your changes?
         <translation type="vanished">文件浏览器</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="330"/>
+        <location filename="../../src/mainwindow.cpp" line="349"/>
         <source>No help available</source>
         <translation>无可用帮助</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="383"/>
+        <location filename="../../src/mainwindow.cpp" line="402"/>
         <source>Select User data directory</source>
         <translation>选择用户数据目录</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="279"/>
+        <location filename="../../src/mainwindow.cpp" line="290"/>
         <source>Clear search</source>
         <translation>清除搜索</translation>
     </message>
@@ -3985,22 +4185,22 @@ Do you want to save your changes?
 <context>
     <name>Max72xx_matrix</name>
     <message>
-        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="26"/>
+        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="28"/>
         <source>Max72xx matrix</source>
         <translation>Max72xx 点阵显示模块</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="75"/>
+        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="77"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="76"/>
+        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="78"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="78"/>
+        <location filename="../../src/components/outputs/leds/max72xx_matrix.cpp" line="80"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
@@ -4008,124 +4208,124 @@ Do you want to save your changes?
 <context>
     <name>Mcu</name>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="93"/>
-        <location filename="../../src/microsim/mcu.cpp" line="236"/>
-        <location filename="../../src/microsim/mcu.cpp" line="241"/>
+        <location filename="../../src/microsim/mcu.cpp" line="95"/>
+        <location filename="../../src/microsim/mcu.cpp" line="238"/>
         <location filename="../../src/microsim/mcu.cpp" line="243"/>
-        <location filename="../../src/microsim/mcu.cpp" line="249"/>
-        <location filename="../../src/microsim/mcu.cpp" line="252"/>
-        <location filename="../../src/microsim/mcu.cpp" line="255"/>
-        <location filename="../../src/microsim/mcu.cpp" line="259"/>
+        <location filename="../../src/microsim/mcu.cpp" line="245"/>
+        <location filename="../../src/microsim/mcu.cpp" line="251"/>
+        <location filename="../../src/microsim/mcu.cpp" line="254"/>
+        <location filename="../../src/microsim/mcu.cpp" line="257"/>
+        <location filename="../../src/microsim/mcu.cpp" line="261"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="241"/>
+        <location filename="../../src/microsim/mcu.cpp" line="243"/>
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="249"/>
+        <location filename="../../src/microsim/mcu.cpp" line="251"/>
         <source>PGM persistent</source>
         <translation>PGM 持久化</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="252"/>
+        <location filename="../../src/microsim/mcu.cpp" line="254"/>
         <source>Firmware</source>
         <translation>固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="255"/>
+        <location filename="../../src/microsim/mcu.cpp" line="257"/>
         <source>Reload hex at Simulation Start</source>
         <translation>在仿真开始时重新加载 hex 文件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="259"/>
+        <location filename="../../src/microsim/mcu.cpp" line="261"/>
         <source>EEPROM persistent</source>
         <translation>EEPROM 持久化</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="264"/>
+        <location filename="../../src/microsim/mcu.cpp" line="266"/>
         <source>Config</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="265"/>
+        <location filename="../../src/microsim/mcu.cpp" line="267"/>
         <source>Changes applied after Simulation Restart</source>
         <translation>更改将在仿真重启后生效</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="268"/>
+        <location filename="../../src/microsim/mcu.cpp" line="270"/>
         <source>Enable Reset Pin</source>
         <translation>启用复位引脚</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="272"/>
+        <location filename="../../src/microsim/mcu.cpp" line="274"/>
         <source>External Oscillator</source>
         <translation>外部振荡器</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="276"/>
+        <location filename="../../src/microsim/mcu.cpp" line="278"/>
         <source>Enable WatchDog</source>
         <translation>启用看门狗</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="280"/>
+        <location filename="../../src/microsim/mcu.cpp" line="282"/>
         <source>Clock Out</source>
         <translation>时钟输出</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="493"/>
+        <location filename="../../src/microsim/mcu.cpp" line="500"/>
         <source>Load Firmware</source>
         <translation>加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="494"/>
+        <location filename="../../src/microsim/mcu.cpp" line="501"/>
         <source>All files (*.*);;Hex Files (*.hex)</source>
         <translation>All files (*.*);;Hex Files (*.hex)</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="504"/>
+        <location filename="../../src/microsim/mcu.cpp" line="511"/>
         <source>No File to reload </source>
         <translation>没有文件可重新加载</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="547"/>
+        <location filename="../../src/microsim/mcu.cpp" line="554"/>
         <source>Main Mcu</source>
         <translation>主单片机</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="552"/>
+        <location filename="../../src/microsim/mcu.cpp" line="559"/>
         <source>Link to Component</source>
         <translation type="unfinished">链接到元件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="558"/>
+        <location filename="../../src/microsim/mcu.cpp" line="565"/>
         <source>Load firmware</source>
         <translation>加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="561"/>
+        <location filename="../../src/microsim/mcu.cpp" line="568"/>
         <source>Reload firmware</source>
         <translation>重新加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="569"/>
+        <location filename="../../src/microsim/mcu.cpp" line="576"/>
         <source>Load EEPROM data from file</source>
         <translation>从文件加载 EEPROM 数据</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="572"/>
+        <location filename="../../src/microsim/mcu.cpp" line="579"/>
         <source>Save EEPROM data to file</source>
         <translation>将 EEPROM 数据保存到文件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="577"/>
+        <location filename="../../src/microsim/mcu.cpp" line="584"/>
         <source>Open Mcu Monitor.</source>
         <translation>打开微控制器监视器。</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="582"/>
+        <location filename="../../src/microsim/mcu.cpp" line="589"/>
         <source>Open Monitor.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4134,12 +4334,12 @@ Do you want to save your changes?
         <translation type="vanished">打开串口监视器。</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="236"/>
+        <location filename="../../src/microsim/mcu.cpp" line="238"/>
         <source>Package</source>
         <translation>封装</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/mcu.cpp" line="243"/>
+        <location filename="../../src/microsim/mcu.cpp" line="245"/>
         <source>Force this frequency</source>
         <translation>强制使用此频率</translation>
     </message>
@@ -4173,68 +4373,68 @@ Do you want to save your changes?
 <context>
     <name>Memory</name>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="29"/>
+        <location filename="../../src/components/logic/memory.cpp" line="31"/>
         <source>Ram/Rom</source>
         <translation>随机存取存储器（Ram）/只读存储器（Rom）</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="72"/>
-        <location filename="../../src/components/logic/memory.cpp" line="86"/>
+        <location filename="../../src/components/logic/memory.cpp" line="74"/>
+        <location filename="../../src/components/logic/memory.cpp" line="88"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="73"/>
+        <location filename="../../src/components/logic/memory.cpp" line="75"/>
         <source>Address Size</source>
         <translation>地址大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="76"/>
+        <location filename="../../src/components/logic/memory.cpp" line="78"/>
         <source>Data Size</source>
         <translation>数据大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="79"/>
+        <location filename="../../src/components/logic/memory.cpp" line="81"/>
         <source>Persistent</source>
         <translation>非易失性</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="82"/>
+        <location filename="../../src/components/logic/memory.cpp" line="84"/>
         <source>Asynchronous</source>
         <translation>异步</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="88"/>
+        <location filename="../../src/components/logic/memory.cpp" line="90"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="91"/>
+        <location filename="../../src/components/logic/memory.cpp" line="93"/>
         <source>Invert Inputs</source>
         <translation type="unfinished">反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="95"/>
+        <location filename="../../src/components/logic/memory.cpp" line="97"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="313"/>
+        <location filename="../../src/components/logic/memory.cpp" line="315"/>
         <source>Load data</source>
         <translation>加载数据</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="316"/>
+        <location filename="../../src/components/logic/memory.cpp" line="318"/>
         <source>Save data</source>
         <translation>保存数据</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="319"/>
+        <location filename="../../src/components/logic/memory.cpp" line="321"/>
         <source>Show Memory Table</source>
         <translation>显示内存视图</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/memory.cpp" line="99"/>
+        <location filename="../../src/components/logic/memory.cpp" line="101"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -4242,12 +4442,12 @@ Do you want to save your changes?
 <context>
     <name>ModuleSubc</name>
     <message>
-        <location filename="../../src/components/subcircuits/module.cpp" line="22"/>
+        <location filename="../../src/components/subcircuits/module.cpp" line="24"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/module.cpp" line="23"/>
+        <location filename="../../src/components/subcircuits/module.cpp" line="25"/>
         <source>Z Value</source>
         <translation type="unfinished">Z 值（深度/图层顺序）</translation>
     </message>
@@ -4255,38 +4455,38 @@ Do you want to save your changes?
 <context>
     <name>Mosfet</name>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="25"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="27"/>
         <source>Mosfet</source>
         <translatorcomment>金属氧化物半导体场效应晶体管（Mosfet）</translatorcomment>
         <translation>场效应晶体管（Mosfet）</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="46"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="48"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="47"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="49"/>
         <source>P Channel</source>
         <translation>P沟道</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="50"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="52"/>
         <source>Depletion</source>
         <translation>耗尽型</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="54"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="56"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="55"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="57"/>
         <source>RDSon</source>
         <translation>导通电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mosfet.cpp" line="58"/>
+        <location filename="../../src/components/active/mosfet.cpp" line="60"/>
         <source>Threshold</source>
         <translation>阈值</translation>
     </message>
@@ -4294,43 +4494,43 @@ Do you want to save your changes?
 <context>
     <name>Mux</name>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="27"/>
+        <location filename="../../src/components/logic/mux.cpp" line="29"/>
         <source>Mux</source>
         <translation>多路选择器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="60"/>
-        <location filename="../../src/components/logic/mux.cpp" line="65"/>
+        <location filename="../../src/components/logic/mux.cpp" line="62"/>
+        <location filename="../../src/components/logic/mux.cpp" line="67"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="61"/>
+        <location filename="../../src/components/logic/mux.cpp" line="63"/>
         <source>Address Size</source>
         <translation>地址大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="67"/>
+        <location filename="../../src/components/logic/mux.cpp" line="69"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="69"/>
+        <location filename="../../src/components/logic/mux.cpp" line="71"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="74"/>
+        <location filename="../../src/components/logic/mux.cpp" line="76"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="82"/>
+        <location filename="../../src/components/logic/mux.cpp" line="84"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/mux.cpp" line="77"/>
+        <location filename="../../src/components/logic/mux.cpp" line="79"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
@@ -4338,70 +4538,78 @@ Do you want to save your changes?
 <context>
     <name>MuxAnalog</name>
     <message>
-        <location filename="../../src/components/active/mux_analog.cpp" line="28"/>
+        <location filename="../../src/components/active/mux_analog.cpp" line="30"/>
         <source>Analog Mux</source>
         <translation>模拟多路复用器</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mux_analog.cpp" line="58"/>
+        <location filename="../../src/components/active/mux_analog.cpp" line="60"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mux_analog.cpp" line="59"/>
+        <location filename="../../src/components/active/mux_analog.cpp" line="61"/>
         <source>Address Size</source>
         <translation>地址大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/mux_analog.cpp" line="62"/>
+        <location filename="../../src/components/active/mux_analog.cpp" line="64"/>
         <source>Impedance</source>
         <translation>阻抗</translation>
     </message>
 </context>
 <context>
+    <name>OledController</name>
+    <message>
+        <location filename="../../src/components/outputs/displays/oledcontroller.cpp" line="280"/>
+        <source>Open I2C Monitor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>OpAmp</name>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="29"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="31"/>
         <source>OpAmp</source>
         <translation>运算放大器</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="79"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="81"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="80"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="82"/>
         <source>Gain</source>
         <translation>增益</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="83"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="85"/>
         <source>Output Impedance</source>
         <translation>输出阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="87"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="89"/>
         <source>Supply</source>
         <translation>电源</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="88"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="90"/>
         <source>Use Supply Pins</source>
         <translation>使用电源引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="91"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="93"/>
         <source>Switch Supply Pins</source>
         <translation>切换电源引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="94"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="96"/>
         <source>V+</source>
         <translation>V+</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/op_amp.cpp" line="97"/>
+        <location filename="../../src/components/active/op_amp.cpp" line="99"/>
         <source>V-</source>
         <translation>V-</translation>
     </message>
@@ -4409,42 +4617,42 @@ Do you want to save your changes?
 <context>
     <name>OrGate</name>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="20"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="22"/>
         <source>Or Gate</source>
         <translation>或门</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="34"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="36"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="40"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="42"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="37"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="39"/>
         <source>Input Size</source>
         <translation>输入大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="32"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="34"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="45"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="47"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="49"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="51"/>
         <source>Invert Output by Right-Click on Pin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_or.cpp" line="53"/>
+        <location filename="../../src/components/logic/gate_or.cpp" line="55"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -4500,7 +4708,7 @@ Do you want to save your changes?
 <context>
     <name>Oscope</name>
     <message>
-        <location filename="../../src/components/meters/oscope.cpp" line="33"/>
+        <location filename="../../src/components/meters/oscope.cpp" line="35"/>
         <source>Oscope</source>
         <translation>示波器</translation>
     </message>
@@ -4509,12 +4717,12 @@ Do you want to save your changes?
     <name>PathVal</name>
     <message>
         <location filename="../../src/gui/properties/pathval.ui" line="70"/>
-        <location filename="../../src/gui/properties/pathval.cpp" line="45"/>
+        <location filename="../../src/gui/properties/pathval.cpp" line="52"/>
         <source>Select directory</source>
         <translation>选择目录</translation>
     </message>
     <message>
-        <location filename="../../src/gui/properties/pathval.cpp" line="44"/>
+        <location filename="../../src/gui/properties/pathval.cpp" line="51"/>
         <source>Select file</source>
         <translation>选择文件</translation>
     </message>
@@ -4522,47 +4730,47 @@ Do you want to save your changes?
 <context>
     <name>PlotBase</name>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="73"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="75"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="80"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="82"/>
         <source>Buffer Size</source>
         <translation>缓冲器大小</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="74"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="76"/>
         <source>Screen Width</source>
         <translation>屏幕宽度</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="77"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="79"/>
         <source>Screen Height</source>
         <translation>屏幕高度</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="83"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="85"/>
         <source>Connect to ground</source>
         <translation>接地</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="86"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="88"/>
         <source>Impedance</source>
         <translation>阻抗</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="90"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="92"/>
         <source>Test</source>
         <translation>测试</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="91"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="93"/>
         <source>Test Time</source>
         <translation>测试时间</translation>
     </message>
     <message>
-        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="94"/>
+        <location filename="../../src/gui/dataplotwidget/plotbase.cpp" line="96"/>
         <source>Do Test</source>
         <translation>执行测试</translation>
     </message>
@@ -4570,27 +4778,27 @@ Do you want to save your changes?
 <context>
     <name>Potentiometer</name>
     <message>
-        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="29"/>
+        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="31"/>
         <source>Potentiometer</source>
         <translation>电位器</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="72"/>
+        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="74"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="73"/>
+        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="75"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="76"/>
+        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="78"/>
         <source>Current Value</source>
         <translation>当前值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="80"/>
+        <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="82"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
@@ -4598,32 +4806,32 @@ Do you want to save your changes?
 <context>
     <name>Probe</name>
     <message>
-        <location filename="../../src/components/meters/probe.cpp" line="31"/>
+        <location filename="../../src/components/meters/probe.cpp" line="33"/>
         <source>Probe</source>
         <translation>探头</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/probe.cpp" line="66"/>
+        <location filename="../../src/components/meters/probe.cpp" line="68"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/probe.cpp" line="67"/>
+        <location filename="../../src/components/meters/probe.cpp" line="69"/>
         <source>Show Voltage</source>
         <translation>显示电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/probe.cpp" line="70"/>
+        <location filename="../../src/components/meters/probe.cpp" line="72"/>
         <source>Threshold</source>
         <translation>阈值</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/probe.cpp" line="73"/>
+        <location filename="../../src/components/meters/probe.cpp" line="75"/>
         <source>Small size</source>
         <translation>小尺寸</translation>
     </message>
     <message>
-        <location filename="../../src/components/meters/probe.cpp" line="174"/>
+        <location filename="../../src/components/meters/probe.cpp" line="206"/>
         <source>Pause at state change</source>
         <translation>在状态改变时暂停</translation>
     </message>
@@ -4655,31 +4863,56 @@ Do you want to save your changes?
         <source>Main</source>
         <translation>主要</translation>
     </message>
+    <message>
+        <location filename="../../src/gui/properties/propdialog.ui" line="192"/>
+        <source>Reset Values</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Push</name>
     <message>
-        <location filename="../../src/components/switches/push.cpp" line="25"/>
+        <location filename="../../src/components/switches/push.cpp" line="31"/>
         <source>Push</source>
         <translation>按钮</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/push.cpp" line="40"/>
+        <location filename="../../src/components/switches/push.cpp" line="49"/>
+        <source>Normal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/switches/push.cpp" line="49"/>
+        <source>SMD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/switches/push.cpp" line="51"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/push.cpp" line="41"/>
+        <location filename="../../src/components/switches/push.cpp" line="52"/>
+        <source>Variant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/switches/push.cpp" line="55"/>
         <source>Normally Closed</source>
         <translation>常闭</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/push.cpp" line="44"/>
+        <location filename="../../src/components/switches/push.cpp" line="58"/>
+        <source>Double Throw</source>
+        <translation type="unfinished">双掷</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/switches/push.cpp" line="61"/>
         <source>Poles</source>
         <translation>极数</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/push.cpp" line="47"/>
+        <location filename="../../src/components/switches/push.cpp" line="64"/>
         <source>Key</source>
         <translation>按键</translation>
     </message>
@@ -4780,171 +5013,192 @@ Do you want to save your changes?
         <translation type="vanished">扩展板</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="263"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="254"/>
         <source>Sensors</source>
         <translation>传感器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="270"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="261"/>
         <source>Peripherals</source>
         <translation>外设</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="280"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="271"/>
         <source>Logic</source>
         <translation type="unfinished">逻辑组件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="281"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="272"/>
         <source>Gates</source>
         <translation>逻辑门</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="287"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="278"/>
         <source>Arithmetic</source>
         <translation type="unfinished">运算</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="295"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="286"/>
         <source>Memory</source>
         <translation>内存</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="305"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="296"/>
         <source>Converters</source>
         <translation>转换器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="313"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="304"/>
         <source>Other Logic</source>
         <translation type="unfinished">其它逻辑组件</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="321"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="312"/>
         <source>Connectors</source>
         <translation>连接器</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="327"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="318"/>
         <source>Graphical</source>
         <translation>图形</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="334"/>
+        <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="325"/>
         <source>Other</source>
         <translation>其它</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/packagepin.cpp" line="58"/>
+        <location filename="../../src/components/other/packagepin.cpp" line="61"/>
         <source>Edit Pin </source>
         <translation>编辑引脚 </translation>
     </message>
     <message>
-        <location filename="../../src/components/other/packagepin.cpp" line="62"/>
+        <location filename="../../src/components/other/packagepin.cpp" line="65"/>
         <source>Delete Pin </source>
         <translation>删除引脚 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/avrgccdebugger.cpp" line="32"/>
+        <location filename="../../src/gui/editorwidget/debuggers/avrgccdebugger.cpp" line="33"/>
         <source>Warning: elf file doesn&apos;t exist:</source>
         <translation>警告：elf文件不存在：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/gcbdebugger.cpp" line="147"/>
+        <location filename="../../src/gui/editorwidget/debuggers/gcbdebugger.cpp" line="148"/>
         <source>Error: list file doesn&apos;t exist:</source>
         <translation>错误：列表文件不存在：</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/ula_zx48k.cpp" line="96"/>
-        <location filename="../../src/microsim/cores/z80/ula_zx48k.cpp" line="100"/>
         <source>Main</source>
-        <translation>主要</translation>
+        <translation type="vanished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/ula_zx48k.cpp" line="97"/>
         <source>Type</source>
-        <translation>类型</translation>
+        <translation type="vanished">类型</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/ula_zx48k.cpp" line="101"/>
         <source>Screen</source>
-        <translation>屏幕</translation>
+        <translation type="vanished">屏幕</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/z80core.cpp" line="113"/>
         <source>Cpu</source>
-        <translation>中央处理器</translation>
+        <translation type="vanished">中央处理器</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/z80core.cpp" line="117"/>
-        <source>Producer</source>
+        <source>CMOS</source>
+        <translation type="vanished">CMOS</translation>
+    </message>
+    <message>
+        <source>Single cycle I/O</source>
+        <translation type="vanished">单周期输入/输出</translation>
+    </message>
+    <message>
+        <source>Interrupt Vector 0xFF</source>
+        <translation type="vanished">中断向量 0xFF</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/iopin.cpp" line="344"/>
+        <source>Invert Pin</source>
+        <translation>反转引脚</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="54"/>
+        <source>(none)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/z80core.cpp" line="120"/>
-        <source>CMOS</source>
-        <translation>CMOS</translation>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="64"/>
+        <source>No components found in this set.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/z80core.cpp" line="123"/>
-        <source>Single cycle I/O</source>
-        <translation>单周期输入/输出</translation>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="73"/>
+        <source>%1 (%2)
+</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/z80/z80core.cpp" line="126"/>
-        <source>Interrupt Vector 0xFF</source>
-        <translation>中断向量 0xFF</translation>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="78"/>
+        <source>Total: %1 components</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/iopin.cpp" line="332"/>
-        <source>Invert Pin</source>
-        <translation>反转引脚</translation>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="95"/>
+        <source>New components (%1)
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installitem.cpp" line="104"/>
+        <source>
+Removed by this update (%1)
+</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QemuDevice</name>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="120"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="132"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="121"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="133"/>
         <source>Firmware</source>
         <translation type="unfinished">固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="124"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="136"/>
         <source>Extra arguments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="342"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="415"/>
         <source>Load Firmware</source>
         <translation type="unfinished">加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="343"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="416"/>
         <source>All files (*.*);;Hex Files (*.hex)</source>
         <translation type="unfinished">All files (*.*);;Hex Files (*.hex)</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="353"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="426"/>
         <source>No File to reload </source>
         <translation type="unfinished">没有文件可重新加载</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="388"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="466"/>
         <source>Load firmware</source>
         <translation type="unfinished">加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="391"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="469"/>
         <source>Reload firmware</source>
         <translation type="unfinished">重新加载固件</translation>
     </message>
     <message>
-        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="402"/>
+        <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="480"/>
         <source>Open Serial Monitor.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4952,17 +5206,17 @@ Do you want to save your changes?
 <context>
     <name>RTD</name>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="29"/>
+        <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="31"/>
         <source>RTD</source>
         <translation>热敏电阻（RTD）</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="39"/>
+        <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="41"/>
         <source>Parameters</source>
         <translation>参数</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="44"/>
+        <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="46"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
@@ -4970,17 +5224,17 @@ Do you want to save your changes?
 <context>
     <name>Rail</name>
     <message>
-        <location filename="../../src/components/sources/rail.cpp" line="24"/>
+        <location filename="../../src/components/sources/rail.cpp" line="26"/>
         <source>Rail</source>
         <translation type="unfinished">电压源</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/rail.cpp" line="47"/>
+        <location filename="../../src/components/sources/rail.cpp" line="49"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/rail.cpp" line="48"/>
+        <location filename="../../src/components/sources/rail.cpp" line="50"/>
         <source>Voltage</source>
         <translation>电压</translation>
     </message>
@@ -4988,55 +5242,55 @@ Do you want to save your changes?
 <context>
     <name>RamTable</name>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="85"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="88"/>
         <source>Address</source>
         <translation>地址</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="85"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="88"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="85"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="88"/>
         <source>Value</source>
         <translation>值</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="85"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="88"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="145"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="148"/>
         <source>Clear Selected</source>
         <translation>清除已选项目</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="148"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="151"/>
         <source>Clear Table</source>
         <translation>清除表格</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="153"/>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="178"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="156"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="181"/>
         <source>Load VarSet</source>
         <translation>加载变量集</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="156"/>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="223"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="159"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="226"/>
         <source>Save VarSet</source>
         <translation>保存变量集</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="178"/>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="224"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="181"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="227"/>
         <source>VarSets (*.vst);;All files (*.*)</source>
         <translation>变量集 (*.vst);;所有文件 (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/gui/memory/ramtable.cpp" line="234"/>
+        <location filename="../../src/gui/memory/ramtable.cpp" line="237"/>
         <source>Cannot write file %1:
 %2.</source>
         <translation>无法写入文件 %1:
@@ -5046,7 +5300,7 @@ Do you want to save your changes?
 <context>
     <name>Rectangle</name>
     <message>
-        <location filename="../../src/components/graphical/rectangle.cpp" line="19"/>
+        <location filename="../../src/components/graphical/rectangle.cpp" line="21"/>
         <source>Rectangle</source>
         <translation>矩形</translation>
     </message>
@@ -5054,57 +5308,57 @@ Do you want to save your changes?
 <context>
     <name>Relay</name>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="27"/>
+        <location filename="../../src/components/switches/relay.cpp" line="29"/>
         <source>Relay (all)</source>
         <translation>继电器 (所有)</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="62"/>
+        <location filename="../../src/components/switches/relay.cpp" line="64"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="63"/>
+        <location filename="../../src/components/switches/relay.cpp" line="65"/>
         <source>Normally Closed</source>
         <translation>常闭</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="66"/>
+        <location filename="../../src/components/switches/relay.cpp" line="68"/>
         <source>Double Throw</source>
         <translation>双掷</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="69"/>
+        <location filename="../../src/components/switches/relay.cpp" line="71"/>
         <source>Poles</source>
         <translation>极数</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="73"/>
+        <location filename="../../src/components/switches/relay.cpp" line="75"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="74"/>
+        <location filename="../../src/components/switches/relay.cpp" line="76"/>
         <source>IOn</source>
         <translation>导通电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="77"/>
+        <location filename="../../src/components/switches/relay.cpp" line="79"/>
         <source>IOff</source>
         <translation>断开电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="81"/>
+        <location filename="../../src/components/switches/relay.cpp" line="83"/>
         <source>Coil</source>
         <translation>线圈</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="82"/>
+        <location filename="../../src/components/switches/relay.cpp" line="84"/>
         <source>Inductance</source>
         <translation>电感</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/relay.cpp" line="85"/>
+        <location filename="../../src/components/switches/relay.cpp" line="87"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -5112,17 +5366,17 @@ Do you want to save your changes?
 <context>
     <name>Resistor</name>
     <message>
-        <location filename="../../src/components/passive/resistors/resistor.cpp" line="22"/>
+        <location filename="../../src/components/passive/resistors/resistor.cpp" line="24"/>
         <source>Resistor</source>
         <translation>电阻器</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistor.cpp" line="39"/>
+        <location filename="../../src/components/passive/resistors/resistor.cpp" line="41"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistor.cpp" line="40"/>
+        <location filename="../../src/components/passive/resistors/resistor.cpp" line="42"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -5130,32 +5384,32 @@ Do you want to save your changes?
 <context>
     <name>ResistorDip</name>
     <message>
-        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="33"/>
+        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="35"/>
         <source>ResistorDip</source>
         <translation>双列直插式电阻排</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="60"/>
+        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="62"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="61"/>
+        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="63"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="64"/>
+        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="66"/>
         <source>Size</source>
         <translation>尺寸</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="67"/>
+        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="69"/>
         <source>Pullup</source>
         <translation>上拉</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="70"/>
+        <location filename="../../src/components/passive/resistors/resistordip.cpp" line="72"/>
         <source>Pullup Voltage</source>
         <translation>上拉电压</translation>
     </message>
@@ -5163,27 +5417,27 @@ Do you want to save your changes?
 <context>
     <name>SCR</name>
     <message>
-        <location filename="../../src/components/active/scr.cpp" line="28"/>
+        <location filename="../../src/components/active/scr.cpp" line="30"/>
         <source>SCR</source>
         <translation>可控硅整流器</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/scr.cpp" line="72"/>
+        <location filename="../../src/components/active/scr.cpp" line="74"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/scr.cpp" line="73"/>
+        <location filename="../../src/components/active/scr.cpp" line="75"/>
         <source>Gate Resistance</source>
         <translation>栅极电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/scr.cpp" line="76"/>
+        <location filename="../../src/components/active/scr.cpp" line="78"/>
         <source>Trigger Current</source>
         <translation>触发电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/scr.cpp" line="79"/>
+        <location filename="../../src/components/active/scr.cpp" line="81"/>
         <source>Holding Current</source>
         <translation>保持电流</translation>
     </message>
@@ -5191,12 +5445,12 @@ Do you want to save your changes?
 <context>
     <name>SR04</name>
     <message>
-        <location filename="../../src/components/micro/sr04.cpp" line="85"/>
+        <location filename="../../src/components/micro/sr04.cpp" line="87"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sr04.cpp" line="86"/>
+        <location filename="../../src/components/micro/sr04.cpp" line="88"/>
         <source>Use slider</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5204,46 +5458,259 @@ Do you want to save your changes?
 <context>
     <name>SdCard</name>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="34"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="42"/>
         <source>SD Card Reader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="83"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="91"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="84"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="92"/>
         <source>File</source>
         <translation type="unfinished">文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="334"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="348"/>
         <source>Load Disk Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="335"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="349"/>
         <source>img files (*.img);;All files (*.*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="408"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="373"/>
+        <source>SD Card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="374"/>
+        <source>Image already in use:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="449"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="456"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="466"/>
+        <source>Create SD Card Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="450"/>
+        <source>img files (*.img)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="457"/>
+        <source>File already exists, choose another name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="467"/>
+        <source>Could not create image:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="476"/>
         <source>Load .img File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/sdcard.cpp" line="412"/>
+        <location filename="../../src/components/micro/sdcard.cpp" line="480"/>
+        <source>Open SD Explorer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="483"/>
         <source>Eject SD card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="488"/>
+        <source>Format New Card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdcard.cpp" line="513"/>
+        <source>SD Explorer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SdExplorer</name>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="90"/>
+        <source>Up one folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="99"/>
+        <source>New folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="100"/>
+        <source>Add files here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="101"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="110"/>
+        <source>Name</source>
+        <translation type="unfinished">名称</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="110"/>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="246"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
+        <source>Copy to SD card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="247"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
+        <source>Some items could not be copied:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="345"/>
+        <source>No card — format one or insert an .img file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="372"/>
+        <source>(empty)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
+        <source>New Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
+        <source>Folder name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="427"/>
+        <source>Add Files to SD Card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="467"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
+        <source>New name:</source>
+        <translation type="unfinished">新名称：</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="466"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="469"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="486"/>
+        <source>Delete the folder &quot;%1&quot; and everything inside it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="487"/>
+        <source>Delete the file &quot;%1&quot;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="488"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="508"/>
+        <source>Delete from SD card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="509"/>
+        <source>Could not delete:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="543"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="554"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="559"/>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="580"/>
+        <source>Save from SD card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
+        <source>Cannot open the card image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="544"/>
+        <source>Cannot read:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="548"/>
+        <source>Save File From SD Card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="555"/>
+        <source>Cannot write:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="560"/>
+        <source>Error writing:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="572"/>
+        <source>Save Folder From SD Card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="581"/>
+        <source>Some items could not be saved:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="634"/>
+        <source>Could not create</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/micro/sdexplorer.cpp" line="668"/>
+        <source>Could not rename</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>SdccDebugger</name>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/sdccdebugger.cpp" line="71"/>
-        <location filename="../../src/gui/editorwidget/debuggers/sdccdebugger.cpp" line="132"/>
+        <location filename="../../src/gui/editorwidget/debuggers/sdccdebugger.cpp" line="73"/>
+        <location filename="../../src/gui/editorwidget/debuggers/sdccdebugger.cpp" line="134"/>
         <source>Warning: lst file doesn&apos;t exist:</source>
         <translation>警告：lst文件不存在</translation>
     </message>
@@ -5302,12 +5769,12 @@ Do you want to save your changes?
     </message>
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="46"/>
-        <location filename="../../src/gui/serial/serialmon.cpp" line="68"/>
+        <location filename="../../src/gui/serial/serialmon.cpp" line="73"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../../src/gui/serial/serialmon.cpp" line="67"/>
+        <location filename="../../src/gui/serial/serialmon.cpp" line="72"/>
         <source>Resume</source>
         <translation>恢复</translation>
     </message>
@@ -5315,65 +5782,65 @@ Do you want to save your changes?
 <context>
     <name>SerialPort</name>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="34"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="36"/>
         <source>Serial Port</source>
         <translation>串口</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="90"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="92"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="94"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="96"/>
         <source>Port Name</source>
         <translation>串口名称</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="99"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="101"/>
         <source>Baudrate</source>
         <translation>波特率</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="102"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="104"/>
         <source>Data Bits</source>
         <translation>数据位</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="105"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="107"/>
         <source>Stop Bits</source>
         <translation>停止位</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="167"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="169"/>
         <source>Cannot Open Port %1:
 %2.</source>
         <translation>无法打开串口 %1：
 %2.</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="74"/>
-        <location filename="../../src/components/micro/serialport.cpp" line="176"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="76"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="178"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="244"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="246"/>
         <source>Open Serial Monitor.</source>
         <translation>打开串口监视器.</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="91"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="93"/>
         <source>Auto Open</source>
         <translation>自动打开</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="164"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="166"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialport.cpp" line="98"/>
+        <location filename="../../src/components/micro/serialport.cpp" line="100"/>
         <source>Config</source>
         <translation>配置</translation>
     </message>
@@ -5381,49 +5848,49 @@ Do you want to save your changes?
 <context>
     <name>SerialTerm</name>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="35"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="37"/>
         <source>Serial Terminal</source>
         <translation>串行终端</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="92"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="94"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="97"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="99"/>
         <source>Baudrate</source>
         <translation>波特率</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="100"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="102"/>
         <source>Data Bits</source>
         <translation>数据位</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="103"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="105"/>
         <source>Stop Bits</source>
         <translation>停止位</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="179"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="181"/>
         <source>Close</source>
         <translation type="unfinished">关闭</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="225"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="227"/>
         <source>Open Serial Monitor.</source>
         <translation>打开串口监视器.</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="71"/>
-        <location filename="../../src/components/micro/serialterm.cpp" line="182"/>
-        <location filename="../../src/components/micro/serialterm.cpp" line="213"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="73"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="184"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="215"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/serialterm.cpp" line="96"/>
+        <location filename="../../src/components/micro/serialterm.cpp" line="98"/>
         <source>Config</source>
         <translation>配置</translation>
     </message>
@@ -5431,32 +5898,32 @@ Do you want to save your changes?
 <context>
     <name>Servo</name>
     <message>
-        <location filename="../../src/components/outputs/motors/servo.cpp" line="26"/>
+        <location filename="../../src/components/outputs/motors/servo.cpp" line="28"/>
         <source>Servo Motor</source>
         <translation type="unfinished">伺服电机</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/servo.cpp" line="61"/>
+        <location filename="../../src/components/outputs/motors/servo.cpp" line="63"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/servo.cpp" line="62"/>
+        <location filename="../../src/components/outputs/motors/servo.cpp" line="64"/>
         <source>Speed </source>
         <translation>速度 </translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/servo.cpp" line="65"/>
+        <location filename="../../src/components/outputs/motors/servo.cpp" line="67"/>
         <source>Min. Pulse Width</source>
         <translation>最小脉冲宽度</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/servo.cpp" line="68"/>
+        <location filename="../../src/components/outputs/motors/servo.cpp" line="70"/>
         <source>Max. Pulse Width</source>
         <translation>最大脉冲宽度</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/servo.cpp" line="71"/>
+        <location filename="../../src/components/outputs/motors/servo.cpp" line="73"/>
         <source>Electric</source>
         <translation type="unfinished">电气参数</translation>
     </message>
@@ -5464,52 +5931,52 @@ Do you want to save your changes?
 <context>
     <name>SevenSegment</name>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="27"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="29"/>
         <source>7 Segment</source>
         <translation>七段显示器</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="74"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="76"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="78"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="80"/>
         <source>Size</source>
         <translation>尺寸</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="75"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="77"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="81"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="83"/>
         <source>Vertical Pins</source>
         <translation>垂直排列引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="85"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="87"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="86"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="88"/>
         <source>Common Cathode</source>
         <translation>共阴极</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="89"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="91"/>
         <source>Forward Voltage</source>
         <translation>正向电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="92"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="94"/>
         <source>Max Current</source>
         <translation>最大电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="95"/>
+        <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="97"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -5517,22 +5984,22 @@ Do you want to save your changes?
 <context>
     <name>SevenSegmentBCD</name>
     <message>
-        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="25"/>
+        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="27"/>
         <source>7 Seg BCD</source>
         <translation>七段数码管 BCD</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="71"/>
+        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="73"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="72"/>
+        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="74"/>
         <source>Show Point Pin</source>
         <translation>显示小数点引脚</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="75"/>
+        <location filename="../../src/components/logic/sevensegment_bcd.cpp" line="77"/>
         <source>Show Enable Pin</source>
         <translation>显示使能引脚</translation>
     </message>
@@ -5540,37 +6007,37 @@ Do you want to save your changes?
 <context>
     <name>Sh1107</name>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="43"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="45"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="44"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="46"/>
         <source>Width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="47"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="49"/>
         <source>Height</source>
         <translation type="unfinished">高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="50"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="52"/>
         <source>X Offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="54"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="56"/>
         <source>I2C</source>
         <translation type="unfinished">I2C</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="55"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="57"/>
         <source>I2C Address</source>
         <translation type="unfinished">I2C 地址</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="58"/>
+        <location filename="../../src/components/outputs/displays/sh1107.cpp" line="60"/>
         <source>I2C Frequency</source>
         <translation type="unfinished">I2C 频率</translation>
     </message>
@@ -5578,43 +6045,43 @@ Do you want to save your changes?
 <context>
     <name>Shape</name>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="33"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="35"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="43"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="45"/>
         <source>Border</source>
         <translation>边框</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="46"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="48"/>
         <source>Z Value</source>
         <translation>Z值</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="50"/>
-        <location filename="../../src/components/graphical/shape.cpp" line="51"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="52"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="53"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="54"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="56"/>
         <source>Opacity</source>
         <translation>不透明度</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="34"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="36"/>
         <source>Width</source>
         <translation>宽度</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="37"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="39"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/shape.cpp" line="40"/>
+        <location filename="../../src/components/graphical/shape.cpp" line="42"/>
         <source>Angle</source>
         <translation>角度</translation>
     </message>
@@ -5622,12 +6089,12 @@ Do you want to save your changes?
 <context>
     <name>ShieldSubc</name>
     <message>
-        <location filename="../../src/components/subcircuits/shield.cpp" line="127"/>
+        <location filename="../../src/components/subcircuits/shield.cpp" line="129"/>
         <source>Detach</source>
         <translation>分离</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/shield.cpp" line="136"/>
+        <location filename="../../src/components/subcircuits/shield.cpp" line="138"/>
         <source>Attach</source>
         <translation>附加</translation>
     </message>
@@ -5635,48 +6102,48 @@ Do you want to save your changes?
 <context>
     <name>ShiftReg</name>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="24"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="26"/>
         <source>Shift Register</source>
         <translation>移位寄存器</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="71"/>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="88"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="73"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="90"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="101"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="103"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="72"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="74"/>
         <source>Size</source>
         <translation>位宽</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="75"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="77"/>
         <source>Parallel Input</source>
         <translation>并行输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="78"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="80"/>
         <source>Bidirectional</source>
         <translation>双向</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="90"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="92"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="92"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="94"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/shiftreg.cpp" line="96"/>
+        <location filename="../../src/components/logic/shiftreg.cpp" line="98"/>
         <source>Tristate</source>
         <translation>三态</translation>
     </message>
@@ -5697,7 +6164,7 @@ Do you want to save your changes?
 <context>
     <name>Socket</name>
     <message>
-        <location filename="../../src/components/connectors/socket.cpp" line="19"/>
+        <location filename="../../src/components/connectors/socket.cpp" line="21"/>
         <source>Socket</source>
         <translation>接口/插座</translation>
     </message>
@@ -5705,57 +6172,57 @@ Do you want to save your changes?
 <context>
     <name>Ssd1306</name>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="44"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="46"/>
         <source>White</source>
         <translation>白色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="44"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="46"/>
         <source>Blue</source>
         <translation>蓝色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="44"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="46"/>
         <source>Yellow</source>
         <translation>黄色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="43"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="45"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="44"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="46"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="47"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="49"/>
         <source>Width</source>
         <translation>宽度</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="50"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="52"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="58"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="60"/>
         <source>I2C Address</source>
         <translation>I2C 地址</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="61"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="63"/>
         <source>I2C Frequency</source>
         <translation>I2C 频率</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="53"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="55"/>
         <source>Rotate</source>
         <translation>旋转</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="57"/>
+        <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="59"/>
         <source>I2C</source>
         <translation>I2C</translation>
     </message>
@@ -5763,22 +6230,22 @@ Do you want to save your changes?
 <context>
     <name>St77xx</name>
     <message>
-        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="32"/>
+        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="36"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="33"/>
+        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="37"/>
         <source>Width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="36"/>
+        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="40"/>
         <source>Height</source>
         <translation type="unfinished">高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="39"/>
+        <location filename="../../src/components/outputs/displays/st77xx.cpp" line="43"/>
         <source>Scale</source>
         <translation type="unfinished">刻度</translation>
     </message>
@@ -5786,27 +6253,27 @@ Do you want to save your changes?
 <context>
     <name>Stepper</name>
     <message>
-        <location filename="../../src/components/outputs/motors/stepper.cpp" line="26"/>
+        <location filename="../../src/components/outputs/motors/stepper.cpp" line="28"/>
         <source>Stepper</source>
         <translation>步进电机</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/stepper.cpp" line="87"/>
+        <location filename="../../src/components/outputs/motors/stepper.cpp" line="89"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/stepper.cpp" line="88"/>
+        <location filename="../../src/components/outputs/motors/stepper.cpp" line="90"/>
         <source>Bipolar</source>
         <translation>双极性</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/stepper.cpp" line="91"/>
+        <location filename="../../src/components/outputs/motors/stepper.cpp" line="93"/>
         <source>Steps per Rotation</source>
         <translation>每转步数</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/motors/stepper.cpp" line="94"/>
+        <location filename="../../src/components/outputs/motors/stepper.cpp" line="96"/>
         <source>Resistance</source>
         <translation>电阻</translation>
     </message>
@@ -5814,52 +6281,52 @@ Do you want to save your changes?
 <context>
     <name>Strain</name>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="29"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="31"/>
         <source>Force Strain Gauge</source>
         <translation>应变式力传感器</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="44"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="46"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="45"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="47"/>
         <source>Current Value</source>
         <translation>当前值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="48"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="50"/>
         <source>Minimum Value</source>
         <translation>最小值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="51"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="53"/>
         <source>Maximum Value</source>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="54"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="56"/>
         <source>Dial Step</source>
         <translation>旋钮步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="58"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="60"/>
         <source>Parameters</source>
         <translation>参数</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="59"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="61"/>
         <source>Ref. Temperature</source>
         <translation>参考温度</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="62"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="64"/>
         <source>Temperature</source>
         <translation>温度</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="65"/>
+        <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="67"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
@@ -5867,23 +6334,23 @@ Do you want to save your changes?
 <context>
     <name>SubCircuit</name>
     <message>
-        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="131"/>
-        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="168"/>
+        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="134"/>
+        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="171"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="158"/>
+        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="161"/>
         <source>Subcircuit</source>
         <translation>子电路</translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="450"/>
+        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="449"/>
         <source>Open Subcircuit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="132"/>
+        <location filename="../../src/components/subcircuits/subcircuit.cpp" line="135"/>
         <source>Package</source>
         <translation>封装</translation>
     </message>
@@ -5891,126 +6358,131 @@ Do you want to save your changes?
 <context>
     <name>SubPackage</name>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="72"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="74"/>
         <source>Board Mode</source>
         <translation>电路板模式</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="85"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="87"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="86"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="88"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="89"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="91"/>
         <source>Width</source>
         <translation>宽</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="92"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="94"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="95"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="97"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="98"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="100"/>
         <source>Package File</source>
         <translation>封装文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="101"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="103"/>
         <source>Logic Symbol</source>
         <translation>逻辑符号</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="104"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="106"/>
         <source>Custom Color</source>
         <translation>自定义颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="107"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="109"/>
         <source>Background Color</source>
         <translation>背景色</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="110"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="112"/>
+        <source>Pin Label Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/other/subpackage.cpp" line="115"/>
         <source>Background image</source>
         <translation>背景图</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="113"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="118"/>
         <source>Border</source>
         <translation>边框</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="263"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="268"/>
         <source>Load Package</source>
         <translation>加载封装</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="266"/>
-        <location filename="../../src/components/other/subpackage.cpp" line="572"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="271"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="585"/>
         <source>Save Package</source>
         <translation>保存封装</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="573"/>
-        <location filename="../../src/components/other/subpackage.cpp" line="592"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="586"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="605"/>
         <source>Packages (*.package);;All files (*.*)</source>
         <translation>Packages (*.package);;All files (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="591"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="604"/>
         <source>Load Package File</source>
         <translation>加载封装文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="613"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="626"/>
         <source>Cannot write file %1:
 %2.</source>
         <translation>无法写入文件 %1：
 %2.</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="46"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="48"/>
         <source>Package</source>
         <translation>封装</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="276"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="281"/>
         <source>Select Exposed Components</source>
         <translation>选择暴露的组件</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="83"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="85"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="83"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="85"/>
         <source>Logic</source>
         <translation>逻辑</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="83"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="85"/>
         <source>Board</source>
         <translation>开发板</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="83"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="85"/>
         <source>Shield</source>
         <translation>扩展板</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/subpackage.cpp" line="83"/>
+        <location filename="../../src/components/other/subpackage.cpp" line="85"/>
         <source>Module</source>
         <translation>模块</translation>
     </message>
@@ -6018,32 +6490,32 @@ Do you want to save your changes?
 <context>
     <name>Switch</name>
     <message>
-        <location filename="../../src/components/switches/switch.cpp" line="27"/>
+        <location filename="../../src/components/switches/switch.cpp" line="29"/>
         <source>Switch (all)</source>
         <translation>开关 (全部)</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switch.cpp" line="44"/>
+        <location filename="../../src/components/switches/switch.cpp" line="46"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switch.cpp" line="45"/>
+        <location filename="../../src/components/switches/switch.cpp" line="47"/>
         <source>Normally Closed</source>
         <translation>常闭</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switch.cpp" line="48"/>
+        <location filename="../../src/components/switches/switch.cpp" line="50"/>
         <source>Double Throw</source>
         <translation>双掷</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switch.cpp" line="51"/>
+        <location filename="../../src/components/switches/switch.cpp" line="53"/>
         <source>Poles</source>
         <translation>极数</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switch.cpp" line="54"/>
+        <location filename="../../src/components/switches/switch.cpp" line="56"/>
         <source>Key</source>
         <translation>按键</translation>
     </message>
@@ -6051,27 +6523,27 @@ Do you want to save your changes?
 <context>
     <name>SwitchDip</name>
     <message>
-        <location filename="../../src/components/switches/switchdip.cpp" line="30"/>
+        <location filename="../../src/components/switches/switchdip.cpp" line="32"/>
         <source>Switch Dip</source>
         <translation>DIP 开关</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switchdip.cpp" line="55"/>
+        <location filename="../../src/components/switches/switchdip.cpp" line="57"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switchdip.cpp" line="56"/>
+        <location filename="../../src/components/switches/switchdip.cpp" line="58"/>
         <source>Size</source>
         <translation>尺寸</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switchdip.cpp" line="59"/>
+        <location filename="../../src/components/switches/switchdip.cpp" line="61"/>
         <source>Exclusive</source>
         <translation>独占模式</translation>
     </message>
     <message>
-        <location filename="../../src/components/switches/switchdip.cpp" line="62"/>
+        <location filename="../../src/components/switches/switchdip.cpp" line="64"/>
         <source>Common Pin</source>
         <translation>公共引脚</translation>
     </message>
@@ -6144,37 +6616,37 @@ Do you want to save your changes?
 <context>
     <name>TestUnit</name>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="27"/>
+        <location filename="../../src/components/other/testunit.cpp" line="29"/>
         <source>Test Unit</source>
         <translation>测试单元</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="51"/>
+        <location filename="../../src/components/other/testunit.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="52"/>
+        <location filename="../../src/components/other/testunit.cpp" line="54"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="55"/>
+        <location filename="../../src/components/other/testunit.cpp" line="57"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="62"/>
+        <location filename="../../src/components/other/testunit.cpp" line="64"/>
         <source>Test</source>
         <translation>测试</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="63"/>
+        <location filename="../../src/components/other/testunit.cpp" line="65"/>
         <source>Period</source>
         <translation>周期</translation>
     </message>
     <message>
-        <location filename="../../src/components/other/testunit.cpp" line="228"/>
+        <location filename="../../src/components/other/testunit.cpp" line="230"/>
         <source>Show Table</source>
         <translation>显示表格</translation>
     </message>
@@ -6182,54 +6654,54 @@ Do you want to save your changes?
 <context>
     <name>TextComponent</name>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="31"/>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="96"/>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="109"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="33"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="100"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="113"/>
         <source>Text</source>
         <translation>文本</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="82"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="86"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="83"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="87"/>
         <source>Margin</source>
         <translation>边距</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="86"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="90"/>
         <source>Border</source>
         <translation>边框</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="89"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="93"/>
         <source>Background Color</source>
         <translation>背景色</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="92"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="96"/>
         <source>Opacity</source>
         <translation>不透明度</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="97"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="101"/>
         <source>Font</source>
         <translation>字体</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="103"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="107"/>
         <source>Font Size</source>
         <translation>字体大小</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="100"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="104"/>
         <source>Font Color</source>
         <translation>字体颜色</translation>
     </message>
     <message>
-        <location filename="../../src/components/graphical/textcomponent.cpp" line="106"/>
+        <location filename="../../src/components/graphical/textcomponent.cpp" line="110"/>
         <source>Fixed_Width</source>
         <translation>固定宽度</translation>
     </message>
@@ -6237,17 +6709,17 @@ Do you want to save your changes?
 <context>
     <name>Thermistor</name>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistor.cpp" line="24"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistor.cpp" line="26"/>
         <source>Thermistor</source>
         <translation>热敏电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistor.cpp" line="37"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistor.cpp" line="39"/>
         <source>Parameters</source>
         <translation>参数</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistor.cpp" line="44"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistor.cpp" line="46"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
@@ -6255,28 +6727,28 @@ Do you want to save your changes?
 <context>
     <name>ThermistorBase</name>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="22"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="24"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="23"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="25"/>
         <source>Current Value</source>
         <translatorcomment>当前温度</translatorcomment>
         <translation>当前值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="26"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="28"/>
         <source>Minimum Value</source>
         <translation>最小值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="29"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="31"/>
         <source>Maximum Value</source>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="32"/>
+        <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="34"/>
         <source>Dial Step</source>
         <translation>旋钮步长</translation>
     </message>
@@ -6284,52 +6756,52 @@ Do you want to save your changes?
 <context>
     <name>TouchPad</name>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="28"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="30"/>
         <source>TouchPad (Resistive)</source>
         <translation>触摸板（电阻式）</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="102"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="104"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="103"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="105"/>
         <source>Width</source>
         <translation>宽度</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="106"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="108"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="109"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="111"/>
         <source>Transparent</source>
         <translation>透明</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="113"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="115"/>
         <source>Electric</source>
         <translation>电气</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="114"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="116"/>
         <source>RxMin</source>
         <translation>X 轴最小电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="117"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="119"/>
         <source>RxMax</source>
         <translation>X 轴最大电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="120"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="122"/>
         <source>RyMin</source>
         <translation>Y 轴最小电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/micro/touchpad.cpp" line="123"/>
+        <location filename="../../src/components/micro/touchpad.cpp" line="125"/>
         <source>RyMax</source>
         <translation>Y 轴最大电阻</translation>
     </message>
@@ -6337,32 +6809,32 @@ Do you want to save your changes?
 <context>
     <name>Transformer</name>
     <message>
-        <location filename="../../src/components/passive/reactive/transformer.cpp" line="28"/>
+        <location filename="../../src/components/passive/reactive/transformer.cpp" line="30"/>
         <source>Transformer</source>
         <translation>变压器</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/transformer.cpp" line="51"/>
+        <location filename="../../src/components/passive/reactive/transformer.cpp" line="53"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/transformer.cpp" line="52"/>
+        <location filename="../../src/components/passive/reactive/transformer.cpp" line="54"/>
         <source>Coupling Coefficient</source>
         <translation>耦合系数</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/transformer.cpp" line="55"/>
+        <location filename="../../src/components/passive/reactive/transformer.cpp" line="57"/>
         <source>Base Inductance</source>
         <translation>基准电感</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/transformer.cpp" line="58"/>
+        <location filename="../../src/components/passive/reactive/transformer.cpp" line="60"/>
         <source>Primary</source>
         <translation>初级</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/transformer.cpp" line="61"/>
+        <location filename="../../src/components/passive/reactive/transformer.cpp" line="63"/>
         <source>Secondary</source>
         <translation>次级</translation>
     </message>
@@ -6370,27 +6842,27 @@ Do you want to save your changes?
 <context>
     <name>Triac</name>
     <message>
-        <location filename="../../src/components/active/triac.cpp" line="28"/>
+        <location filename="../../src/components/active/triac.cpp" line="30"/>
         <source>Triac</source>
         <translation>三端双向可控硅开关</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/triac.cpp" line="78"/>
+        <location filename="../../src/components/active/triac.cpp" line="80"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/triac.cpp" line="79"/>
+        <location filename="../../src/components/active/triac.cpp" line="81"/>
         <source>Gate Resistance</source>
         <translation>门极电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/triac.cpp" line="82"/>
+        <location filename="../../src/components/active/triac.cpp" line="84"/>
         <source>Trigger Current</source>
         <translation>触发电流</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/triac.cpp" line="85"/>
+        <location filename="../../src/components/active/triac.cpp" line="87"/>
         <source>Holding Current</source>
         <translation>保持电流</translation>
     </message>
@@ -6421,47 +6893,47 @@ Do you want to save your changes?
 <context>
     <name>Tunnel</name>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="32"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="34"/>
         <source>Tunnel.</source>
         <translation>隧道.</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="57"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="59"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="58"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="60"/>
         <source>Id</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="61"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="63"/>
         <source>Bus</source>
         <translation>总线</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="207"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="209"/>
         <source>Hide group</source>
         <translation>隐藏分组</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="210"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="212"/>
         <source>Show group</source>
         <translation>显示分组</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="213"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="215"/>
         <source>Rename group</source>
         <translation>重命名分组</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="223"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="225"/>
         <source>Rename Tunnels</source>
         <translation>重命名隧道</translation>
     </message>
     <message>
-        <location filename="../../src/components/connectors/tunnel.cpp" line="224"/>
+        <location filename="../../src/components/connectors/tunnel.cpp" line="226"/>
         <source>New name:</source>
         <translation>新名称：</translation>
     </message>
@@ -6482,47 +6954,47 @@ Do you want to save your changes?
 <context>
     <name>VarCapacitor</name>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="26"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="28"/>
         <source>Variable Capacitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="61"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="63"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="62"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="64"/>
         <source>Minimum Capacitance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="65"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="67"/>
         <source>Maximum Capacitance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="68"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="70"/>
         <source>Current Value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="71"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="73"/>
         <source>Resistance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="74"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="76"/>
         <source>Initial Voltage</source>
         <translation type="unfinished">初始电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="77"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="79"/>
         <source>Dial Step</source>
         <translation type="unfinished">旋钮步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="81"/>
+        <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="83"/>
         <source>Dial</source>
         <translation type="unfinished">旋钮</translation>
     </message>
@@ -6530,47 +7002,47 @@ Do you want to save your changes?
 <context>
     <name>VarInductor</name>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="26"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="28"/>
         <source>Variable Inductor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="61"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="63"/>
         <source>Main</source>
         <translation type="unfinished">主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="62"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="64"/>
         <source>Minimum Inductance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="65"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="67"/>
         <source>Maximum Inductance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="68"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="70"/>
         <source>Current Value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="71"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="73"/>
         <source>Resistance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="74"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="76"/>
         <source>Initial Voltage</source>
         <translation type="unfinished">初始电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="77"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="79"/>
         <source>Dial Step</source>
         <translation type="unfinished">旋钮步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="81"/>
+        <location filename="../../src/components/passive/reactive/varinductor.cpp" line="83"/>
         <source>Dial</source>
         <translation type="unfinished">旋钮</translation>
     </message>
@@ -6578,37 +7050,37 @@ Do you want to save your changes?
 <context>
     <name>VarResistor</name>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="24"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="26"/>
         <source>Variable Resistor</source>
         <translation>可变电阻器</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="36"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="38"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="37"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="39"/>
         <source>Minimum Resistance</source>
         <translation>最小电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="40"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="42"/>
         <source>Maximum Resistance</source>
         <translation>最大电阻</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="43"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="45"/>
         <source>Current Value</source>
         <translation>当前值</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="46"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="48"/>
         <source>Dial Step</source>
         <translation>旋钮步长</translation>
     </message>
     <message>
-        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="50"/>
+        <location filename="../../src/components/passive/resistors/varresistor.cpp" line="52"/>
         <source>Dial</source>
         <translation>旋钮</translation>
     </message>
@@ -6616,18 +7088,18 @@ Do you want to save your changes?
 <context>
     <name>VoltReg</name>
     <message>
-        <location filename="../../src/components/active/volt_reg.cpp" line="26"/>
+        <location filename="../../src/components/active/volt_reg.cpp" line="28"/>
         <source>Volt. Regulator</source>
         <translatorcomment>电压调节器？</translatorcomment>
         <translation type="unfinished">稳压器</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/volt_reg.cpp" line="61"/>
+        <location filename="../../src/components/active/volt_reg.cpp" line="63"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/volt_reg.cpp" line="62"/>
+        <location filename="../../src/components/active/volt_reg.cpp" line="64"/>
         <source>Output Voltage</source>
         <translation>输出电压</translation>
     </message>
@@ -6635,28 +7107,28 @@ Do you want to save your changes?
 <context>
     <name>VoltSource</name>
     <message>
-        <location filename="../../src/components/sources/voltsource.cpp" line="23"/>
+        <location filename="../../src/components/sources/voltsource.cpp" line="25"/>
         <source>Voltage Source</source>
         <translation>电压源</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/voltsource.cpp" line="40"/>
+        <location filename="../../src/components/sources/voltsource.cpp" line="42"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/voltsource.cpp" line="41"/>
+        <location filename="../../src/components/sources/voltsource.cpp" line="43"/>
         <source>Current Value</source>
         <translatorcomment>当前电压</translatorcomment>
         <translation>当前值</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/voltsource.cpp" line="44"/>
+        <location filename="../../src/components/sources/voltsource.cpp" line="46"/>
         <source>Max. Voltage</source>
         <translation>最大电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/voltsource.cpp" line="47"/>
+        <location filename="../../src/components/sources/voltsource.cpp" line="49"/>
         <source>Min. Voltage</source>
         <translation>最小电压</translation>
     </message>
@@ -6664,60 +7136,80 @@ Do you want to save your changes?
 <context>
     <name>Voltimeter</name>
     <message>
-        <location filename="../../src/components/meters/voltmeter.cpp" line="18"/>
+        <location filename="../../src/components/meters/voltmeter.cpp" line="25"/>
         <source>Voltmeter</source>
         <translation>电压表</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
+        <source>DC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
+        <source>AC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/components/meters/voltmeter.cpp" line="44"/>
+        <source>Main</source>
+        <translation type="unfinished">主要</translation>
+    </message>
+    <message>
+        <location filename="../../src/components/meters/voltmeter.cpp" line="45"/>
+        <source>Mode</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>WS2812</name>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="25"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="27"/>
         <source>WS2812 Led</source>
         <translation>WS2812 Led</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="58"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="60"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="59"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="61"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="62"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="64"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="66"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="68"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="67"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="69"/>
         <source>Minimum Reset pulse</source>
         <translation>最小复位脉冲</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="70"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="72"/>
         <source>0, High time</source>
         <translation>0，高电平时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="73"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="75"/>
         <source>0, Low time</source>
         <translation>0，低电平时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="76"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="78"/>
         <source>1, High time</source>
         <translation>1，高电平时间</translation>
     </message>
     <message>
-        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="79"/>
+        <location filename="../../src/components/outputs/leds/ws2812.cpp" line="81"/>
         <source>1, Low time</source>
         <translation>1，低电平时间</translation>
     </message>
@@ -6811,17 +7303,17 @@ Do you want to save your changes?
         <translation>中间电压</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/wavegen.cpp" line="380"/>
+        <location filename="../../src/components/sources/wavegen.cpp" line="387"/>
         <source>Load Wav File</source>
         <translation>加载Wav文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/wavegen.cpp" line="395"/>
+        <location filename="../../src/components/sources/wavegen.cpp" line="402"/>
         <source>Load Image</source>
         <translation>加载文件</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/wavegen.cpp" line="396"/>
+        <location filename="../../src/components/sources/wavegen.cpp" line="403"/>
         <source>Wav files (*.wav);;All files (*.*)</source>
         <translation>Wav files (*.wav);;All files (*.*)</translation>
     </message>
@@ -6831,7 +7323,7 @@ Do you want to save your changes?
         <translation>相移</translation>
     </message>
     <message>
-        <location filename="../../src/components/sources/wavegen.cpp" line="36"/>
+        <location filename="../../src/components/sources/wavegen.cpp" line="38"/>
         <source>Wave Generator</source>
         <translation>信号发生器</translation>
     </message>
@@ -6839,37 +7331,37 @@ Do you want to save your changes?
 <context>
     <name>XorGate</name>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="21"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="23"/>
         <source>Xor Gate</source>
         <translation>异或门</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="33"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="35"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="35"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="37"/>
         <source>Inputs</source>
         <translation>输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="38"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="40"/>
         <source>Invert Inputs</source>
         <translation>反相输入</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="43"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="45"/>
         <source>Outputs</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="47"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="49"/>
         <source>Invert Output by Right-Click on Pin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/components/logic/gate_xor.cpp" line="51"/>
+        <location filename="../../src/components/logic/gate_xor.cpp" line="53"/>
         <source>Timing</source>
         <translation>时序</translation>
     </message>
@@ -6877,17 +7369,17 @@ Do you want to save your changes?
 <context>
     <name>Zener</name>
     <message>
-        <location filename="../../src/components/active/zener.cpp" line="19"/>
+        <location filename="../../src/components/active/zener.cpp" line="21"/>
         <source>Zener Diode</source>
         <translation>稳压二极管</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/zener.cpp" line="30"/>
+        <location filename="../../src/components/active/zener.cpp" line="32"/>
         <source>Main</source>
         <translation>主要</translation>
     </message>
     <message>
-        <location filename="../../src/components/active/zener.cpp" line="31"/>
+        <location filename="../../src/components/active/zener.cpp" line="33"/>
         <source>Model</source>
         <translation>型号</translation>
     </message>
@@ -6895,32 +7387,32 @@ Do you want to save your changes?
 <context>
     <name>asDebugger</name>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="36"/>
+        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="38"/>
         <source>Error uploading Script to </source>
         <translation>错误上传脚本到 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="45"/>
+        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="47"/>
         <source>Script Uploaded to </source>
         <translation>上传脚本到 </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="57"/>
+        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="59"/>
         <source>Error: script file doesn&apos;t exist:</source>
         <translation>错误：脚本文件不存在：</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="64"/>
+        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="66"/>
         <source>Error: No Scripted Device Found... </source>
         <translation>错误：未找到脚本设备... </translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="75"/>
+        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="77"/>
         <source>     SUCCESS!!! Compilation Ok</source>
         <translation>     成功！！！编译通过</translation>
     </message>
     <message>
-        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="77"/>
+        <location filename="../../src/gui/editorwidget/debuggers/asdebugger.cpp" line="79"/>
         <source>     ERROR!!! Compilation Failed</source>
         <translation>     错误！！！编译失败</translation>
     </message>
@@ -6941,7 +7433,7 @@ Do you want to save your changes?
 <context>
     <name>elCapacitor</name>
     <message>
-        <location filename="../../src/components/passive/reactive/elcapacitor.cpp" line="21"/>
+        <location filename="../../src/components/passive/reactive/elcapacitor.cpp" line="23"/>
         <source>Electrolytic Capacitor</source>
         <translation>电解电容器</translation>
     </message>
@@ -7012,6 +7504,11 @@ Do you want to save your changes?
         <source>Form</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../../src/gui/componentlist/installer.ui" line="35"/>
+        <source>Check for Updates</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>manCompDialog</name>
@@ -7024,12 +7521,12 @@ Do you want to save your changes?
         <translation type="vanished">名称</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/managecomps.cpp" line="24"/>
+        <location filename="../../src/gui/componentlist/managecomps.cpp" line="25"/>
         <source>ShortCut</source>
         <translation type="unfinished">快捷键</translation>
     </message>
     <message>
-        <location filename="../../src/gui/componentlist/managecomps.cpp" line="24"/>
+        <location filename="../../src/gui/componentlist/managecomps.cpp" line="25"/>
         <source>Component</source>
         <translation type="unfinished"></translation>
     </message>
