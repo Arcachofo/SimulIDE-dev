@@ -84,7 +84,7 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="537"/>
         <source>Sergey Roenko</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sergey Roenko</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="547"/>
@@ -155,7 +155,7 @@
     <message>
         <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="124"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -205,7 +205,7 @@
     <message>
         <location filename="../../src/components/logic/gate_and.cpp" line="51"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Invertovat výstup pravým kliknutím na pin</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_and.cpp" line="55"/>
@@ -232,8 +232,8 @@
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="128"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="550"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1099"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="590"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1139"/>
         <source>Help</source>
         <translation>Nápověda</translation>
     </message>
@@ -248,177 +248,177 @@
         <translation>Jazyk</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="244"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="284"/>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Motiv</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="270"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="310"/>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Světlý</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="275"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="315"/>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tmavý</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="287"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="327"/>
         <source>Font</source>
         <translation>Písmo</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="326"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="366"/>
         <source>Font Scale</source>
         <translation>Měřítko písma</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="379"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="419"/>
         <source>User data folder:</source>
         <translation>Složka s uživatelskými daty:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="407"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="447"/>
         <source>Select tool path</source>
         <translation>Vybrat cestu k překladači</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="459"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="499"/>
         <source>Updates:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktualizace:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="469"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="509"/>
         <source>Check for updates at start</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrolovat aktualizace při spuštění</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="490"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="530"/>
         <source>Circuit</source>
         <translation>Obvod</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="534"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="574"/>
         <source>Circuit Canvas</source>
         <translation>Pracovní plocha</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="562"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="602"/>
         <source>Draw Grid</source>
         <translation>Zobrazit mřížku</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="569"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="609"/>
         <source>Show ScrollBars</source>
         <translation>Zobrazit posuvníky</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="576"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="616"/>
         <source>Animate Logic</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Animovat logiku</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="583"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="623"/>
         <source>Animate Currents</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Animovat proudy</translation>
     </message>
     <message>
         <source>Animate</source>
         <translation type="vanished">Animovat</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="592"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="632"/>
         <source>Canvas Width</source>
         <translation>Šířka plochy</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="645"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="709"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="685"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="749"/>
         <source>pixels</source>
         <translation>bodů</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="656"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="696"/>
         <source>Canvas Height</source>
         <translation>Výška plochy</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="720"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="760"/>
         <source>Canvas Refresh</source>
         <translation>Obnovování plochy</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="773"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="813"/>
         <source>FPS</source>
         <translation>snímků/s</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="810"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="850"/>
         <source>Components</source>
         <translation type="unfinished">Komponenty</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="820"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="860"/>
         <source>ANSI Symbols</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Symboly ANSI</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="833"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="873"/>
         <source>Component Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zkratky komponent</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="868"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="908"/>
         <source>Other</source>
         <translation>Ostatní</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="880"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="920"/>
         <source>Auto Backup</source>
         <translation>Automatická záloha</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="930"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="970"/>
         <source>Seconds</source>
         <translation>sekund</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="941"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="981"/>
         <source>Undo Steps</source>
         <translation>Počet kroků zpět</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1014"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1054"/>
         <source>Simulation</source>
         <translation>Simulace</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1058"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1098"/>
         <source>Speed</source>
         <translation>Rychlost</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1202"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1242"/>
         <source>Steps per Second    </source>
         <translation>Rychlost simulace    </translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1347"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1387"/>
         <source>Target Step</source>
         <translation>Požadovaný krok</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1433"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1473"/>
         <source>Real Step</source>
         <translation>Skutečný krok</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1560"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1600"/>
         <source>Max. Iterations</source>
         <translation>Max. počet interací</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1323"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1363"/>
         <source>Reactive</source>
         <translation>Reaktanční součástky</translation>
     </message>
@@ -427,17 +427,17 @@
         <translation type="vanished">Velikost kroku</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1539"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1579"/>
         <source>NonLinear</source>
         <translation>Nelinearity</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1634"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1674"/>
         <source>Logic Outputs Edges</source>
         <translation>Hrany logických výstupů</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1646"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1686"/>
         <source>Slope Steps</source>
         <translation>Počet kroků hrany</translation>
     </message>
@@ -763,7 +763,7 @@
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="50"/>
         <source>Invert Input by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Invertovat vstup pravým kliknutím na pin</translation>
     </message>
     <message>
         <source>Invert Inputs</source>
@@ -782,7 +782,7 @@
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="60"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Invertovat výstup pravým kliknutím na pin</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="64"/>
@@ -869,7 +869,7 @@
     <message>
         <location filename="../../src/gui/circuitwidget/circuit.cpp" line="526"/>
         <source>Circuits (*.sim*);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obvody (*.sim*);;Všechny soubory (*.*)</translation>
     </message>
     <message>
         <source>Circuits (*.sim1);;All files (*.*)</source>
@@ -991,7 +991,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="329"/>
         <source>Circuits (*.sim*);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obvody (*.sim*);;Všechny soubory (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="364"/>
@@ -1088,7 +1088,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="365"/>
         <source>Circuits (*.sim2);;All files (*.*)</source>
-        <translation type="unfinished">Obvody (*.sim1);;Všechny soubory (*.*) {2)?}</translation>
+        <translation type="unfinished">Obvody (*.sim2);;Všechny soubory (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="397"/>
@@ -1458,7 +1458,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="117"/>
         <source>    Loading Tests at:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">    Načítání testů z:</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="208"/>
@@ -1473,7 +1473,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="538"/>
         <source>Manage Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spravovat zkratky</translation>
     </message>
     <message>
         <source>Manage Components</source>
@@ -1681,7 +1681,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/components/micro/ds1307.cpp" line="197"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -1709,7 +1709,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/components/micro/ds1621.cpp" line="296"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -1758,7 +1758,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="191"/>
         <source>Open Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor</translation>
     </message>
 </context>
 <context>
@@ -1866,8 +1866,8 @@ Nemohu najít soubor:
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="97"/>
-        <source>Tempature</source>
-        <translation type="unfinished"></translation>
+        <source>Temperature</source>
+        <translation type="unfinished">Teplota</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="100"/>
@@ -1877,7 +1877,7 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="103"/>
         <source>Humidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vlhkost</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="106"/>
@@ -2053,61 +2053,65 @@ Nemohu najít soubor:
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="36"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Znovu načíst</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="37"/>
         <source>Reload the file from disk</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Znovu načíst soubor z disku</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="40"/>
         <source>Keep Current</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ponechat aktuální</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="41"/>
         <source>Keep the current editor content</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ponechat aktuální obsah editoru</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="44"/>
         <source>Close Tab</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zavřít kartu</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="45"/>
         <source>Close this tab</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zavřít tuto kartu</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="48"/>
         <source>Keep Open</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ponechat otevřené</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="49"/>
         <source>Keep the tab open without the file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ponechat kartu otevřenou bez souboru</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="66"/>
         <source>File has been modified on disk:
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soubor byl na disku změněn:
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="67"/>
         <source>The document has unsaved changes.
 Reloading will discard them.
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dokument obsahuje neuložené změny.
+Opětovným načtením budou zahozeny.
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="79"/>
         <source>File no longer exists on disk:
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soubor již na disku neexistuje:
+</translation>
     </message>
 </context>
 <context>
@@ -2702,12 +2706,12 @@ Chcete uložit změny?
     <message>
         <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="171"/>
         <source>Open externally</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít externě</translation>
     </message>
     <message>
         <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="174"/>
         <source>Open Parent Dir externally</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít nadřazenou složku externě</translation>
     </message>
     <message>
         <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="178"/>
@@ -2792,7 +2796,7 @@ Chcete uložit změny?
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="55"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">X</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="221"/>
@@ -3155,7 +3159,7 @@ Chcete uložit změny?
     <message>
         <location filename="../../src/components/logic/i2cram.cpp" line="201"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/i2cram.cpp" line="68"/>
@@ -3193,7 +3197,7 @@ Chcete uložit změny?
     <message>
         <location filename="../../src/components/logic/i2ctoparallel.cpp" line="158"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/i2ctoparallel.cpp" line="69"/>
@@ -3220,8 +3224,8 @@ Chcete uložit změny?
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="51"/>
-        <source>Embeed background</source>
-        <translation type="unfinished"></translation>
+        <source>Embed background</source>
+        <translation type="unfinished">Vložit pozadí</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="69"/>
@@ -3233,7 +3237,7 @@ Chcete uložit změny?
         <location filename="../../src/components/graphical/image.cpp" line="73"/>
         <location filename="../../src/components/graphical/image.cpp" line="100"/>
         <source>Save Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uložit obrázek</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="88"/>
@@ -3327,53 +3331,59 @@ Chcete uložit změny?
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="161"/>
         <source>Information</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Informace</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="168"/>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktualizovat</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="231"/>
         <source>Not installed - latest version %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nenainstalováno - nejnovější verze %1</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="232"/>
         <source>Update available - installed %1 -&gt; latest %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dostupná aktualizace - nainstalováno %1 -&gt; nejnovější %2</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="234"/>
         <source>Installed - up to date (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nainstalováno - aktuální (%1)</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="250"/>
         <source>Loading contents...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Načítání obsahu...</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="271"/>
         <source>Home: %1
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Domovská stránka: %1
+
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="277"/>
         <source>Could not load the contents of this set.
 
 The component list for this version may not be published yet, or you may be offline.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obsah této sady se nepodařilo načíst.
+
+Seznam komponent pro tuto verzi možná ještě nebyl zveřejněn, nebo jste offline.</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="286"/>
         <source>Could not load the latest contents.
 
 The component list for this version may not be published yet, or you may be offline.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nejnovější obsah se nepodařilo načíst.
+
+Seznam komponent pro tuto verzi možná ještě nebyl zveřejněn, nebo jste offline.</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="292"/>
@@ -3381,17 +3391,20 @@ The component list for this version may not be published yet, or you may be offl
 Installed contents:
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nejnovější obsah pro porovnání se nepodařilo načíst.
+Nainstalovaný obsah:
+
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="391"/>
         <source>Uninstall</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Odinstalovat</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="397"/>
         <source>Install</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Instalovat</translation>
     </message>
 </context>
 <context>
@@ -3399,7 +3412,7 @@ Installed contents:
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="675"/>
         <source>Uninstall component set</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Odinstalovat sadu komponent</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="676"/>
@@ -3408,27 +3421,31 @@ Installed contents:
 %2
 
 Uninstall them as well?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Na &apos;%1&apos; závisí tyto nainstalované sady komponent:
+
+%2
+
+Odinstalovat je také?</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="679"/>
         <source>Uninstall all</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Odinstalovat vše</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="680"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zrušit</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="804"/>
         <source>Install failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Instalace selhala</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="805"/>
         <source>Failed to install component set &apos;%1&apos;.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sadu komponent &apos;%1&apos; se nepodařilo nainstalovat.</translation>
     </message>
 </context>
 <context>
@@ -3493,7 +3510,7 @@ Uninstall them as well?</source>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="99"/>
-        <source>Ouput pullups</source>
+        <source>Output pullups</source>
         <translation>Výstupní pullupy</translation>
     </message>
     <message>
@@ -3532,7 +3549,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="26"/>
         <source>Jfet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">JFET</translation>
     </message>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="50"/>
@@ -3542,17 +3559,17 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="51"/>
         <source>Idss</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Idss</translation>
     </message>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="54"/>
         <source>Vp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vp</translation>
     </message>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="57"/>
         <source>1/Lambda</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">1/Lambda</translation>
     </message>
 </context>
 <context>
@@ -4316,41 +4333,41 @@ Uninstall them as well?</source>
         <translation>Chcete otevřít automaticky uloženou zálohu obvodu?</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="290"/>
+        <location filename="../../src/mainwindow.cpp" line="291"/>
         <source>Clear search</source>
         <translation>Vymazat hledání</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="309"/>
+        <location filename="../../src/mainwindow.cpp" line="310"/>
         <source>Components</source>
         <translation>Komponenty</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="310"/>
+        <location filename="../../src/mainwindow.cpp" line="311"/>
         <source>Libraries</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Knihovny</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="311"/>
+        <location filename="../../src/mainwindow.cpp" line="312"/>
         <source>Files</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soubory</translation>
     </message>
     <message>
         <source>File explorer</source>
         <translation type="vanished">Správce souborů</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="349"/>
+        <location filename="../../src/mainwindow.cpp" line="350"/>
         <source>No help available</source>
         <translation>Nápověda není dostupná</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="402"/>
+        <location filename="../../src/mainwindow.cpp" line="403"/>
         <source>Select User data directory</source>
         <translation>Výběr složky s uživatelskými daty</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="282"/>
+        <location filename="../../src/mainwindow.cpp" line="283"/>
         <source>Search Components</source>
         <translation>Hledání komponent</translation>
     </message>
@@ -4523,7 +4540,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="589"/>
         <source>Open Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor.</translation>
     </message>
     <message>
         <source>Open Serial Monitor.</source>
@@ -4756,7 +4773,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/displays/oledcontroller.cpp" line="280"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -4846,7 +4863,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/gate_or.cpp" line="51"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Invertovat výstup pravým kliknutím na pin</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_or.cpp" line="55"/>
@@ -5063,7 +5080,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="192"/>
         <source>Reset Values</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obnovit hodnoty</translation>
     </message>
 </context>
 <context>
@@ -5076,12 +5093,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="49"/>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Normální</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="49"/>
         <source>SMD</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SMD</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="51"/>
@@ -5091,7 +5108,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="52"/>
         <source>Variant</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Varianta</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="55"/>
@@ -5101,7 +5118,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="58"/>
         <source>Double Throw</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přepínací</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="61"/>
@@ -5324,36 +5341,40 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="54"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">(žádné)</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="64"/>
         <source>No components found in this set.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V této sadě nebyly nalezeny žádné komponenty.</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="73"/>
         <source>%1 (%2)
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2)
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="78"/>
         <source>Total: %1 components</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celkem komponent: %1</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="95"/>
         <source>New components (%1)
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nové komponenty (%1)
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="104"/>
         <source>
 Removed by this update (%1)
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Odebráno touto aktualizací (%1)
+</translation>
     </message>
 </context>
 <context>
@@ -5371,7 +5392,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="136"/>
         <source>Extra arguments</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Další argumenty</translation>
     </message>
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="415"/>
@@ -5386,7 +5407,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="426"/>
         <source>No File to reload </source>
-        <translation type="unfinished">Žádný soubor k aktualizaci </translation>
+        <translation type="unfinished">Žádný soubor k opětovnému načtení </translation>
     </message>
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="466"/>
@@ -5396,12 +5417,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="469"/>
         <source>Reload firmware</source>
-        <translation type="unfinished">Aktualizovat firmware</translation>
+        <translation type="unfinished">Znovu načíst firmware</translation>
     </message>
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="480"/>
         <source>Open Serial Monitor.</source>
-        <translation type="unfinished">Otevřít monitor sériového portu</translation>
+        <translation type="unfinished">Otevřít monitor sériového portu.</translation>
     </message>
 </context>
 <context>
@@ -5657,7 +5678,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sr04.cpp" line="88"/>
         <source>Use slider</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Použít posuvník</translation>
     </message>
 </context>
 <context>
@@ -5665,7 +5686,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="42"/>
         <source>SD Card Reader</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Čtečka SD karet</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="91"/>
@@ -5680,69 +5701,69 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="348"/>
         <source>Load Disk Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Načíst obraz disku</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="349"/>
         <source>img files (*.img);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">soubory img (*.img);;Všechny soubory (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="373"/>
         <source>SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SD karta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="374"/>
         <source>Image already in use:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obraz se již používá:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="449"/>
         <location filename="../../src/components/micro/sdcard.cpp" line="456"/>
         <location filename="../../src/components/micro/sdcard.cpp" line="466"/>
         <source>Create SD Card Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vytvořit obraz SD karty</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="450"/>
         <source>img files (*.img)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">soubory img (*.img)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="457"/>
         <source>File already exists, choose another name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soubor již existuje, zvolte jiný název:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="467"/>
         <source>Could not create image:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obraz se nepodařilo vytvořit:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="476"/>
         <source>Load .img File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Načíst soubor .img</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="480"/>
         <source>Open SD Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít průzkumník SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="483"/>
         <source>Eject SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vysunout SD kartu</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="488"/>
         <source>Format New Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naformátovat novou kartu</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="513"/>
         <source>SD Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Průzkumník SD</translation>
     </message>
 </context>
 <context>
@@ -5750,22 +5771,22 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="90"/>
         <source>Up one folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O složku výš</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="99"/>
         <source>New folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nová složka</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="100"/>
         <source>Add files here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přidat soubory sem</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="101"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obnovit</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="110"/>
@@ -5781,44 +5802,44 @@ Removed by this update (%1)
         <location filename="../../src/components/micro/sdexplorer.cpp" line="246"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
         <source>Copy to SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kopírovat na SD kartu</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="247"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
         <source>Some items could not be copied:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Některé položky se nepodařilo zkopírovat:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="345"/>
         <source>No card — format one or insert an .img file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Žádná karta — naformátujte novou nebo vložte soubor .img</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="372"/>
         <source>(empty)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">(prázdné)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
         <source>New Folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nová složka</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
         <source>Folder name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Název složky:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="427"/>
         <source>Add Files to SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přidat soubory na SD kartu</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="467"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přejmenovat</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
@@ -5828,33 +5849,33 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="466"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uložit</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="469"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smazat</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="486"/>
         <source>Delete the folder &quot;%1&quot; and everything inside it?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smazat složku &quot;%1&quot; a celý její obsah?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="487"/>
         <source>Delete the file &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smazat soubor &quot;%1&quot;?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="488"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="508"/>
         <source>Delete from SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smazat z SD karty</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="509"/>
         <source>Could not delete:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nepodařilo se smazat:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
@@ -5863,52 +5884,52 @@ Removed by this update (%1)
         <location filename="../../src/components/micro/sdexplorer.cpp" line="559"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="580"/>
         <source>Save from SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uložit z SD karty</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
         <source>Cannot open the card image.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obraz karty nelze otevřít.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="544"/>
         <source>Cannot read:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze číst:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="548"/>
         <source>Save File From SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uložit soubor z SD karty</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="555"/>
         <source>Cannot write:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze zapisovat:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="560"/>
         <source>Error writing:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chyba zápisu:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="572"/>
         <source>Save Folder From SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uložit složku z SD karty</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="581"/>
         <source>Some items could not be saved:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Některé položky se nepodařilo uložit:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="634"/>
         <source>Could not create</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nepodařilo se vytvořit</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="668"/>
         <source>Could not rename</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nepodařilo se přejmenovat</translation>
     </message>
 </context>
 <context>
@@ -6229,7 +6250,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="52"/>
         <source>X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Posun X</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="56"/>
@@ -6563,7 +6584,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/subcircuits/subcircuit.cpp" line="449"/>
         <source>Open Subcircuit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít podobvod</translation>
     </message>
     <message>
         <location filename="../../src/components/subcircuits/subcircuit.cpp" line="134"/>
@@ -6592,7 +6613,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="112"/>
         <source>Pin Label Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Barva popisu pinů</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="115"/>
@@ -6774,24 +6795,24 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dialog</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="37"/>
-        <source>save Log</source>
-        <translation type="unfinished"></translation>
+        <source>Save Log</source>
+        <translation type="unfinished">Uložit log</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="44"/>
         <location filename="../../src/gui/serial/terminal.ui" line="355"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vymazat</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="70"/>
         <location filename="../../src/gui/serial/terminal.ui" line="401"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formát:</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="78"/>
@@ -6826,12 +6847,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="348"/>
         <source>Load File</source>
-        <translation type="unfinished">Otevřít soubor</translation>
+        <translation type="unfinished">Načíst soubor</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="375"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Odeslat</translation>
     </message>
 </context>
 <context>
@@ -7176,7 +7197,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="28"/>
         <source>Variable Capacitor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Proměnný kondenzátor</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="63"/>
@@ -7186,12 +7207,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="64"/>
         <source>Minimum Capacitance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minimální kapacita</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="67"/>
         <source>Maximum Capacitance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maximální kapacita</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="70"/>
@@ -7216,7 +7237,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="83"/>
         <source>Dial</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Knoflík</translation>
     </message>
 </context>
 <context>
@@ -7224,7 +7245,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="28"/>
         <source>Variable Inductor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Proměnná cívka</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="63"/>
@@ -7234,12 +7255,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="64"/>
         <source>Minimum Inductance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minimální indukčnost</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="67"/>
         <source>Maximum Inductance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maximální indukčnost</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="70"/>
@@ -7264,7 +7285,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="83"/>
         <source>Dial</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Knoflík</translation>
     </message>
 </context>
 <context>
@@ -7362,12 +7383,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
         <source>DC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DC</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
         <source>AC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">AC</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="44"/>
@@ -7377,7 +7398,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Režim</translation>
     </message>
 </context>
 <context>
@@ -7585,7 +7606,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/logic/gate_xor.cpp" line="49"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Invertovat výstup pravým kliknutím na pin</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_xor.cpp" line="53"/>
@@ -7649,12 +7670,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/appdialogs/currentwidget.ui" line="20"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formulář</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/currentwidget.ui" line="136"/>
         <source>Current Speed:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rychlost proudu:</translation>
     </message>
 </context>
 <context>
@@ -7713,7 +7734,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/installinfo.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dialog</translation>
     </message>
 </context>
 <context>
@@ -7721,7 +7742,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/installitem.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formulář</translation>
     </message>
 </context>
 <context>
@@ -7729,12 +7750,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/installer.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formulář</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.ui" line="35"/>
         <source>Check for Updates</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zkontrolovat aktualizace</translation>
     </message>
 </context>
 <context>
@@ -7755,12 +7776,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/managecomps.cpp" line="25"/>
         <source>Component</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komponenta</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/managecomps.ui" line="14"/>
         <source>Component Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zkratky komponent</translation>
     </message>
 </context>
 </TS>

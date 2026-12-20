@@ -36,7 +36,7 @@
     <message>
         <location filename="../../src/components/logic/adc.cpp" line="60"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -44,12 +44,12 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="145"/>
         <source> Version:</source>
-        <translation type="unfinished">Versão:</translation>
+        <translation type="unfinished"> Versão:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="107"/>
         <source> Compiled:</source>
-        <translation type="unfinished">Compilado:</translation>
+        <translation type="unfinished"> Compilado:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="32"/>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="213"/>
         <source>Website:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Site:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="261"/>
@@ -74,7 +74,7 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="537"/>
         <source>Sergey Roenko</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sergey Roenko</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="547"/>
@@ -84,17 +84,17 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="677"/>
         <source>T_Chinese:       </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chinês Tradicional:       </translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="619"/>
         <source>Pt. Brasil:       </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Português (Brasil):       </translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="661"/>
         <source>Spanish:       </source>
-        <translation type="unfinished">Espanhol:</translation>
+        <translation type="unfinished">Espanhol:       </translation>
     </message>
     <message>
         <source>Chinese:       </source>
@@ -103,7 +103,7 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="561"/>
         <source>Czech:       </source>
-        <translation type="unfinished">Tcheco:</translation>
+        <translation type="unfinished">Tcheco:       </translation>
     </message>
     <message>
         <source>Russian:       </source>
@@ -112,7 +112,7 @@
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="603"/>
         <source>German:       </source>
-        <translation type="unfinished">Alemão:</translation>
+        <translation type="unfinished">Alemão:       </translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="343"/>
@@ -150,12 +150,12 @@
     <message>
         <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="124"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="27"/>
         <source>Aip31068 I2C</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aip31068 I2C</translation>
     </message>
 </context>
 <context>
@@ -195,7 +195,7 @@
     <message>
         <location filename="../../src/components/logic/gate_and.cpp" line="42"/>
         <source>Invert Inputs</source>
-        <translation type="unfinished">Inverter entradas</translation>
+        <translation type="unfinished">Inverter Entradas</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_and.cpp" line="47"/>
@@ -205,28 +205,28 @@
     <message>
         <location filename="../../src/components/logic/gate_and.cpp" line="51"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter saída com clique direito no pino</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_and.cpp" line="55"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
     <name>AppDialog</name>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="326"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="366"/>
         <source>Font Scale</source>
         <translation type="unfinished">Escala de Fonte</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="562"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="602"/>
         <source>Draw Grid</source>
         <translation type="unfinished">Mostrar Grade</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="569"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="609"/>
         <source>Show ScrollBars</source>
         <translation type="unfinished">Mostrar Barras de Rolagem</translation>
     </message>
@@ -235,7 +235,7 @@
         <translation type="obsolete">Animação</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="868"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="908"/>
         <source>Other</source>
         <translation type="unfinished">Outros</translation>
     </message>
@@ -256,133 +256,133 @@
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="128"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="550"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1099"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="590"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1139"/>
         <source>Help</source>
         <translation type="unfinished">Ajuda</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="173"/>
         <source>Language</source>
-        <translation type="unfinished">Lingua</translation>
+        <translation type="unfinished">Idioma</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="244"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="284"/>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tema</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="270"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="310"/>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Claro</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="275"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="315"/>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Escuro</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="459"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="499"/>
         <source>Updates:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atualizações:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="469"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="509"/>
         <source>Check for updates at start</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Verificar atualizações ao iniciar</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="490"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="530"/>
         <source>Circuit</source>
         <translation type="unfinished">Circuito</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="534"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="574"/>
         <source>Circuit Canvas</source>
-        <translation type="unfinished">Telas do Circuito</translation>
+        <translation type="unfinished">Área do Circuito</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="576"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="616"/>
         <source>Animate Logic</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Animar Lógica</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="583"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="623"/>
         <source>Animate Currents</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Animar Correntes</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="720"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="760"/>
         <source>Canvas Refresh</source>
-        <translation type="unfinished">Refrescamento das telas</translation>
+        <translation type="unfinished">Atualização da Área</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="773"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="813"/>
         <source>FPS</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FPS</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="810"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="850"/>
         <source>Components</source>
         <translation type="unfinished">Componentes</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="820"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="860"/>
         <source>ANSI Symbols</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Símbolos ANSI</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="833"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="873"/>
         <source>Component Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atalhos de Componentes</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="880"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="920"/>
         <source>Auto Backup</source>
         <translation type="unfinished">Backup Automático</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="930"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="970"/>
         <source>Seconds</source>
         <translation type="unfinished">Segundos</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="941"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="981"/>
         <source>Undo Steps</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Passos de Desfazer</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1014"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1054"/>
         <source>Simulation</source>
         <translation type="unfinished">Simulação</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1202"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1242"/>
         <source>Steps per Second    </source>
-        <translation type="unfinished">Passos por Segundo</translation>
+        <translation type="unfinished">Passos por Segundo    </translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1347"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1387"/>
         <source>Target Step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Passo Alvo</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1433"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1473"/>
         <source>Real Step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Passo Real</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1539"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1579"/>
         <source>NonLinear</source>
         <translation type="unfinished">Não Linear</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1560"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1600"/>
         <source>Max. Iterations</source>
-        <translation type="unfinished">Max. Interações</translation>
+        <translation type="unfinished">Máx. Iterações</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1323"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1363"/>
         <source>Reactive</source>
         <translation type="unfinished">Reativo</translation>
     </message>
@@ -391,55 +391,55 @@
         <translation type="obsolete">Passo Reativo</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1634"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1674"/>
         <source>Logic Outputs Edges</source>
-        <translation type="unfinished">Bordas de Saída Logicas</translation>
+        <translation type="unfinished">Bordas das Saídas Lógicas</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1646"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1686"/>
         <source>Slope Steps</source>
-        <translation type="unfinished">Degraus de Inclinação</translation>
+        <translation type="unfinished">Passos de Rampa</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="379"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="419"/>
         <source>User data folder:</source>
-        <translation type="unfinished">Pasta de dados do Usuário</translation>
+        <translation type="unfinished">Pasta de dados do usuário:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="407"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="447"/>
         <source>Select tool path</source>
         <translation type="unfinished">Selecione o caminho da Ferramenta</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1058"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1098"/>
         <source>Speed</source>
         <translation type="unfinished">Velocidade</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="287"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="327"/>
         <source>Font</source>
         <translation type="unfinished">Fonte</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="155"/>
         <source>Restart required to apply new settings.</source>
-        <translation type="unfinished">Necessário Reiniciar para aplicar</translation>
+        <translation type="unfinished">É necessário reiniciar para aplicar as novas configurações.</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="592"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="632"/>
         <source>Canvas Width</source>
-        <translation type="unfinished">Largura da Tela</translation>
+        <translation type="unfinished">Largura da Área</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="645"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="709"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="685"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="749"/>
         <source>pixels</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pixels</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="656"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="696"/>
         <source>Canvas Height</source>
-        <translation type="unfinished">Altura da Tela</translation>
+        <translation type="unfinished">Altura da Área</translation>
     </message>
 </context>
 <context>
@@ -475,7 +475,7 @@
     <message>
         <location filename="../../src/components/active/bjt.cpp" line="29"/>
         <source>BJT</source>
-        <translation type="unfinished">Bipolar</translation>
+        <translation type="unfinished">BJT</translation>
     </message>
     <message>
         <location filename="../../src/components/active/bjt.cpp" line="53"/>
@@ -518,7 +518,7 @@
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="49"/>
         <source>Error uploading firmware to </source>
-        <translation type="unfinished">Erro Carregando o Firmware para</translation>
+        <translation type="unfinished">Erro ao carregar o firmware para </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="78"/>
@@ -565,7 +565,7 @@
     <message>
         <location filename="../../src/components/logic/bcdto7s.cpp" line="67"/>
         <source>Custom Characters CSV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Caracteres Personalizados CSV</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bcdto7s.cpp" line="70"/>
@@ -598,12 +598,12 @@
     <message>
         <location filename="../../src/components/logic/bcdto7s.cpp" line="87"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bcdto7s.cpp" line="92"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -622,7 +622,7 @@
     <message>
         <location filename="../../src/components/logic/bcdtodec.cpp" line="46"/>
         <source>16 Bits</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">16 Bits</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bcdtodec.cpp" line="52"/>
@@ -646,12 +646,12 @@
     <message>
         <location filename="../../src/components/logic/bcdtodec.cpp" line="68"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bcdtodec.cpp" line="63"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
 </context>
 <context>
@@ -695,7 +695,7 @@
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="79"/>
         <source>Top Value</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Valor Máximo</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="82"/>
@@ -705,7 +705,7 @@
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="85"/>
         <source>Use RCO &amp; RBO</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Usar RCO &amp; RBO</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="88"/>
@@ -724,7 +724,7 @@
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="103"/>
         <source>Invert Inputs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter Entradas</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="108"/>
@@ -734,7 +734,7 @@
     <message>
         <location filename="../../src/components/logic/bincounter.cpp" line="112"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -763,7 +763,7 @@
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="50"/>
         <source>Invert Input by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter entrada com clique direito no pino</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="54"/>
@@ -773,12 +773,12 @@
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="58"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="60"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter saída com clique direito no pino</translation>
     </message>
     <message>
         <source>Electric</source>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../../src/components/logic/buffer.cpp" line="64"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -864,12 +864,12 @@
     <message>
         <location filename="../../src/gui/circuitwidget/circuit.cpp" line="525"/>
         <source>Import Circuit</source>
-        <translation type="unfinished">Importar circuito</translation>
+        <translation type="unfinished">Importar Circuito</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuit.cpp" line="526"/>
         <source>Circuits (*.sim*);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Circuitos (*.sim*);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <source>Circuits (*.sim1);;All files (*.*)</source>
@@ -1017,20 +1017,23 @@ Deseja salvar suas alterações?
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="187"/>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="188"/>
         <source>SimulIDE Website</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Site do SimulIDE</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="310"/>
         <source>
 Can&apos;t find file:
 </source>
-        <translation type="unfinished">Arquivo não Encontrado</translation>
+        <translation type="unfinished">
+Arquivo não encontrado:
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="312"/>
         <source>Do you want to remove it from Recent Circuits?
 </source>
-        <translation type="unfinished">Deseja retirar dos Arquivos REcentes?</translation>
+        <translation type="unfinished">Deseja removê-lo dos Circuitos Recentes?
+</translation>
     </message>
     <message>
         <source>Circuits (*.sim1);;All files (*.*)</source>
@@ -1039,42 +1042,42 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="156"/>
         <source>Zoom to fit</source>
-        <translation type="unfinished">Amplia para Ajustar</translation>
+        <translation type="unfinished">Ajustar à tela</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="157"/>
         <source>Zoom Circuit to fit all components</source>
-        <translation type="unfinished">Amplia para Ajustar todos os Componentes</translation>
+        <translation type="unfinished">Ajustar o zoom para mostrar todos os componentes</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="161"/>
         <source>Zoom to selected</source>
-        <translation type="unfinished">Ampliar o Selecionado</translation>
+        <translation type="unfinished">Zoom na seleção</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="162"/>
         <source>Zoom Circuit to fit all selected components</source>
-        <translation type="unfinished">Ampliar Circuito para Ajustar todos os componentes selecionados</translation>
+        <translation type="unfinished">Ajustar o zoom para mostrar todos os componentes selecionados</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="166"/>
         <source>Zoom to Scale 1</source>
-        <translation type="unfinished">Ampliar Escala 1</translation>
+        <translation type="unfinished">Zoom na escala 1</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="167"/>
         <source>Zoom Circuit to Scale 1:1</source>
-        <translation type="unfinished">Amplia Escala 1:1</translation>
+        <translation type="unfinished">Zoom do circuito na escala 1:1</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="329"/>
         <source>Circuits (*.sim*);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Circuitos (*.sim*);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="365"/>
         <source>Circuits (*.sim2);;All files (*.*)</source>
-        <translation type="unfinished">Circuitos (*.sim1);;Todos os arquivos (*.*) {2)?}</translation>
+        <translation type="unfinished">Circuitos (*.sim2);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="434"/>
@@ -1092,24 +1095,24 @@ Can&apos;t find file:
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="403"/>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="478"/>
         <source>Running</source>
-        <translation type="unfinished">Rodando</translation>
+        <translation type="unfinished">Executando</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="171"/>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="172"/>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="413"/>
         <source>Start Simulation</source>
-        <translation type="unfinished">Inicia a Simulação</translation>
+        <translation type="unfinished">Iniciar Simulação</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="397"/>
         <source>Stop Simulation</source>
-        <translation type="unfinished">Para a Simulação</translation>
+        <translation type="unfinished">Parar Simulação</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="470"/>
         <source>Resume Simulation</source>
-        <translation type="unfinished">Retorna a Simulação</translation>
+        <translation type="unfinished">Retomar Simulação</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="419"/>
@@ -1161,7 +1164,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="787"/>
         <source>Found Compiler definition in file: </source>
-        <translation type="unfinished">Encontrado arquivo de definição do Compilador em:</translation>
+        <translation type="unfinished">Definição de compilador encontrada no arquivo: </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="760"/>
@@ -1171,7 +1174,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="562"/>
         <source>     WARNING: Compilation Not Done</source>
-        <translation type="unfinished">Atenção: Compilação não Efetuada</translation>
+        <translation type="unfinished">     ATENÇÃO: Compilação não efetuada</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="730"/>
@@ -1211,7 +1214,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="109"/>
         <source>File Settings</source>
-        <translation type="unfinished">Arquivo de Configurações</translation>
+        <translation type="unfinished">Configurações do Arquivo</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/codeeditor.cpp" line="110"/>
@@ -1254,7 +1257,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/properties/colorval.cpp" line="59"/>
         <source>Select Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selecionar Cor</translation>
     </message>
 </context>
 <context>
@@ -1272,7 +1275,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/active/comparator.cpp" line="68"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -1281,27 +1284,28 @@ Can&apos;t find file:
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="169"/>
         <source> Compiler successfully loaded.
 </source>
-        <translation type="unfinished">Compilador Carregado com Sucesso</translation>
+        <translation type="unfinished"> Compilador carregado com sucesso.
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="186"/>
         <source>     No Compiler Defined</source>
-        <translation type="unfinished">Compilador não Definido</translation>
+        <translation type="unfinished">     Nenhum compilador definido</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="187"/>
         <source>     No command Defined</source>
-        <translation type="unfinished">Comando não Definido</translation>
+        <translation type="unfinished">     Nenhum comando definido</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="212"/>
         <source>     Error: Family not defined</source>
-        <translation type="unfinished">Erro: Família não definida</translation>
+        <translation type="unfinished">     Erro: Família não definida</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="222"/>
         <source>     Error: Device not defined</source>
-        <translation type="unfinished">Erro: Dispositivo não definido</translation>
+        <translation type="unfinished">     Erro: Dispositivo não definido</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="333"/>
@@ -1311,7 +1315,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="334"/>
         <source>Check that Tool Path is correct</source>
-        <translation type="unfinished">Cheque se o caminho das ferramentas está correto</translation>
+        <translation type="unfinished">Verifique se o caminho da ferramenta está correto</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="51"/>
@@ -1322,7 +1326,7 @@ Can&apos;t find file:
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="177"/>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="180"/>
         <source>Compiler Settings</source>
-        <translation type="unfinished">Configurações do compilador</translation>
+        <translation type="unfinished">Configurações do Compilador</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="52"/>
@@ -1357,7 +1361,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/compiler.cpp" line="144"/>
         <source>Extra build arguments</source>
-        <translation type="unfinished">Argumentos além da construção</translation>
+        <translation type="unfinished">Argumentos extras de compilação</translation>
     </message>
 </context>
 <context>
@@ -1450,7 +1454,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="117"/>
         <source>    Loading Tests at:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">    Carregando testes em:</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="208"/>
@@ -1465,7 +1469,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="538"/>
         <source>Manage Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gerenciar Atalhos</translation>
     </message>
     <message>
         <source>Manage Components</source>
@@ -1498,7 +1502,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/counter.cpp" line="23"/>
         <source>Simple Counter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Contador Simples</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/counter.cpp" line="54"/>
@@ -1514,7 +1518,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/counter.cpp" line="64"/>
         <source>Count to</source>
-        <translation type="unfinished">Conta para</translation>
+        <translation type="unfinished">Contar até</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/counter.cpp" line="70"/>
@@ -1533,7 +1537,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/counter.cpp" line="72"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -1556,12 +1560,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/sources/csource.cpp" line="80"/>
         <source>Current Controlled</source>
-        <translation type="unfinished">Corrente Controlada</translation>
+        <translation type="unfinished">Controlada por Corrente</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/csource.cpp" line="74"/>
         <source>Use Control Pins</source>
-        <translation type="unfinished">Use Pinos de Controle</translation>
+        <translation type="unfinished">Usar Pinos de Controle</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/csource.cpp" line="83"/>
@@ -1594,17 +1598,17 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/sources/currsource.cpp" line="44"/>
         <source>Max. Current</source>
-        <translation type="unfinished">Max. Corrente</translation>
+        <translation type="unfinished">Corrente Máx.</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/currsource.cpp" line="41"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor da Corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/currsource.cpp" line="47"/>
         <source>Min. Current</source>
-        <translation type="unfinished">Min. Corrente</translation>
+        <translation type="unfinished">Corrente Mín.</translation>
     </message>
 </context>
 <context>
@@ -1647,7 +1651,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/dac.cpp" line="62"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -1655,12 +1659,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/micro/ds1307.cpp" line="62"/>
         <source>Set current time at start</source>
-        <translation type="unfinished">Setar horário de Início</translation>
+        <translation type="unfinished">Definir horário atual ao iniciar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/ds1307.cpp" line="197"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/ds1307.cpp" line="61"/>
@@ -1673,7 +1677,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/micro/ds1621.cpp" line="35"/>
         <source>DS1621</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DS1621</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/ds1621.cpp" line="112"/>
@@ -1693,7 +1697,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/micro/ds1621.cpp" line="296"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -1701,7 +1705,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/dataplotwidget/datalawidget.ui" line="422"/>
         <source>Expand</source>
-        <translation type="unfinished">Expande</translation>
+        <translation type="unfinished">Expandir</translation>
     </message>
 </context>
 <context>
@@ -1709,7 +1713,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/dataplotwidget/datawidget.ui" line="374"/>
         <source>Expand</source>
-        <translation type="unfinished">Expande</translation>
+        <translation type="unfinished">Expandir</translation>
     </message>
 </context>
 <context>
@@ -1717,7 +1721,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="32"/>
         <source>Dc Motor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Motor DC</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="72"/>
@@ -1742,7 +1746,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/outputs/motors/dcmotor.cpp" line="191"/>
         <source>Open Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor</translation>
     </message>
 </context>
 <context>
@@ -1761,7 +1765,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/dectobcd.cpp" line="55"/>
         <source>16 Bits</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">16 Bits</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/dectobcd.cpp" line="61"/>
@@ -1785,12 +1789,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/dectobcd.cpp" line="78"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/dectobcd.cpp" line="73"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
 </context>
 <context>
@@ -1828,12 +1832,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/demux.cpp" line="79"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/demux.cpp" line="74"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
 </context>
 <context>
@@ -1850,8 +1854,8 @@ Can&apos;t find file:
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="97"/>
-        <source>Tempature</source>
-        <translation type="unfinished"></translation>
+        <source>Temperature</source>
+        <translation type="unfinished">Temperatura</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="100"/>
@@ -1861,12 +1865,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="103"/>
         <source>Humidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Umidade</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="106"/>
         <source>Humid. increment</source>
-        <translation type="unfinished">Incremento de Humidade</translation>
+        <translation type="unfinished">Incremento de Umidade</translation>
     </message>
 </context>
 <context>
@@ -1874,7 +1878,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/active/diac.cpp" line="30"/>
         <source>Diac</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Diac</translation>
     </message>
     <message>
         <location filename="../../src/components/active/diac.cpp" line="73"/>
@@ -1894,12 +1898,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/active/diac.cpp" line="80"/>
         <source>Breakdown Voltage</source>
-        <translation type="unfinished">Tensão de Quebra</translation>
+        <translation type="unfinished">Tensão de Ruptura</translation>
     </message>
     <message>
         <location filename="../../src/components/active/diac.cpp" line="83"/>
         <source>Hold Current</source>
-        <translation type="unfinished">Corrente Segura</translation>
+        <translation type="unfinished">Corrente de Manutenção</translation>
     </message>
 </context>
 <context>
@@ -1928,7 +1932,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/other/dial.cpp" line="203"/>
         <source>Link to Component</source>
-        <translation type="unfinished">Link do Componente</translation>
+        <translation type="unfinished">Vincular ao Componente</translation>
     </message>
     <message>
         <location filename="../../src/components/other/dial.cpp" line="72"/>
@@ -2004,7 +2008,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/active/diode.cpp" line="75"/>
         <source>Max Current</source>
-        <translation type="unfinished">Máxima Corrente</translation>
+        <translation type="unfinished">Corrente Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/active/diode.cpp" line="78"/>
@@ -2019,7 +2023,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/active/diode.cpp" line="83"/>
         <source>Breakdown Voltage</source>
-        <translation type="unfinished">Tensão de Quebra</translation>
+        <translation type="unfinished">Tensão de Ruptura</translation>
     </message>
     <message>
         <location filename="../../src/components/active/diode.cpp" line="86"/>
@@ -2037,61 +2041,65 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="36"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recarregar</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="37"/>
         <source>Reload the file from disk</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recarregar o arquivo do disco</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="40"/>
         <source>Keep Current</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manter Atual</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="41"/>
         <source>Keep the current editor content</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manter o conteúdo atual do editor</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="44"/>
         <source>Close Tab</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fechar Aba</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="45"/>
         <source>Close this tab</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fechar esta aba</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="48"/>
         <source>Keep Open</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manter Aberta</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="49"/>
         <source>Keep the tab open without the file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manter a aba aberta sem o arquivo</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="66"/>
         <source>File has been modified on disk:
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O arquivo foi modificado no disco:
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="67"/>
         <source>The document has unsaved changes.
 Reloading will discard them.
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O documento tem alterações não salvas.
+Recarregar irá descartá-las.
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="79"/>
         <source>File no longer exists on disk:
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O arquivo não existe mais no disco:
+</translation>
     </message>
 </context>
 <context>
@@ -2153,7 +2161,7 @@ Reloading will discard them.
     <message>
         <location filename="../../src/components/logic/dynamic_memory.cpp" line="104"/>
         <source>Invert Inputs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter Entradas</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/dynamic_memory.cpp" line="109"/>
@@ -2177,12 +2185,12 @@ Reloading will discard them.
     <message>
         <location filename="../../src/components/logic/dynamic_memory.cpp" line="372"/>
         <source>Show Memory Table</source>
-        <translation type="unfinished">Mostrar a Tabela de Memória</translation>
+        <translation type="unfinished">Mostrar Tabela de Memória</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/dynamic_memory.cpp" line="114"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -2215,37 +2223,37 @@ Reloading will discard them.
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="758"/>
         <source>Pin Id:   </source>
-        <translation type="unfinished">Id do Pino:</translation>
+        <translation type="unfinished">Id do Pino:   </translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="778"/>
         <source>Pin Angle:</source>
-        <translation type="unfinished">ângulo do Pino:</translation>
+        <translation type="unfinished">Ângulo do Pino:</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Right</source>
-        <translation type="unfinished">Direito</translation>
+        <translation type="unfinished">Direita</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Left</source>
-        <translation type="unfinished">Esquerdo</translation>
+        <translation type="unfinished">Esquerda</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Top</source>
-        <translation type="unfinished">Em Cima</translation>
+        <translation type="unfinished">Cima</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="780"/>
         <source>Bottom</source>
-        <translation type="unfinished">Em Baixo</translation>
+        <translation type="unfinished">Baixo</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="766"/>
         <source>Space to Label:</source>
-        <translation type="unfinished">Espaço para Título:</translation>
+        <translation type="unfinished">Espaço até o Rótulo:</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="794"/>
@@ -2422,7 +2430,7 @@ Deseja salvar as alterações?
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="827"/>
         <source>Step Over</source>
-        <translation type="unfinished">Pula sobre a instrução</translation>
+        <translation type="unfinished">Passar por cima</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="832"/>
@@ -2500,13 +2508,16 @@ Deseja salvar as alterações?
         <source>
 Can&apos;t find file:
 </source>
-        <translation type="unfinished">Arquivo não encontrado:</translation>
+        <translation type="unfinished">
+Arquivo não encontrado:
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="278"/>
         <source>Do you want to remove it from Recent Files?
 </source>
-        <translation type="unfinished">Deseja retirar dos arquvios recentes?</translation>
+        <translation type="unfinished">Deseja removê-lo dos Arquivos Recentes?
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="332"/>
@@ -2517,7 +2528,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="882"/>
         <source>Last Files</source>
-        <translation type="unfinished">Ultimos Arquivos</translation>
+        <translation type="unfinished">Últimos Arquivos</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="56"/>
@@ -2547,37 +2558,37 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="755"/>
         <source>File Settings</source>
-        <translation type="unfinished">Arquivo de Configurações</translation>
+        <translation type="unfinished">Configurações do Arquivo</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="68"/>
         <source>Auto close pairs:</source>
-        <translation type="unfinished">Fechar pares automaticamente</translation>
+        <translation type="unfinished">Fechar pares automaticamente:</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="70"/>
         <source>Auto close Parenthesis ( )</source>
-        <translation type="unfinished">Fechar parenteses () Automaticamente</translation>
+        <translation type="unfinished">Fechar parênteses ( ) automaticamente</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="73"/>
         <source>Auto close Braces { }</source>
-        <translation type="unfinished">Fechar Chaves { } Automaticamente</translation>
+        <translation type="unfinished">Fechar chaves { } automaticamente</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="76"/>
         <source>Auto close Brackets [ ]</source>
-        <translation type="unfinished">Fechar Conchetes [ ] Automaticamente</translation>
+        <translation type="unfinished">Fechar colchetes [ ] automaticamente</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="79"/>
         <source>Auto close Quotes &quot; &quot;</source>
-        <translation type="unfinished">Fechar citações Automaticamente</translation>
+        <translation type="unfinished">Fechar aspas &quot; &quot; automaticamente</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="82"/>
         <source>Auto close Single Quotes &apos; &apos;</source>
-        <translation type="unfinished">Fechar automaticamente citações únicas</translation>
+        <translation type="unfinished">Fechar aspas simples &apos; &apos; automaticamente</translation>
     </message>
 </context>
 <context>
@@ -2600,7 +2611,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="65"/>
         <source>Clock Cycles: </source>
-        <translation type="unfinished">Ciclos de Clock</translation>
+        <translation type="unfinished">Ciclos de Clock: </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="152"/>
@@ -2610,27 +2621,27 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="299"/>
         <source>    Loading Compilers at:</source>
-        <translation type="unfinished">Carregando compiladores para:</translation>
+        <translation type="unfinished">    Carregando compiladores em:</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="322"/>
         <source>        Found Compiler: </source>
-        <translation type="unfinished">Compilador Encontrado:</translation>
+        <translation type="unfinished">        Compilador encontrado: </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="324"/>
         <source>Error Loading Compiler at:</source>
-        <translation type="unfinished">Erro Carregando o Compilador:</translation>
+        <translation type="unfinished">Erro ao carregar o compilador em:</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="66"/>
         <source>Time us: </source>
-        <translation type="unfinished">Tempo us</translation>
+        <translation type="unfinished">Tempo us: </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="64"/>
         <source>Line </source>
-        <translation type="unfinished">Linha</translation>
+        <translation type="unfinished">Linha </translation>
     </message>
 </context>
 <context>
@@ -2656,7 +2667,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/micro/esp01.cpp" line="422"/>
         <source>Open Serial Monitor.</source>
-        <translation type="unfinished">Abrir monitor serial</translation>
+        <translation type="unfinished">Abrir monitor serial.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/esp01.cpp" line="71"/>
@@ -2679,12 +2690,12 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="171"/>
         <source>Open externally</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir externamente</translation>
     </message>
     <message>
         <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="174"/>
         <source>Open Parent Dir externally</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir pasta superior externamente</translation>
     </message>
     <message>
         <location filename="../../src/gui/filebrowser/filebrowser.cpp" line="178"/>
@@ -2749,27 +2760,27 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="41"/>
         <source>Case sensitive.</source>
-        <translation type="unfinished">Case Sensitivo</translation>
+        <translation type="unfinished">Diferenciar maiúsculas/minúsculas.</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="34"/>
         <source>Whole words only.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Somente palavras inteiras.</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="48"/>
         <source>Regular Expression.</source>
-        <translation type="unfinished">Expressão Regular</translation>
+        <translation type="unfinished">Expressão regular.</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="55"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">X</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="221"/>
         <source>Replace + Find </source>
-        <translation type="unfinished">Encontrar e Substituir</translation>
+        <translation type="unfinished">Substituir + Localizar </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="26"/>
@@ -2780,16 +2791,16 @@ Can&apos;t find file:
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.cpp" line="55"/>
         <source>Found %n occurrence(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ocorrência encontrada</numerusform>
+            <numerusform>%n ocorrências encontradas</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.cpp" line="96"/>
         <source>Replaced %n occurrence(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ocorrência substituída</numerusform>
+            <numerusform>%n ocorrências substituídas</numerusform>
         </translation>
     </message>
 </context>
@@ -2859,7 +2870,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/flipflopbase.cpp" line="43"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -2883,7 +2894,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/flipfloprs.cpp" line="21"/>
         <source>FlipFlop RS</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Flip-flop RS</translation>
     </message>
 </context>
 <context>
@@ -2891,7 +2902,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/flipflopt.cpp" line="20"/>
         <source>FlipFlop T</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Flip-flop T</translation>
     </message>
 </context>
 <context>
@@ -2926,7 +2937,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/fulladder.cpp" line="56"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/fulladder.cpp" line="46"/>
@@ -2971,7 +2982,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/function.cpp" line="93"/>
         <source>Input Size</source>
-        <translation type="unfinished">Tamanho de Entradas</translation>
+        <translation type="unfinished">Quantidade de Entradas</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/function.cpp" line="100"/>
@@ -3027,7 +3038,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/function.cpp" line="110"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -3079,7 +3090,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/connectors/header.cpp" line="39"/>
         <source>Downwards</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Para baixo</translation>
     </message>
 </context>
 <context>
@@ -3145,7 +3156,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/i2cram.cpp" line="201"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/i2cram.cpp" line="72"/>
@@ -3173,7 +3184,7 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/components/logic/i2ctoparallel.cpp" line="158"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/i2ctoparallel.cpp" line="70"/>
@@ -3195,8 +3206,8 @@ Can&apos;t find file:
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="51"/>
-        <source>Embeed background</source>
-        <translation type="unfinished"></translation>
+        <source>Embed background</source>
+        <translation type="unfinished">Incorporar fundo</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="55"/>
@@ -3213,7 +3224,7 @@ Can&apos;t find file:
         <location filename="../../src/components/graphical/image.cpp" line="73"/>
         <location filename="../../src/components/graphical/image.cpp" line="100"/>
         <source>Save Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvar Imagem</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="88"/>
@@ -3302,53 +3313,59 @@ Can&apos;t find file:
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="161"/>
         <source>Information</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Informação</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="168"/>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atualizar</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="231"/>
         <source>Not installed - latest version %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não instalado - versão mais recente %1</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="232"/>
         <source>Update available - installed %1 -&gt; latest %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atualização disponível - instalada %1 -&gt; mais recente %2</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="234"/>
         <source>Installed - up to date (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Instalado - atualizado (%1)</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="250"/>
         <source>Loading contents...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Carregando conteúdo...</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="271"/>
         <source>Home: %1
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Página inicial: %1
+
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="277"/>
         <source>Could not load the contents of this set.
 
 The component list for this version may not be published yet, or you may be offline.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível carregar o conteúdo deste conjunto.
+
+A lista de componentes desta versão talvez ainda não tenha sido publicada, ou você pode estar offline.</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="286"/>
         <source>Could not load the latest contents.
 
 The component list for this version may not be published yet, or you may be offline.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível carregar o conteúdo mais recente.
+
+A lista de componentes desta versão talvez ainda não tenha sido publicada, ou você pode estar offline.</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="292"/>
@@ -3356,17 +3373,20 @@ The component list for this version may not be published yet, or you may be offl
 Installed contents:
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível carregar o conteúdo mais recente para comparar.
+Conteúdo instalado:
+
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="391"/>
         <source>Uninstall</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Desinstalar</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="397"/>
         <source>Install</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Instalar</translation>
     </message>
 </context>
 <context>
@@ -3374,7 +3394,7 @@ Installed contents:
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="675"/>
         <source>Uninstall component set</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Desinstalar conjunto de componentes</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="676"/>
@@ -3383,27 +3403,31 @@ Installed contents:
 %2
 
 Uninstall them as well?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Os seguintes conjuntos de componentes instalados dependem de &apos;%1&apos;:
+
+%2
+
+Desinstalá-los também?</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="679"/>
         <source>Uninstall all</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Desinstalar todos</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="680"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancelar</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="804"/>
         <source>Install failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Falha na instalação</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installer.cpp" line="805"/>
         <source>Failed to install component set &apos;%1&apos;.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Falha ao instalar o conjunto de componentes &apos;%1&apos;.</translation>
     </message>
 </context>
 <context>
@@ -3415,7 +3439,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="60"/>
         <source>Low to High Threshold</source>
-        <translation type="unfinished">Limiar de baixo para Alto</translation>
+        <translation type="unfinished">Limiar de Baixo para Alto</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="63"/>
@@ -3430,7 +3454,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="69"/>
         <source>Input pullups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pull-ups de entrada</translation>
     </message>
     <message>
         <source>Outputs:</source>
@@ -3439,12 +3463,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="81"/>
         <source>Output High Voltage</source>
-        <translation type="unfinished">Alta Tensão de Saída</translation>
+        <translation type="unfinished">Tensão de Saída Alta</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="84"/>
         <source>Output Low Voltage</source>
-        <translation type="unfinished">Baixa Tensão de Saída</translation>
+        <translation type="unfinished">Tensão de Saída Baixa</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="87"/>
@@ -3454,12 +3478,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="90"/>
         <source>Output Z Impedance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Impedância de saída em Z</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="99"/>
-        <source>Ouput pullups</source>
-        <translation type="unfinished"></translation>
+        <source>Output pullups</source>
+        <translation type="unfinished">Pull-ups de saída</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="118"/>
@@ -3489,17 +3513,17 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="50"/>
         <source>Supply Voltage</source>
-        <translation type="unfinished">Tensão da fonte</translation>
+        <translation type="unfinished">Tensão de Alimentação</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="112"/>
         <source>Delay Multiplier</source>
-        <translation type="unfinished">Multiplicador de tempo</translation>
+        <translation type="unfinished">Multiplicador de Atraso</translation>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="115"/>
         <source>Family Delay</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atraso da Família</translation>
     </message>
 </context>
 <context>
@@ -3507,7 +3531,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="26"/>
         <source>Jfet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">JFET</translation>
     </message>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="50"/>
@@ -3517,17 +3541,17 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="51"/>
         <source>Idss</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Idss</translation>
     </message>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="54"/>
         <source>Vp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vp</translation>
     </message>
     <message>
         <location filename="../../src/components/active/jfet.cpp" line="57"/>
         <source>1/Lambda</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">1/Lambda</translation>
     </message>
 </context>
 <context>
@@ -3535,7 +3559,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/micro/ky023.cpp" line="35"/>
         <source>Joystick Dual Axis</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Joystick de Dois Eixos</translation>
     </message>
 </context>
 <context>
@@ -3543,7 +3567,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/micro/ky040.cpp" line="39"/>
         <source>Rotary Encoder (relative)</source>
-        <translation type="unfinished">Encoder Rotativo</translation>
+        <translation type="unfinished">Encoder Rotativo (relativo)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/ky040.cpp" line="98"/>
@@ -3622,12 +3646,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/meters/logicanalizer.cpp" line="102"/>
         <source>Export at pause</source>
-        <translation type="unfinished">Exportar até parada</translation>
+        <translation type="unfinished">Exportar ao pausar</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/logicanalizer.cpp" line="37"/>
         <source>Logic Analyzer</source>
-        <translation type="unfinished">analisador Lógico</translation>
+        <translation type="unfinished">Analisador Lógico</translation>
     </message>
 </context>
 <context>
@@ -3640,42 +3664,42 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="119"/>
         <source>Ch 1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 1</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="124"/>
         <source>Ch 2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 2</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="129"/>
         <source>Ch 3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 3</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="134"/>
         <source>Ch 4</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 4</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="139"/>
         <source>Ch 5</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 5</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="144"/>
         <source>Ch 6</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 6</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="149"/>
         <source>Ch 7</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 7</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="154"/>
         <source>Ch 8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Can 8</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="159"/>
@@ -3696,7 +3720,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="103"/>
         <source>Trigger:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Disparo:</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/lawidget.ui" line="246"/>
@@ -3747,7 +3771,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/latchd.cpp" line="27"/>
         <source>Latch</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Latch</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/latchd.cpp" line="57"/>
@@ -3778,7 +3802,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/latchd.cpp" line="82"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
     <message>
         <source>Electric</source>
@@ -3792,7 +3816,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/latchd.cpp" line="87"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/latchd.cpp" line="64"/>
@@ -3805,7 +3829,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="27"/>
         <source>LDR</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">LDR</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="42"/>
@@ -3815,7 +3839,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="43"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor da Corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="46"/>
@@ -3840,12 +3864,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="56"/>
         <source>Gamma</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gama</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="59"/>
         <source>R1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">R1</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/ldr.cpp" line="62"/>
@@ -3863,7 +3887,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/leds/led.cpp" line="71"/>
         <source>Link to Component</source>
-        <translation type="unfinished">Link do Componente</translation>
+        <translation type="unfinished">Vincular ao Componente</translation>
     </message>
 </context>
 <context>
@@ -3901,7 +3925,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/leds/ledbar.cpp" line="63"/>
         <source>Forward Voltage</source>
-        <translation type="unfinished">Tensão direta</translation>
+        <translation type="unfinished">Tensão Direta</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledbar.cpp" line="66"/>
@@ -3939,12 +3963,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/leds/ledbase.cpp" line="50"/>
         <source>Forward Voltage</source>
-        <translation type="unfinished">Tensão direta</translation>
+        <translation type="unfinished">Tensão Direta</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledbase.cpp" line="53"/>
         <source>Max Current</source>
-        <translation type="unfinished">Máxima Corrente</translation>
+        <translation type="unfinished">Corrente Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledbase.cpp" line="56"/>
@@ -4017,7 +4041,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="63"/>
         <source>Vertical Pins</source>
-        <translation type="unfinished">Pinos verticais</translation>
+        <translation type="unfinished">Pinos Verticais</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="67"/>
@@ -4027,12 +4051,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="68"/>
         <source>Forward Voltage</source>
-        <translation type="unfinished">Tensão direta</translation>
+        <translation type="unfinished">Tensão Direta</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="71"/>
         <source>Max Current</source>
-        <translation type="unfinished">Máxima Corrente</translation>
+        <translation type="unfinished">Corrente Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledmatrix.cpp" line="74"/>
@@ -4045,7 +4069,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="29"/>
         <source>Led Rgb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">LED RGB</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="66"/>
@@ -4067,14 +4091,14 @@ Uninstall them as well?</source>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="83"/>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="94"/>
         <source>Forward Voltage</source>
-        <translation type="unfinished">Tensão direta</translation>
+        <translation type="unfinished">Tensão Direta</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="75"/>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="86"/>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="97"/>
         <source>Max Current</source>
-        <translation type="unfinished">Máxima Corrente</translation>
+        <translation type="unfinished">Corrente Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ledrgb.cpp" line="78"/>
@@ -4125,7 +4149,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/linkercomponent.cpp" line="53"/>
         <source>Link to Component</source>
-        <translation type="unfinished">Link para o Componente</translation>
+        <translation type="unfinished">Vincular ao Componente</translation>
     </message>
 </context>
 <context>
@@ -4181,22 +4205,22 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/subcircuits/logicsubc.cpp" line="44"/>
         <source>Output High Voltage</source>
-        <translation type="unfinished">Tensão alta de Saída</translation>
+        <translation type="unfinished">Tensão de Saída Alta</translation>
     </message>
     <message>
         <location filename="../../src/components/subcircuits/logicsubc.cpp" line="47"/>
         <source>Output Low Voltage</source>
-        <translation type="unfinished">Tensão Baixa de Saída</translation>
+        <translation type="unfinished">Tensão de Saída Baixa</translation>
     </message>
     <message>
         <location filename="../../src/components/subcircuits/logicsubc.cpp" line="50"/>
         <source>Output Impedance</source>
-        <translation type="unfinished">ImpedÂncia de Saída</translation>
+        <translation type="unfinished">Impedância de Saída</translation>
     </message>
     <message>
         <location filename="../../src/components/subcircuits/logicsubc.cpp" line="55"/>
         <source>Gate Delay </source>
-        <translation type="unfinished">Tempo da Porta</translation>
+        <translation type="unfinished">Atraso da Porta </translation>
     </message>
     <message>
         <location filename="../../src/components/subcircuits/logicsubc.cpp" line="58"/>
@@ -4211,7 +4235,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/subcircuits/logicsubc.cpp" line="54"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -4221,7 +4245,7 @@ Uninstall them as well?</source>
         <location filename="../../src/gui/memory/mcumonitor.cpp" line="52"/>
         <location filename="../../src/gui/memory/mcumonitor.cpp" line="62"/>
         <source>Watch</source>
-        <translation type="unfinished">Assistir</translation>
+        <translation type="unfinished">Observar</translation>
     </message>
 </context>
 <context>
@@ -4229,7 +4253,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/magnitudecomp.cpp" line="22"/>
         <source>Magnitude Comparator</source>
-        <translation type="unfinished">Comparador de Magnetude</translation>
+        <translation type="unfinished">Comparador de Magnitude</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/magnitudecomp.cpp" line="48"/>
@@ -4259,7 +4283,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/magnitudecomp.cpp" line="61"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -4267,18 +4291,19 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/mainwindow.cpp" line="107"/>
         <source>Looks like SimulIDE crashed...</source>
-        <translation type="unfinished">Parece que o SimulIde Falhou...</translation>
+        <translation type="unfinished">Parece que o SimulIDE travou...</translation>
     </message>
     <message>
         <location filename="../../src/mainwindow.cpp" line="108"/>
         <source>There is an auto-saved copy of the Circuit
 </source>
-        <translation type="unfinished">Há uma cópia do circuito auto-salvada</translation>
+        <translation type="unfinished">Existe uma cópia salva automaticamente do circuito
+</translation>
     </message>
     <message>
         <location filename="../../src/mainwindow.cpp" line="109"/>
         <source>You must save it with any other name if you want to keep it</source>
-        <translation type="unfinished">VocÊ deve salvar isto com outro nome se deseja continuar</translation>
+        <translation type="unfinished">Você deve salvá-la com outro nome se quiser mantê-la</translation>
     </message>
     <message>
         <location filename="../../src/mainwindow.cpp" line="110"/>
@@ -4288,46 +4313,46 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/mainwindow.cpp" line="111"/>
         <source>Do you want to open the auto-saved copy of the Circuit?</source>
-        <translation type="unfinished">Você deseja abrir a cópia auto-salvada do Circuito?</translation>
+        <translation type="unfinished">Deseja abrir a cópia do circuito salva automaticamente?</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="282"/>
+        <location filename="../../src/mainwindow.cpp" line="283"/>
         <source>Search Components</source>
         <translation type="unfinished">Procurar Componentes</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="309"/>
+        <location filename="../../src/mainwindow.cpp" line="310"/>
         <source>Components</source>
         <translation type="unfinished">Componentes</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="310"/>
+        <location filename="../../src/mainwindow.cpp" line="311"/>
         <source>Libraries</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bibliotecas</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="311"/>
+        <location filename="../../src/mainwindow.cpp" line="312"/>
         <source>Files</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Arquivos</translation>
     </message>
     <message>
         <source>File explorer</source>
         <translation type="obsolete">Explorador de arquivos</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="349"/>
+        <location filename="../../src/mainwindow.cpp" line="350"/>
         <source>No help available</source>
         <translation type="unfinished">Ajuda Indisponível</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="402"/>
+        <location filename="../../src/mainwindow.cpp" line="403"/>
         <source>Select User data directory</source>
-        <translation type="unfinished">Selecione outro diretório de dados do usuário</translation>
+        <translation type="unfinished">Selecione o diretório de dados do usuário</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="290"/>
+        <location filename="../../src/mainwindow.cpp" line="291"/>
         <source>Clear search</source>
-        <translation type="unfinished">Limpar Procura</translation>
+        <translation type="unfinished">Limpar busca</translation>
     </message>
 </context>
 <context>
@@ -4375,17 +4400,17 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="251"/>
         <source>PGM persistent</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">PGM persistente</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="254"/>
         <source>Firmware</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Firmware</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="261"/>
         <source>EEPROM persistent</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">EEPROM persistente</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="266"/>
@@ -4415,7 +4440,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="511"/>
         <source>No File to reload </source>
-        <translation type="unfinished">No há arquivo para recarregar </translation>
+        <translation type="unfinished">Não há arquivo para recarregar </translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="554"/>
@@ -4435,22 +4460,22 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="576"/>
         <source>Load EEPROM data from file</source>
-        <translation type="unfinished">Carregar dados da EEprom do Arquivo</translation>
+        <translation type="unfinished">Carregar dados da EEPROM do arquivo</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="579"/>
         <source>Save EEPROM data to file</source>
-        <translation type="unfinished">Salvar dados da EEprom no Arquivo</translation>
+        <translation type="unfinished">Salvar dados da EEPROM no arquivo</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="584"/>
         <source>Open Mcu Monitor.</source>
-        <translation type="unfinished">Abrir o Monitor de Mcu</translation>
+        <translation type="unfinished">Abrir Monitor do MCU.</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="589"/>
         <source>Open Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor.</translation>
     </message>
     <message>
         <source>Open Serial Monitor.</source>
@@ -4478,12 +4503,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="559"/>
         <source>Link to Component</source>
-        <translation type="unfinished">Link do Componente</translation>
+        <translation type="unfinished">Vincular ao Componente</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="257"/>
         <source>Reload hex at Simulation Start</source>
-        <translation type="unfinished">Recarregue o hex para a simulação começar</translation>
+        <translation type="unfinished">Recarregar hex ao iniciar a simulação</translation>
     </message>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="238"/>
@@ -4493,7 +4518,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="245"/>
         <source>Force this frequency</source>
-        <translation type="unfinished">Force esta Frequência</translation>
+        <translation type="unfinished">Forçar esta frequência</translation>
     </message>
     <message>
         <source>PGM persitent</source>
@@ -4505,7 +4530,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/memory/mcumonitor.ui" line="61"/>
         <source>Byte PC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">PC em bytes</translation>
     </message>
     <message>
         <location filename="../../src/gui/memory/mcumonitor.ui" line="83"/>
@@ -4542,7 +4567,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="75"/>
         <source>Address Size</source>
-        <translation type="unfinished">/tamanho do endereço</translation>
+        <translation type="unfinished">Tamanho do Endereço</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="78"/>
@@ -4571,7 +4596,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="321"/>
         <source>Show Memory Table</source>
-        <translation type="unfinished">Mostrar a tabela da memória</translation>
+        <translation type="unfinished">Mostrar Tabela de Memória</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="84"/>
@@ -4586,7 +4611,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="93"/>
         <source>Invert Inputs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter Entradas</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="97"/>
@@ -4596,7 +4621,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/memory.cpp" line="101"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -4642,7 +4667,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/mosfet.cpp" line="57"/>
         <source>RDSon</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RDSon</translation>
     </message>
     <message>
         <location filename="../../src/components/active/mosfet.cpp" line="60"/>
@@ -4666,7 +4691,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/mux.cpp" line="63"/>
         <source>Address Size</source>
-        <translation type="unfinished">Tamanho do endereço</translation>
+        <translation type="unfinished">Tamanho do Endereço</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/mux.cpp" line="69"/>
@@ -4690,12 +4715,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/mux.cpp" line="84"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/mux.cpp" line="79"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
 </context>
 <context>
@@ -4713,7 +4738,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/mux_analog.cpp" line="61"/>
         <source>Address Size</source>
-        <translation type="unfinished">Tamanho do endereço</translation>
+        <translation type="unfinished">Tamanho do Endereço</translation>
     </message>
     <message>
         <location filename="../../src/components/active/mux_analog.cpp" line="64"/>
@@ -4726,7 +4751,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/outputs/displays/oledcontroller.cpp" line="280"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -4754,27 +4779,27 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/active/op_amp.cpp" line="89"/>
         <source>Supply</source>
-        <translation type="unfinished">Fonte</translation>
+        <translation type="unfinished">Alimentação</translation>
     </message>
     <message>
         <location filename="../../src/components/active/op_amp.cpp" line="96"/>
         <source>V+</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V+</translation>
     </message>
     <message>
         <location filename="../../src/components/active/op_amp.cpp" line="99"/>
         <source>V-</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V-</translation>
     </message>
     <message>
         <location filename="../../src/components/active/op_amp.cpp" line="93"/>
         <source>Switch Supply Pins</source>
-        <translation type="unfinished">Pinos da Fonte Chaveada</translation>
+        <translation type="unfinished">Alternar Pinos de Alimentação</translation>
     </message>
     <message>
         <location filename="../../src/components/active/op_amp.cpp" line="90"/>
         <source>Use Supply Pins</source>
-        <translation type="unfinished">Uso dos Pinos da fonte</translation>
+        <translation type="unfinished">Usar Pinos de Alimentação</translation>
     </message>
 </context>
 <context>
@@ -4792,7 +4817,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/gate_or.cpp" line="39"/>
         <source>Input Size</source>
-        <translation type="unfinished">Quantidade Pinos de entrada</translation>
+        <translation type="unfinished">Quantidade de Entradas</translation>
     </message>
     <message>
         <source>Electric</source>
@@ -4816,12 +4841,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/logic/gate_or.cpp" line="51"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter saída com clique direito no pino</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_or.cpp" line="55"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -4854,12 +4879,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/dataplotwidget/oscwidget.ui" line="890"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Auto</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/oscwidget.ui" line="1042"/>
         <source>Trigger</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Disparo</translation>
     </message>
     <message>
         <location filename="../../src/gui/dataplotwidget/oscwidget.ui" line="1194"/>
@@ -4891,7 +4916,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/properties/pathval.cpp" line="51"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selecionar arquivo</translation>
     </message>
 </context>
 <context>
@@ -4962,7 +4987,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="78"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor da Corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resistors/potentiometer.cpp" line="82"/>
@@ -5000,7 +5025,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/meters/probe.cpp" line="206"/>
         <source>Pause at state change</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pausar na mudança de estado</translation>
     </message>
 </context>
 <context>
@@ -5008,7 +5033,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="93"/>
         <source>Type: </source>
-        <translation type="unfinished">Tipo:</translation>
+        <translation type="unfinished">Tipo: </translation>
     </message>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="106"/>
@@ -5018,12 +5043,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="122"/>
         <source>    Show</source>
-        <translation type="unfinished">Mostrar</translation>
+        <translation type="unfinished">    Mostrar</translation>
     </message>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="133"/>
         <source>Label: </source>
-        <translation type="unfinished">Título: </translation>
+        <translation type="unfinished">Rótulo: </translation>
     </message>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="174"/>
@@ -5033,7 +5058,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="192"/>
         <source>Reset Values</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Redefinir Valores</translation>
     </message>
 </context>
 <context>
@@ -5046,12 +5071,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="49"/>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Normal</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="49"/>
         <source>SMD</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SMD</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="51"/>
@@ -5061,7 +5086,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="52"/>
         <source>Variant</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Variante</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="55"/>
@@ -5071,7 +5096,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="58"/>
         <source>Double Throw</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Duas Posições</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="61"/>
@@ -5114,7 +5139,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="318"/>
         <source>Graphical</source>
-        <translation type="unfinished">Gráfico</translation>
+        <translation type="unfinished">Gráficos</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="219"/>
@@ -5124,12 +5149,12 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="229"/>
         <source>Displays</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Displays</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="220"/>
         <source>Leds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">LEDs</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/itemlibrary.cpp" line="242"/>
@@ -5264,7 +5289,7 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/components/other/packagepin.cpp" line="65"/>
         <source>Delete Pin </source>
-        <translation type="unfinished">Eliminar pino </translation>
+        <translation type="unfinished">Excluir pino </translation>
     </message>
     <message>
         <source>Main</source>
@@ -5286,36 +5311,40 @@ Uninstall them as well?</source>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="54"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">(nenhum)</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="64"/>
         <source>No components found in this set.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nenhum componente encontrado neste conjunto.</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="73"/>
         <source>%1 (%2)
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2)
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="78"/>
         <source>Total: %1 components</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total: %1 componentes</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="95"/>
         <source>New components (%1)
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novos componentes (%1)
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/installitem.cpp" line="104"/>
         <source>
 Removed by this update (%1)
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Removidos por esta atualização (%1)
+</translation>
     </message>
 </context>
 <context>
@@ -5328,12 +5357,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="133"/>
         <source>Firmware</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Firmware</translation>
     </message>
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="136"/>
         <source>Extra arguments</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Argumentos extras</translation>
     </message>
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="415"/>
@@ -5348,7 +5377,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="426"/>
         <source>No File to reload </source>
-        <translation type="unfinished">No há arquivo para recarregar </translation>
+        <translation type="unfinished">Não há arquivo para recarregar </translation>
     </message>
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="466"/>
@@ -5363,7 +5392,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/microsim/cores/qemu/qemudevice.cpp" line="480"/>
         <source>Open Serial Monitor.</source>
-        <translation type="unfinished">Abrir monitor serial</translation>
+        <translation type="unfinished">Abrir monitor serial.</translation>
     </message>
 </context>
 <context>
@@ -5371,7 +5400,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="31"/>
         <source>RTD</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RTD</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/rtd.cpp" line="41"/>
@@ -5492,7 +5521,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/switches/relay.cpp" line="68"/>
         <source>Double Throw</source>
-        <translation type="unfinished">Duplo Traço</translation>
+        <translation type="unfinished">Duas Posições</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/relay.cpp" line="71"/>
@@ -5577,7 +5606,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resistors/resistordip.cpp" line="69"/>
         <source>Pullup</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pull-up</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resistors/resistordip.cpp" line="72"/>
@@ -5590,7 +5619,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/active/scr.cpp" line="30"/>
         <source>SCR</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SCR</translation>
     </message>
     <message>
         <location filename="../../src/components/active/scr.cpp" line="74"/>
@@ -5610,7 +5639,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/active/scr.cpp" line="81"/>
         <source>Holding Current</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Corrente de Manutenção</translation>
     </message>
 </context>
 <context>
@@ -5623,7 +5652,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sr04.cpp" line="88"/>
         <source>Use slider</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Usar controle deslizante</translation>
     </message>
 </context>
 <context>
@@ -5631,7 +5660,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="42"/>
         <source>SD Card Reader</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leitor de Cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="91"/>
@@ -5646,69 +5675,69 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="348"/>
         <source>Load Disk Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Carregar Imagem de Disco</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="349"/>
         <source>img files (*.img);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">arquivos img (*.img);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="373"/>
         <source>SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="374"/>
         <source>Image already in use:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Imagem já em uso:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="449"/>
         <location filename="../../src/components/micro/sdcard.cpp" line="456"/>
         <location filename="../../src/components/micro/sdcard.cpp" line="466"/>
         <source>Create SD Card Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Criar Imagem de Cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="450"/>
         <source>img files (*.img)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">arquivos img (*.img)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="457"/>
         <source>File already exists, choose another name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O arquivo já existe, escolha outro nome:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="467"/>
         <source>Could not create image:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível criar a imagem:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="476"/>
         <source>Load .img File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Carregar Arquivo .img</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="480"/>
         <source>Open SD Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Explorador SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="483"/>
         <source>Eject SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ejetar cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="488"/>
         <source>Format New Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formatar Novo Cartão</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="513"/>
         <source>SD Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Explorador SD</translation>
     </message>
 </context>
 <context>
@@ -5716,22 +5745,22 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="90"/>
         <source>Up one folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Subir uma pasta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="99"/>
         <source>New folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nova pasta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="100"/>
         <source>Add files here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adicionar arquivos aqui</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="101"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atualizar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="110"/>
@@ -5747,44 +5776,44 @@ Removed by this update (%1)
         <location filename="../../src/components/micro/sdexplorer.cpp" line="246"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
         <source>Copy to SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Copiar para o cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="247"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
         <source>Some items could not be copied:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alguns itens não puderam ser copiados:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="345"/>
         <source>No card — format one or insert an .img file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sem cartão — formate um ou insira um arquivo .img</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="372"/>
         <source>(empty)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">(vazio)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
         <source>New Folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nova Pasta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
         <source>Folder name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nome da pasta:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="427"/>
         <source>Add Files to SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adicionar Arquivos ao Cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="467"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Renomear</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
@@ -5794,33 +5823,33 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="466"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="469"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Excluir</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="486"/>
         <source>Delete the folder &quot;%1&quot; and everything inside it?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Excluir a pasta &quot;%1&quot; e todo o seu conteúdo?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="487"/>
         <source>Delete the file &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Excluir o arquivo &quot;%1&quot;?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="488"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="508"/>
         <source>Delete from SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Excluir do cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="509"/>
         <source>Could not delete:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível excluir:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
@@ -5829,52 +5858,52 @@ Removed by this update (%1)
         <location filename="../../src/components/micro/sdexplorer.cpp" line="559"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="580"/>
         <source>Save from SD card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvar do cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
         <source>Cannot open the card image.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não é possível abrir a imagem do cartão.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="544"/>
         <source>Cannot read:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não é possível ler:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="548"/>
         <source>Save File From SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvar Arquivo do Cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="555"/>
         <source>Cannot write:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não é possível gravar:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="560"/>
         <source>Error writing:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erro ao gravar:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="572"/>
         <source>Save Folder From SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvar Pasta do Cartão SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="581"/>
         <source>Some items could not be saved:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alguns itens não puderam ser salvos:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="634"/>
         <source>Could not create</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível criar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="668"/>
         <source>Could not rename</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Não foi possível renomear</translation>
     </message>
 </context>
 <context>
@@ -5883,7 +5912,7 @@ Removed by this update (%1)
         <location filename="../../src/gui/editorwidget/debuggers/sdccdebugger.cpp" line="73"/>
         <location filename="../../src/gui/editorwidget/debuggers/sdccdebugger.cpp" line="134"/>
         <source>Warning: lst file doesn&apos;t exist:</source>
-        <translation type="unfinished">Atenção Arquivo lst não existe:</translation>
+        <translation type="unfinished">Atenção: Arquivo lst não existe:</translation>
     </message>
 </context>
 <context>
@@ -5916,27 +5945,27 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="99"/>
         <source>ASCII</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ASCII</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="104"/>
         <source>HEX</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">HEX</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="109"/>
         <source>DEC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DEC</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="114"/>
         <source>OCT</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OCT</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="119"/>
         <source>BIN</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">BIN</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/serialmon.ui" line="46"/>
@@ -5947,7 +5976,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/serial/serialmon.cpp" line="72"/>
         <source>Resume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retomar</translation>
     </message>
 </context>
 <context>
@@ -5977,12 +6006,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/serialport.cpp" line="107"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bits de Parada</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/serialport.cpp" line="246"/>
         <source>Open Serial Monitor.</source>
-        <translation type="unfinished">Abrir monitor serial</translation>
+        <translation type="unfinished">Abrir monitor serial.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/serialport.cpp" line="76"/>
@@ -6041,7 +6070,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/serialterm.cpp" line="105"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bits de Parada</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/serialterm.cpp" line="181"/>
@@ -6051,7 +6080,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/serialterm.cpp" line="227"/>
         <source>Open Serial Monitor.</source>
-        <translation type="unfinished">Abrir monitor serial</translation>
+        <translation type="unfinished">Abrir monitor serial.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/serialterm.cpp" line="73"/>
@@ -6076,7 +6105,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/motors/servo.cpp" line="64"/>
         <source>Speed </source>
-        <translation type="unfinished">Velocidade</translation>
+        <translation type="unfinished">Velocidade </translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/motors/servo.cpp" line="73"/>
@@ -6096,7 +6125,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/motors/servo.cpp" line="28"/>
         <source>Servo Motor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Servo Motor</translation>
     </message>
 </context>
 <context>
@@ -6144,7 +6173,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="94"/>
         <source>Max Current</source>
-        <translation type="unfinished">Corrente Max</translation>
+        <translation type="unfinished">Corrente Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/sevensegment.cpp" line="97"/>
@@ -6195,12 +6224,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="52"/>
         <source>X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Deslocamento X</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="56"/>
         <source>I2C</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">I2C</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="57"/>
@@ -6254,7 +6283,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/graphical/shape.cpp" line="42"/>
         <source>Angle</source>
-        <translation type="unfinished">Angulo</translation>
+        <translation type="unfinished">Ângulo</translation>
     </message>
 </context>
 <context>
@@ -6262,12 +6291,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/subcircuits/shield.cpp" line="129"/>
         <source>Detach</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Desacoplar</translation>
     </message>
     <message>
         <location filename="../../src/components/subcircuits/shield.cpp" line="138"/>
         <source>Attach</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Acoplar</translation>
     </message>
 </context>
 <context>
@@ -6298,7 +6327,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/logic/shiftreg.cpp" line="103"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/shiftreg.cpp" line="74"/>
@@ -6328,7 +6357,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/logic/shiftreg.cpp" line="98"/>
         <source>Tristate</source>
-        <translation type="unfinished">Terceiro - Estado</translation>
+        <translation type="unfinished">Três Estados</translation>
     </message>
 </context>
 <context>
@@ -6336,7 +6365,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/simulator/simulator.cpp" line="124"/>
         <source>Running</source>
-        <translation type="unfinished">Rodando</translation>
+        <translation type="unfinished">Executando</translation>
     </message>
     <message>
         <location filename="../../src/simulator/simulator.cpp" line="55"/>
@@ -6402,12 +6431,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="55"/>
         <source>Rotate</source>
-        <translation type="unfinished">Rotacionar</translation>
+        <translation type="unfinished">Girar</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/ssd1306.cpp" line="59"/>
         <source>I2C</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">I2C</translation>
     </message>
 </context>
 <context>
@@ -6466,7 +6495,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="31"/>
         <source>Force Strain Gauge</source>
-        <translation type="unfinished">Voltímetro</translation>
+        <translation type="unfinished">Extensômetro de Força</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="46"/>
@@ -6476,7 +6505,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="47"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor da Corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/strain.cpp" line="50"/>
@@ -6535,7 +6564,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/subcircuits/subcircuit.cpp" line="449"/>
         <source>Open Subcircuit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir Subcircuito</translation>
     </message>
 </context>
 <context>
@@ -6592,7 +6621,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="106"/>
         <source>Custom Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cor Personalizada</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="109"/>
@@ -6602,12 +6631,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="112"/>
         <source>Pin Label Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cor do Rótulo do Pino</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="115"/>
         <source>Background image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Imagem de fundo</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="118"/>
@@ -6679,7 +6708,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/switches/switch.cpp" line="29"/>
         <source>Switch (all)</source>
-        <translation type="unfinished">Chave</translation>
+        <translation type="unfinished">Chave (todas)</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/switch.cpp" line="46"/>
@@ -6694,7 +6723,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/switches/switch.cpp" line="50"/>
         <source>Double Throw</source>
-        <translation type="unfinished">Duplo traço</translation>
+        <translation type="unfinished">Duas Posições</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/switch.cpp" line="53"/>
@@ -6740,54 +6769,54 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Diálogo</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="37"/>
-        <source>save Log</source>
-        <translation type="unfinished"></translation>
+        <source>Save Log</source>
+        <translation type="unfinished">Salvar Log</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="44"/>
         <location filename="../../src/gui/serial/terminal.ui" line="355"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Limpar</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="70"/>
         <location filename="../../src/gui/serial/terminal.ui" line="401"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formato:</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="78"/>
         <location filename="../../src/gui/serial/terminal.ui" line="409"/>
         <source>ASCII</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ASCII</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="83"/>
         <location filename="../../src/gui/serial/terminal.ui" line="414"/>
         <source>HEX</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">HEX</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="88"/>
         <location filename="../../src/gui/serial/terminal.ui" line="419"/>
         <source>DEC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DEC</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="93"/>
         <location filename="../../src/gui/serial/terminal.ui" line="424"/>
         <source>OCT</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OCT</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="98"/>
         <location filename="../../src/gui/serial/terminal.ui" line="429"/>
         <source>BIN</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">BIN</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="348"/>
@@ -6797,7 +6826,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="375"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Enviar</translation>
     </message>
 </context>
 <context>
@@ -6835,7 +6864,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/other/testunit.cpp" line="230"/>
         <source>Show Table</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mostrar Tabela</translation>
     </message>
 </context>
 <context>
@@ -6880,7 +6909,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/graphical/textcomponent.cpp" line="110"/>
         <source>Fixed_Width</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Largura_Fixa</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/textcomponent.cpp" line="93"/>
@@ -6921,7 +6950,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="25"/>
         <source>Current Value</source>
-        <translation type="unfinished">valor da Corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resist_sensors/thermistorbase.cpp" line="28"/>
@@ -6974,22 +7003,22 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/micro/touchpad.cpp" line="116"/>
         <source>RxMin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RxMin</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/touchpad.cpp" line="119"/>
         <source>RxMax</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RxMax</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/touchpad.cpp" line="122"/>
         <source>RyMin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RyMin</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/touchpad.cpp" line="125"/>
         <source>RyMax</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RyMax</translation>
     </message>
 </context>
 <context>
@@ -7012,7 +7041,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/transformer.cpp" line="57"/>
         <source>Base Inductance</source>
-        <translation type="unfinished">Indutância da Base</translation>
+        <translation type="unfinished">Indutância Base</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/transformer.cpp" line="60"/>
@@ -7030,7 +7059,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/active/triac.cpp" line="30"/>
         <source>Triac</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Triac</translation>
     </message>
     <message>
         <location filename="../../src/components/active/triac.cpp" line="80"/>
@@ -7050,7 +7079,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/active/triac.cpp" line="87"/>
         <source>Holding Current</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Corrente de Manutenção</translation>
     </message>
 </context>
 <context>
@@ -7063,17 +7092,17 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/other/truthtable/truthtable.ui" line="88"/>
         <source>Run test</source>
-        <translation type="unfinished">Rodar Teste</translation>
+        <translation type="unfinished">Executar Teste</translation>
     </message>
     <message>
         <location filename="../../src/components/other/truthtable/truthtable.ui" line="95"/>
         <source>Save as correct</source>
-        <translation type="unfinished">Salve como correto</translation>
+        <translation type="unfinished">Salvar como correto</translation>
     </message>
     <message>
         <location filename="../../src/components/other/truthtable/truthtable.ui" line="102"/>
         <source>Clear test</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Limpar teste</translation>
     </message>
 </context>
 <context>
@@ -7081,7 +7110,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="34"/>
         <source>Tunnel.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Túnel.</translation>
     </message>
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="59"/>
@@ -7091,7 +7120,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="60"/>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Id</translation>
     </message>
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="63"/>
@@ -7101,7 +7130,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="209"/>
         <source>Hide group</source>
-        <translation type="unfinished">Grupo Oculto</translation>
+        <translation type="unfinished">Ocultar Grupo</translation>
     </message>
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="212"/>
@@ -7111,7 +7140,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="225"/>
         <source>Rename Tunnels</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Renomear Túneis</translation>
     </message>
     <message>
         <location filename="../../src/components/connectors/tunnel.cpp" line="226"/>
@@ -7142,7 +7171,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="28"/>
         <source>Variable Capacitor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacitor Variável</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="63"/>
@@ -7152,17 +7181,17 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="64"/>
         <source>Minimum Capacitance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacitância Mínima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="67"/>
         <source>Maximum Capacitance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacitância Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="70"/>
         <source>Current Value</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="73"/>
@@ -7190,7 +7219,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="28"/>
         <source>Variable Inductor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Indutor Variável</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="63"/>
@@ -7200,17 +7229,17 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="64"/>
         <source>Minimum Inductance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Indutância Mínima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="67"/>
         <source>Maximum Inductance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Indutância Máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="70"/>
         <source>Current Value</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="73"/>
@@ -7238,7 +7267,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resistors/varresistor.cpp" line="26"/>
         <source>Variable Resistor</source>
-        <translation type="unfinished">Resistor Trimpot</translation>
+        <translation type="unfinished">Resistor Variável</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resistors/varresistor.cpp" line="38"/>
@@ -7248,7 +7277,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/passive/resistors/varresistor.cpp" line="45"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor da Corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/resistors/varresistor.cpp" line="39"/>
@@ -7299,12 +7328,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/sources/voltsource.cpp" line="46"/>
         <source>Max. Voltage</source>
-        <translation type="unfinished">Tensão Max.</translation>
+        <translation type="unfinished">Tensão Máx.</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/voltsource.cpp" line="43"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor da corrente</translation>
+        <translation type="unfinished">Valor Atual</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/voltsource.cpp" line="25"/>
@@ -7314,7 +7343,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/sources/voltsource.cpp" line="49"/>
         <source>Min. Voltage</source>
-        <translation type="unfinished">Tensão Min.</translation>
+        <translation type="unfinished">Tensão Mín.</translation>
     </message>
 </context>
 <context>
@@ -7327,12 +7356,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
         <source>DC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DC</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
         <source>AC</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">AC</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="44"/>
@@ -7342,7 +7371,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Modo</translation>
     </message>
 </context>
 <context>
@@ -7370,7 +7399,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/outputs/leds/ws2812.cpp" line="68"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/leds/ws2812.cpp" line="69"/>
@@ -7418,7 +7447,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="68"/>
         <source>Square</source>
-        <translation type="unfinished">Onda Quadrada</translation>
+        <translation type="unfinished">Quadrada</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="68"/>
@@ -7448,7 +7477,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="83"/>
         <source>Duty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ciclo de Trabalho</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="89"/>
@@ -7463,7 +7492,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="100"/>
         <source>Semi Amplitude</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Semi Amplitude</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="103"/>
@@ -7478,7 +7507,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="80"/>
         <source>Minimum Steps</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Passos Mínimos</translation>
     </message>
     <message>
         <location filename="../../src/components/sources/wavegen.cpp" line="387"/>
@@ -7550,12 +7579,12 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/components/logic/gate_xor.cpp" line="49"/>
         <source>Invert Output by Right-Click on Pin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inverter saída com clique direito no pino</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/gate_xor.cpp" line="53"/>
         <source>Timing</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation type="unfinished">Temporização</translation>
     </message>
 </context>
 <context>
@@ -7619,7 +7648,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/appdialogs/currentwidget.ui" line="136"/>
         <source>Current Speed:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Velocidade da Corrente:</translation>
     </message>
 </context>
 <context>
@@ -7640,32 +7669,32 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="238"/>
         <source>Target Speed:</source>
-        <translation type="unfinished">Velocidade Alvo</translation>
+        <translation type="unfinished">Velocidade Alvo:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="252"/>
         <source>Main MCU:</source>
-        <translation type="unfinished">MCU Principal</translation>
+        <translation type="unfinished">MCU Principal:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="514"/>
         <source>Engine Load:</source>
-        <translation type="unfinished">Performance</translation>
+        <translation type="unfinished">Carga do Motor:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="605"/>
         <source>Update Load:</source>
-        <translation type="unfinished">Atualização</translation>
+        <translation type="unfinished">Carga de Atualização:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="585"/>
         <source>Real FPS:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FPS Real:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="380"/>
         <source>GUI overload:</source>
-        <translation type="unfinished">Gráfico Sobrecarregado:</translation>
+        <translation type="unfinished">Sobrecarga da GUI:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/infowidget.ui" line="638"/>
@@ -7678,7 +7707,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/installinfo.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Diálogo</translation>
     </message>
 </context>
 <context>
@@ -7699,7 +7728,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/installer.ui" line="35"/>
         <source>Check for Updates</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Verificar Atualizações</translation>
     </message>
 </context>
 <context>
@@ -7716,7 +7745,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/managecomps.cpp" line="25"/>
         <source>Component</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Componente</translation>
     </message>
     <message>
         <source>Manage Components</source>
@@ -7725,7 +7754,7 @@ Removed by this update (%1)
     <message>
         <location filename="../../src/gui/componentlist/managecomps.ui" line="14"/>
         <source>Component Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atalhos de Componentes</translation>
     </message>
 </context>
 </TS>

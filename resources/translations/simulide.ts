@@ -216,8 +216,8 @@
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="128"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="550"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1099"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="590"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1139"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -227,162 +227,162 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="244"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="284"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="270"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="310"/>
         <source>Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="275"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="315"/>
         <source>Dark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="326"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="366"/>
         <source>Font Scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="379"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="419"/>
         <source>User data folder:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="407"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="447"/>
         <source>Select tool path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="459"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="499"/>
         <source>Updates:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="469"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="509"/>
         <source>Check for updates at start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="490"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="530"/>
         <source>Circuit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="534"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="574"/>
         <source>Circuit Canvas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="562"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="602"/>
         <source>Draw Grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="569"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="609"/>
         <source>Show ScrollBars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="720"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="760"/>
         <source>Canvas Refresh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="773"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="813"/>
         <source>FPS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="810"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="850"/>
         <source>Components</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="820"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="860"/>
         <source>ANSI Symbols</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="833"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="873"/>
         <source>Component Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="868"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="908"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="880"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="920"/>
         <source>Auto Backup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="930"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="970"/>
         <source>Seconds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="941"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="981"/>
         <source>Undo Steps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1014"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1054"/>
         <source>Simulation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1058"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1098"/>
         <source>Speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1202"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1242"/>
         <source>Steps per Second    </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1347"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1387"/>
         <source>Target Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1433"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1473"/>
         <source>Real Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1539"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1579"/>
         <source>NonLinear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1560"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1600"/>
         <source>Max. Iterations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1323"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1363"/>
         <source>Reactive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1634"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1674"/>
         <source>Logic Outputs Edges</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1646"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="1686"/>
         <source>Slope Steps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="287"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="327"/>
         <source>Font</source>
         <translation type="unfinished"></translation>
     </message>
@@ -392,28 +392,28 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="576"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="616"/>
         <source>Animate Logic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="583"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="623"/>
         <source>Animate Currents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="592"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="632"/>
         <source>Canvas Width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="645"/>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="709"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="685"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="749"/>
         <source>pixels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/appdialog.ui" line="656"/>
+        <location filename="../../src/gui/appdialogs/appdialog.ui" line="696"/>
         <source>Canvas Height</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1710,7 +1710,7 @@ Can&apos;t find file:
     </message>
     <message>
         <location filename="../../src/components/micro/dht22.cpp" line="97"/>
-        <source>Tempature</source>
+        <source>Temperature</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3020,7 +3020,7 @@ Do you want to save your changes?
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="51"/>
-        <source>Embeed background</source>
+        <source>Embed background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3271,7 +3271,7 @@ Uninstall them as well?</source>
     </message>
     <message>
         <location filename="../../src/components/iocomponent.cpp" line="99"/>
-        <source>Ouput pullups</source>
+        <source>Output pullups</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4096,37 +4096,37 @@ Uninstall them as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="282"/>
+        <location filename="../../src/mainwindow.cpp" line="283"/>
         <source>Search Components</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="309"/>
+        <location filename="../../src/mainwindow.cpp" line="310"/>
         <source>Components</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="310"/>
+        <location filename="../../src/mainwindow.cpp" line="311"/>
         <source>Libraries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="311"/>
+        <location filename="../../src/mainwindow.cpp" line="312"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="349"/>
+        <location filename="../../src/mainwindow.cpp" line="350"/>
         <source>No help available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="402"/>
+        <location filename="../../src/mainwindow.cpp" line="403"/>
         <source>Select User data directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="290"/>
+        <location filename="../../src/mainwindow.cpp" line="291"/>
         <source>Clear search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6462,7 +6462,7 @@ Removed by this update (%1)
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="37"/>
-        <source>save Log</source>
+        <source>Save Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
