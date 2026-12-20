@@ -88,6 +88,9 @@ CircuitWidget::CircuitWidget( QWidget *parent  )
     m_msgLabel->setFont( font );
     m_msgLabel->setMaximumSize( 200*scale, 20*scale );
 
+    m_recentCount = MainWindow::self()->settings()->value("Circuit/recentCircuits", 20 ).toInt();
+    m_recentCount = qBound( 0, m_recentCount, (int)MaxRecentFiles );
+
     createActions();
     updateRecentFileActions();
     createToolBars();
@@ -542,7 +545,7 @@ void CircuitWidget::updateRecentFileActions()
     QSettings* settings = MainWindow::self()->settings();
     QStringList files = settings->value("recentCircList").toStringList();
 
-    int numRecentFiles = qMin( files.size(), (int)MaxRecentFiles );
+    int numRecentFiles = qMin( files.size(), m_recentCount );
 
     for( int i=0; i<numRecentFiles; i++ )
     {
@@ -552,6 +555,13 @@ void CircuitWidget::updateRecentFileActions()
         recentFileActs[i]->setVisible( true );
     }
     for( int i=numRecentFiles; i<MaxRecentFiles; i++ ) recentFileActs[i]->setVisible(false);
+}
+
+void CircuitWidget::setRecentCount( int n )
+{
+    m_recentCount = qBound( 0, n, (int)MaxRecentFiles );
+    MainWindow::self()->settings()->setValue("Circuit/recentCircuits", m_recentCount );
+    updateRecentFileActions();
 }
 
 void CircuitWidget::updateIcons()

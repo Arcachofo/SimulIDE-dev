@@ -49,10 +49,15 @@ EditorWidget::EditorWidget( QWidget* parent )
     createActions();
     createToolBars();
     createWidgets();
+    m_recentCount = MainWindow::self()->settings()->value("Editor_recent_files", 10 ).toInt();
+    m_recentCount = qBound( 0, m_recentCount, (int)MaxRecentFiles );
     updateRecentFileActions();
     readSettings();
 
     addPropGroup( { tr("Editor Settings"), {
+        new IntProp <EditorWidget>("RecentFiles", tr("Recent Files"),""
+                                  , this, &EditorWidget::recentCount, &EditorWidget::setRecentCount, 0 ),
+
         new IntProp <EditorWidget>("FontSize", tr("Font Size"),"_px"
                                   , this,&EditorWidget::fontSize, &EditorWidget::setFontSize, 0 ),
 
@@ -102,6 +107,13 @@ void EditorWidget::setTabSize( int size )
     MainWindow::self()->settings()->setValue( "Editor_tab_size", QString::number(m_tabSize) );
 
     for( CodeEditor* ce : getCodeEditors() ) ce->setTabStopDistance( calcTabstopWidth() );
+}
+
+void EditorWidget::setRecentCount( int n )
+{
+    m_recentCount = qBound( 0, n, (int)MaxRecentFiles );
+    MainWindow::self()->settings()->setValue( "Editor_recent_files", QString::number(m_recentCount) );
+    updateRecentFileActions();
 }
 
 void EditorWidget::setShowSpaces( bool show )
@@ -592,7 +604,7 @@ void EditorWidget::updateRecentFileActions()
     QSettings* settings = MainWindow::self()->settings();
     QStringList files = settings->value("recentFileList").toStringList();
 
-    int numRecentFiles = qMin( files.size(), (int)MaxRecentFiles );
+    int numRecentFiles = qMin( files.size(), m_recentCount );
 
     for( int i=0; i<numRecentFiles; i++ )
     {

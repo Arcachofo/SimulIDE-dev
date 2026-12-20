@@ -22,3 +22,6 @@ Other
    Save Circuit backup if there are changes.
    0 disables Auto Backup.
 
+- Recent Circuits: (20)
+   Number of recent circuits shown in File menu.
+   0 hides the list.

@@ -51,6 +51,7 @@ AppDialog::AppDialog( QWidget* parent )
     fps->setValue( Simulator::self()->fps() );
     backup->setValue( Circuit::self()->autoBck() );
     undo_steps->setValue( Circuit::self()->undoSteps() );
+    recent_circuits->setValue( CircuitWidget::self()->recentCount() );
 
     // Simulation Settings
     m_blocked = true;
@@ -224,6 +225,11 @@ void AppDialog::on_backup_valueChanged( int secs )
 void AppDialog::on_undo_steps_valueChanged( int steps )
 {
     Circuit::self()->setUndoSteps( steps );
+}
+
+void AppDialog::on_recent_circuits_valueChanged( int n )
+{
+    CircuitWidget::self()->setRecentCount( n );
 }
 
 // Simulation Settings ----------------------

@@ -49,6 +49,7 @@ class AppDialog : public QDialog, private Ui::AppDialog
         void on_shortcutButton_released();
         void on_backup_valueChanged( int secs );
         void on_undo_steps_valueChanged( int steps );
+        void on_recent_circuits_valueChanged( int n );
 
         // Simulation Settings
         void on_simSpeedPerSlider_valueChanged( int speed );

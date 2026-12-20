@@ -37,6 +37,9 @@ class EditorWidget : public QWidget, public CompBase
         int  tabSize() { return m_tabSize; }
         void setTabSize( int size );
 
+        int  recentCount() { return m_recentCount; }
+        void setRecentCount( int n );
+
         bool showSpaces() { return m_showSpaces; }
         void setShowSpaces( bool show );
 
@@ -133,7 +136,8 @@ class EditorWidget : public QWidget, public CompBase
         void enableDebugActs( bool enable );
         void setStepActs( bool s );
 
-        enum { MaxRecentFiles = 10 };
+        enum { MaxRecentFiles = 50 };
+        int m_recentCount;
         void addRecentFile( QString filePath );
         void updateRecentFileActions();
 

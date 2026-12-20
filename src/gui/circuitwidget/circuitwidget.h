@@ -36,6 +36,9 @@ class CircuitWidget : public QWidget
         void hideGui();
         bool isHiddenGui() { return m_hideGui; }
 
+        int  recentCount() { return m_recentCount; }
+        void setRecentCount( int n );
+
         void setError( QString error );
         void setMsg(QString msg , int type);
 
@@ -77,12 +80,14 @@ class CircuitWidget : public QWidget
 
  static CircuitWidget* m_pSelf;
 
-        enum { MaxRecentFiles = 20 };
+        enum { MaxRecentFiles = 50 };
         void updateRecentFiles();
         void updateRecentFileActions();
 
         bool m_paused;
         bool m_hideGui;
+
+        int m_recentCount;
 
         QVBoxLayout  m_verticalLayout;
         CircuitView  m_circView;
