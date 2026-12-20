@@ -129,6 +129,7 @@ void Node::joinConns( int c0, int c1 )
     {
         Connector* con = new Connector( "Connector", "Connector-"+Circuit::self()->newConnectorId(), pin0->conPin() );
         con->animate( con0->m_animate );
+        con->setColor( con0->color() );
         Circuit::self()->conList()->append( con );
 
         QStringList list0 = con0->pointList();
@@ -174,6 +175,21 @@ void Node::setHidden( bool hid, bool , bool )
     this->setVisible( !hid );
 }
 
+QColor Node::wireColor()
+{
+    QList<QColor> colors;
+    for( int i=0; i<3; ++i )
+    {
+        Connector* con = m_pin[i]->connector();
+        if( con && con->color().isValid() ) colors.append( con->color() );
+    }
+    for( int i=0; i<colors.size(); ++i )
+        for( int j=i+1; j<colors.size(); ++j )
+            if( colors[i] == colors[j] ) return colors[i];
+
+    return QColor();
+}
+
 void Node::paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* widget )
 {
     if( m_hidden ) return;
@@ -182,7 +198,14 @@ void Node::paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* 
     //p->drawRect( boundingRect() );
 
     Component::paint( p, option, widget );
-    
+
+    QColor c = wireColor();
+    if( c.isValid() )
+    {
+        p->setPen( QPen( c, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin ) );
+        p->setBrush( c );
+    }
+
     if( m_isBus ) p->drawEllipse( QPointF(0,0), 1.8, 1.8  );
     else          p->drawEllipse( QPointF(0,0), 1.5, 1.5 );
 

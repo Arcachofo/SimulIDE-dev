@@ -71,6 +71,14 @@ Tunnel::Tunnel( QString type, QString id )
 }
 Tunnel::~Tunnel() {}
 
+QList<Tunnel*> Tunnel::getTunnels( QString name ) // Static
+{
+    if( name.isEmpty() ) return QList<Tunnel*>();
+    QList<Tunnel*>* list = m_tunnels.value( name );
+    if( !list ) return QList<Tunnel*>();
+    return *list;
+}
+
 eNode* Tunnel::getEnode( QString n ) // Static
 {
     QList<Tunnel*>* list = m_tunnels.value( n );

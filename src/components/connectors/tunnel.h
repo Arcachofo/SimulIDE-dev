@@ -47,6 +47,7 @@ class Tunnel : public Component
 
         Pin* getPin() { return m_pin[0]; }
  static eNode* getEnode( QString n );
+ static QList<Tunnel*> getTunnels( QString name );
 
  static void clearTunnels();
 

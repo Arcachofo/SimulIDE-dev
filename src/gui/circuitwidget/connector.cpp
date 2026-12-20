@@ -16,6 +16,8 @@
 #include "e-node.h"
 #include "currentwidget.h"
 #include "utils.h"
+#include "node.h"
+#include "tunnel.h"
 
 #include "stringprop.h"
 
@@ -46,6 +48,7 @@ new StrProp<Connector>( "uid"       ,"","", this, &Connector::getUid,     &Conne
 new StrProp<Connector>( "startpinid","","", this, &Connector::startPinId, &Connector::dummySetter ),
 new StrProp<Connector>( "endpinid"  ,"","", this, &Connector::endPinId,   &Connector::dummySetter ),
 new StrProp<Connector>( "pointList" ,"","", this, &Connector::pListStr,   &Connector::setPointListStr ),
+new StrProp<Connector>( "color"     ,"","", this, &Connector::colorStr,   &Connector::setColorStr ),
     }, 0} );
 }
 Connector::~Connector()
@@ -406,12 +409,63 @@ void Connector::splitCon( int index, Pin* pin0, Pin* pin2 )
         if( newindex > 1 ) con->incActLine();
         newindex++;
     }
+    con0->setColor( m_color );
+    con1->setColor( m_color );
+
     con1->closeCon( m_endPin );    // Close con1 first please
     con0->closeCon( pin0 );        // con0
 
     m_startPin = nullptr;
     m_endPin   = nullptr;
     Circuit::self()->removeConnector( this );
+}
+
+void Connector::setColor( QColor c )
+{
+    m_color = c;
+    for( ConnectorLine* line : m_conLineList ) line->update();
+
+    if( m_startPin && m_startPin->component() ) m_startPin->component()->update(); // Update Nodes
+    if( m_endPin   && m_endPin->component()   ) m_endPin->component()->update();
+}
+
+QSet<Connector*> Connector::netConnectors()
+{
+    QSet<Connector*> visited;
+    QList<Connector*> queue;
+    queue.append( this );
+    visited.insert( this );
+
+    auto enqueue = [&]( Connector* con ){
+        if( !con || visited.contains( con ) ) return;
+        visited.insert( con );
+        queue.append( con );
+    };
+
+    while( !queue.isEmpty() )
+    {
+        Connector* con = queue.takeFirst();
+        for( Pin* pin : { con->m_startPin, con->m_endPin } )
+        {
+            if( !pin ) continue;
+            Component* comp = pin->component();
+            if( !comp ) continue;
+
+            QString type = comp->itemType();
+            if( type == "Node" )
+            {
+                Node* node = static_cast<Node*>( comp );
+                for( int i=0; i<3; ++i ) enqueue( node->getPin( i )->connector() );
+            }
+            else if( type == "Tunnel" )
+            {
+                Tunnel* tunnel = static_cast<Tunnel*>( comp );
+                for( Tunnel* t : Tunnel::getTunnels( tunnel->name() ) )
+                    enqueue( t->getPin()->connector() );
+            }
+        }
+    }
+    return visited;
 }
 
 void Connector::updateLines()

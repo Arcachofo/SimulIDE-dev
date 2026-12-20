@@ -35,6 +35,7 @@ class Node : public Component
         void contextMenuEvent( QGraphicsSceneContextMenuEvent* ) override {;}
 
     private:
+        QColor wireColor(); // Color shared by at least 2 connected wires, or invalid
         void joinConns( int co0, int c1);
 
         bool m_isBus;

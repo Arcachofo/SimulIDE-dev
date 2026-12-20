@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <QColor>
+#include <QSet>
+
 #include "compbase.h"
 #include "updatable.h"
 
@@ -39,6 +42,13 @@ class Connector : public CompBase, public Updatable
         void setEndPin( Pin* pin) { m_endPin = pin; }
 
         double getVoltage();
+
+        QColor color() { return m_color; }
+        void setColor( QColor c );
+        QString colorStr() { return m_color.isValid() ? m_color.name() : ""; }
+        void setColorStr( QString s ) { setColor( s.isEmpty() ? QColor() : QColor( s ) ); }
+
+        QSet<Connector*> netConnectors(); // All Connectors reachable through Nodes and Tunnels
 
         QList<ConnectorLine*>* lineList() { return &m_conLineList; }
 
@@ -90,6 +100,8 @@ class Connector : public CompBase, public Updatable
 
         Pin*    m_startPin;
         Pin*    m_endPin;
+
+        QColor m_color;
 
         QStringList  m_pointList;
 

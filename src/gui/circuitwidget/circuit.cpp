@@ -238,6 +238,7 @@ void Circuit::loadStrDoc( QString &doc )
                 Pin* endpin   = nullptr;
                 QString startpinid, endpinid;
                 QStringList pointList;
+                QString colorStr;
 
                 QString uid;
                 for( propStr_t prop : properties )
@@ -246,6 +247,7 @@ void Circuit::loadStrDoc( QString &doc )
                     else if( prop.name == "endpinid"  ) endpinid   = prop.value;
                     else if( prop.name == "pointList" ) pointList  = prop.value.split(",");
                     else if( prop.name == "uid"       ) uid        = prop.value;
+                    else if( prop.name == "color"     ) colorStr   = prop.value;
                 }
                 if( m_pasting )
                 {
@@ -286,6 +288,7 @@ void Circuit::loadStrDoc( QString &doc )
                     }
                     Connector* con = new Connector( type, uid, startpin, endpin );
                     con->setPointList( pointList );
+                    if( !colorStr.isEmpty() ) con->setColorStr( colorStr );
                     connList.append( con );
                 }
                 else if( !m_pasting /*&& !m_undo && !m_redo*/ )// Start or End pin not found

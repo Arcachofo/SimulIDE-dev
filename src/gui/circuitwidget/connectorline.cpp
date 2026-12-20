@@ -7,6 +7,9 @@
 
 #include <math.h>
 #include <QToolTip>
+#include <QColorDialog>
+#include <QMenu>
+#include <QSet>
 
 #include "connectorline.h"
 #include "connector.h"
@@ -230,6 +233,8 @@ bool ConnectorLine::connectToWire( QPoint point1 )
         Pin* pin = node->getPin(1);
         if( m_isBus ) pin->setIsBus( true );
         Circuit::self()->newconnector( pin, false );
+        Connector* newCon = Circuit::self()->getNewConnector();
+        if( newCon ) newCon->setColor( m_pConnector->color() );
         m_pConnector->splitCon( index, node->getPin(0), node->getPin(2) );
     }
     return true;
@@ -326,6 +331,55 @@ void ConnectorLine::contextMenuEvent( QGraphicsSceneContextMenuEvent* event )
        event->accept();
        QMenu menu;
 
+       QSet<Connector*> conns;     // This Connector + Connectors of all selected lines
+       conns.insert( m_pConnector );
+       for( QGraphicsItem* item : Circuit::self()->selectedItems() )
+       {
+           if( item->type() != QGraphicsItem::UserType+2 ) continue;
+           ConnectorLine* line = qgraphicsitem_cast<ConnectorLine*>( item );
+           if( line && line->connector() ) conns.insert( line->connector() );
+       }
+       bool hasCustom = false;
+       for( Connector* con : conns ) if( con->color().isValid() ) { hasCustom = true; break; }
+
+       QSet<Connector*> net = m_pConnector->netConnectors();
+       bool netHasCustom = false;
+       for( Connector* con : net ) if( con->color().isValid() ) { netHasCustom = true; break; }
+
+       auto applyColor = []( QSet<Connector*> targets, QColor c ){
+           Circuit::self()->beginCircuitBatch();
+           for( Connector* con : targets )
+           {
+               Circuit::self()->addCompChange( con->getUid(), "color", con->colorStr() );
+               con->setColor( c );
+           }
+           Circuit::self()->endCircuitBatch();
+       };
+
+       auto pickColor = [=]( QSet<Connector*> targets ){
+           QColor init = m_pConnector->color().isValid() ? m_pConnector->color() : QColor( *m_foreColor );
+           QColor c = QColorDialog::getColor( init, nullptr, tr("Select Color"), QColorDialog::DontUseNativeDialog );
+           if( c.isValid() ) applyColor( targets, c );
+       };
+
+       QAction* colorAction = menu.addAction( tr("Color...") );
+       QObject::connect( colorAction, &QAction::triggered, [=](){ pickColor( conns ); });
+
+       QAction* netColorAction = menu.addAction( tr("Color net...") );
+       QObject::connect( netColorAction, &QAction::triggered, [=](){ pickColor( net ); });
+
+       if( hasCustom )
+       {
+           QAction* defColorAction = menu.addAction( tr("Default color") );
+           QObject::connect( defColorAction, &QAction::triggered, [=](){ applyColor( conns, QColor() ); });
+       }
+       if( netHasCustom )
+       {
+           QAction* defNetColorAction = menu.addAction( tr("Default net color") );
+           QObject::connect( defNetColorAction, &QAction::triggered, [=](){ applyColor( net, QColor() ); });
+       }
+       menu.addSeparator();
+
        QAction* removeAction = menu.addAction( tr("Remove") );
        QObject::connect( removeAction, &QAction::triggered, [=](){ remove(); } );
 
@@ -404,13 +458,13 @@ void ConnectorLine::paint( QPainter* p, const QStyleOptionGraphicsItem*, QWidget
 
     QColor color;
     if( isSelected() ) color = Qt::darkGray ;
-    else if( m_isBus ) color = Qt::darkGreen;
+    else if( m_isBus ) color = m_pConnector->color().isValid() ? m_pConnector->color() : QColor( Qt::darkGreen );
     else if( Circuit::self()->animateLogic() )
     {
         if( m_pConnector->getVoltage() > 2.5 ) color = QColor( 200, 50, 50  );
         else                                   color = QColor( 50,  50, 200 );
     }
-    else color = QColor( *m_foreColor );
+    else color = m_pConnector->color().isValid() ? m_pConnector->color() : QColor( *m_foreColor );
 
     QPen pen( color, 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
     //p->setBrush( Qt::green );
