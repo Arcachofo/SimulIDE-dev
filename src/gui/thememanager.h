@@ -55,6 +55,8 @@ class ThemeManager
 
         QPalette m_darkPalette;
         QPalette m_lightPalette;
+        QPalette m_darkToolTip;
+        QPalette m_lightToolTip;
 
         typedef std::pair<QPointer<QObject>, std::function<void()>> ThemeCallback;
         std::vector<ThemeCallback> m_themeCallbacks;

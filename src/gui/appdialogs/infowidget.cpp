@@ -23,6 +23,7 @@ InfoWidget::InfoWidget( QWidget* parent )
     font.setPixelSize( 12*fontScale );
 
     simTimeLabel->setFont( font );
+    simTimeLabel->adjustSize(); // Not in a layout: fit to (translated) text and font size
     simTime->setFont( font );
     targetSpeedLabel->setFont( font );
     targetSpeed->setFont( font );

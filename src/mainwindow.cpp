@@ -14,7 +14,7 @@
 #include <QMessageBox>
 #include <QSplitter>
 #include <QLineEdit>
-#include <QPushButton>
+#include <QTimer>
 #include <QTextStream>
 #include <QDebug>
 #include <QStyleFactory>
@@ -281,18 +281,15 @@ void MainWindow::createWidgets()
     m_searchComponent->setFont( font );
     m_searchComponent->setFixedHeight( 24*m_fontScale );
     m_searchComponent->setPlaceholderText( " "+tr("Search Components"));
+    m_searchComponent->setClearButtonEnabled( true );
     searchLayout->addWidget( m_searchComponent );
-    connect( m_searchComponent, SIGNAL( editingFinished() ),
-             this,              SLOT(   searchChanged() ) );
 
-    m_clearButton = new QPushButton( this );
-    m_clearButton->setFixedSize( 24*m_fontScale, 24*m_fontScale );
-    m_clearButton->setIcon( QIcon(":/remove.svg") );
-    m_clearButton->setToolTip( tr("Clear search"));
-
-    searchLayout->addWidget( m_clearButton );
-    connect( m_clearButton, SIGNAL( clicked() ),
-             this,          SLOT(   clearSearch()) );
+    m_searchTimer = new QTimer( this );           // Search while typing, after a short pause
+    m_searchTimer->setSingleShot( true );
+    m_searchTimer->setInterval( 150 );
+    connect( m_searchTimer, &QTimer::timeout, this, &MainWindow::searchChanged );
+    connect( m_searchComponent, &QLineEdit::textChanged, m_searchTimer, [this](){ m_searchTimer->start(); } );
+    connect( m_searchComponent, &QLineEdit::returnPressed, this, [this](){ m_searchTimer->stop(); searchChanged(); } );
 
     listLayout->addLayout( searchLayout );
 
@@ -325,16 +322,9 @@ void MainWindow::createWidgets()
 
 void MainWindow::updateIcons()
 {
-    m_clearButton->setIcon( ThemeManager::self()->icon(":/remove.svg") );
     m_sidepanel->setTabIcon( 0, ThemeManager::self()->icon(":/ic2.png") );
     m_sidepanel->setTabIcon( 1, ThemeManager::self()->icon(":/complib.svg") );
     m_sidepanel->setTabIcon( 2, ThemeManager::self()->icon(":/files.svg") );
-}
-
-void MainWindow::clearSearch()
-{
-    m_searchComponent->clear();
-    searchChanged();
 }
 
 void MainWindow::searchChanged()
