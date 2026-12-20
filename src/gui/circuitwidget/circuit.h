@@ -35,8 +35,13 @@ class Circuit : public QGraphicsScene
 
  static Circuit* self() { return m_pSelf; }
 
-        bool drawGrid() { return !m_hideGrid; }
-        void setDrawGrid( bool draw );
+        enum gridType_t { gridNone=0, gridLines, gridDots, gridCross, gridMajor };
+
+        int  gridType() { return m_gridType; }
+        void setGridType( int type );
+
+        int  gridSize() { return m_gridSize; }
+        void setGridSize( int size );
 
         bool animateLogic() { return m_animateLogic; }
         void setAnimateLogic( bool an );
@@ -145,6 +150,7 @@ class Circuit : public QGraphicsScene
         int circuitRev() { return m_circRev; }
 
         void drawBackground( QPainter* painter, const QRectF &rect );
+        void drawGrid( QPainter* painter, const QRectF &rect );
 
     signals:
         void keyEvent( QString key, bool pressed );
@@ -195,7 +201,8 @@ class Circuit : public QGraphicsScene
         bool m_deleting;
         bool m_loading;
         bool m_conStarted;
-        bool m_hideGrid;
+        int  m_gridType;
+        int  m_gridSize;
 
         bool m_compRemoved;
         bool m_animateLogic;

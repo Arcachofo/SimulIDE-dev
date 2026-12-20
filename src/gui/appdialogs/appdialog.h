@@ -37,7 +37,8 @@ class AppDialog : public QDialog, private Ui::AppDialog
         void on_autoUpdate_toggled( bool updt );
 
         // Circuit Settings
-        void on_drawGrid_toggled( bool draw );
+        void on_gridType_currentIndexChanged( int index );
+        void on_gridSize_currentIndexChanged( int index );
         void on_showScroll_toggled( bool show );
         void on_animate_logic_toggled( bool ani );
         void on_animate_curr_toggled( bool ani );

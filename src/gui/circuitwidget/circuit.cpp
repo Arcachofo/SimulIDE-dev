@@ -10,6 +10,8 @@
 #include <QClipboard>
 #include <QMimeData>
 #include <QSettings>
+#include <algorithm>
+#include <cmath>
 
 #include "circuit.h"
 #include "simulator.h"
@@ -75,7 +77,15 @@ Circuit::Circuit( int width, int height, CircuitView* parent )
 
     m_circRev    = MainWindow::self()->revision();
     m_backupPath = MainWindow::self()->getConfigPath("backup.sim2");
-    m_hideGrid   = MainWindow::self()->settings()->value("Circuit/hideGrid" ).toBool();
+    QSettings* settings = MainWindow::self()->settings();
+    if( settings->contains("Circuit/gridType") )
+        m_gridType = settings->value("Circuit/gridType").toInt();
+    else // Migrate from old "hideGrid" setting
+        m_gridType = settings->value("Circuit/hideGrid").toBool() ? gridNone : gridLines;
+    if( m_gridType < gridNone || m_gridType > gridMajor ) m_gridType = gridLines;
+
+    m_gridSize = settings->value("Circuit/gridSize", 8 ).toInt();
+    if( m_gridSize != 4 && m_gridSize != 8 && m_gridSize != 16 && m_gridSize != 32 ) m_gridSize = 8;
     m_maxUndoSteps = MainWindow::self()->settings()->value("Circuit/undoSteps" ).toInt();
     if( m_maxUndoSteps == 0 ) m_maxUndoSteps = 100;
     m_filePath   = "";//qApp->applicationDirPath()+"/new.simu"; // AppImage tries to write in read olny filesystem
@@ -1197,35 +1207,9 @@ void Circuit::drawBackground( QPainter* painter, const QRectF &rect )
     //painter->fillRect( m_scenerect, QColor( 240, 240, 210 ) );
     //painter->setPen( QColor( 210, 210, 210 ) );
 
-    if( m_hideGrid ) return;
+    if( m_gridType == gridNone ) return; // Keep old behavior: no border/linkers without grid
+    drawGrid( painter, rect );
 
-    int startx = m_scenerect.x();
-    int endx   = m_scenerect.width()/2;
-    int starty = m_scenerect.y();
-    int endy   = m_scenerect.height()/2;
-
-    int scnStrX = rect.x()-16;
-    if( scnStrX < startx ) scnStrX = startx;
-
-    int scnEndX = scnStrX+rect.width()+32;
-    if( scnEndX > endx ) scnEndX = endx;
-
-    int scnStrY = rect.y()-16;
-    if( scnStrY < starty ) scnStrY = starty;
-
-    int scnEndY = scnStrY+rect.height()+32;
-    if( scnEndY > endy ) scnEndY = endy;
-
-    for( int i=4; i<endx; i+=8 ){
-        if( i > scnEndX && -i < scnStrX) break;
-        if(  i < scnEndX ) painter->drawLine( i, scnStrY, i, scnEndY );
-        if( -i > scnStrX ) painter->drawLine(-i, scnStrY,-i, scnEndY );
-    }
-    for( int i=4; i<endy; i+=8 ){
-        if( i > scnEndY && -i < scnStrY) break;
-        if( i < scnEndY ) painter->drawLine( scnStrX, i, scnEndX, i);
-        if(-i > scnStrY ) painter->drawLine( scnStrX,-i, scnEndX,-i);
-    }
     QPen pen( QColor( 60, 60, 70 ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
     painter->setPen( pen );
     painter->setBrush( Qt::transparent );
@@ -1269,11 +1253,99 @@ void Circuit::setSize( int width, int height )
     update();
 }
 
-void Circuit::setDrawGrid( bool draw )
+void Circuit::drawGrid( QPainter* painter, const QRectF &rect )
 {
-    m_hideGrid = !draw;
-    if( m_hideGrid ) MainWindow::self()->settings()->setValue( "Circuit/hideGrid", "true" );
-    else             MainWindow::self()->settings()->setValue( "Circuit/hideGrid", "false" );
+    const int size = m_gridSize;
+    const int off  = 4 % size; // Keep grid aligned with old grid (lines at 4+8n)
+
+    int startX = m_scenerect.left();
+    int endX   = m_scenerect.right();
+    int startY = m_scenerect.top();
+    int endY   = m_scenerect.bottom();
+
+    int strX = std::max( startX, (int)rect.left()-size );
+    int endVX = std::min( endX,  (int)rect.right()+size );
+    int strY = std::max( startY, (int)rect.top()-size );
+    int endVY = std::min( endY,  (int)rect.bottom()+size );
+    if( strX > endVX || strY > endVY ) return;
+
+    auto firstPos = [&]( int start ){ // First grid position >= start
+        int n = (int)std::ceil( (double)(start-off)/size );
+        return n*size+off;
+    };
+    int x0 = firstPos( strX );
+    int y0 = firstPos( strY );
+
+    QColor fgColor( *m_foreground );
+    painter->setBrush( Qt::NoBrush );
+
+    switch( m_gridType )
+    {
+        case gridLines:
+        case gridMajor:
+        {
+            QVector<QLineF> minor;
+            QVector<QLineF> major;
+            for( int x=x0; x<=endVX; x+=size ){
+                QLineF line( x, strY, x, endVY );
+                if( m_gridType == gridMajor && ((x-off)/size)%5 == 0 ) major.append( line );
+                else minor.append( line );
+            }
+            for( int y=y0; y<=endVY; y+=size ){
+                QLineF line( strX, y, endVX, y );
+                if( m_gridType == gridMajor && ((y-off)/size)%5 == 0 ) major.append( line );
+                else minor.append( line );
+            }
+            if( m_gridType == gridMajor ){
+                QColor minColor = fgColor;
+                minColor.setAlphaF( 0.45 );
+                painter->setPen( QPen( minColor, 0 ) );
+                painter->drawLines( minor );
+                painter->setPen( QPen( fgColor, 0 ) );
+                painter->drawLines( major );
+            }else{
+                painter->setPen( fgColor );
+                painter->drawLines( minor );
+            }
+        } break;
+        case gridDots:
+        {
+            QVector<QPointF> points;
+            for( int x=x0; x<=endVX; x+=size )
+                for( int y=y0; y<=endVY; y+=size ) points.append( QPointF( x, y ) );
+
+            painter->setPen( QPen( fgColor, 1.5, Qt::SolidLine, Qt::RoundCap ) );
+            painter->drawPoints( points );
+        } break;
+        case gridCross:
+        {
+            double arm = std::max( 1, size/4 );
+            QVector<QLineF> lines;
+            for( int x=x0; x<=endVX; x+=size )
+                for( int y=y0; y<=endVY; y+=size ){
+                    lines.append( QLineF( x-arm, y, x+arm, y ) );
+                    lines.append( QLineF( x, y-arm, x, y+arm ) );
+                }
+            painter->setPen( QPen( fgColor, 0 ) );
+            painter->drawLines( lines );
+        } break;
+        default: break;
+    }
+}
+
+void Circuit::setGridType( int type )
+{
+    if( type < gridNone || type > gridMajor ) type = gridLines;
+    m_gridType = type;
+    MainWindow::self()->settings()->setValue( "Circuit/gridType", type );
+    update();
+}
+
+void Circuit::setGridSize( int size )
+{
+    if( size != 4 && size != 8 && size != 16 && size != 32 ) size = 8;
+    m_gridSize = size;
+    MainWindow::self()->settings()->setValue( "Circuit/gridSize", size );
     update();
 }
 

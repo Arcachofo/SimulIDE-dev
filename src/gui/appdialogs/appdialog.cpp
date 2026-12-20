@@ -38,7 +38,10 @@ AppDialog::AppDialog( QWidget* parent )
     autoUpdate->setChecked( MainWindow::self()->autoupdate() );
 
     // Circuit Settings
-    drawGrid->setChecked( Circuit::self()->drawGrid() );
+    gridType->setCurrentIndex( Circuit::self()->gridType() );
+    int gSize = Circuit::self()->gridSize();
+    gridSize->setCurrentIndex( gSize==4 ? 0 : gSize==16 ? 2 : gSize==32 ? 3 : 1 );
+    gridSize->setEnabled( Circuit::self()->gridType() != Circuit::gridNone );
     showScroll->setChecked( CircuitView::self()->showScroll() );
     animate_logic->setChecked( Circuit::self()->animateLogic() );
     animate_curr->setChecked( Circuit::self()->animateCurr() );
@@ -163,9 +166,15 @@ void AppDialog::on_autoUpdate_toggled( bool updt )
 
 // Circuit Settings ----------------------------
 
-void AppDialog::on_drawGrid_toggled( bool draw )
+void AppDialog::on_gridType_currentIndexChanged( int index )
 {
-    Circuit::self()->setDrawGrid( draw );
+    Circuit::self()->setGridType( index );
+    gridSize->setEnabled( index != Circuit::gridNone );
+}
+
+void AppDialog::on_gridSize_currentIndexChanged( int index )
+{
+    Circuit::self()->setGridSize( 4 << index );
 }
 void AppDialog::on_showScroll_toggled( bool show )
 {

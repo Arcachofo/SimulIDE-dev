@@ -1,13 +1,17 @@
 Property: (default value)
 
 Circuit Canvas
-- Draw Grid: (true)
-
 - Show Scrollbar: (false)
 
 - Animate: (false)
    Wires will get Red if Volts>2.5, Blue otherwise.
    Login Pins will show type and logic state.
+
+- Grid: (Lines)
+  Grid style: None, Lines, Dots, Crosses or Lines + Major (darker line every 5 cells).
+
+- Grid Size: (8 pixels)
+  Visual size of grid cells. Components always snap to 4 pixels.
 
 - Canvas Refresh: (20)
    Number of Circuit updates/redraws per second.

@@ -597,13 +597,6 @@
           </layout>
          </item>
          <item>
-          <widget class="QCheckBox" name="drawGrid">
-           <property name="text">
-            <string>Draw Grid</string>
-           </property>
-          </widget>
-         </item>
-         <item>
           <widget class="QCheckBox" name="showScroll">
            <property name="text">
             <string>Show ScrollBars</string>
@@ -623,6 +616,84 @@
             <string>Animate Currents</string>
            </property>
           </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_gridType">
+           <item>
+            <widget class="QLabel" name="label_gridType">
+             <property name="text">
+              <string>Grid</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="gridType">
+             <item>
+              <property name="text">
+               <string>None</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Lines</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Dots</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Crosses</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Lines + Major</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_gridSize">
+             <property name="text">
+              <string>Size</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="gridSize">
+             <item>
+              <property name="text">
+               <string notr="true">4</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string notr="true">8</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string notr="true">16</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string notr="true">32</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_gridPixels">
+             <property name="text">
+              <string>pixels</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
          </item>
          <item>
           <layout class="QHBoxLayout" name="horizontalLayout_16">
