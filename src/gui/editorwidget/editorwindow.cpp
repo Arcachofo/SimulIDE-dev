@@ -278,7 +278,7 @@ void EditorWindow::loadCompilers()
     compilsPath = MainWindow::self()->getUserFilePath("codeeditor/compilers/assemblers");
     loadCompilerSet( compilsPath, &m_assemblers );
 
-    // Embeed compiler data
+    // Embed compiler data
     compilsPath = MainWindow::self()->getConfigPath("data/codeeditor/compilers/compilers");
     loadCompilerSet( compilsPath, &m_compilers );
     compilsPath = MainWindow::self()->getConfigPath("data/codeeditor/compilers/assemblers");

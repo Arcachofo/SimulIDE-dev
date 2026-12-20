@@ -34,7 +34,7 @@
      <item>
       <widget class="QToolButton" name="saveLogButton">
        <property name="text">
-        <string>save Log</string>
+        <string>Save Log</string>
        </property>
       </widget>
      </item>

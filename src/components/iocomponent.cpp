@@ -96,7 +96,7 @@ QList<ComProperty*> IoComponent::outputProps()
 QList<ComProperty*> IoComponent::outputType()
 {
     return {
-        new DoubProp<IoComponent>("Pullups", tr("Ouput pullups"), "Ω"
+        new DoubProp<IoComponent>("Pullups", tr("Output pullups"), "Ω"
                                  , this, &IoComponent::outPullups, &IoComponent::setOutPullups, propNoCopy ),
 
         new BoolProp<IoComponent>("Inverted", tr("Invert Outputs"), ""

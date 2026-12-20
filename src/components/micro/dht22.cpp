@@ -94,7 +94,7 @@ Dht22::Dht22( QString type, QString id )
         new StrProp <Dht22>("DHT22", tr("Model"),"DHT11,DHT22"
                            , this, &Dht22::model, &Dht22::setModel, propNoCopy,"enum"  ),
 
-        new DoubProp<Dht22>("Temp", tr("Tempature") ,"°C"
+        new DoubProp<Dht22>("Temp", tr("Temperature") ,"°C"
                             , this, &Dht22::temperature, &Dht22::setTemperature ),
 
         new DoubProp<Dht22>("TempInc", tr("Temp. increment") ,"°C"

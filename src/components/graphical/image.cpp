@@ -48,7 +48,7 @@ Image::Image( QString type, QString id )
     m_movie = nullptr;
 
     addProperty( tr("Main"),
-        new BoolProp<Image>("Embeed_bck", tr("Embeed background"),""
+        new BoolProp<Image>("Embeed_bck", tr("Embed background"),""
                           , this, &Image::embeedBck, &Image::setEmbeedBck ) );
 
     addPropGroup( {"Hidden", {
