@@ -6,6 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <math.h>
+#include <QAbstractItemView>
 
 #include "appdialog.h"
 #include "mainwindow.h"
@@ -26,12 +27,17 @@ AppDialog::AppDialog( QWidget* parent )
 
     // App Settings
     m_scale = MainWindow::self()->fontScale();
+    for( QComboBox* box : { language, theme } ) // Fit to (translated) items
+    {
+        box->setMinimumWidth( 80*m_scale );
+        box->setMaximumWidth( QWIDGETSIZE_MAX );
+        box->setSizeAdjustPolicy( QComboBox::AdjustToContents );
+    }
     language->setCurrentIndex( (int)MainWindow::self()->lang() );
-    language->setFixedWidth( 80*m_scale );
     theme->setCurrentIndex( (int)ThemeManager::self()->theme() );
-    theme->setFixedWidth( 80*m_scale );
     fontName->setCurrentText( MainWindow::self()->defaultFontName() );
-    fontName->setFixedWidth( 80*m_scale );
+    fontName->setFixedWidth( 150*m_scale );
+    fontName->view()->setMinimumWidth( fontName->view()->sizeHintForColumn( 0 )+20 ); // Show full font names
     fontScale->setValue( m_scale );
     fontScale->setFixedWidth( 80*m_scale );
     userPath->setText( MainWindow::self()->userPath() );
