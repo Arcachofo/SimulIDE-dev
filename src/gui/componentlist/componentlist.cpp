@@ -23,6 +23,7 @@
 #include "circuit.h"
 #include "circuitwidget.h"
 #include "installer.h"
+#include "thememanager.h"
 #include "chip.h"
 #include "proputils.h"
 #include "utils.h"
@@ -65,6 +66,8 @@ void ComponentList::createList()
     if( m_mcDialog ) m_mcDialog->reset();          // TreeItems are deleted here: don't keep pointers to them
     m_clickedItem = nullptr;
 
+    if( topLevelItemCount() ) writeSettings(); // Rebuilding: keep current item states (expanded, etc)
+
     this->clear();
     m_components.clear();
     m_categories.clear();
@@ -102,6 +105,7 @@ void ComponentList::createList()
         //QTreeWidgetItem* pa = it->parent();
         //if( pa ) pa->removeChild( it  );
     }
+    setTheme( ThemeManager::self()->isDark() ); // New items are created with light theme colors
 }
 
 void ComponentList::loadTest( QString userDir )
