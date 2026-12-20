@@ -160,7 +160,7 @@ void RamTable::slotContextMenu( const QPoint& point )
 
     menu.addSeparator();
 
-    QAction *loadVarSet = menu.addAction( ThemeManager::self()->icon(":/open.png"),tr("Load VarSet") );
+    QAction *loadVarSet = menu.addAction( ThemeManager::self()->icon(":/open.svg"),tr("Load VarSet") );
     connect( loadVarSet, SIGNAL(triggered()), this, SLOT(loadVarSet()), Qt::UniqueConnection );
 
     QAction *saveVarSet = menu.addAction( ThemeManager::self()->icon(":/save.png"),tr("Save VarSet") );

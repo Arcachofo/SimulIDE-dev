@@ -34,7 +34,6 @@ FileWidget::FileWidget( QWidget* parent )
     QHBoxLayout* hLayout = new QHBoxLayout( pathWidget );
     hLayout->setContentsMargins(0,0,0,0);
     m_cdUpButton = new QPushButton( this );
-    m_cdUpButton->setIcon( ThemeManager::self()->icon(":/cdup.png") );
     m_cdUpButton->setToolTip( tr("cd Up") );
     hLayout->addWidget( m_cdUpButton );
     m_path = new QLineEdit( this );
@@ -86,6 +85,12 @@ FileWidget::FileWidget( QWidget* parent )
     settings->endArray();
 
     this->setSizes( {100, 10, 300} );
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        m_cdUpButton->setIcon( ThemeManager::self()->icon(":/cdup.png") );
+        for( int i=0; i<m_bookmarks->count(); ++i )
+            m_bookmarks->item( i )->setIcon( ThemeManager::self()->icon(":/open.svg") );
+    });
 }
 FileWidget::~FileWidget(){}
 
@@ -115,7 +120,7 @@ void FileWidget::addEntry( QString name, QString path, bool force )
     font.setPixelSize( 11*MainWindow::self()->fontScale() );
     font.setWeight( QFont::DemiBold );
     item->setFont( font );
-    item->setIcon( ThemeManager::self()->icon(":/open.png") );
+    item->setIcon( ThemeManager::self()->icon(":/open.svg") );
 }
 
 void FileWidget::addBookMark( QString path )

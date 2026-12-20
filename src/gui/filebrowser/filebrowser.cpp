@@ -38,11 +38,13 @@ FileBrowser::FileBrowser( QWidget *parent )
     hideColumn( 2 );
     hideColumn( 3 );
     
-    double fontScale = MainWindow::self()->fontScale();
-    QString fontSize = QString::number( int(11*fontScale) );
+    // No style sheet here: a hidden widget with a style sheet keeps the old palette on theme change
+    QFont f = font();
+    f.setPixelSize( int(11*MainWindow::self()->fontScale()) );
+    setFont( f );
+    setFrameShape( QFrame::NoFrame );
 
     setObjectName("FileBrowser");
-    setStyleSheet("font-size:"+fontSize+"px; border: 0px solid red");
 }
 
 FileBrowser::~FileBrowser() { }
@@ -162,16 +164,16 @@ void FileBrowser::contextMenuEvent( QContextMenuEvent* event )
                      
             menu.addSeparator();
         }else{
-            QAction* openWithEditor = menu.addAction(ThemeManager::self()->icon(":/open.png"),tr("Open in editor"));
+            QAction* openWithEditor = menu.addAction(ThemeManager::self()->icon(":/open.svg"),tr("Open in editor"));
             connect( openWithEditor, SIGNAL( triggered()), 
                      this,           SLOT(   openInEditor()), Qt::UniqueConnection );
                      
             menu.addSeparator();
         }
-        QAction* openExternally = menu.addAction(ThemeManager::self()->icon(":/open.png"),tr("Open externally"));
+        QAction* openExternally = menu.addAction(ThemeManager::self()->icon(":/open.svg"),tr("Open externally"));
         connect( openExternally, SIGNAL( triggered()),
                  this,           SLOT(   openExternally()), Qt::UniqueConnection );
-        QAction* openParentDirExternally = menu.addAction(ThemeManager::self()->icon(":/open.png"),tr("Open Parent Dir externally"));
+        QAction* openParentDirExternally = menu.addAction(ThemeManager::self()->icon(":/open.svg"),tr("Open Parent Dir externally"));
         connect( openParentDirExternally, SIGNAL( triggered()),
                  this,           SLOT(   openParentDirExternally()), Qt::UniqueConnection );
         menu.addSeparator();
