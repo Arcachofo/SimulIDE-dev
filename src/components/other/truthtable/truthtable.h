@@ -32,7 +32,7 @@ class TruthTable : public QDialog, private Ui::TruthTable
 
     private:
         std::vector<uint> getTruthVector();
-        void setItemColor( QTableWidgetItem* it, bool b );
+        void setItemColor( QTableWidgetItem* it );
 
         TestUnit* m_testUnit;
 

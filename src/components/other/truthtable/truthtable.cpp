@@ -11,6 +11,7 @@
 #include "truthtable.h"
 #include "testunit.h"
 #include "mainwindow.h"
+#include "thememanager.h"
 
 TruthTable::TruthTable( TestUnit* tu, QWidget* parent )
           : QDialog( parent )
@@ -20,6 +21,12 @@ TruthTable::TruthTable( TestUnit* tu, QWidget* parent )
     m_testUnit = tu;
     m_numInputs = 0;
     m_numOutputs = 0;
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        for( int row=0; row<table->rowCount(); ++row )
+            for( int col=0; col<table->columnCount(); ++col )
+                if( QTableWidgetItem* it = table->item( row, col ) ) setItemColor( it );
+    });
 }
 
 void TruthTable::setup( QString inputs, QString outputs, std::vector<uint> truthT )
@@ -74,7 +81,6 @@ void TruthTable::setup( QString inputs, QString outputs, std::vector<uint> truth
             if( col == m_numInputs )    // Separator Column
             {
                 it->setFlags( Qt::NoItemFlags );
-                it->setBackground( QColor( 150, 150, 150 ) );
             }
             else                        // Value Column
             {
@@ -84,31 +90,38 @@ void TruthTable::setup( QString inputs, QString outputs, std::vector<uint> truth
                 if( col < m_numInputs ) // Input Column
                 {
                     value = ( row & 1<<(m_numInputs-col-1));
-                    if( value ) it->setBackground( QColor( 150, 255, 200 ) );
-                    else        it->setBackground( QColor( 240, 240, 255 ) );
                 }
                 else                    // Output Column
                 {
                     value = (truRow & 1<<bit);
                     bit--;
-                    if( value ) it->setBackground( QColor( 100, 255, 100 ) );
-                    else        it->setBackground( QColor( 220, 220, 255 ) );
                 }
                 QString valStr = value ? "H" : "L";
                 it->setText( valStr );
                 it->setTextAlignment( Qt::AlignHCenter | Qt::AlignVCenter );
             }
             table->setItem( row, col, it );
+            setItemColor( it );
             table->setColumnWidth( col, columnWidth );
         }
     }
     table->setColumnWidth( m_numInputs, 8 );
 }
 
-void TruthTable::setItemColor( QTableWidgetItem* it, bool b )
+void TruthTable::setItemColor( QTableWidgetItem* it ) // Color from column, value and test result
 {
-    if( b ) it->setBackground( QColor( 100, 255, 100 ) );
-    else    it->setBackground( QColor( 220, 220, 255 ) );
+    ThemeManager* tm = ThemeManager::self();
+    int  col  = it->column();
+    bool high = it->text() == "H";
+    QColor color;
+
+    if     ( col == m_numInputs )             color = tm->color( QColor( 150, 150, 150 ), QColor(  80,  80,  80 ) ); // Separator
+    else if( it->data( Qt::UserRole ).toBool() ) color = tm->color( QColor( 255, 150,  10 ), QColor( 170,  90,   0 ) ); // Test failed
+    else if( col < m_numInputs )              color = high ? tm->color( QColor( 150, 255, 200 ), QColor(  40, 110,  75 ) )  // Input
+                                                           : tm->color( QColor( 240, 240, 255 ), QColor(  40,  40,  55 ) );
+    else                                      color = high ? tm->color( QColor( 100, 255, 100 ), QColor(  40, 120,  40 ) )  // Output
+                                                           : tm->color( QColor( 220, 220, 255 ), QColor(  50,  50,  80 ) );
+    it->setBackground( color );
 }
 
 bool TruthTable::checkThruth( std::vector<uint>* samples )
@@ -128,13 +141,14 @@ bool TruthTable::checkThruth( std::vector<uint>* samples )
             int truthBit  = truthRow  & 1<<bit;
             int sampleBit = sampleRow & 1<<bit;
 
-            if( truthBit == sampleBit ) setItemColor( it, truthBit );
-            else{
+            if( truthBit != sampleBit )
+            {
                 ok = false;                                     // Test failed
                 QString valStr = sampleBit ? "H" : "L";
                 it->setText( valStr );
-                it->setBackground( QColor( 255, 150,  10 ) );   // Red color
+                it->setData( Qt::UserRole, true );              // Shown in "red" color
             }
+            setItemColor( it );
         }
     }
     return ok;
@@ -181,15 +195,9 @@ void TruthTable::on_table_itemDoubleClicked( QTableWidgetItem* item )
 {
     if( item->column() <= m_numInputs ) return;
 
-    QString text = item->text();
-    if( text == "H")
-    {
-        item->setText("L");
-        item->setBackground( QColor( 220, 220, 255 ) );
-    }else{
-        item->setText("H");
-        item->setBackground( QColor( 100, 255, 100 ) );
-    }
+    item->setText( item->text() == "H" ? "L" : "H" );
+    item->setData( Qt::UserRole, false ); // Not a failed result anymore
+    setItemColor( item );
     m_truthVector = getTruthVector();
 }
 

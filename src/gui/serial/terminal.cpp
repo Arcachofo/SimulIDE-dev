@@ -11,6 +11,7 @@
 
 #include "terminal.h"
 #include "simulator.h"
+#include "thememanager.h"
 
 Terminal::Terminal( QWidget* parent )
         : QDialog( parent )
@@ -19,6 +20,11 @@ Terminal::Terminal( QWidget* parent )
     setupUi( this );
 
     splitter->setSizes({200,100});
+
+    ThemeManager::self()->onThemeChange( this, [this](){
+        QColor back = ThemeManager::self()->color( QColor( 0xFCFCF6 ), QColor( 0x1E1E28 ) );
+        inputTextEdit->setStyleSheet( "background-color: "+back.name()+";" );
+    });
 
     Simulator::self()->addToUpdateList( this );
 }

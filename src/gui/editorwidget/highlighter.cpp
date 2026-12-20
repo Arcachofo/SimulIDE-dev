@@ -87,8 +87,16 @@ QStringList Highlighter::readSyntaxFile( QString fileName )
                 first = words.takeFirst();          // Backgraund color
                 if( first != "default" )
                 {
-                    uint color = first.remove("#").toUInt( &ok, 16 );
-                    if( ok ) format.setBackground( QColor(color) );
+                    uint colVal = first.remove("#").toUInt( &ok, 16 );
+                    if( ok ){
+                        QColor color( colVal );
+                        if( dark ){
+                            int h,s,l;
+                            color.getHsl( &h, &s, &l);
+                            color.setHsl( h, s, 255-l );
+                        }
+                        format.setBackground( color );
+                    }
                 }
                 first = words.takeFirst().toLower(); // Bold?
                 if( first == "true" ) format.setFontWeight( QFont::Bold );
@@ -121,14 +129,18 @@ QStringList Highlighter::readSyntaxFile( QString fileName )
                         if( QRegularExpression( exp ).isValid() ) addRule( format, exp );
                         else qDebug() << "Highlighter::readSyntaxFile REGEXP ERROR:\n   "<< fileName << rule << exp;
                 }   }
-                format.setFontWeight( QFont::Normal );         // Reset to Defaults
-                format.setForeground( Qt::black );             // Reset to Defaults
+                format = QTextCharFormat();                    // Reset to Defaults
             }
             break;
     }   }
-    format.setForeground( QColor(0xBBBBBB) ); // Show Spaces color
+    format.setForeground( ThemeManager::self()->color( QColor(0xBBBBBB), QColor(0x606060) ) ); // Show Spaces color
     addRule( format, QString( " " ) );
     addRule( format, QString( "\t" ) );
+
+    // Theme might have changed: update colors of debugger rules
+    for( HighlightRule& rule : m_objectRules ) rule.format.setForeground( objectColor() );
+    for( HighlightRule& rule : m_memberRules ) rule.format.setForeground( memberColor() );
+    for( HighlightRule& rule : m_extraRules  ) rule.format.setForeground( extraColor() );
 
     this->rehighlight();
 
@@ -140,7 +152,7 @@ void Highlighter::addObjects( QStringList patterns )
     m_objectRules.clear();
     QTextCharFormat f;
     f.setFontWeight( QFont::Bold );
-    f.setForeground( QColor( 0, 120, 70 ) );
+    f.setForeground( objectColor() );
     
     for( QString exp : patterns ) m_objectRules.append( HighlightRule{ QRegularExpression( "\\b"+exp+"\\b"), f } );
 
@@ -157,7 +169,7 @@ void Highlighter::addMembers( QStringList patterns )
 {
     QTextCharFormat f;
     f.setFontWeight( QFont::Bold );
-    f.setForeground( QColor( 0, 95, 160 ) );
+    f.setForeground( memberColor() );
 
     for( QString exp : patterns ) m_memberRules.append( HighlightRule{ QRegularExpression( "\\b"+exp+"\\b"), f } );
 
@@ -169,12 +181,16 @@ void Highlighter::setExtraTypes( QStringList patterns )
     m_extraRules.clear();
     QTextCharFormat f;
     f.setFontWeight( QFont::Bold );
-    f.setForeground( QColor( 0x904020 ) );
+    f.setForeground( extraColor() );
 
     for( QString exp : patterns ) m_extraRules.append( HighlightRule{ QRegularExpression( "\\b"+exp+"\\b"), f } );
 
     this->rehighlight();
 }
+
+QColor Highlighter::objectColor() { return ThemeManager::self()->color( QColor( 0, 120, 70 ), QColor(  80, 200, 140 ) ); }
+QColor Highlighter::memberColor() { return ThemeManager::self()->color( QColor( 0, 95, 160 ), QColor( 100, 170, 240 ) ); }
+QColor Highlighter::extraColor()  { return ThemeManager::self()->color( QColor( 0x904020 ), QColor( 240, 160, 100 ) ); }
 
 void Highlighter::highlightBlock( const QString &text )
 {

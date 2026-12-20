@@ -40,6 +40,10 @@ class Highlighter : public QSyntaxHighlighter
         void addRule( QTextCharFormat, QString );
         void processRule( HighlightRule rule, QString lcText );
 
+        QColor objectColor();
+        QColor memberColor();
+        QColor extraColor();
+
         bool m_multiline;
         
         QVector<HighlightRule> m_rules;

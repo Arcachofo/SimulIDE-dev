@@ -10,6 +10,7 @@
 #include "findreplace.h"
 #include "codeeditor.h"
 #include "basedebugger.h"
+#include "thememanager.h"
 
 FindReplace::FindReplace( QWidget* parent )
            : QWidget( parent )
@@ -48,7 +49,7 @@ void FindReplace::on_allButton_clicked()
     {
         QTextEdit::ExtraSelection extra;
         extra.cursor = m_editor->textCursor();
-        extra.format.setBackground( QBrush(QColor(210,210,255)) );
+        extra.format.setBackground( ThemeManager::self()->color( QColor( 210, 210, 255 ), QColor( 60, 60, 110 ) ) );
         extraSelections.append( extra );
         i++;
     }
