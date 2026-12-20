@@ -8,6 +8,7 @@
 #include <QWheelEvent>
 
 #include "oscwidget.h"
+#include "thememanager.h"
 #include "oscope.h"
 #include "utils.h"
 #include "mainwindow.h"
@@ -24,7 +25,7 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
     m_blocked = false;
     m_action = actNone;
     m_channel = 4;
-    QString color = m_oscope->getColor( m_channel ).name();
+    QString color = chStyle( m_channel );
 
     m_timeDivDialPos = timeDivDial->value();
     m_timePosDialPos = timePosDial->value();
@@ -47,7 +48,7 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
     autoGroup->addButton( autoCheck4, 3 );
     autoGroup->addButton( autoCheck5, 4 );
     autoGroup->button( 4 )->setChecked( true );
-    autoLabel->setStyleSheet( "background-color:"+color );
+    autoLabel->setStyleSheet( color );
 
     triggerGroup->addButton( triggerCheck1, 0 );
     triggerGroup->addButton( triggerCheck2, 1 );
@@ -55,7 +56,7 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
     triggerGroup->addButton( triggerCheck4, 3 );
     triggerGroup->addButton( triggerCheck5, 4 );
     triggerGroup->button( 4 )->setChecked( true );
-    trigLabel->setStyleSheet( "background-color:"+color );
+    trigLabel->setStyleSheet( color );
 
     hideGroup->addButton( hideCheck1, 0 );
     hideGroup->addButton( hideCheck2, 1 );
@@ -63,7 +64,7 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
     hideGroup->addButton( hideCheck4, 3 );
     hideGroup->addButton( hideCheck5, 4 );
     hideGroup->button( 4 )->setChecked( true );
-    //hideLabel->setStyleSheet( "background-color:"+color );
+    //hideLabel->setStyleSheet( color );
 
     trackGroup->addButton( trackCheck1, 1 );
     trackGroup->addButton( trackCheck2, 2 );
@@ -72,13 +73,13 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
 
     for( int i=0; i<5; ++i )
     {
-        QString color = m_oscope->getColor( i ).name();
-        channelGroup->button( i )->setStyleSheet("QPushButton:checked{background-color:"+color+"; border: 3px solid gray; border-radius: 2px; border-style: inset;}\
-                                                  QPushButton{background-color:"+color+"; }" );
+        QString color = ThemeManager::backStyle( m_oscope->getColor( i ) );
+        channelGroup->button( i )->setStyleSheet("QPushButton:checked{"+color+" border: 3px solid gray; border-radius: 2px; border-style: inset;}\
+                                                  QPushButton{"+color+" }" );
         channelGroup->button( i )->adjustSize();
-        autoGroup->button( i )->setStyleSheet( "background-color:"+color );
-        triggerGroup->button( i )->setStyleSheet( "background-color:"+color );
-        hideGroup->button( i )->setStyleSheet( "background-color:"+color );
+        autoGroup->button( i )->setStyleSheet( chStyle( i ) );
+        triggerGroup->button( i )->setStyleSheet( chStyle( i ) );
+        hideGroup->button( i )->setStyleSheet( chStyle( i ) );
     }
     mainLayout->setDirection( QBoxLayout::RightToLeft );
 
@@ -91,6 +92,12 @@ OscWidget::OscWidget( QWidget* parent , Oscope* oscope )
     allButton->setChecked( true );
 }
 OscWidget::~OscWidget(){}
+
+QString OscWidget::chStyle( int ch ) // Channel color, or themed (no style) for "All"
+{
+    if( ch < 4 ) return ThemeManager::backStyle( m_oscope->getColor( ch ) );
+    return "";
+}
 
 void OscWidget::on_timeDivDial_valueChanged( int DialPos )
 {
@@ -311,10 +318,10 @@ void OscWidget::on_channelGroup_buttonClicked( int ch )
 {
     m_channel = ch;
 
-    QString color = m_oscope->getColor( ch ).name();
-    timePosBox->setStyleSheet( "background-color:"+color );
-    voltDivBox->setStyleSheet( "background-color:"+color );
-    voltPosBox->setStyleSheet( "background-color:"+color );
+    QString color = chStyle( ch );
+    timePosBox->setStyleSheet( color );
+    voltDivBox->setStyleSheet( color );
+    voltPosBox->setStyleSheet( color );
 
     if( ch < 4 ){
         updateTimePosBox( ch, m_oscope->timePos( ch ) );
@@ -328,8 +335,7 @@ void OscWidget::on_autoGroup_buttonClicked( int ch )
 void OscWidget::setAuto( int ch )
 {
     autoGroup->button( ch )->setChecked( true );
-    QString color = m_oscope->getColor( ch ).name();
-    autoLabel->setStyleSheet( "background-color:"+color );
+    autoLabel->setStyleSheet( chStyle( ch ) );
 }
 
 void OscWidget::on_triggerGroup_buttonClicked( int ch )
@@ -338,8 +344,7 @@ void OscWidget::on_triggerGroup_buttonClicked( int ch )
 void OscWidget::setTrigger( int ch )
 {
     triggerGroup->button( ch )->setChecked( true );
-    QString color = m_oscope->getColor( ch ).name();
-    trigLabel->setStyleSheet( "background-color:"+color );
+    trigLabel->setStyleSheet( chStyle( ch ) );
 }
 
 void OscWidget::on_hideGroup_buttonClicked( int ch )

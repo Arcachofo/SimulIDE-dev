@@ -6,6 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "datalawidget.h"
+#include "thememanager.h"
 #include "logicanalizer.h"
 #include "mainwindow.h"
 
@@ -53,8 +54,7 @@ void DataLaWidget::on_expandButton_clicked()
 
 void DataLaWidget::setColor( int ch, QColor c )
 {
-    QString color = c.name();
-    m_chNames.at( ch )->setStyleSheet( "background-color:"+color );
+    m_chNames.at( ch )->setStyleSheet( ThemeManager::backStyle( c ) );
 }
 
 void DataLaWidget::setTunnel( int ch, QString name )

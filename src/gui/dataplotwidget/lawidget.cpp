@@ -9,6 +9,7 @@
 #include <QFileDialog>
 
 #include "lawidget.h"
+#include "thememanager.h"
 #include "logicanalizer.h"
 #include "mainwindow.h"
 #include "circuit.h"
@@ -41,9 +42,9 @@ LaWidget::LaWidget( QWidget* parent , LAnalizer* la )
 
     for( int i=0; i<4; ++i )
     {
-        QString color = m_analizer->getColor( i ).name();
-        busGroup->button( i )->setStyleSheet( "background:"+color );
-        busGroup->button( i+4 )->setStyleSheet( "background:"+color );
+        QString color = ThemeManager::backStyle( m_analizer->getColor( i ) );
+        busGroup->button( i )->setStyleSheet( color );
+        busGroup->button( i+4 )->setStyleSheet( color );
     }
     timeDivBox->setUnitStr( "s" );
     timePosBox->setUnitStr( "s" );

@@ -68,6 +68,8 @@ class OscWidget : public QDialog, private Ui::OscWidget
         void mouseMoveEvent( QMouseEvent* event );
         void mouseReleaseEvent( QMouseEvent* event ) { m_action = actNone; setCursor( Qt::ArrowCursor ); }
 
+        QString chStyle( int ch );
+
         int m_timeDivDialPos;
         int m_timePosDialPos;
         int m_voltDivDialPos;

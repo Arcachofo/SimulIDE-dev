@@ -6,6 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "datawidget.h"
+#include "thememanager.h"
 #include "oscope.h"
 #include "mainwindow.h"
 
@@ -54,8 +55,7 @@ void DataWidget::on_expandButton_clicked()
 
 void DataWidget::setColor( int ch, QColor c )
 {
-    QString color = c.name();
-    m_chNames.at( ch )->setStyleSheet( "background-color:"+color );
+    m_chNames.at( ch )->setStyleSheet( ThemeManager::backStyle( c ) );
 }
 
 void DataWidget::setData( int ch, QString freq )

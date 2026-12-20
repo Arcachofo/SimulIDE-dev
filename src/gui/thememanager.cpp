@@ -123,6 +123,13 @@ void ThemeManager::setTextColor( QWidget* w, QColor light, QColor dark )
     w->setPalette( p );
 }
 
+QString ThemeManager::backStyle( QColor back )
+{
+    int luma = ( 299*back.red() + 587*back.green() + 114*back.blue() )/1000; // Perceived brightness
+    QColor text = luma > 140 ? QColor( Qt::black ) : QColor( Qt::white );
+    return "background-color:"+back.name()+"; color:"+text.name()+";";
+}
+
 void ThemeManager::onThemeChange( QObject* owner, std::function<void()> f )
 {
     // Remove callbacks of deleted owners
