@@ -38,6 +38,7 @@ ShiftReg::ShiftReg( QString type, QString id )
     m_tristate = true;
     m_parallelIn = false;
     m_ldInps = false;
+    m_syncLoad = false;
     m_bidir = false;
 
     m_dinPin = new IoPin( 0, QPoint(0,0), id+"-in0", 0, this, input ); // Will be configured later
@@ -76,6 +77,9 @@ ShiftReg::ShiftReg( QString type, QString id )
 
         new BoolProp<ShiftReg>("Parallel_input", tr("Parallel Input"),""
                               , this, &ShiftReg::parallelIn, &ShiftReg::setParallelIn, propNoCopy ),
+
+        new BoolProp<ShiftReg>("Sync_Load", tr("Synchronous Load"),""
+                              , this, &ShiftReg::syncLoad, &ShiftReg::setSyncLoad ),
 
         new BoolProp<ShiftReg>("Bidirectional", tr("Bidirectional"),""
                               , this, &ShiftReg::bidirectional, &ShiftReg::setBidirectional, propNoCopy ),
@@ -143,13 +147,14 @@ void ShiftReg::voltChanged()
 
         if( m_ldInps != ldInps ){
             m_ldInps = ldInps;
-            for( IoPin* pin : m_inpPin )
-                pin->changeCallBack( this, ldInps );
+            for( IoPin* pin : m_inpPin )      // Async load: follow inputs while loading
+                pin->changeCallBack( this, ldInps && !m_syncLoad );
         }
     }
 
     if( reset ) m_nextOutVal = 0;        // Reset shift register
-    else if( m_parallelIn && m_ldInps )  // Load parallel
+    else if( m_parallelIn && m_ldInps
+         && (!m_syncLoad || clkRising) ) // Load parallel (Sync: only at clock edge)
     {
         m_nextOutVal = 0;
         for( uint i=0; i<m_inpPin.size(); ++i )

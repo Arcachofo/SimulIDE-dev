@@ -32,6 +32,9 @@ class ShiftReg : public LogicComponent
         bool parallelIn() { return m_parallelIn; }
         void setParallelIn( bool p );
 
+        bool syncLoad() { return m_syncLoad; }
+        void setSyncLoad( bool s ) { m_syncLoad = s; }
+
         bool bidirectional() { return m_bidir; }
         void setBidirectional( bool b );
 
@@ -46,6 +49,7 @@ class ShiftReg : public LogicComponent
 
         //bool m_resetInv;
         bool m_parallelIn;
+        bool m_syncLoad;
         bool m_bidir;
         bool m_ldInps;
 
