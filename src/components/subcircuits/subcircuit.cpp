@@ -183,9 +183,18 @@ void SubCircuit::loadSubCircuit( QString doc )
 
     QList<Linker*> linkList;   // Linked  Component list
 
+    int prevFileRev = Component::s_fileRev;
+    Component::s_fileRev = 0;
+
     QStringList docLines = doc.split("\n");
     for( QString line : docLines )
     {
+        if( line.startsWith("<circuit") ) // Get file Revision
+        {
+            for( propStr_t prop : parseXmlProps( line ) )
+                if( prop.name == "rev" ) Component::s_fileRev = prop.value.toInt();
+            continue;
+        }
         if( !line.startsWith("<item") ) continue;
 
         QVector<propStr_t> properties = parseXmlProps( line );
@@ -301,6 +310,8 @@ void SubCircuit::loadSubCircuit( QString doc )
                 m_subcTunnels.append( tunnel );
             }
     }   }
+    Component::s_fileRev = prevFileRev;
+
     for( Linker* l : linkList ) l->createLinks( &m_compList );
 }
 

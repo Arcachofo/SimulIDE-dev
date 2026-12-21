@@ -217,6 +217,8 @@ void Circuit::loadStrDoc( QString &doc )
     QList<ShieldSubc*> shieldList;
 
     m_circRev = 0;
+    int prevFileRev = Component::s_fileRev;
+    Component::s_fileRev = 0; // No header (paste, undo): current format
     m_busy  = true;
     if( !m_undo && !m_redo ) m_LdPinMap.clear();
 
@@ -407,6 +409,7 @@ void Circuit::loadStrDoc( QString &doc )
                 else if( prop.name == "rev"     )
                 {
                     m_circRev  = prop.value.toInt();
+                    Component::s_fileRev = m_circRev;
                     //if( m_circRev < 240000 )
                     //{
                     //    qDebug() << "Warning: this file was created with an older version";
@@ -453,6 +456,7 @@ void Circuit::loadStrDoc( QString &doc )
     setAnimateLogic( m_animateLogic ); // Force Pin update
 
     m_subCircuit = nullptr;
+    Component::s_fileRev = prevFileRev;
     m_busy = false;
     QApplication::restoreOverrideCursor();
     setAnimateCurr( m_animateCurr );

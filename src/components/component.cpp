@@ -29,6 +29,7 @@
 
 int  Component::m_error = 0;
 bool Component::m_boardMode = false;
+int  Component::s_fileRev = 0;
 
 Component::Component( QString type, QString id )
          : CompBase( type, id )
@@ -153,9 +154,15 @@ void Component::setup()
     {
         QStringList pinList = m_invertedPins.split(",");
 
+        // Files saved before Rev 250602 list only the pins toggled on top of
+        // the inversion set by properties (Inverted, Invert_Inputs, Reset_Inverted...)
+        // and by component defaults. Newer files list all inverted pins.
+        bool oldFormat = s_fileRev > 0 && s_fileRev < 250602;
+
         for( Pin* pin : getPins() ){
             QString id = pin->pinId().split("-").last();
-            pin->setInverted( pinList.contains( id ) );  //userInvertPin();
+            if( oldFormat ){ if( pinList.contains( id ) ) pin->setInverted( !pin->inverted() ); }
+            else             pin->setInverted( pinList.contains( id ) );  //userInvertPin();
         }
         m_invertedPins.clear();
     }

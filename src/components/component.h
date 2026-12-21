@@ -163,6 +163,7 @@ class MAINMODULE_EXPORT Component : public CompBase, public QGraphicsItem, publi
         int m_linkNumber;
 
  static bool m_boardMode;
+ static int  s_fileRev; // Revision of the file being loaded (0 = current format)
 
         virtual void contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu );
         virtual void rotateCW();
