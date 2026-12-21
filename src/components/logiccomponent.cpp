@@ -5,6 +5,8 @@
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
+#include <algorithm>
+
 #include "logiccomponent.h"
 #include "circuitwidget.h"
 #include "simulator.h"
@@ -39,8 +41,9 @@ void LogicComponent::stamp()
 std::vector<Pin*> LogicComponent::getPins()
 {
     std::vector<Pin*> pins = IoComponent::getPins();
-    if( m_oePin  ) pins.emplace_back( m_oePin );
-    if( m_clkPin ) pins.emplace_back( m_clkPin );
+    // Clock or OE pin can be one of the input pins (FlipFlops, Counter...): don't list it twice
+    for( Pin* pin : { (Pin*)m_oePin, (Pin*)m_clkPin } )
+        if( pin && std::find( pins.begin(), pins.end(), pin ) == pins.end() ) pins.emplace_back( pin );
     return pins;
 }
 
