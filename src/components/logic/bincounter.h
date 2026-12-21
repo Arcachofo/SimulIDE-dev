@@ -46,6 +46,7 @@ class BinCounter : public LogicComponent
 
     private:
         void updatePins();
+        void updateCarry();
 
         int m_bits;
         int m_counter;
@@ -55,6 +56,7 @@ class BinCounter : public LogicComponent
         //bool m_resetInv;
         bool m_parallelIn;
         bool m_bidirectional;
+        bool m_countUp;
 
         IoPin* m_dirPin;
         IoPin* m_ldPin;

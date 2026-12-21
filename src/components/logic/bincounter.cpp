@@ -64,6 +64,7 @@ BinCounter::BinCounter( QString type, QString id)
     m_rcoPin->setVisible( false );
     m_rboPin->setVisible( false );
     m_bidirectional = false;
+    m_countUp = true;
     m_parallelIn = false;
     m_useRCO = false;
     setBits( 4 );
@@ -139,6 +140,8 @@ void BinCounter::stamp()
     m_rstPin->changeCallBack( this );
     m_ldPin->changeCallBack( this );
     m_clkPin->changeCallBack( this );
+    m_dirPin->changeCallBack( this, m_bidirectional ); // RCO/RBO depend on direction
+    m_countUp = m_dirPin->getInpState();
 
     LogicComponent::stamp();
 }
@@ -148,10 +151,15 @@ void BinCounter::voltChanged()
     updateClock();
     bool clkRising = ( m_clkState == Clock_Rising );
 
+    bool countUp = m_dirPin->getInpState();
+    bool dirChanged = ( countUp != m_countUp );
+    m_countUp = countUp;
+
     if( m_rstPin->getInpState() ) // Reset
     {
        m_counter = 0;
        m_nextOutVal = 0;
+       updateCarry();
     }
     else if( m_parallelIn && m_ldPin->getInpState() ) // Load
     {
@@ -160,31 +168,26 @@ void BinCounter::voltChanged()
             if( m_inpPin[i]->getInpState() ) m_counter |= 1<<i;
 
         m_nextOutVal = m_counter;
+        updateCarry();
     }
     else if( clkRising )              // Clock edge
     {
-        if( m_dirPin->getInpState() ) // Count up
-        {
-            m_counter++;
-            if     ( m_counter == m_topValue ) m_rcoPin->scheduleState( true, m_delayBase*m_delayMult );
-            else if( m_counter >  m_topValue )
-            {
-                m_counter = 0;
-                m_rcoPin->scheduleState( false, m_delayBase*m_delayMult );
-            }
-        }else{                        // Count down
-            m_counter--;
-            if     ( m_counter == 0 ) m_rboPin->scheduleState( true, m_delayBase*m_delayMult );
-            else if( m_counter < 0 )
-            {
-                m_counter = m_topValue;
-                m_rboPin->scheduleState( false, m_delayBase*m_delayMult );
-            }
-        }
+        if( countUp ){ if( ++m_counter > m_topValue ) m_counter = 0; }
+        else         { if( --m_counter < 0 )          m_counter = m_topValue; }
+
         m_nextOutVal = m_counter;
+        updateCarry();
     }
+    else if( dirChanged ) updateCarry(); // RCO/RBO are decoded from count and direction
+
     //qDebug() << "BinCounter::voltChanged" << m_counter;
     IoComponent::scheduleOutPuts( this );
+}
+
+void BinCounter::updateCarry() // RCO high at top counting up, RBO high at 0 counting down
+{
+    m_rcoPin->scheduleState(  m_countUp && m_counter == m_topValue, m_delayBase*m_delayMult );
+    m_rboPin->scheduleState( !m_countUp && m_counter == 0         , m_delayBase*m_delayMult );
 }
 
 void BinCounter::updatePins()
