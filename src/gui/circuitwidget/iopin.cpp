@@ -216,16 +216,23 @@ void IoPin::setOutState( bool high ) // Set Output to Hight or Low
 void IoPin::setStateZ( bool z )
 {
     m_stateZ = z;
-    if( z ){
-        //m_gndAdmit = 1/m_openImp;
-        //updtState();
-        m_outVolt = m_outLowV;
-        setImpedance( m_openImp );
-    }else {
+    if( z ) stampZ();
+    else {
         pinMode_t pm = m_pinMode; // Force old pinMode
         m_pinMode = undef_mode;
         setPinMode( pm );
 }   }
+
+void IoPin::stampZ() // High impedance: output driver off, keep pullup/pulldown
+{
+    double vddAdmit = m_vddAdmEx;
+    double gndAdmit = 1/m_openImp + m_gndAdmEx;
+    double current  = m_outHighV*vddAdmit + m_outLowV*gndAdmit;
+    m_admit   = vddAdmit + gndAdmit;
+    m_outVolt = current/m_admit;
+    ePin::stampAdmitance( m_admit );
+    ePin::stampCurrent( current );
+}
 
 double IoPin::getVoltage()
 {
@@ -238,7 +245,8 @@ void IoPin::setPullup( double p ) // previous 1e5
     if( p > 0 ) m_vddAdmEx = 1/p;
     else        m_vddAdmEx = 0;
 
-    if( m_pinMode < output || m_stateZ ) updtState();
+    if     ( m_stateZ )           stampZ();
+    else if( m_pinMode < output ) updtState();
     update();
 }
 
@@ -247,7 +255,8 @@ void IoPin::setPulldown( double p )
     if( p > 0 ) m_gndAdmEx = 1 / p;
     else        m_gndAdmEx = 0;
 
-    if( m_pinMode < output || m_stateZ ) updtState();
+    if     ( m_stateZ )           stampZ();
+    else if( m_pinMode < output ) updtState();
     update();
 }
 
@@ -285,10 +294,7 @@ void IoPin::setOpenImp( double imp )
 {
     m_openImp = imp;
 
-    if( m_pinMode == output && m_stateZ )
-    {
-        setImpedance( m_openImp );
-    }
+    if( m_stateZ ) stampZ();
 }
 
 void IoPin::setUserInverted( bool invert )
