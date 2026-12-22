@@ -172,6 +172,7 @@ void InoDebugger::setToolPath( QString path )
         if( QFile::exists( builder) )
         {
             m_version = 2;
+            m_toolPath.clear(); // Don't reuse path from a previous call
 
             QProcess getConfig( this );  // Get config
             getConfig.start( builder, { "config", "dump" } );
