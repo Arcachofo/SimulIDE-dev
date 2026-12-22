@@ -46,6 +46,8 @@ class AudioOut : public Component, public eResistor
         void updtProperties();
 
     private:
+        int queuedBytes();
+
         QAudioDeviceInfo m_deviceinfo;
         QAudioFormat     m_format;
 
@@ -61,4 +63,10 @@ class AudioOut : public Component, public eResistor
 
         bool m_started;
         bool m_buzzer;
+
+        int    m_maxQueue;  // Max audio data waiting to be played (bytes)
+        int    m_lastQueue; // Audio data queued after last write (bytes)
+        bool   m_discarded; // Some data discarded in this frame
+        bool   m_waiting;   // Audio device is waiting for more data to start playing
+        double m_rateCorr;  // Sample period correction
 };

@@ -64,6 +64,11 @@ AudioOut::AudioOut( QString type, QString id )
     m_impedance = 8;
     m_buzzer = false;
     m_audioOutput = nullptr;
+    m_maxQueue = 0;
+    m_lastQueue = 0;
+    m_discarded = false;
+    m_waiting = false;
+    m_rateCorr = 1;
 
     m_deviceinfo = QAudioDeviceInfo::defaultOutputDevice();
     if( m_deviceinfo.isNull() )
@@ -139,6 +144,16 @@ void AudioOut::stamp()
 
     if( m_deviceinfo.isNull() ) return;
 
+    // Audio is generated in bursts, one per frame: queue 2 frames at most to keep latency low
+    uint64_t fps = Simulator::self()->fps();
+    qint64 frame_us = 1000000/(fps ? fps : 1);
+    m_maxQueue = m_format.bytesForDuration( qMax( frame_us*2+20000, (qint64)100000 ) ); // 100 ms min to avoid gaps
+    m_lastQueue = 0;
+    m_discarded = false;
+    m_waiting = false;
+    m_rateCorr = 1;
+
+    m_audioOutput->setBufferSize( m_maxQueue*2 ); // Bigger than m_maxQueue or we can't know how much is queued
     m_audioBuffer = m_audioOutput->start();
     m_dataSize    = m_audioOutput->periodSize();
     m_dataBuffer.reserve( m_dataSize );
@@ -147,8 +162,26 @@ void AudioOut::stamp()
         Simulator::self()->addEvent( 1, this );
 }
 
+int AudioOut::queuedBytes()
+{
+    return m_audioOutput->bufferSize() - m_audioOutput->bytesFree();
+}
+
 void AudioOut::updateStep()
 {
+    if( m_audioOutput && m_maxQueue && Simulator::self()->isRunning() )
+    {
+        // Simulation and audio device clocks are different:
+        // correct sample rate slightly (1% max) to keep 1/3 of m_maxQueue at the start of each frame
+        int queue = queuedBytes();
+        double error = (double)queue/m_maxQueue - 1.0/3;
+        double corr  = qBound( -0.01, error*0.03, 0.01 );
+        m_rateCorr += (1+corr-m_rateCorr)*0.1;
+
+        // Data discarded but nothing played since last frame: device needs more data to start playing
+        m_waiting = m_discarded && queue >= m_lastQueue;
+        m_discarded = false;
+    }
     if( !m_changed ) return;
     m_changed = false;
 
@@ -180,7 +213,15 @@ void AudioOut::runEvent()
 
     if( m_dataBuffer.size() == m_dataSize )
     {
-        m_audioBuffer->write( m_dataBuffer.data(), m_dataSize );
+        // Discard data if too much queued: it would increase latency.
+        // Never write more than buffer size: it is accepted, but queued out of our control.
+        int maxQueue = m_waiting ? m_audioOutput->bufferSize() : m_maxQueue;
+        if( queuedBytes()+m_dataSize <= maxQueue )
+        {
+            m_audioBuffer->write( m_dataBuffer.data(), m_dataSize );
+            m_lastQueue = queuedBytes();
+        }
+        else m_discarded = true;
         m_dataBuffer.clear();
     }
     double realSpeed = Simulator::self()->realSpeed();
@@ -191,7 +232,7 @@ void AudioOut::runEvent()
     }
     realSpeed *= (1e12/10000);
 
-    uint64_t nextEvent = realSpeed/m_format.sampleRate();
+    uint64_t nextEvent = realSpeed*m_rateCorr/m_format.sampleRate();
     Simulator::self()->addEvent( nextEvent, this ); // 25 us
 }
 
