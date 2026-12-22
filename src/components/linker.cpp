@@ -47,13 +47,21 @@ void Linker::createLinks( QList<Component*>* compList )
     {
         if( uid.isEmpty() ) continue;
 
+        Component* linked = nullptr;
         for( Component* comp : *compList )
-            if( comp->getUid().contains( uid ) )
-            {
-                if( comp->setLinkedTo( this ) ) m_linkedComp.append( comp );
-                break;
-            }
+        {
+            if( comp->getUid() == uid ){ linked = comp; break; }
+            if( !linked && comp->getUid().contains( uid ) ) linked = comp;
+        }
+        if( linked && linked->setLinkedTo( this ) ) m_linkedComp.append( linked );
     }
+}
+
+void Linker::restoreLinks( QList<Component*>* compList ) // Undo/Redo: replace links with the ones in m_linkedStr
+{
+    for( Component* comp : m_linkedComp ) comp->setLinkedTo( nullptr );
+    m_linkedComp.clear();
+    createLinks( compList );
 }
 
 void Linker::startLinking()  // Start linking Components

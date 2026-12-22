@@ -496,7 +496,9 @@ void Circuit::loadStrDoc( QString &doc )
         for( Node* joint : nodeList ) joint->checkRemove(); // Only removed if some missing connector
 
     for( ShieldSubc* shield : shieldList ) shield->connectBoard();
-    for( Linker*     linker : linkList   )linker->createLinks( &compList );
+    if( m_undo || m_redo ) // Linked Components could be not created yet: link at the end of restoreState()
+         for( Linker* linker : linkList ) m_restoreLinks.append( dynamic_cast<Component*>(linker)->getUid() );
+    else for( Linker* linker : linkList ) linker->createLinks( &compList );
 
     setAnimateLogic( m_animateLogic ); // Force Pin update
 
@@ -827,6 +829,9 @@ void Circuit::beginUndoStep() // Save current state
     for( Connector* conn : m_oldConns ) m_compStrMap.insert( conn, conn->toString() );
     for( Node*      node : m_oldNodes ) m_compStrMap.insert( node, node->toString() );
     for( Component* comp : m_oldComps ) m_compStrMap.insert( comp, comp->toString() );
+
+    m_oldLinks.clear();
+    for( Component* comp : m_linkers ) m_oldLinks.insert( comp, dynamic_cast<Linker*>(comp)->getLinks() );
 }
 
 void Circuit::endUndoStep()   //
@@ -845,6 +850,14 @@ void Circuit::calcCircuitChanges()   // Calculates created/removed
     for( Connector* conn : removedConns ) addCompChange( conn->getUid(), COMP_STATE_NEW, m_compStrMap.value(conn) );
     for( Node*      node : removedNodes ) addCompChange( node->getUid(), COMP_STATE_NEW, m_compStrMap.value(node) );
     for( Component* comp : removedComps ) addCompChange( comp->getUid(), COMP_STATE_NEW, m_compStrMap.value(comp) );
+
+    // Links lost because linked Components were removed
+    for( Component* comp : m_oldLinks.keys() )
+    {
+        if( !m_compList.contains( comp ) ) continue; // Linker also removed
+        QString oldLinks = m_oldLinks.value( comp );
+        if( dynamic_cast<Linker*>(comp)->getLinks() != oldLinks ) addCompChange( comp->getUid(), "Links", oldLinks );
+    }
 
     // Items Created /// qDebug() << "Circuit::calcCicuitChanges Created:";
     QList<Connector*> createdConns = substract( m_connList, m_oldConns );
@@ -876,6 +889,7 @@ void Circuit::restoreState()
     m_busy = true;
 
     circChange& step = m_undoStack[ m_undoIndex ];
+    m_restoreLinks.clear();
 
     int iStep, i;
     if( m_undo ) { iStep = -1; i = step.compChanges.size()-1; }
@@ -906,10 +920,20 @@ void Circuit::restoreState()
         {
             if( m_undo && cChange->redoValue.isEmpty() ) cChange->redoValue = comp->getPropStr( propName );
             comp->setPropStr( propName, propVal );
+            if( propName == "Links" ) m_restoreLinks.append( cChange->component );
         }
     }
     m_busy = false;
     deleteRemoved();                      // Delete Removed Components;
+
+    for( QString uid : m_restoreLinks )   // All Components exist now: create links
+    {
+        Component* comp = getCompById( uid );
+        Linker*  linker = dynamic_cast<Linker*>( comp );
+        if( !linker ) continue;
+        linker->restoreLinks( &m_compList );
+        addLinkerComp( comp );
+    }
     for( Connector* con : m_connList ) {
         if( m_board && m_board->m_boardMode ) con->setVisib( false );
         else{

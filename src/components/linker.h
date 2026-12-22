@@ -36,6 +36,7 @@ class MAINMODULE_EXPORT Linker
  static Linker* m_selecComp;
 
         virtual void createLinks( QList<Component*>* );
+        void restoreLinks( QList<Component*>* compList );
         virtual void compSelected( Component* comp );
 
         void showLinked( bool show );
