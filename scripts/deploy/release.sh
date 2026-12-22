@@ -13,7 +13,7 @@
 # Output in dist/<VERSION>-<RELEASE>/ (see config.sh):
 #   SimulIDE_<ver>-x86_64.AppImage      Linux
 #   SimulIDE_<ver>_Win64.zip            Windows (shared Qt, DLLs bundled)
-#   components/{linux,windows}/<Set>.zip, components/components.txt, components/info/
+#   components/{linux,windows}/<Set>.zip, components/components2.txt, components/info/
 #   manifest.txt                        commits, Qt versions, SHA256 of every artifact
 #   logs/<step>.log
 #
@@ -21,6 +21,10 @@
 # plugins link against.
 
 set -euo pipefail
+
+# New plugin sets version for each release run, unless set from the environment.
+# Must be set before config.sh, which would reuse the one saved in the dist folder.
+PLUGIN_STAMP="${PLUGIN_STAMP:-$(date +%y%m%d%H%M)}"
 source "$(dirname "$0")/config.sh"
 
 DO_LINUX=0; DO_WIN=0; SKIP_QEMU=0; ALLOW_DIRTY=""; CLEAN="--clean"; SMOKE=""
@@ -104,7 +108,7 @@ step catalog                  bash "$D/package_plugins.sh" catalog
 
 manifest ""
 manifest "SHA256:"
-(cd "$DIST_DIR" && find . -maxdepth 3 -type f \( -name '*.AppImage' -o -name '*.zip' -o -name 'components.txt' \) \
+(cd "$DIST_DIR" && find . -maxdepth 3 -type f \( -name '*.AppImage' -o -name '*.zip' -o -name 'components2.txt' \) \
     -not -path './work/*' | sort | xargs sha256sum) >> "$DIST_DIR/manifest.txt"
 
 echo

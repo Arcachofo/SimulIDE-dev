@@ -30,10 +30,10 @@ BUILD_WIN="${BUILD_WIN:-$REPO_ROOT/build_dist_W64}"
 DIST_DIR="${DIST_DIR:-$REPO_ROOT/dist/$FULL_VERSION}"
 LOG_DIR="$DIST_DIR/logs"
 
-# Version stamp of the plugin sets in components.txt (yymmddHHMM).
-# Created once per dist folder and kept in $DIST_DIR/plugin_stamp, so the
-# Linux and Windows runs of one release share it. Delete that file (or set
-# PLUGIN_STAMP) to publish a plugin update.
+# Version stamp of the plugin sets in components2.txt (yymmddHHMM).
+# release.sh creates a new one in each run and saves it in $DIST_DIR/plugin_stamp.
+# Scripts run on their own (package_plugins.sh) reuse the saved one, so zips
+# and catalog match. Set PLUGIN_STAMP to force a value.
 if [ -z "${PLUGIN_STAMP:-}" ]; then
     if [ -f "$DIST_DIR/plugin_stamp" ]; then PLUGIN_STAMP="$(cat "$DIST_DIR/plugin_stamp")"
     else PLUGIN_STAMP="$(date +%y%m%d%H%M)"; fi

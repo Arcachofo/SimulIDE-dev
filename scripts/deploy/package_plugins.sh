@@ -4,13 +4,14 @@
 # Usage:
 #   package_plugins.sh linux    plugins/<p>/build/bin/lib<p>.so -> $DIST_DIR/components/linux/<Set>.zip
 #   package_plugins.sh win      plugins/<p>/build_w/bin/<p>.dll -> $DIST_DIR/components/windows/<Set>.zip
-#   package_plugins.sh catalog  $DIST_DIR/components/components.txt + info/<Set>.txt
+#   package_plugins.sh catalog  $DIST_DIR/components/components2.txt + info/<Set>.txt
 #
 # Plugin -> set mapping: scripts/deploy/plugin_sets.txt
 # Zip layout: <Set>/<plugin binary>, extracted by the installer to
-# <config>/components/<Set>/, where ComponentList loads the plugin.
+# <config>/components2/<Set>/, where ComponentList loads the plugin.
+# plugins/<p>/resources/<Set>/examples/, if present, is added as <Set>/examples/.
 #
-# The catalog starts from resources/components/components.txt (if present),
+# The catalog starts from resources/components/components2.txt (if present),
 # replaces/adds the plugin set lines with version $PLUGIN_STAMP and lists
 # only the sets whose zip exists for at least one OS. Use the same
 # PLUGIN_STAMP for both OS packages of a release (release.sh does).
@@ -50,7 +51,14 @@ package_os() { # <linux|win>
 
         # Third-party notices embedded in the plugin (e.g. ROM-NOTICE.txt, LICENSE-*.txt) also go in the zip
         if [ -d "$REPO_ROOT/plugins/$p/resources" ]; then
-            find "$REPO_ROOT/plugins/$p/resources" \( -name '*NOTICE*.txt' -o -name 'LICENSE*.txt' \) -exec cp {} "$work/$set/" \;
+            find "$REPO_ROOT/plugins/$p/resources" -not -path '*/examples/*' \( -name '*NOTICE*.txt' -o -name 'LICENSE*.txt' \) -exec cp {} "$work/$set/" \;
+        fi
+
+        # Examples go as real files (not in the .qrc): the Files tab lists <Set>/examples from disk
+        if [ -d "$REPO_ROOT/plugins/$p/resources/$set/examples" ]; then
+            cp -r "$REPO_ROOT/plugins/$p/resources/$set/examples" "$work/$set/"
+            # Big linker maps and debug binaries (ESP: hundreds of MB) are not needed to run the examples
+            find "$work/$set/examples" -type f -size +1M \( -name '*.map' -o -name '*.elf' \) -delete
         fi
 
         if [ "$target" = win ]; then
@@ -65,8 +73,8 @@ package_os() { # <linux|win>
 }
 
 write_catalog() {
-    local template="$REPO_ROOT/resources/components/components.txt"
-    local out="$COMP_DIR/components.txt"
+    local template="$REPO_ROOT/resources/components/components2.txt"
+    local out="$COMP_DIR/components2.txt"
     mkdir -p "$COMP_DIR/info"
 
     # Sets with a zip for at least one OS: "set;description;file;version;category"

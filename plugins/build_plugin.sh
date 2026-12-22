@@ -10,7 +10,7 @@
 #
 # Environment:
 #   JOBS        parallel make jobs (default: nproc)
-#   MXE_SHARED  MXE tree with the shared Qt5 (win only, default /home/user/mxe)
+#   MXE_SHARED  MXE tree with the shared Qt5 (win only, default ~/mxe-shared)
 #   QMAKE       qmake to use for linux (default: qmake)
 
 set -e
@@ -35,7 +35,7 @@ case "$TARGET" in
         ;;
     win)
         BUILD_DIR="$PLUGIN_DIR/build_w"
-        MXE_SHARED="${MXE_SHARED:-/home/user/mxe}"
+        MXE_SHARED="${MXE_SHARED:-$HOME/mxe-shared}"
         export PATH="$MXE_SHARED/usr/bin:$PATH"
         QMAKE_BIN="x86_64-w64-mingw32.shared-qmake-qt5"
         if [ ! -f "$PLUGINS_DIR/../lib/libsimulide.a" ]; then
