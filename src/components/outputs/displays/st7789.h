@@ -19,4 +19,7 @@ class St7789 : public St77xx
 
  static Component* construct( QString type, QString id );
  static LibraryItem* libraryItem();
+
+    protected:
+        void setRamSize( int x, int y ) override;
 };

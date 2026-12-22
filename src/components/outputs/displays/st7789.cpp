@@ -32,3 +32,8 @@ St7789::St7789( QString type, QString id )
     setScale( 1 );
 }
 St7789::~St7789(){}
+
+void St7789::setRamSize( int, int ) // RAM is always 240x320, smaller displays show part of it
+{
+    TftController::setRamSize( m_maxWidth, m_maxHeight );
+}

@@ -37,7 +37,7 @@ class TftController : public Component
 
         void printImage();
 
-        void setRamSize( int x, int y );
+        virtual void setRamSize( int x, int y );
         void setStartX( uint16_t sx );
         void setStartY( uint16_t sy );
         void setEndX( uint16_t ex );
