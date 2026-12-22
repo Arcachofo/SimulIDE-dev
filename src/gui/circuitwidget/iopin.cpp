@@ -167,6 +167,8 @@ void IoPin::setPinMode( pinMode_t mode )
             m_vddAdmit = high_imp;
             m_gndAdmit = low_imp;
             m_outState = true;
+            m_admit = 1/cero_doub;
+            ePin::stampAdmitance( m_admit );
             break;
     }
     if( m_pinMode > input ) IoPin::setOutState( m_outState );
