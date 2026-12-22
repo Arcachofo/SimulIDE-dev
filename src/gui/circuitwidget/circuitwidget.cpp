@@ -335,7 +335,7 @@ void CircuitWidget::openCirc()
 
 void CircuitWidget::loadCirc( QString path )
 {
-    if( path.isEmpty() || !(path.endsWith(".sim2") || path.endsWith(".sim1")) )
+    if( path.isEmpty() || !(path.endsWith(".sim2") || path.endsWith(".sim1") || path.endsWith(".simu")) )
         return;
 
     if( !newCircuit() ) return;
@@ -357,13 +357,14 @@ void CircuitWidget::loadCirc( QString path )
 
 void CircuitWidget::saveCirc()
 {
-    if( m_curCirc.isEmpty() ) saveCircAs();
+    if( m_curCirc.isEmpty() || m_curCirc.endsWith(".simu") ) saveCircAs(); // Don't overwrite old .simu files
     else                      saveCirc( m_curCirc );
 }
 
 void CircuitWidget::saveCircAs()
 {
-    const QString dir = m_lastCircDir;
+    QString dir = m_lastCircDir;
+    if( dir.endsWith(".simu") ) dir.replace( dir.size()-5, 5, ".sim2" ); // Old files are saved in current format
     QString fileName = QFileDialog::getSaveFileName( MainWindow::self(), tr("Save Circuit"), dir,
                                                      tr("Circuits (*.sim2);;All files (*.*)") );
     if( fileName.isEmpty() ) return;
@@ -374,6 +375,7 @@ void CircuitWidget::saveCircAs()
 void CircuitWidget::saveCirc( QString file )
 {
     if     (  file.endsWith(".sim1") ) file.replace(".sim1",".sim2");
+    else if(  file.endsWith(".simu") ) file.replace( file.size()-5, 5, ".sim2" );
     else if( !file.endsWith(".sim2") ) file.append(".sim2");
 
     if( Circuit::self()->saveCircuit( file ) )

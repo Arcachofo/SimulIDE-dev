@@ -117,7 +117,7 @@ int main( int argc, char *argv[] )
                 qDebug() <<"ERROR: unrecognized argument"<< arg;
                 break;
             }
-            if( arg.endsWith(".sim2") || arg.endsWith(".sim1"))
+            if( arg.endsWith(".sim2") || arg.endsWith(".sim1") || arg.endsWith(".simu") )
             {
                 QTimer::singleShot( 500, CircuitWidget::self()
                                   , [arg,noGui]()->void{ CircuitWidget::self()->loadCirc( arg );

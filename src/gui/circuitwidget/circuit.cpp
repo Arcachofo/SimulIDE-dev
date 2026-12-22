@@ -33,6 +33,7 @@
 #include "tunnel.h"
 #include "currentwidget.h"
 #include "thememanager.h"
+#include "simuconverter.h"
 
 Circuit* Circuit::m_pSelf = nullptr;
 
@@ -192,8 +193,12 @@ void Circuit::loadCircuit( QString filePath )
 
     m_linkers.clear();
 
+    m_notLoaded.clear();
+
     QString doc = fileToString( filePath, "Circuit::loadCircuit" );
-    loadStrDoc( doc );
+    bool isSimu = filePath.endsWith(".simu");
+    if( isSimu && !convertSimu( doc ) ) m_error = 1;
+    else                              loadStrDoc( doc );
 
     m_busy = false;
     m_loading = false;
@@ -203,7 +208,39 @@ void Circuit::loadCircuit( QString filePath )
         m_graphicView->zoomToFit();
         qDebug() << "Circuit Loaded: ";
         qDebug() << filePath;
-}   }
+    }
+    if( isSimu ) showNotLoaded();
+}
+
+bool Circuit::convertSimu( QString &doc ) // Convert old .simu file to current format
+{
+    SimuConverter converter;
+    doc = converter.convert( doc );
+    m_notLoaded += converter.dropped();
+
+    if( converter.error().isEmpty() ) return true;
+
+    qDebug() << "Circuit::convertSimu ERROR:" << converter.error();
+    if( !CircuitWidget::self()->isHiddenGui() )
+        QMessageBox::warning( MainWindow::self(), tr("Load Circuit")
+                            , tr("Cannot read old .simu file:")+"\n"+converter.error() );
+    return false;
+}
+
+void Circuit::showNotLoaded() // Inform about Components in .simu file not available in this version
+{
+    if( m_notLoaded.isEmpty() ) return;
+
+    qDebug() << "Components not loaded:" << m_notLoaded;
+    if( !CircuitWidget::self()->isHiddenGui() )
+    {
+        QStringList list = m_notLoaded.mid( 0, 20 );
+        if( m_notLoaded.size() > 20 ) list.append("...");
+        QMessageBox::information( MainWindow::self(), tr("Load Circuit")
+                                , tr("Some Components are not available and were not loaded:")+"\n\n"+list.join("\n") );
+    }
+    m_notLoaded.clear();
+}
 
 void Circuit::loadStrDoc( QString &doc )
 {
@@ -238,6 +275,8 @@ void Circuit::loadStrDoc( QString &doc )
             {
                 Pin* startpin = nullptr;
                 Pin* endpin   = nullptr;
+                bool startMissing = false;
+                bool endMissing   = false;
                 QString startpinid, endpinid;
                 QStringList pointList;
                 QString colorStr;
@@ -250,6 +289,11 @@ void Circuit::loadStrDoc( QString &doc )
                     else if( prop.name == "pointList" ) pointList  = prop.value.split(",");
                     else if( prop.name == "uid"       ) uid        = prop.value;
                     else if( prop.name == "color"     ) colorStr   = prop.value;
+                }
+                for( QString id : m_notLoaded ) // Component not available: don't connect to other Pin at the same place
+                {
+                    if( startpinid.startsWith( id+"-" ) ) startMissing = true;
+                    if( endpinid.startsWith( id+"-" )   ) endMissing   = true;
                 }
                 if( m_pasting )
                 {
@@ -266,13 +310,13 @@ void Circuit::loadStrDoc( QString &doc )
                     endpin   = m_LdPinMap.value( endpinid );
                 }
 
-                if( !startpin ) // Pin not found by name... find it by pos
+                if( !startpin && !startMissing ) // Pin not found by name... find it by pos
                 {
                     int itemX = pointList.first().toInt();
                     int itemY = pointList.at(1).toInt();
                     startpin = findPin( itemX, itemY, startpinid );
                 }
-                if( !endpin ) // Pin not found by name... find it by pos
+                if( !endpin && !endMissing ) // Pin not found by name... find it by pos
                 {
                     int itemX = pointList.at( pointList.size()-2 ).toInt();
                     int itemY = pointList.last().toInt();
@@ -337,6 +381,7 @@ void Circuit::loadStrDoc( QString &doc )
                     Component* comp = createItem( type, newUid );
 
                     if( !comp ){ qDebug() << " ERROR Creating Component: "<< type << uid;
+                        m_notLoaded.append( uid );
                         continue; }
 
                     if( type == "Subcircuit")
@@ -542,13 +587,18 @@ void Circuit::importCircuit()
     QString filePath = QFileDialog::getOpenFileName( 0l, tr("Import Circuit"), m_filePath,
                                           tr("Circuits (*.sim*);;All files (*.*)"));
 
-    if( !filePath.endsWith(".sim2") && !filePath.endsWith(".sim1")) return;
+    bool isSimu = filePath.endsWith(".simu");
+    if( !filePath.endsWith(".sim2") && !filePath.endsWith(".sim1") && !isSimu ) return;
+
+    m_notLoaded.clear();
 
     QString doc = fileToString( filePath, "Circuit::importCirc" );
+    if( isSimu && !convertSimu( doc ) ) return;
     QApplication::clipboard()->setText( doc );
 
     m_eventpoint = QPointF(0,0);
     paste( QPointF(0,0) );
+    if( isSimu ) showNotLoaded();
 }
 
 void Circuit::addNode( Node* node )
@@ -1192,7 +1242,7 @@ void Circuit::dropEvent( QGraphicsSceneDragDropEvent* event )
         Component* image = createComponent("Image", "", cPos );
         if( image ) image->setBackground( file );
     }
-    else if( file.endsWith(".sim2") || file.endsWith(".sim1") )
+    else if( file.endsWith(".sim2") || file.endsWith(".sim1") || file.endsWith(".simu") )
     {
         CircuitWidget::self()->loadCirc( file );
     }

@@ -116,7 +116,8 @@ void FileBrowser::open()
     if( m_fileSystemModel->isDir( currentIndex() ) ) setPath( path );
     else{
         if( path.endsWith(".sim2")
-         || path.endsWith(".sim1") ) CircuitWidget::self()->loadCirc( path );
+         || path.endsWith(".sim1")
+         || path.endsWith(".simu") ) CircuitWidget::self()->loadCirc( path );
         else                         EditorWindow::self()->loadFile( path );
     }
 }

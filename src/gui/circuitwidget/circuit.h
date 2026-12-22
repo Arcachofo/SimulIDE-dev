@@ -145,6 +145,8 @@ class Circuit : public QGraphicsScene
         void setFilePath( QString f ) { m_filePath = f; }
 
         bool saveString( QString fileName, QString doc );
+        bool convertSimu( QString &doc );
+        void showNotLoaded();
         QString circuitToString();
 
         int circuitRev() { return m_circRev; }
@@ -265,6 +267,8 @@ class Circuit : public QGraphicsScene
         QMap<CompBase*, QString> m_compStrMap;
 
         QList<Component*> m_linkers;
+
+        QStringList m_notLoaded; // Components in file not available in this version
 
         uint32_t* m_background;
         uint32_t* m_foreground;
