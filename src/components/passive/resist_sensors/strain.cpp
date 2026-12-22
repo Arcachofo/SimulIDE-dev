@@ -45,14 +45,14 @@ Strain::Strain( QString type, QString id )
     VarResBase::setVal( 0 );
 
     addPropGroup( { tr("Main"), {
-        new DoubProp<Strain>("Force_N", tr("Current Value"), "N"
-                            , this, &Strain::getVal, &Strain::setVal ),
-
         new DoubProp<Strain>("Min_Force_N", tr("Minimum Value"), "N"
                             , this, &Strain::minVal,  &Strain::setMinVal ),
 
         new DoubProp<Strain>("Max_Force_N", tr("Maximum Value"), "N"
                             , this, &Strain::maxVal, &Strain::setMaxVal ),
+
+        new DoubProp<Strain>("Force_N", tr("Current Value"), "N"
+                            , this, &Strain::getVal, &Strain::setVal ),
 
         new DoubProp<Strain>("Dial_Step", tr("Dial Step"), "N"
                             , this, &Strain::getStep, &Strain::setStep )

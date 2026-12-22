@@ -40,14 +40,14 @@ Ldr::Ldr( QString type, QString id )
     setVal( 1 );
 
     addPropGroup( { tr("Main"), {
-        new DoubProp<Ldr>("Lux", tr("Current Value"), "Lux"
-                         , this, &Ldr::getVal, &Ldr::setVal ),
-
         new DoubProp<Ldr>("Min_Lux", tr("Minimum Value"), "Lux"
                          , this, &Ldr::minVal, &Ldr::setMinVal ),
 
         new DoubProp<Ldr>("Max_Lux", tr("Maximum Value"), "Lux"
                          , this, &Ldr::maxVal, &Ldr::setMaxVal ),
+
+        new DoubProp<Ldr>("Lux", tr("Current Value"), "Lux"
+                         , this, &Ldr::getVal, &Ldr::setVal ),
 
         new DoubProp<Ldr>("Dial_Step", tr("Dial Step"), "Lux"
                          , this, &Ldr::getStep, &Ldr::setStep )
