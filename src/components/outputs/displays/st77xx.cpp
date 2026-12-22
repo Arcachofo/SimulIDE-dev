@@ -21,6 +21,7 @@ St77xx::St77xx( QString type, QString id )
     m_graphical = true;
 
     m_pixelMode = 6;
+    m_addrBytes = 2; // These controllers always use 2 bytes, for any display size
 
     m_pin.resize( 6 );
     m_pin[0] = &m_pinDC;

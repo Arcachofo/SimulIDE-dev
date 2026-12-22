@@ -39,7 +39,6 @@ GC9A01A::GC9A01A( QString type, QString id )
     setDisplaySize( m_maxWidth, m_maxHeight );
     setScale( 1 );
 
-    m_addrBytes = 2;
     m_mirrorPanel = true;
 
     remProperty("Width");
