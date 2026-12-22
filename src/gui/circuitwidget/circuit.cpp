@@ -678,6 +678,7 @@ void Circuit::removeComp( Component* comp )
     if( !m_compRemoved ) return;
 
     if( m_compList.contains( comp ) ) m_compList.removeOne( comp );
+    m_linkers.removeOne( comp );
     removeItem( comp );
     m_compMap.remove( comp->getUid() );
     if( !m_removedComps.contains( comp ) ) m_removedComps.append( comp );
@@ -710,6 +711,8 @@ void Circuit::clearCircuit() // Remove everything ( Clear Circuit )
     m_bckpTimer.stop();
     m_changed = false;
     if( m_simulator->isRunning() ) CircuitWidget::self()->powerCircOff();
+
+    m_linkers.clear(); // Circuit can be painted while deleting Components (AudioOut runs an event loop)
 
     for( Component* comp : m_compList )
     {
