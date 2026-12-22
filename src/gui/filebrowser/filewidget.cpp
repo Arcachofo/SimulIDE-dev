@@ -6,7 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QVBoxLayout>
-#include <QListWidget>
+#include <QTreeWidget>
 #include <QPushButton>
 #include <QLineEdit>
 #include <QMenu>
@@ -15,6 +15,7 @@
 
 #include "filewidget.h"
 #include "mainwindow.h"
+#include "installer.h"
 #include "thememanager.h"
 
 FileWidget* FileWidget::m_pSelf = nullptr;
@@ -27,7 +28,10 @@ FileWidget::FileWidget( QWidget* parent )
     
     this->setOrientation( Qt::Vertical );
     
-    m_bookmarks = new QListWidget( this );
+    m_bookmarks = new QTreeWidget( this );
+    m_bookmarks->setColumnCount( 1 );
+    m_bookmarks->setHeaderHidden( true );
+    m_bookmarks->setExpandsOnDoubleClick( false ); // Single click already expands
     this->addWidget( m_bookmarks );
 
     QWidget* pathWidget = new QWidget( this );
@@ -57,14 +61,16 @@ FileWidget::FileWidget( QWidget* parent )
     
     addEntry("FileSystem", QDir::rootPath() );
     addEntry("Home",       QDir::homePath() );
-    //addEntry("Examples",   MainWindow::self()->getFilePath("examples") );
     //addEntry("Data",       MainWindow::self()->getFilePath("data") );
     addEntry("User Data",  MainWindow::self()->userPath() );
     addEntry("Settings",   settingsDir );
     addEntry("Last Project", NULL, true );
 
-    connect( m_bookmarks, SIGNAL( itemClicked( QListWidgetItem* )), 
-             this,        SLOT(   itemClicked( QListWidgetItem* )), Qt::UniqueConnection);
+    m_examples = addEntry("Examples", "", true );
+    updateExamples();
+
+    connect( m_bookmarks, SIGNAL( itemClicked( QTreeWidgetItem*, int )),
+             this,        SLOT(   itemClicked( QTreeWidgetItem*, int )), Qt::UniqueConnection);
              
     //connect( m_searchFiles, SIGNAL( editingFinished() ),
     //         this,          SLOT( searchChanged() ), Qt::UniqueConnection);
@@ -88,8 +94,8 @@ FileWidget::FileWidget( QWidget* parent )
 
     ThemeManager::self()->onThemeChange( this, [this](){
         m_cdUpButton->setIcon( ThemeManager::self()->icon(":/cdup.png") );
-        for( int i=0; i<m_bookmarks->count(); ++i )
-            m_bookmarks->item( i )->setIcon( ThemeManager::self()->icon(":/open.svg") );
+        for( QTreeWidgetItemIterator it( m_bookmarks ); *it; ++it )
+            (*it)->setIcon( 0, ThemeManager::self()->icon(":/open.svg") );
     });
 }
 FileWidget::~FileWidget(){}
@@ -106,21 +112,39 @@ void FileWidget::writeSettings()
     }
     settings->endArray(); 
     
-    while( m_bookmarks->count() ) delete m_bookmarks->takeItem( 0 );
+    m_examples = nullptr;
+    m_bookmarks->clear();
 }
 
-void FileWidget::addEntry( QString name, QString path, bool force )
+QTreeWidgetItem* FileWidget::addEntry( QString name, QString path, bool force, QTreeWidgetItem* parent )
 {
-    if( !force && !QDir( path ).exists() ) return;
+    if( !force && !QDir( path ).exists() ) return nullptr;
 
-    QListWidgetItem* item = new QListWidgetItem( name, m_bookmarks, 0 );
-    item->setData( 4, path );
+    QTreeWidgetItem* item = parent ? new QTreeWidgetItem( parent ) : new QTreeWidgetItem( m_bookmarks );
+    item->setText( 0, name );
+    item->setData( 0, Qt::UserRole, path );
     
     QFont font;
     font.setPixelSize( 11*MainWindow::self()->fontScale() );
     font.setWeight( QFont::DemiBold );
-    item->setFont( font );
-    item->setIcon( ThemeManager::self()->icon(":/open.svg") );
+    item->setFont( 0, font );
+    item->setIcon( 0, ThemeManager::self()->icon(":/open.svg") );
+    return item;
+}
+
+void FileWidget::updateExamples()
+{
+    if( !m_examples ) return;
+
+    bool expanded = m_examples->isExpanded();
+    qDeleteAll( m_examples->takeChildren() );
+
+    const QMap<QString, QString> dirs = MainWindow::self()->installer()->exampleDirs();
+    for( auto it = dirs.constBegin(); it != dirs.constEnd(); ++it )
+        addEntry( it.key(), it.value(), false, m_examples );
+
+    m_examples->setHidden( m_examples->childCount() == 0 );
+    m_examples->setExpanded( expanded );
 }
 
 void FileWidget::addBookMark( QString path )
@@ -137,20 +161,27 @@ void FileWidget::addBookMark( QString path )
 
 void FileWidget::remBookMark()
 {
-    QListWidgetItem* item =  m_bookmarks->takeItem( m_bookmarks->currentRow() );
-    m_bookmarkList.removeOne( item->data( 4 ).toString() );
+    QTreeWidgetItem* item = m_bookmarks->currentItem();
+    if( !item || item == m_examples || item->parent() ) return;
+
+    m_bookmarkList.removeOne( item->data( 0, Qt::UserRole ).toString() );
     delete item;
 }
 
-void FileWidget::itemClicked( QListWidgetItem* item  )
+void FileWidget::itemClicked( QTreeWidgetItem* item, int )
 {
+    if( item == m_examples )
+    {
+        item->setExpanded( !item->isExpanded() );
+        return;
+    }
     QString path = NULL;
-    if ( item->text().compare("Last Project") == 0 ) {
+    if ( !item->parent() && item->text( 0 ).compare("Last Project") == 0 ) {
         QSettings* settings = MainWindow::self()->settings();
         QFileInfo fileInfo(settings->value("lastCircDir").toString());
         path = fileInfo.absolutePath();
     } else {
-        path = item->data( 4 ).toString();
+        path = item->data( 0, Qt::UserRole ).toString();
     }
     m_fileBrowser->setPath( path );
 }
@@ -178,10 +209,10 @@ void FileWidget::pathChanged()
 
 void FileWidget::contextMenuEvent( QContextMenuEvent* event )
 {
-    QListWidgetItem* item =  m_bookmarks->currentItem();
-    if( !item ) return;
+    QTreeWidgetItem* item = m_bookmarks->currentItem();
+    if( !item || item == m_examples || item->parent() ) return;
     
-    if( m_bookmarkList.contains( item->data( 4 ).toString() ) )
+    if( m_bookmarkList.contains( item->data( 0, Qt::UserRole ).toString() ) )
     {
         QPoint eventPos = event->globalPos();
         QMenu menu;

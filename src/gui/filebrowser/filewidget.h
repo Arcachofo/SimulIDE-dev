@@ -11,9 +11,9 @@
 
 #include "filebrowser.h"
 
-class QListWidget;
+class QTreeWidget;
 class QPushButton;
-class QListWidgetItem;
+class QTreeWidgetItem;
 
 class FileWidget : public QSplitter
 {
@@ -31,10 +31,12 @@ class FileWidget : public QSplitter
         
         void writeSettings();
 
-        void addEntry( QString name, QString path, bool force = false );
+        QTreeWidgetItem* addEntry( QString name, QString path, bool force = false, QTreeWidgetItem* parent = nullptr );
+
+        void updateExamples(); // Show examples of installed component sets
 
     private slots:
-        void itemClicked( QListWidgetItem* );
+        void itemClicked( QTreeWidgetItem* item, int );
         void remBookMark();
         void pathChanged();
         void searchChanged();
@@ -48,7 +50,8 @@ class FileWidget : public QSplitter
         QStringList m_bookmarkList;
         
         FileBrowser* m_fileBrowser;
-        QListWidget* m_bookmarks;
+        QTreeWidget* m_bookmarks;
+        QTreeWidgetItem* m_examples;
         //QLineEdit*   m_searchFiles;
         QPushButton* m_cdUpButton;
         QLineEdit*   m_path;

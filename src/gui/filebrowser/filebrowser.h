@@ -35,6 +35,8 @@ class FileBrowser : public QTreeView
  
         void setPath( QString path );
         void searchFiles( QString filter );
+
+        void releaseDir( QString dir ); // Stop watching dir, so it can be renamed or deleted
         
     public slots:
         void cdUp();
@@ -51,6 +53,8 @@ class FileBrowser : public QTreeView
     private:
  static FileBrowser* m_pSelf;
  
+        void createModel();
+
         void mouseDoubleClickEvent( QMouseEvent* );
         void keyPressEvent( QKeyEvent *event );
         

@@ -7,6 +7,7 @@
 
 #include <QWidget>
 #include <QDir>
+#include <QMap>
 #include <QSet>
 #include <QVector>
 #include <QNetworkAccessManager>
@@ -52,6 +53,8 @@ class Installer : public QWidget, private Ui::installer
         void checkForUpdates( QString url="" );
 
         void loadInstalled();
+
+        QMap<QString, QString> exampleDirs() const; // Installed sets with examples: name, path
 
         void installItem( QString itemName );
         bool unInstallItem( QString itemName );

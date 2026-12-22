@@ -25,19 +25,11 @@ FileBrowser::FileBrowser( QWidget *parent )
     m_pSelf = this;
     m_showHidden = false;
     m_currentPath = QDir::rootPath();
-    
-    m_fileSystemModel = new QFileSystemModel( this );
-    m_fileSystemModel->setNameFilterDisables( false );
-    m_fileSystemModel->setRootPath( m_currentPath );
+    m_fileSystemModel = nullptr;
 
-    setModel( m_fileSystemModel );
-    setRootIndex( m_fileSystemModel->index( m_currentPath ));
-    
+    createModel();
     setHeaderHidden( true );
-    hideColumn( 1 );
-    hideColumn( 2 );
-    hideColumn( 3 );
-    
+
     // No style sheet here: a hidden widget with a style sheet keeps the old palette on theme change
     QFont f = font();
     f.setPixelSize( int(11*MainWindow::self()->fontScale()) );
@@ -48,6 +40,39 @@ FileBrowser::FileBrowser( QWidget *parent )
 }
 
 FileBrowser::~FileBrowser() { }
+
+void FileBrowser::createModel()
+{
+    QFileSystemModel* oldModel = m_fileSystemModel;
+
+    m_fileSystemModel = new QFileSystemModel( this );
+    m_fileSystemModel->setNameFilterDisables( false );
+    m_fileSystemModel->setRootPath( QDir::rootPath() );
+
+    setModel( m_fileSystemModel );
+    setRootIndex( m_fileSystemModel->index( m_currentPath ) );
+
+    hideColumn( 1 );
+    hideColumn( 2 );
+    hideColumn( 3 );
+
+    delete oldModel;
+}
+
+// QFileSystemModel keeps watching all visited folders, and in Windows a watched
+// folder can't be renamed or deleted. Only a new model drops all the watches.
+void FileBrowser::releaseDir( QString dir )
+{
+    dir = QDir::cleanPath( dir );
+    QString current = QDir::cleanPath( m_currentPath );
+
+    if( current.compare( dir, Qt::CaseInsensitive ) == 0
+     || current.startsWith( dir+"/", Qt::CaseInsensitive ) )
+        m_currentPath = QFileInfo( dir ).absolutePath();
+
+    createModel();
+    setPath( m_currentPath );
+}
 
 void FileBrowser::cdUp()
 {
