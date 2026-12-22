@@ -18,7 +18,7 @@ class QWidget;
 
 enum class Theme { Light, Dark };
 
-class ThemeManager
+class MAINMODULE_EXPORT ThemeManager
 {
     public:
         ThemeManager();

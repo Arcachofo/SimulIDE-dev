@@ -22,7 +22,7 @@ class InfoWidget;
 class CurrentWidget;
 class QToolButton;
 
-class CircuitWidget : public QWidget
+class MAINMODULE_EXPORT CircuitWidget : public QWidget
 {
     Q_OBJECT
 
