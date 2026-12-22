@@ -503,6 +503,10 @@ void Simulator::resumeSim()
 {
     if( m_state != SIM_PAUSED ) return;
     m_state = m_oldState;
+
+    m_realSpeed = 0;            // Restart speed measurement: don't count time in pause
+    m_lastStep  = m_tStep;
+    m_lastRefT  = m_RefTimer.nsecsElapsed();
 }
 
 void Simulator::setFps( uint64_t fps )
