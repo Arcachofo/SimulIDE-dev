@@ -68,7 +68,10 @@ Servo::Servo( QString type, QString id )
                            , this, &Servo::minPulse, &Servo::setMinPulse ),
 
         new DoubProp<Servo>("MaxPulse", tr("Max. Pulse Width"), "_µs"
-                           , this, &Servo::maxPulse, &Servo::setMaxPulse )
+                           , this, &Servo::maxPulse, &Servo::setMaxPulse ),
+
+        new DoubProp<Servo>("Angle", tr("Angle"), "_º" // Actual angle, for scripts
+                           , this, &Servo::servoAngle, &Servo::setServoAngle, propHidden | propNoSave )
     },0} );
     addPropGroup( { tr("Electric"), IoComponent::inputProps(),0 } );
 }

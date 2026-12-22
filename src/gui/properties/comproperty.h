@@ -11,7 +11,8 @@
 
 enum propFlags{
     propHidden = 1,
-    propNoCopy = 1<<1
+    propNoCopy = 1<<1,
+    propNoSave = 1<<2
 };
 
 class MAINMODULE_EXPORT ComProperty

@@ -29,6 +29,9 @@ class Servo : public LogicComponent
         double maxPulse() { return m_maxPulse; }
         void setMaxPulse( double w );
 
+        double servoAngle() { return m_pos; }
+        void setServoAngle( double ) {;}     // Read only
+
         virtual void stamp() override;
         virtual void updateStep() override;
         virtual void voltChanged() override;

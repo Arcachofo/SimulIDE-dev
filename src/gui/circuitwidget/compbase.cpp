@@ -132,6 +132,8 @@ QString CompBase::toString() // Used to save circuit
 
         for( ComProperty* prop : pg.propList )
         {
+            if( prop->flags() & propNoSave ) continue; // Not a setting: value only useful at runtime
+
             QString val = prop->toString();
             if( val.isEmpty() ) continue;
             item += prop->name() + "=\""+val+"\" ";
