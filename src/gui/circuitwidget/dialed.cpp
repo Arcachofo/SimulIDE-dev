@@ -64,7 +64,7 @@ QList<ComProperty*> Dialed::dialProps()
 void Dialed::setMinVal( double min )
 {
     if( min < 1e-12    ) min = 1e-12;
-    if( min > m_maxVal ) min = m_maxVal;
+    if( min > m_maxVal ) m_maxVal = min; // Max can be loaded after Min
     m_minVal = min;
 
     updtValue();
@@ -101,7 +101,8 @@ void Dialed::updtValue()
     else if( m_value < m_minVal ) m_value = m_minVal;
 
     m_blocked = true;
-    double dialV = (m_value-m_minVal)*1000/(m_maxVal-m_minVal);
+    double range = m_maxVal-m_minVal;
+    double dialV = (range > 0) ? (m_value-m_minVal)*1000/range : 0;
     m_dialW.setValue( dialV );
     m_blocked = false;
 

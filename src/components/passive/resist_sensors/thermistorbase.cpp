@@ -46,7 +46,7 @@ void ThermistorBase::setPtc( bool ptc )
 
 void ThermistorBase::setMinVal( double min )
 {
-    if( min > m_maxVal ) min = m_maxVal;
+    if( min > m_maxVal ) m_maxVal = min; // Max can be loaded after Min
     m_minVal = min;
 
     updtValue();
