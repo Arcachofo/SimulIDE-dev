@@ -104,6 +104,13 @@ void Label::setLabelPos( QPointF pos )
 {
     m_labelx = pos.x();
     m_labely = pos.y();
+    updtLabelPos();
+}
+
+void Label::setAngle( int angle )
+{
+    m_labelrot = angle;
+    updtLabelPos();
 }
 
 void Label::updtLabelPos()

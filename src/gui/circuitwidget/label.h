@@ -26,7 +26,7 @@ class Label : public QGraphicsTextItem
         void updtLabelPos();
 
         int  getAngle()            { return m_labelrot; }
-        void setAngle( int angle ) { m_labelrot = angle;  }
+        void setAngle( int angle );
         void rotateAngle( double a );
 
         QString itemType() { return "Label"; }
