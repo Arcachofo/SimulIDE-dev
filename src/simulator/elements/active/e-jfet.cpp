@@ -32,7 +32,7 @@ void eJfet::initialize()
     m_step = 0;
     m_gateV = eElement::cero_doub;
     m_lastCurrent = eElement::cero_doub;
-    m_accuracy = 1;
+    m_accuracy = 1e-6; // Relative to admit
     m_beta = m_Idss/(qPow(m_Vp,2));
     m_admit = eElement::cero_doub;
 }
@@ -65,8 +65,6 @@ void eJfet::stamp()
 
 void eJfet::voltChanged()
 {
-    int direction = 1;
-
     double Vd = m_ePin[0]->getVoltage();
     double Vs = m_ePin[1]->getVoltage();
 
@@ -78,7 +76,6 @@ void eJfet::voltChanged()
         // if the drain voltage is lower than the source voltage
         Vd = m_ePin[1]->getVoltage();
         Vs = m_ePin[0]->getVoltage();
-        direction = -1;
     }
     double Vg = m_ePin[2]->isConnected() ? m_ePin[2]->getVoltage() : Vs;
     double Vgs = Vg-Vs;
@@ -113,28 +110,15 @@ void eJfet::voltChanged()
 
     // if( m_Pchannel ) current = -current;
 
-
-
-    if( qFabs(current-m_lastCurrent)<m_accuracy )
-    {
-        if( tempAdmit != m_admit ){
-            eResistor::setAdmit( tempAdmit );
-            eResistor::stamp();
-        }
-        return; // Converged
-    }
-
-    Simulator::self()->notCorverged();
-    if( tempAdmit != m_admit ){
-        eResistor::setAdmit( m_admit + 0.001*(tempAdmit-m_admit));
-        eResistor::stamp();
-    }
-
-
     m_gateV = gateV;
     m_lastCurrent = current;
-    m_ePin[0]->stampCurrent( (current-m_lastCurrent)*direction );
-    m_ePin[1]->stampCurrent(-1*(current-m_lastCurrent)*direction );
+
+    // An exact comparison may never converge: admit can flip forever between 2 values differing only in last digit
+    if( qFabs(tempAdmit-m_admit) <= m_accuracy*qFabs(m_admit) ) return; // Converged
+
+    Simulator::self()->notCorverged();
+    eResistor::setAdmit( tempAdmit );
+    eResistor::stamp();
     // m_ePin[3]->stampCurrent(m_admit*1000); // Pin admittance is 1000. Setting 'voltage' equal to Jfet admittance to watch with oscope
 }
 
