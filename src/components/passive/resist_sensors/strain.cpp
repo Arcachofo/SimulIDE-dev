@@ -76,7 +76,7 @@ void Strain::initialize()
   m_new_resist = m_last_resist;
 
   //setResist ( m_resist);
-  updateStep ();
+  m_needUpdate = true; // Don't stamp here: eNodes are not initialized yet
 }
 
 void Strain::updateStep()
