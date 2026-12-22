@@ -68,6 +68,11 @@ Component* SubCircuit::construct( QString type, QString id )
         if( !s_subcDir.isEmpty() ) subcFile = s_subcDir+"/"+device+".sim2";
         if( !QFileInfo::exists( subcFile ) ) subcFile = s_subcDir+"/"+device+".sim1";
 
+        if( !QFileInfo::exists( subcFile ) && device == "devkitC" ){
+            device = "DevkitC";
+            s_subcDir = ComponentList::self()->getFileDir( device );
+            subcFile = s_subcDir+"/"+device+".sim2";
+        }
         subcData = s_globalDevices.value( device ); // Check if data already stored
     }
 
