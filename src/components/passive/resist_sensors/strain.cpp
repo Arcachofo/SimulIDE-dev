@@ -41,6 +41,7 @@ Strain::Strain( QString type, QString id )
     m_area = QRectF(-12,-20, 24, 24 );
     Dialed::m_areaComp = m_area;
 
+    updateParameters();
     VarResBase::setVal( 0 );
 
     addPropGroup( { tr("Main"), {
