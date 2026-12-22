@@ -11,6 +11,7 @@
 #include "batchtest.h"
 #include "component.h"
 #include "circuitwidget.h"
+#include "simulator.h"
 
 bool BatchTest::m_running = false;
 QString BatchTest::m_currentFile;
@@ -74,12 +75,24 @@ void BatchTest::runNextCircuit()
     CircuitWidget::self()->loadCirc( m_currentFile );
 
     m_testUnits.clear();
-    CircuitWidget::self()->powerCircOn();
-    checkFinished();
+    m_running = true;
+    CircuitWidget::self()->powerCircOn();   // Test units in this Circuit are added here
+
+    if( m_testUnits.isEmpty() )
+    {
+        qDebug() << "No tests in this Circuit";
+        m_running = false;
+    }
+    QTimer::singleShot( 100, BatchTest::checkFinished );
 }
 
 void BatchTest::checkFinished()
 {
+    if( m_running && !Simulator::self()->isRunning() ) // Simulation stopped by an error: tests will never finish
+    {
+        if( !m_failedTests.contains( m_currentFile ) ) m_failedTests.append( m_currentFile );
+        m_running = false;
+    }
     if( m_running ) QTimer::singleShot( 100, BatchTest::checkFinished );
     else            BatchTest::runNextCircuit();
 }

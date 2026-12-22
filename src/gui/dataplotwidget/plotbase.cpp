@@ -140,7 +140,7 @@ void PlotBase::initialize()
     if( m_testTime )
     {
         Simulator::self()->addEvent( m_testTime*1e12, this );
-        if( BatchTest::isRunning() ) BatchTest::addTestUnit( this );
+        if( m_doTest && BatchTest::isRunning() ) BatchTest::addTestUnit( this );
     }
 }
 

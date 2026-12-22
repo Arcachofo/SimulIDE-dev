@@ -100,9 +100,11 @@ void TestUnit::updateStep()
     if( !m_changed ) return;
     m_changed = false;
 
-    CircuitWidget::self()->powerCircOff();
+    bool batchTest = BatchTest::isRunning(); // Don't stop simulation in batch test: there could be more tests running
+    if( !batchTest ) CircuitWidget::self()->powerCircOff();
+
     bool testOk = m_truthTable->checkThruth( &m_samples );
-    if( !BatchTest::isRunning() ) BatchTest::testCompleted( this, testOk );
+    if( batchTest ) BatchTest::testCompleted( this, testOk );
 }
 
 void TestUnit::runEvent() // Running test
