@@ -5,6 +5,8 @@
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
+#include <QDebug>
+
 #include "logicfamily.h"
 #include "mainwindow.h"
 #include "utils.h"
@@ -87,6 +89,11 @@ void LogicFamily::setFallTime( double time )
 
 void LogicFamily::setFamily( QString f )
 {
+    if( !m_families.contains( f ) ) // Unknown family (ex: not in logic_families.model): all values would be 0
+    {
+        qDebug() << "LogicFamily::setFamily unknown family:" << f << "using Custom";
+        f = "Custom";
+    }
     m_family = f;
     if( f == "Custom") setSupplyV( m_supplyV );
     else               setFamilyData( m_families.value( f ) );
