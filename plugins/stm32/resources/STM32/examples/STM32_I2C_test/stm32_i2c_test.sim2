@@ -1,0 +1,55 @@
+<circuit version="2.0.0-" rev="261007" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="QemuDevice" CircId="STM32F103R8-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-268,-92" rotation="0" hflip="1" vflip="1" label="STM32F103R8-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="i2c_lcd/build/STMicroelectronics.stm32.GenF1/i2c_lcd.ino.bin" />
+
+<item itemtype="Aip31068_i2c" CircId="Aip31068_i2c-5" mainComp="false" Show_id="true" Show_Val="false" Pos="-228,-148" rotation="0" hflip="1" vflip="1" label="Aip31068_i2c-5" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" Control_Code="62" Frequency="100 _kHz" />
+
+<item itemtype="ResistorDip" CircId="ResistorDip-6" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-228,-164" rotation="-90" hflip="1" vflip="1" label="ResistorDip-6" idLabPos="-24,-40" labelrot="0" valLabPos="21.3748,-29.0026" valLabRot="90" Resistance="5 kΩ" Size="2" PullUp="true" PuVolt="5 V" />
+
+<item itemtype="Probe" CircId="Probe-10" mainComp="false" Show_id="false" Show_Val="true" Pos="-84,-100" rotation="-45" hflip="1" vflip="1" label="Probe-10" idLabPos="16,-16" labelrot="45" valLabPos="-4.32732,-1.42519" valLabRot="45" ShowVolt="true" Threshold="2.5 V" Small="true" Pause="false" />
+
+<item itemtype="Probe" CircId="Probe-18" mainComp="false" Show_id="false" Show_Val="true" Pos="-76,-68" rotation="-45" hflip="1" vflip="1" label="Probe-18" idLabPos="16,-16" labelrot="45" valLabPos="-4.95283,-0.799676" valLabRot="45" ShowVolt="true" Threshold="2.5 V" Small="true" Pause="false" />
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-20" mainComp="false" Show_id="false" Show_Val="false" Pos="-84,-104" rotation="0" hflip="-1" vflip="1" label="Fixed Voltage-20" idLabPos="-64,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="true" Out="false" />
+
+<item itemtype="LAnalizer" CircId="LAnalizer-31" mainComp="false" Show_id="false" Show_Val="false" Pos="68,-68" rotation="0" hflip="1" vflip="1" label="LAnalizer-31" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _px" Basic_Y="135 _px" BufferSize="100000" connectGnd="true" InputImped="10 MΩ" TestTime="0 ns" DoTest="false" TimDiv="100000000000" TimPos="0" VolDiv="0.15" Tunnels="SDA1,SCL1,TX1,,Blink,,,," Trigger="9" TimeStep="1000 _ps" AutoExport="false" TresholdR="2.5 V" Bus="false,false,false,false,false,false,false,false," TresholdF="2.5 V" />
+
+<item itemtype="Node" CircId="Node-7" mainComp="false" Pos="-212,-116" />
+
+<item itemtype="Node" CircId="Node-8" mainComp="false" Pos="-204,-108" />
+
+<item itemtype="Node" CircId="Node-25" mainComp="false" Pos="-212,-132" />
+
+<item itemtype="Node" CircId="Node-26" mainComp="false" Pos="-204,-116" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="ResistorDip-6-resistor1-ePin2" endpinid="Node-7-1" pointList="-244,-148,-244,-116,-212,-116" />
+
+<item itemtype="Connector" uid="Connector-11" startpinid="Node-7-2" endpinid="STM32F103R8-1-PB7" pointList="-212,-116,-212,-100" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="ResistorDip-6-resistor0-ePin0" endpinid="Node-8-1" pointList="-252,-148,-252,-108,-204,-108" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="STM32F103R8-1-PB6" endpinid="Node-8-0" pointList="-204,-100,-204,-108" />
+
+<item itemtype="Connector" uid="Connector-58" startpinid="Probe-10-inpin" endpinid="STM32F103R8-1-PA13" pointList="-100,-84,-100,-60,-108,-60" />
+
+<item itemtype="Connector" uid="Connector-61" startpinid="Probe-18-inpin" endpinid="STM32F103R8-1-PA12" pointList="-92,-52,-108,-52" />
+
+<item itemtype="Connector" uid="Connector-67" startpinid="Fixed Voltage-20-outnod" endpinid="STM32F103R8-1-PB3" pointList="-100,-104,-180,-104,-180,-100" />
+
+<item itemtype="Connector" uid="Connector-83" startpinid="Aip31068_i2c-5PinSDA" endpinid="Node-25-0" pointList="-212,-140,-212,-132" />
+
+<item itemtype="Connector" uid="Connector-84" startpinid="Node-25-2" endpinid="Node-7-0" pointList="-212,-132,-212,-116" />
+
+<item itemtype="Connector" uid="Connector-86" startpinid="Node-8-2" endpinid="Node-26-0" pointList="-204,-108,-204,-116" />
+
+<item itemtype="Connector" uid="Connector-87" startpinid="Node-26-2" endpinid="Aip31068_i2c-5PinSCL" pointList="-204,-116,-204,-140" />
+
+<item itemtype="Connector" uid="Connector-136" startpinid="Node-25-1" endpinid="LAnalizer-31-Pin0" pointList="-212,-132,-20,-132" />
+
+<item itemtype="Connector" uid="Connector-140" startpinid="Node-26-1" endpinid="LAnalizer-31-Pin1" pointList="-204,-116,-20,-116" />
+
+<item itemtype="Connector" uid="Connector-148" startpinid="STM32F103R8-1-PB1" endpinid="LAnalizer-31-Pin4" pointList="-172,68,-172,76,-52,76,-52,-68,-20,-68" />
+
+<item itemtype="Connector" uid="Connector-198" startpinid="STM32F103R8-1-PA9" endpinid="LAnalizer-31-Pin2" pointList="-108,-28,-60,-28,-60,-100,-20,-100" />
+
+</circuit>

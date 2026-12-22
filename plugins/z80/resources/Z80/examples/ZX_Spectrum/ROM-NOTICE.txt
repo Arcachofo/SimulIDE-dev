@@ -1,0 +1,29 @@
+ZX Spectrum ROM - Copyright notice
+==================================
+
+The circuits in this folder contain an image of the 16 KB ZX Spectrum ROM,
+stored in the "Memory" component:
+
+    ULA_Z80-MCU.sim1
+    ULA_Z80-MCU_debug.sim1
+    ULA_Z80-MCU-fast.sim1
+
+The ROM is (c) 1982 Sinclair Research Ltd. The copyright was later acquired
+by Amstrad plc.
+
+Amstrad have kindly given their permission for the redistribution of their
+copyrighted material but retain that copyright.
+
+This permission was stated by Cliff Lawson (Amstrad plc) in the newsgroup
+comp.sys.sinclair on 31 August 1999, "Amstrad ROM permissions". Copy at:
+https://github.com/maziac/DeZog/blob/main/documentation/amstrad-rom-permissions.txt
+
+Conditions:
+- The copyright messages in the ROM must not be altered.
+- Nobody should charge for the ROM code.
+
+The ROM is not part of SimulIDE and is not covered by the SimulIDE license.
+If you redistribute these circuits, please keep this notice with them.
+
+Sinclair and ZX Spectrum are trademarks of their respective owners. SimulIDE
+is not affiliated with or endorsed by them.

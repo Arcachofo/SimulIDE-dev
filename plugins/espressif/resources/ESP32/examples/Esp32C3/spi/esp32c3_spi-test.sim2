@@ -1,0 +1,19 @@
+<circuit version="2.0.0-" rev="261018" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Rail" CircId="Rail-8" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-380,16" rotation="90" hflip="1" vflip="1" label="Rail-8" idLabPos="-5,-10" labelrot="-90" valLabPos="-16.3461,4.91347" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-18" mainComp="false" Show_id="false" Show_Val="false" Pos="-364,92" rotation="0" hflip="-1" vflip="1" label="Fixed Voltage-18" idLabPos="-64,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="true" Out="false" />
+
+<item itemtype="LAnalizer" CircId="LAnalizer-31" mainComp="false" Show_id="false" Show_Val="false" Pos="-116,20" rotation="0" hflip="1" vflip="1" label="LAnalizer-31" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _px" Basic_Y="135 _px" BufferSize="100000" connectGnd="true" InputImped="10 MΩ" TestTime="0 ns" DoTest="false" TimDiv="100000000000" TimPos="0" VolDiv="0.15" Tunnels="SCK,Miso,Mosi,SS,,,,," Trigger="9" TimeStep="1000 _ps" AutoExport="false" TresholdR="2.5 V" Bus="false,false,false,false,false,false,false,false," TresholdF="2.5 V" />
+
+<item itemtype="QemuDevice" CircId="Esp32C3-32" mainComp="false" Show_id="true" Show_Val="false" Pos="-340,-20" rotation="0" hflip="1" vflip="1" label="Esp32C3-32" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="esp32c3_spi_test/build/esp32.esp32.esp32c3/esp32c3_spi_test.ino.merged.bin" />
+
+<item itemtype="Connector" uid="Connector-127" startpinid="Esp32C3-32-G04" endpinid="LAnalizer-31-Pin0" pointList="-324,76,-324,108,-236,108,-236,-44,-204,-44" />
+
+<item itemtype="Connector" uid="Connector-128" startpinid="Esp32C3-32-G05" endpinid="LAnalizer-31-Pin1" pointList="-316,76,-316,100,-228,100,-228,-28,-204,-28" />
+
+<item itemtype="Connector" uid="Connector-129" startpinid="Esp32C3-32-G06" endpinid="LAnalizer-31-Pin2" pointList="-300,76,-300,92,-220,92,-220,-12,-204,-12" />
+
+<item itemtype="Connector" uid="Connector-130" startpinid="Esp32C3-32-G07" endpinid="LAnalizer-31-Pin3" pointList="-292,76,-292,84,-212,84,-212,4,-204,4" />
+
+</circuit>

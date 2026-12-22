@@ -1,0 +1,17 @@
+<circuit version="2.1.0-RC1" rev="261217" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Oscope" CircId="Oscope-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-4,-44" rotation="0" hflip="1" vflip="1" label="Oscope-3" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _px" Basic_Y="135 _px" BufferSize="600000" connectGnd="true" InputImped="10 MΩ" TestTime="0 ns" DoTest="false" TimDiv="5000000000" TimPos="0,0,0,0," VolDiv="1,1,1,1," Tunnels=",,,," Trigger="4" Filter="0.1 V" AutoSC="4" Tracks="2" HideCh="false,false,false,false," VolPos="0,0,0,0," />
+
+<item itemtype="Subcircuit" CircId="Nano-8" mainComp="false" Show_id="true" Show_Val="false" Pos="-184,-280" rotation="-90" hflip="1" vflip="1" label="Nano-8" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0">
+<mainCompProps MainCompId="m328 TQFP-269" Frequency="16 MHz" ForceFreq="true" savePGM="false" Program="esp01_AT_test/build/arduino.avr.uno/esp01_AT_test.ino.hex" Auto_Load="true" saveEepr="true" MainMcu="true" SerialMon="0" />
+</item>
+
+<item itemtype="Subcircuit" CircId="Esp01_AT-9" mainComp="false" Show_id="true" Show_Val="false" Pos="-168,-140" rotation="0" hflip="1" vflip="1" label="Esp01_AT-9" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0">
+<mainCompProps MainCompId="Esp8266-1" Program=":/espressif/ESP/esp8266/Esp01_AT/factory_WROOM-02.bin" />
+</item>
+
+<item itemtype="Connector" uid="Connector-1" startpinid="Esp01_AT-9-Rx" endpinid="Nano-8-1" pointList="-168,-132,-212,-132,-212,-180" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="Esp01_AT-9-Tx" endpinid="Nano-8-0" pointList="-168,-124,-204,-124,-204,-180" />
+
+</circuit>

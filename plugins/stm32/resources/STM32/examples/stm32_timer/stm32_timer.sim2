@@ -1,0 +1,17 @@
+<circuit version="2.0.0-" rev="261007" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="QemuDevice" CircId="STM32F103R8-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-268,-92" rotation="0" hflip="1" vflip="1" label="STM32F103R8-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="stm32_timer/build/STMicroelectronics.stm32.GenF1/stm32_timer.ino.bin" />
+
+<item itemtype="LAnalizer" CircId="LAnalizer-31" mainComp="false" Show_id="false" Show_Val="false" Pos="68,-68" rotation="0" hflip="1" vflip="1" label="LAnalizer-31" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _px" Basic_Y="135 _px" BufferSize="100000" connectGnd="true" InputImped="10 MΩ" TestTime="0 ns" DoTest="false" TimDiv="100000000000" TimPos="0" VolDiv="0.15" Tunnels=",,,,Blink,,,T3 ISR," Trigger="9" TimeStep="1000 _ps" AutoExport="false" TresholdR="2.5 V" Bus="false,false,false,false,false,false,false,false," TresholdF="2.5 V" />
+
+<item itemtype="Connector" uid="Connector-148" startpinid="STM32F103R8-1-PB1" endpinid="LAnalizer-31-Pin4" pointList="-172,68,-172,76,-52,76,-52,-68,-20,-68" />
+
+<item itemtype="Connector" uid="Connector-152" startpinid="STM32F103R8-1-PB0" endpinid="LAnalizer-31-Pin5" pointList="-180,68,-180,80,-48,80,-48,-52,-20,-52" />
+
+<item itemtype="Connector" uid="Connector-156" startpinid="STM32F103R8-1-PC13" endpinid="LAnalizer-31-Pin7" pointList="-276,-68,-316,-68,-316,84,-44,84,-44,-20,-20,-20" />
+
+<item itemtype="Connector" uid="Connector-203" startpinid="STM32F103R8-1-PA12" endpinid="LAnalizer-31-Pin3" pointList="-108,-52,-80,-52,-80,-84,-20,-84" />
+
+<item itemtype="Connector" uid="Connector-204" startpinid="STM32F103R8-1-PA13" endpinid="LAnalizer-31-Pin2" pointList="-108,-60,-92,-60,-92,-100,-20,-100" />
+
+</circuit>

@@ -17,3 +17,6 @@ plugins/*/resources/bin/win/
 /build_dist_W64/
 plugins/*/build/
 plugins/*/build_w/
+
+# Firmware of the espressif examples (big flash images, kept only on disk; package_plugins.sh adds them to the set zip)
+plugins/espressif/resources/*/examples/**/*.bin

@@ -1,0 +1,9 @@
+<circuit version="2.0.0-" rev="261102" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Voltage Source" CircId="Voltage Source-2" mainComp="false" ShowProp="MaxValue" Show_id="false" Show_Val="true" Pos="-288,-20" rotation="0" hflip="1" vflip="1" label="Voltage Source-2" idLabPos="-32,-48" labelrot="0" valLabPos="-8,30" valLabRot="0" Running="true" Value_Volt="0.665 V" MaxValue="5 V" MinValue="0 V" />
+
+<item itemtype="QemuDevice" CircId="Esp32S3-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-192,-60" rotation="0" hflip="1" vflip="1" label="Esp32S3-3" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="esp32-s3_adc/build/esp32.esp32.esp32s3/esp32-s3_adc.ino.merged.bin" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="Voltage Source-2-outPin" endpinid="Esp32S3-3-G01" pointList="-260,-4,-200,-4" />
+
+</circuit>

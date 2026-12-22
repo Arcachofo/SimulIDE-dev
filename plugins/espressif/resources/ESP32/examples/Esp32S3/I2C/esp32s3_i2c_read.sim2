@@ -1,0 +1,31 @@
+<circuit version="2.0.0-" rev="261020" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-352,152" rotation="-180" hflip="1" vflip="1" label="Button" idLabPos="15.2141,-5.23937" labelrot="180" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="true" Out="true" />
+
+<item itemtype="Rail" CircId="Rail-8" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-480,4" rotation="90" hflip="1" vflip="1" label="Rail-8" idLabPos="-5,-10" labelrot="-90" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-18" mainComp="false" Show_id="false" Show_Val="false" Pos="-460,-44" rotation="0" hflip="-1" vflip="1" label="Fixed Voltage-18" idLabPos="-64,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="true" Out="false" />
+
+<item itemtype="LAnalizer" CircId="LAnalizer-31" mainComp="false" Show_id="false" Show_Val="false" Pos="-172,12" rotation="0" hflip="1" vflip="1" label="LAnalizer-31" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="200 _px" Basic_Y="135 _px" BufferSize="100000" connectGnd="true" InputImped="10 MΩ" TestTime="0 ns" DoTest="false" TimDiv="200000000000" TimPos="0" VolDiv="0.15" Tunnels=",SCL,SDA,,,,,," Trigger="9" TimeStep="1000 _ps" AutoExport="false" TresholdR="2.5 V" Bus="false,false,false,false,false,false,false,false," TresholdF="2.5 V" />
+
+<item itemtype="I2CRam" CircId="I2CRam-32" mainComp="false" Show_id="false" Show_Val="false" Pos="-268,-108" rotation="0" hflip="1" vflip="1" label="I2CRam-32" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " Size_bytes="65536 _bytes" Control_Code="80" Frequency="100 _kHz" Persistent="false" />
+
+<item itemtype="QemuDevice" CircId="Esp32S3-38" mainComp="false" Show_id="true" Show_Val="false" Pos="-428,-20" rotation="0" hflip="1" vflip="1" label="Esp32S3-38" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="esp32s3_i2c_read/build/esp32.esp32.esp32s3/esp32s3_i2c_read.ino.merged.bin" />
+
+<item itemtype="Node" CircId="Node-39" mainComp="false" Pos="-276,-20" />
+
+<item itemtype="Node" CircId="Node-40" mainComp="false" Pos="-268,-36" />
+
+<item itemtype="Connector" uid="Connector-135" startpinid="Esp32S3-38-G08" endpinid="Node-39-1" pointList="-436,92,-452,92,-452,132,-276,132,-276,-20" />
+
+<item itemtype="Connector" uid="Connector-136" startpinid="LAnalizer-31-Pin2" endpinid="Node-39-0" pointList="-260,-20,-276,-20" />
+
+<item itemtype="Connector" uid="Connector-137" startpinid="Node-39-2" endpinid="I2CRam-32-in0" pointList="-276,-20,-276,-60,-348,-60,-348,-116,-292,-116" />
+
+<item itemtype="Connector" uid="Connector-138" startpinid="Esp32S3-38-G09" endpinid="Node-40-1" pointList="-436,100,-444,100,-444,140,-268,140,-268,-36" />
+
+<item itemtype="Connector" uid="Connector-139" startpinid="LAnalizer-31-Pin1" endpinid="Node-40-0" pointList="-260,-36,-268,-36" />
+
+<item itemtype="Connector" uid="Connector-140" startpinid="Node-40-2" endpinid="I2CRam-32-in1" pointList="-268,-36,-268,-68,-324,-68,-324,-100,-292,-100" />
+
+</circuit>

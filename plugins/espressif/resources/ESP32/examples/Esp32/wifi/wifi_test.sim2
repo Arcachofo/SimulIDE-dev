@@ -1,0 +1,25 @@
+<circuit version="2.0.0-" rev="261018" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="QemuDevice" CircId="Esp32-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-68,-36" rotation="0" hflip="1" vflip="1" label="Esp32-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="wifi_connect/build/esp32.esp32.esp32/wifi_connect.ino.merged.bin" />
+
+<item itemtype="Pcd8544" CircId="Pcd8544-2" mainComp="false" Show_id="true" Show_Val="false" Pos="148,4" rotation="0" hflip="1" vflip="1" label="Pcd8544-2" idLabPos="-32,-66" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Rail" CircId="Rail-3" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-116,-48" rotation="90" hflip="1" vflip="1" label="Rail-3" idLabPos="-5,-10" labelrot="-90" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-100,112" rotation="0" hflip="1" vflip="1" label="Fixed Voltage-4" idLabPos="-64,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="false" Out="true" />
+
+<item itemtype="Connector" uid="Connector-1" startpinid="Esp32-1-G26" endpinid="Pcd8544-2-PinRst" pointList="-36,92,-36,132,116,132,116,44" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="Esp32-1-Rst" endpinid="Rail-3-outnod" pointList="-76,44,-116,44,-116,-32" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Esp32-1-G15" endpinid="Pcd8544-2-PinCs" pointList="12,92,12,124,132,124,132,44" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Esp32-1-G27" endpinid="Pcd8544-2-PinDc" pointList="-28,92,-28,116,148,116,148,44" />
+
+<item itemtype="Connector" uid="Connector-5" startpinid="Esp32-1-G13" endpinid="Pcd8544-2-PinSi" pointList="4,92,4,108,164,108,164,44" />
+
+<item itemtype="Connector" uid="Connector-6" startpinid="Esp32-1-G14" endpinid="Pcd8544-2-PinScl" pointList="-20,92,-20,100,180,100,180,44" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Fixed Voltage-4-outnod" endpinid="Esp32-1-G00" pointList="-84,112,28,112,28,92" />
+
+</circuit>

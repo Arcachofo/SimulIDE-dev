@@ -1,0 +1,5 @@
+<circuit version="2.0.0-" rev="261018" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="QemuDevice" CircId="Esp32S3-5" mainComp="false" Show_id="true" Show_Val="false" Pos="-72,-32" rotation="0" hflip="1" vflip="1" label="Esp32S3-5" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="wifi_connect/build/esp32.esp32.esp32s3/wifi_connect.ino.merged.bin" />
+
+</circuit>

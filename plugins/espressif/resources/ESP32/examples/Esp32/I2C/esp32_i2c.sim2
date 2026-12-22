@@ -1,0 +1,35 @@
+<circuit version="2.0.0-" rev="260921" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="QemuDevice" CircId="Esp32-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-412,-44" rotation="0" hflip="1" vflip="1" label="Esp32-1" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="esp32_i2c/build/esp32.esp32.esp32doit-devkit-v1/esp32_i2c.ino.merged.bin" />
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-252,108" rotation="-180" hflip="1" vflip="1" label="Button" idLabPos="15.2141,-5.23937" labelrot="180" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="true" Out="true" />
+
+<item itemtype="Rail" CircId="Rail-8" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-452,4" rotation="90" hflip="1" vflip="1" label="Rail-8" idLabPos="-5,-10" labelrot="-90" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="Aip31068_i2c" CircId="Aip31068_i2c-13" mainComp="false" Show_id="true" Show_Val="false" Pos="-404,-84" rotation="0" hflip="1" vflip="1" label="Aip31068_i2c-13" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" Control_Code="62" Frequency="100 _kHz" />
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-18" mainComp="false" Show_id="false" Show_Val="false" Pos="-460,-44" rotation="0" hflip="-1" vflip="1" label="Fixed Voltage-18" idLabPos="-64,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Small="true" Out="false" />
+
+<item itemtype="LAnalizer" CircId="LAnalizer-31" mainComp="false" Show_id="false" Show_Val="false" Pos="-172,12" rotation="0" hflip="1" vflip="1" label="LAnalizer-31" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="200 _px" Basic_Y="135 _px" BufferSize="100000" connectGnd="true" InputImped="10 MΩ" TestTime="0 ns" DoTest="false" TimDiv="200000000000" TimPos="0" VolDiv="0.15" Tunnels=",SCL,SDA,,,,,," Trigger="9" TimeStep="1000 _ps" AutoExport="false" TresholdR="2.5 V" Bus="false,false,false,false,false,false,false,false," TresholdF="2.5 V" />
+
+<item itemtype="Node" CircId="Node-16" mainComp="false" Pos="-324,-68" />
+
+<item itemtype="Node" CircId="Node-17" mainComp="false" Pos="-348,-60" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Esp32-1-G04" endpinid="Fixed Voltage-3-outnod" pointList="-308,84,-308,108,-268,108" />
+
+<item itemtype="Connector" uid="Connector-10" startpinid="Rail-8-outnod" endpinid="Esp32-1-Rst" pointList="-452,20,-452,36,-420,36" />
+
+<item itemtype="Connector" uid="Connector-32" startpinid="Aip31068_i2c-13PinSCL" endpinid="Node-16-0" pointList="-380,-76,-380,-68,-324,-68" />
+
+<item itemtype="Connector" uid="Connector-33" startpinid="Node-16-2" endpinid="Esp32-1-G22" pointList="-324,-68,-324,-52" />
+
+<item itemtype="Connector" uid="Connector-35" startpinid="Aip31068_i2c-13PinSDA" endpinid="Node-17-0" pointList="-388,-76,-388,-60,-348,-60" />
+
+<item itemtype="Connector" uid="Connector-36" startpinid="Node-17-2" endpinid="Esp32-1-G21" pointList="-348,-60,-348,-52" />
+
+<item itemtype="Connector" uid="Connector-111" startpinid="Node-16-1" endpinid="LAnalizer-31-Pin1" pointList="-324,-68,-268,-68,-268,-36,-260,-36" />
+
+<item itemtype="Connector" uid="Connector-115" startpinid="Node-17-1" endpinid="LAnalizer-31-Pin2" pointList="-348,-60,-276,-60,-276,-20,-260,-20" />
+
+</circuit>

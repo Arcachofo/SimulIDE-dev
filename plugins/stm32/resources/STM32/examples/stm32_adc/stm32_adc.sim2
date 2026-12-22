@@ -1,0 +1,9 @@
+<circuit version="2.0.0-" rev="261009" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="QemuDevice" CircId="STM32F103R8-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-268,-92" rotation="0" hflip="1" vflip="1" label="STM32F103R8-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Program="stm32_adc/build/STMicroelectronics.stm32.GenF1/stm32_adc.ino.bin" />
+
+<item itemtype="Voltage Source" CircId="Voltage Source-35" mainComp="false" ShowProp="MaxValue" Show_id="false" Show_Val="true" Pos="-344,12" rotation="0" hflip="1" vflip="1" label="Voltage Source-35" idLabPos="-32,-48" labelrot="0" valLabPos="-8,30" valLabRot="0" Running="true" Value_Volt="0.75 V" MaxValue="5 V" MinValue="0 V" />
+
+<item itemtype="Connector" uid="Connector-213" startpinid="Voltage Source-35-outPin" endpinid="STM32F103R8-1-PA0" pointList="-316,28,-276,28" />
+
+</circuit>
