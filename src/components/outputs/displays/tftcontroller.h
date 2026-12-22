@@ -90,6 +90,7 @@ class TftController : public Component
         uint8_t m_mirrorX;
         uint8_t m_mirrorY;
         uint8_t m_swapXY;
+        bool    m_mirrorPanel; // Panel wired mirrored in X: libraries set MX to get a normal image
         uint8_t m_icEor;
         //uint8_t m_mirrorLine;
 

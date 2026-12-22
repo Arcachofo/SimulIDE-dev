@@ -27,6 +27,7 @@ Ili9341::Ili9341( QString type, QString id )
        : St77xx( type, id )
 {
     m_bgrInverted = true;
+    m_mirrorPanel = true;
 
     m_pinRS.setId( id+"-PinRst");  // Compatibility with older versions
     m_pinDI.setId( id+"-PinMosi"); // Compatibility with older versions

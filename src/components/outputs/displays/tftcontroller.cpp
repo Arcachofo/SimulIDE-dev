@@ -18,6 +18,7 @@ TftController::TftController( QString type, QString id )
 {
     m_graphical = true;
     m_bgrInverted = false;
+    m_mirrorPanel = false;
 
     m_maxX = 0;
     m_maxY = 0;
@@ -269,7 +270,9 @@ void TftController::writeRam() // Memory Write. Overriden by displays
     uint32_t addrX = m_swapXY ? m_addrY : m_addrX;
     uint32_t addrY = m_swapXY ? m_addrX : m_addrY;
 
-    addrX = m_mirrorX ? m_maxX-addrX : addrX;
+    bool mirrorX = (m_mirrorX != 0) != m_mirrorPanel;
+
+    addrX = mirrorX   ? m_maxX-addrX : addrX;
     addrY = m_mirrorY ? m_maxY-addrY : addrY;
 
     if( addrX > m_maxX ) addrX -= m_maxX+1;
