@@ -43,6 +43,7 @@ Dialed::Dialed( QString type, QString id )
     m_step = 0;
 
     m_blocked = false;
+    m_needUpdate = false;
 
     QObject::connect( m_dialW.dial(), &QAbstractSlider::valueChanged, [=](int v){ dialChanged(v); } );
 
@@ -103,6 +104,8 @@ void Dialed::updtValue()
     double dialV = (m_value-m_minVal)*1000/(m_maxVal-m_minVal);
     m_dialW.setValue( dialV );
     m_blocked = false;
+
+    m_needUpdate = true; // Dial signal is blocked: apply new value in next updateStep()
 
     if( m_propDialog ) m_propDialog->updtValues();
 }
