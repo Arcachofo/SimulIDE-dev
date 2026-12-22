@@ -22,6 +22,7 @@ class IoComponent : public Component, public LogicFamily
         ~IoComponent();
 
         QList<ComProperty*> familyProps();
+        QList<ComProperty*> supplyProps();
         QList<ComProperty*> inputProps();
         QList<ComProperty*> outputProps();
         QList<ComProperty*> outputType();

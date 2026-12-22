@@ -46,11 +46,16 @@ QList<ComProperty*> IoComponent::familyProps()
     {
         new StrProp<IoComponent>("Family", tr("Logic Family"), m_families.keys().join(",")
                                  , this, &IoComponent::family, &IoComponent::setFamily, 0,"enum" ),
-
-        new DoubProp<IoComponent>("SupplyV", tr("Supply Voltage"), "V"
-                                  , this, &IoComponent::supplyV, &IoComponent::setSupplyV ),
     };
-    return props;
+    return props + supplyProps();
+}
+
+QList<ComProperty*> IoComponent::supplyProps()
+{
+    return {
+        new DoubProp<IoComponent>("SupplyV", tr("Supply Voltage"), "V"
+                                 , this, &IoComponent::supplyV, &IoComponent::setSupplyV )
+    };
 }
 
 QList<ComProperty*> IoComponent::inputProps()

@@ -61,7 +61,8 @@ Comparator::Comparator( QString type, QString id )
     m_outPin[0]->setPos( QPoint( 16+8, 0) );
 
     addPropGroup( { tr("Electric"),
-        IoComponent::outputProps()
+        IoComponent::supplyProps() // Must be before outputProps: Output High Voltage is limited to Supply Voltage
+       +IoComponent::outputProps()
        +IoComponent::outputType()
         , 0 } );
 
