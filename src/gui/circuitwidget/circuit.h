@@ -132,6 +132,7 @@ class Circuit : public QGraphicsScene
 
         void addPin( Pin* pin, QString pinId ) { m_pinMap[ pinId ] = pin; m_LdPinMap[ pinId ] = pin; }
         void remPin( QString pinId ) { m_pinMap.remove( pinId ); }
+        void delPin( Pin* pin, QString pinId ) { remPin( pinId ); if( m_LdPinMap.value( pinId ) == pin ) m_LdPinMap.remove( pinId ); }
         void updatePin( ePin* epin, QString oldId, QString newId );
         Pin* getPin( QString pin ){ return m_pinMap.value( pin ); }
 

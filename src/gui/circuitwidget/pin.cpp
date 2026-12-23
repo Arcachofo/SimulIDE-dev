@@ -88,7 +88,7 @@ Pin::Pin( int angle, const QPoint pos, QString id, int index, Component* parent,
 }
 Pin::~Pin()
 {
-    Circuit::self()->remPin( m_id );
+    Circuit::self()->delPin( this, m_id ); // Can be deleted while loading (ex: Size property)
 }
 
 void Pin::connectorRemoved()
