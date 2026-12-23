@@ -27,6 +27,7 @@ eNode::eNode( QString id )
     m_firstSingAdm = nullptr;
     m_firstCurrent = nullptr;
     m_nodeAdmit    = nullptr;
+    m_firstSelf    = nullptr;
 
     if( !id.isEmpty() ) Simulator::self()->addToEnodeList( this );
 }
@@ -38,6 +39,7 @@ eNode::~eNode()
     clearConnList( m_firstSingAdm );
     clearConnList( m_firstCurrent );
     clearConnList( m_nodeAdmit );
+    clearConnList( m_firstSelf );
 }
 
 void eNode::initialize()
@@ -71,14 +73,30 @@ void eNode::initialize()
     clearConnList( m_nodeAdmit );
     m_nodeAdmit = nullptr;
 
+    clearConnList( m_firstSelf );
+    m_firstSelf = nullptr;
+
     m_nodeList.clear();
 }
 
 void eNode::addConnection( ePin* epin, eNode* node )
 {
-    if( node == this ) return;// Be sure msg doesn't come from this node
+    Connection* first = nullptr;
 
-    Connection* first = m_firstAdmit; // Create list of connections
+    if( node == this )       // Both pins of element at this node: only needed for current animation
+    {
+        first = m_firstSelf;
+        while( first ){
+            if( first->epin == epin ) return; // Connection already in the list
+            first = first->next;
+        }
+        Connection* conn = new Connection( epin, node );
+        conn->next = m_firstSelf;  // Prepend
+        m_firstSelf = conn;
+        return;
+    }
+
+    first = m_firstAdmit; // Create list of connections
     while( first ){
         if( first->epin == epin ) return; // Connection already in the list
         first = first->next;
@@ -386,6 +404,16 @@ void eNode::updateCurrents()
             circuitPin->m_hasCurrent = true;
         }
         //else qDebug() << "eNode::updateCurrents Error: missing circuitPin" << conn->epin->getId();
+        conn = conn->next;
+    }
+    conn = m_firstSelf;
+    while( conn )            // Same voltage at both pins: only source current
+    {
+        ePin* circuitPin = conn->epin->m_circuitPin;
+        if( circuitPin ){
+            circuitPin->m_current += conn->epin->m_sourceCurrent;
+            circuitPin->m_hasCurrent = true;
+        }
         conn = conn->next;
     }
 }

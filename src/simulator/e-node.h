@@ -109,6 +109,7 @@ class MAINMODULE_EXPORT eNode
         Connection* m_firstSingAdm; // Stamp single value   in Admitance Matrix
         Connection* m_firstCurrent; // Stamp value in Current Vector
         Connection* m_nodeAdmit;
+        Connection* m_firstSelf;    // Elements with both pins at this node (not in Matrix, only for current animation)
 
         QList<int> m_nodeList;
         QList<Node*> m_nodeCompList;
