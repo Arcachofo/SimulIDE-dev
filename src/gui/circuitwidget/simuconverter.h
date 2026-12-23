@@ -25,6 +25,9 @@ class SimuConverter
         QString error() { return m_error; }
         QStringList dropped() { return m_dropped; }  // Items that can't be converted
 
+ static QString newType( const QString &type );
+ static QString newId( const QString &type, QString id );
+
     private:
         typedef QHash<QString, QString> props_t;
 
@@ -42,8 +45,6 @@ class SimuConverter
         QString convertComp( const item_t &item );
         QString convertConnector( const item_t &item );
 
-        QString newType( const QString &type );
-        QString newId( const QString &type, QString id );
         QString newPinId( const QString &pinId );
         QString pinName( const item_t &item, const QString &oldPin );
 

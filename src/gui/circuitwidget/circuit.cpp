@@ -351,6 +351,12 @@ void Circuit::loadStrDoc( QString &doc )
                 QString uid = circId.value;
                 QString newUid;
 
+                if( type == "AVR" || type == "PIC" ) // Old sim1 files
+                {
+                    uid  = SimuConverter::newId( type, uid );
+                    type = SimuConverter::newType( type );
+                }
+
                 if( m_pasting ) // Create new id
                 {
                     QString newNum = newSceneId();
