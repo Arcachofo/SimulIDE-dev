@@ -33,6 +33,9 @@ class Stepper : public LinkerComponent, public eElement
         double resistance()  { return m_resistance; }
         void setResistance( double rows );
 
+        double angle() { return m_ang/16; }
+        void setAngle( double ) {;}     // Read only
+
         bool bipolar() { return m_bipolar; }
         void setBipolar( bool bi );
 
@@ -43,8 +46,8 @@ class Stepper : public LinkerComponent, public eElement
     protected:
         int m_steps;
         double m_resistance;
-        int m_ang;
-        int m_stpang;
+        double m_ang;    // 1/16 degree
+        double m_stpang; // Half step, 1/16 degree
         int m_Ppos;
 
         bool m_bipolar;

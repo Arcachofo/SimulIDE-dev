@@ -56,7 +56,7 @@ Stepper::Stepper( QString type, QString id )
     m_ang  = 0;
     m_Ppos = 4;
     m_steps = 32;
-    m_stpang = 360*8/m_steps;
+    m_stpang = 360.0*8/m_steps;
 
     m_pin.emplace_back( &m_pinA1 );
     m_pin.emplace_back( &m_pinA2 );
@@ -99,7 +99,10 @@ Stepper::Stepper( QString type, QString id )
                              , this, &Stepper::steps, &Stepper::setSteps ),
 
         new DoubProp<Stepper>( "Resistance", tr("Resistance"),"Ω"
-                             , this, &Stepper::resistance, &Stepper::setResistance )
+                             , this, &Stepper::resistance, &Stepper::setResistance ),
+
+        new DoubProp<Stepper>( "Angle", tr("Angle"), "_º" // Actual angle, for scripts
+                             , this, &Stepper::angle, &Stepper::setAngle, propHidden | propNoSave )
     },0} );
 }
 Stepper::~Stepper(){}
@@ -178,7 +181,7 @@ void Stepper::voltChanged()
     m_ang  += delta*m_stpang;
 
     if (m_ang < 0)      m_ang += 360*16;
-    if (m_ang > 360*16) m_ang -= 360*16;
+    if (m_ang >= 360*16) m_ang -= 360*16;
     if (m_Ppos < 0)     m_Ppos += 8;
     if (m_Ppos > 7)     m_Ppos -= 8;
 }
@@ -190,7 +193,7 @@ void Stepper::setSteps( int steps ) //" 4, 8,16,32"
     m_steps *= 4;
     m_steps += remainder;
     if( m_steps < 4 ) m_steps = 4;
-    m_stpang = 360*8/m_steps;
+    m_stpang = 360.0*8/m_steps;
     m_ang  = 0;
     m_Ppos = 4;
     update();
@@ -234,12 +237,14 @@ void Stepper::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w 
 
     p->setPen ( QColor(255, 255, 255) );
     QRectF rectangle( -42.0,-42.0, 84.0, 84.0 );
-    for ( int i = 0; i< 360*16; i += m_stpang*2 )
-        p->drawPie( rectangle, i+m_stpang*5/6, m_stpang/3 );
+    int    teeth = qMin( m_steps, 200 );   // More teeth can't be seen
+    double tooth = 360.0*16/teeth;
+    for( int i=0; i<teeth; ++i )
+        p->drawPie( rectangle, qRound( i*tooth+tooth*5/12 ), qRound( tooth/6 ) );
 
     p->setPen ( QColor(0, 0, 0) );
     p->setBrush( QColor(50, 70, 100) );
-    p->drawPie(-33,-33, 66, 66, m_ang-m_stpang*3/4, m_stpang*3/2 );
+    p->drawPie(-33,-33, 66, 66, qRound( m_ang-m_stpang*3/4 ), qMax( 16, qRound( m_stpang*3/2 ) ) );
     p->drawEllipse(-25,-25, 50, 50);
 
     Component::paintSelected( p );
