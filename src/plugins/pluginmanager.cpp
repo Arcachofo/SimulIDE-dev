@@ -30,6 +30,8 @@ PluginManager::~PluginManager(){ }
 
 int PluginManager::loadPlugins( QDir pluginsDir )
 {
+    m_loadErrors.remove( pluginsDir.absolutePath() );
+
     pluginsDir.setNameFilters( QStringList( {"*.so", "*.dll"} ) );
     QFileInfoList infoList = pluginsDir.entryInfoList( QDir::Files, QDir::Name );
     if( infoList.isEmpty() ) return 0;
@@ -51,6 +53,7 @@ int PluginManager::loadPlugins( QDir pluginsDir )
         if( !plugin )
         {
             qWarning() << "Plugin FAILED:" << name << loader->errorString();
+            m_loadErrors[ pluginsDir.absolutePath() ].append( fi.fileName()+": "+loader->errorString() );
             delete loader;
             continue;
         }
@@ -59,6 +62,7 @@ int PluginManager::loadPlugins( QDir pluginsDir )
         if( !iface )
         {
             qWarning() << "Plugin FAILED:" << name << "does not implement AppIface";
+            m_loadErrors[ pluginsDir.absolutePath() ].append( fi.fileName()+": "+tr("not a SimulIDE plugin") );
             loader->unload();
             delete loader;
             continue;

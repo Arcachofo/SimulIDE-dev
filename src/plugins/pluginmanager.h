@@ -8,6 +8,7 @@
 #include <QObject>
 #include <QHash>
 #include <QDir>
+#include <QStringList>
 
 class QPluginLoader;
 
@@ -27,6 +28,10 @@ class PluginManager : public QObject
         // True if the plugin with this library base name (e.g. "avr") is loaded.
         bool isLoaded( const QString& name ) { return m_plugins.contains( name ); }
 
+        // Errors of the plugins that failed in the last scan of this folder,
+        // one "<library file>: <reason>" per plugin. Empty if all of them loaded.
+        QStringList loadErrors( const QDir& pluginsDir ) const { return m_loadErrors.value( pluginsDir.absolutePath() ); }
+
     private slots:
         void terminatePlugins();
 
@@ -37,4 +42,5 @@ class PluginManager : public QObject
         static PluginManager* m_pSelf;
 
         QHash<QString, QPluginLoader*> m_plugins;
+        QHash<QString, QStringList>    m_loadErrors; // Folder absolute path -> errors
 };

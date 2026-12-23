@@ -20,6 +20,7 @@
 #include "filewidget.h"
 #include "installitem.h"
 #include "mainwindow.h"
+#include "pluginmanager.h"
 #include "qzipreader.h"
 #include "utils.h"
 
@@ -744,6 +745,7 @@ void Installer::itemDataReady( QNetworkReply* reply, InstallItem* installingItem
     }
 
     bool success = false;
+    QStringList pluginErrors;
     QString itemName = installingItem ? installingItem->m_name : QString();
 
     if( !error )
@@ -804,8 +806,10 @@ void Installer::itemDataReady( QNetworkReply* reply, InstallItem* installingItem
                 installingItem->updated();
                 qDebug() << itemName <<"Installed";
 
-                ComponentList::self()->createList();
+                ComponentList::self()->createList(); // Loads the set plugins
                 FileWidget::self()->updateExamples();
+
+                pluginErrors = PluginManager::self()->loadErrors( QDir( targetPath ) );
             }else{
                 qDebug() << itemName << "Installer::itemDataReady ERROR extracting" << zipFile ;
             }
@@ -836,6 +840,17 @@ void Installer::itemDataReady( QNetworkReply* reply, InstallItem* installingItem
         m_nextItem.clear();
         installItem( next );
     } else m_nextItem.clear();
+
+    if( !pluginErrors.isEmpty() ) // Files are installed, but components will not be available
+    {
+        QMessageBox msg( QMessageBox::Warning, tr("Plugin not loaded"),
+                         tr("Component set '%1' was installed, but its plugin could not be loaded, "
+                            "so its components will not be available.\n\n"
+                            "The plugin may have been built for a different SimulIDE version.").arg( itemName ),
+                         QMessageBox::Ok, this );
+        msg.setDetailedText( pluginErrors.join( "\n" ) );
+        msg.exec();
+    }
 }
 
 void Installer::on_updtButton_clicked()
