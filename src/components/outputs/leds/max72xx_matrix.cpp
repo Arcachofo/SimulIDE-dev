@@ -94,16 +94,14 @@ void Max72xx_matrix::initialize()
     for( int i=0; i<16; i++)
     {
         for( int j=0; j<8; j++ ) m_ram[i][j] = 0;
-        m_intensity[i] = 0;
+        m_intensity[i]  = 1;    // Minimum
+        m_decodemode[i] = 0;
+        m_scanlimit[i]  = 0;
+        m_shutdown[i]   = true;
+        m_test[i]       = false;
+        m_rxReg[i]      = 0;
     }
-    m_decodemode = 0;
-    m_scanlimit = 0;
-    m_shutdown = true;
-    m_test = false;
-
-    m_rxReg = 0;
-    m_inBit = 0;
-    m_inDisplay = 0;
+    m_selected = false;
 
     updateStep();
 }
@@ -112,35 +110,30 @@ void Max72xx_matrix::voltChanged()
 {
     updateClock();
 
-    if( m_pinCS->getVoltage()>1.6 )            // CS high: not selected
+    if( m_pinCS->getVoltage() > 1.6 )          // CS high: not selected
     {
-        m_rxReg = 0;
-        m_inBit  = 0;
-        m_inDisplay = 0;
+        if( m_selected )                       // CS rising: each display executes the data in its register
+            for( int i=0; i<m_numDisplays; i++ ) proccessCommand( i );
+        m_selected = false;
         return;
     }
+    m_selected = true;
     if( m_clkState != Clock_Rising ) return;
 
-    m_rxReg &= ~1;
-    if( m_pinDin->getVoltage()>1.6 ) m_rxReg |= 1;
+    int last = m_numDisplays-1;                // Data enters at last display and is shifted to the first one
+    for( int i=0; i<last; i++ ) m_rxReg[i] = (m_rxReg[i] << 1) | (m_rxReg[i+1] >> 15);
 
-    if( m_inBit == 15 )
-    {
-        proccessCommand();
-        m_inBit = 0;
-        m_inDisplay++;
-    }else{
-        m_rxReg <<= 1;
-        m_inBit++;
-}   }
+    m_rxReg[last] <<= 1;
+    if( m_pinDin->getVoltage() > 1.6 ) m_rxReg[last] |= 1;
+}
 
 void Max72xx_matrix::updateStep() { update(); }
 
-void Max72xx_matrix::proccessCommand()
+void Max72xx_matrix::proccessCommand( int display )
 {
-    if ( m_inDisplay >= 16 ) return;
+    uint8_t data = m_rxReg[display] & 0xFF;
+    int     addr = (m_rxReg[display]>>8) & 0x0F;
 
-    int addr = (m_rxReg>>8) & 0x0F;
     switch( addr )
     {
         case 0: break; // No-Op
@@ -152,22 +145,22 @@ void Max72xx_matrix::proccessCommand()
         case 6:
         case 7:
         case 8:  // Digits 0 to 7
-            m_ram[m_inDisplay][addr-1] = m_rxReg & 0xFF;
+            m_ram[display][addr-1] = data;
             break;
         case 9:  // Decode mode (only no-decode 0 mode supported)
-            m_decodemode = m_rxReg & 0xFF;
+            m_decodemode[display] = data;
             break;
         case 10: // Intensity (0-15)
-            m_intensity[m_inDisplay] = 1+(m_rxReg & 0x0F);
+            m_intensity[display] = 1+(data & 0x0F);
             break;
         case 11: // Scan limit (0-7)
-            m_scanlimit = m_rxReg & 0x07;
+            m_scanlimit[display] = data & 0x07;
             break;
         case 12: // Shutdown
-            m_shutdown = !(m_rxReg & 0x01);
+            m_shutdown[display] = !(data & 0x01);
             break;
         case 15: // Display test
-            m_test = m_rxReg & 0x01;
+            m_test[display] = data & 0x01;
             break;
 }   }
 
@@ -215,7 +208,7 @@ void Max72xx_matrix::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWid
         p->setBrush( QColor(Qt::black) );
         p->drawRoundedRect( 64*display-32, -40, 64, 64, 2, 2 );
 
-        int factor = m_intensity[display];
+        int factor = m_test[display] ? 16 : m_intensity[display];
         QColor color = m_colors[m_ledColor];
         color = QColor( 25+color.red()*factor/16, 25+color.green()*factor/16, 25+color.blue()*factor/16);
 
@@ -226,7 +219,7 @@ void Max72xx_matrix::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWid
             for( int col=0; col<8; col++)
             {
                 int bit = m_ram[display][row] & (0x80>>col);
-                if( !m_shutdown && (m_test || (m_decodemode == 0 && row <= m_scanlimit && bit)) )
+                if( m_test[display] || (!m_shutdown[display] && m_decodemode[display] == 0 && row <= m_scanlimit[display] && bit) ) // Test overrides shutdown
                 {
                     p->setBrush( color );
                     pen.setColor( color );

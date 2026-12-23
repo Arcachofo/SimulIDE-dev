@@ -38,20 +38,19 @@ class Max72xx_matrix : public LogicComponent
         virtual void paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w ) override;
 
     private:
-        void proccessCommand();
+        void proccessCommand( int display );
 
         int m_numDisplays;
 
         int  m_ram[16][8];
         int  m_intensity[16];
-        int  m_decodemode;
-        int  m_scanlimit;
-        bool m_shutdown;
-        bool m_test;
+        int  m_decodemode[16];
+        int  m_scanlimit[16];
+        bool m_shutdown[16];
+        bool m_test[16];
 
-        int m_rxReg;        // Received value
-        int m_inBit;        // How many bits have we read since last value
-        int m_inDisplay;    // Current display
+        uint16_t m_rxReg[16]; // Shift register of each display
+        bool m_selected;      // CS is low
 
         int m_ledColor;
         QColor m_colors[7];
