@@ -424,7 +424,7 @@ void WaveGen::setFile( QString fileName )
         return;
     }
     QFile WAVFile( fileNameAbs );
-    if( !WAVFile.open( QIODevice::ReadWrite ) )
+    if( !WAVFile.open( QIODevice::ReadOnly ) )
     {
        qDebug() << "WaveGen::setFile Could not open:\n" << fileNameAbs<<"\n";
        return;
