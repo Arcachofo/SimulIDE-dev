@@ -53,6 +53,7 @@ class MAINMODULE_EXPORT Simulator : public QObject
         void startSim( bool paused=false );
         void pauseSim();
         void resumeSim();
+        void waitThread();
         void stopSim();
 
         void setWarning( int warning ) { m_warning = warning; }

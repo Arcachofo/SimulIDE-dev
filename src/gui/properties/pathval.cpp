@@ -36,7 +36,7 @@ void PathVal::on_value_editingFinished()
     QString path = value->text();
 
     if( !m_isFile && !path.isEmpty() && !path.endsWith("/") && !path.endsWith("\\") ) path.append("/");
-    m_property->setValStr( path );
+    setValStr( path );
     updtValues();
     m_propDialog->changed();
 }

@@ -40,7 +40,7 @@ void BoolVal::on_trueVal_toggled( bool checked )
     if( m_blocked ) return;
 
     prepareChange();
-    m_property->setValStr( checked ? "true" : "false" );
+    setValStr( checked ? "true" : "false" );
     saveChanges();
 }
 

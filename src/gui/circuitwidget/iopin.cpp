@@ -301,9 +301,8 @@ void IoPin::setOpenImp( double imp )
 void IoPin::setUserInverted( bool invert )
 {
     if( invert == m_inverted ) return;
-    Simulator::self()->pauseSim();
+    Simulator::self()->waitThread();
     IoPin::setInverted( invert );
-    Simulator::self()->resumeSim();
 }
 
 void IoPin::setInverted( bool invert )

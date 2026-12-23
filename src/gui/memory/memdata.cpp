@@ -61,7 +61,8 @@ void MemData::showTable( int dataSize, int wordBytes )
 
 bool MemData::loadData( QVector<int>* toData, bool resize, int bits )
 {
-    Simulator::self()->pauseSim();
+    bool running = Simulator::self()->simState() > SIM_PAUSED;
+    if( running ) Simulator::self()->pauseSim();
 
     QString dir = changeExt( Circuit::self()->getFilePath(), ".data" );
     QString fileName = QFileDialog::getOpenFileName( nullptr, "MemData::loadData", dir,
@@ -71,7 +72,7 @@ bool MemData::loadData( QVector<int>* toData, bool resize, int bits )
     if( !fileName.isEmpty() )
         ok = loadFile( toData, fileName, resize, bits );
 
-    Simulator::self()->resumeSim();
+    if( running ) Simulator::self()->resumeSim();
 
     return ok;
 }
@@ -272,7 +273,8 @@ bool MemData::loadBin(QVector<int>* toData, QString file, bool resize, int bits 
 
 void MemData::saveData( QVector<int>* data, int bits )
 {
-     Simulator::self()->pauseSim();
+    bool running = Simulator::self()->simState() > SIM_PAUSED;
+    if( running ) Simulator::self()->pauseSim();
 
     QString dir = changeExt( Circuit::self()->getFilePath(), ".data" );
 
@@ -324,7 +326,7 @@ void MemData::saveData( QVector<int>* data, int bits )
                 outFile.close();
         }   }
     }
-    Simulator::self()->resumeSim();
+    if( running ) Simulator::self()->resumeSim();
 }
 
 void MemData::saveDat( QVector<int>* data, int bits )

@@ -37,7 +37,7 @@ void StrVal::setup( bool )
 void StrVal::on_value_editingFinished()
 {
     prepareChange();
-    m_property->setValStr( value->text() );
+    setValStr( value->text() );
     saveChanges();
 }
 

@@ -11,6 +11,7 @@
 #include "propdialog.h"
 #include "comproperty.h"
 #include "circuit.h"
+#include "simulator.h"
 
 PropVal::PropVal( PropDialog* parent, CompBase* comp, ComProperty* prop )
        : QWidget( parent )
@@ -38,6 +39,12 @@ void PropVal::addMultipliers( QComboBox* unitBox, QString unit )
     unitBox->addItem("M"+unit );
     unitBox->addItem("G"+unit );
     unitBox->addItem("T"+unit );
+}
+
+void PropVal::setValStr( QString val )
+{
+    Simulator::self()->waitThread(); // Setters can change the circuit
+    m_property->setValStr( val );
 }
 
 void PropVal::prepareChange()

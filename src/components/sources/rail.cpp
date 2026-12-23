@@ -58,10 +58,9 @@ Rail::~Rail() { delete m_out; }
 
 void Rail::setVolt( double v )
 {
-    Simulator::self()->pauseSim();
+    Simulator::self()->waitThread();
     m_volt = v;
     stamp();
-    Simulator::self()->resumeSim();
 }
 
 void Rail::stamp()

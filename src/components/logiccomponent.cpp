@@ -124,7 +124,6 @@ void LogicComponent::setInpLowV( double volt )
 void LogicComponent::setInputImp( double imp )
 {
     IoComponent::setInputImp( imp );
-    Simulator::self()->pauseSim();
+    Simulator::self()->waitThread();
     if( m_clkPin) m_clkPin->setInputImp( m_inpImp );
-    Simulator::self()->resumeSim();
 }

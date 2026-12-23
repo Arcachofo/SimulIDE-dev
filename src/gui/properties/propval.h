@@ -31,6 +31,8 @@ class PropVal : public QWidget
         void addDividers( QComboBox* unitBox, QString unit );
         void addMultipliers( QComboBox* unitBox, QString unit );
 
+        void setValStr( QString val );
+
         void prepareChange();
         void saveChanges();
 

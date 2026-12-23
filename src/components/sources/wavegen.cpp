@@ -334,7 +334,7 @@ void WaveGen::setLinkedValue( double v, int i )
 
 void WaveGen::setWaveType( QString type )
 {
-     Simulator::self()->pauseSim();
+    Simulator::self()->waitThread();
     m_waveTypeStr = type;
     if( m_showVal && (m_showProperty == "Wave_Type") )
         setValLabelText( type );
@@ -352,7 +352,6 @@ void WaveGen::setWaveType( QString type )
     m_wavePixmap = new QPixmap( pixmapPath );
     updtProperties();
     if( Simulator::self()->isRunning() ) initialize();
-    Simulator::self()->resumeSim();
 }
 
 void WaveGen::updtProperties()
@@ -429,7 +428,6 @@ void WaveGen::setFile( QString fileName )
        qDebug() << "WaveGen::setFile Could not open:\n" << fileNameAbs<<"\n";
        return;
     }
-    Simulator::self()->pauseSim();
 
     QDataStream dataStream( &WAVFile );
     dataStream.setByteOrder( QDataStream::LittleEndian );

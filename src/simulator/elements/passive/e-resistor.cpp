@@ -48,9 +48,8 @@ void eResistor::setAdmit( double admit )   // Admit can be 0
 
 void eResistor::setResSafe( double resist )
 {
-    Simulator::self()->pauseSim();
+    Simulator::self()->waitThread();
     eResistor::setResistance( resist );
-    Simulator::self()->resumeSim();
 }
 
 double eResistor::current()

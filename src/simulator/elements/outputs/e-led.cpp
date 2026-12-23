@@ -124,11 +124,9 @@ void eLed::updateBright()
 
 void eLed::setResistance( double resist )
 {
-    Simulator::self()->pauseSim();
+    Simulator::self()->waitThread();
 
     if( resist == 0 ) resist = 0.1;
     m_impedance = resist;
     voltChanged();
-
-    Simulator::self()->resumeSim();
 }

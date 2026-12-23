@@ -7,6 +7,7 @@
 
 #include <qtconcurrentrun.h>
 #include <QHash>
+#include <QThread>
 #include <math.h>
 
 #include "simulator.h"
@@ -123,14 +124,7 @@ void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (5
     else if( m_warning < 0 )
     { if( ++m_warning == 0 ) CircuitWidget::self()->setMsg( " "+tr("Running")+" ", 0 ); }
 
-    if( !m_CircuitFuture.isFinished() ) // Stop remaining parallel thread
-    {
-        simState_t state = m_state;
-        m_state = SIM_WAITING;
-        m_CircuitFuture.waitForFinished();
-        //while( m_state == SIM_WAITING ){;}
-        m_state = state;
-    }
+    waitThread(); // Stop remaining parallel thread
     if( m_debug && m_state == SIM_PAUSED ) CircuitWidget::self()->debugPaused();
 
     // Animation reads node voltages/currents, so it must run before the solver thread is started
@@ -537,9 +531,21 @@ void Simulator::stopSim()
     m_changedNode = nullptr;
 }
 
+void Simulator::waitThread() // Stop parallel thread: next timerEvent() will run it again.
+{                            // Call this from UI before changing anything used by the simulation
+    if( m_CircuitFuture.isFinished() ) return;
+    if( QThread::currentThread() != this->thread() ) return; // Called from the simulation itself
+
+    simState_t state = m_state;
+    m_state = SIM_WAITING;
+    m_CircuitFuture.waitForFinished();
+    m_state = state;
+}
+
 void Simulator::pauseSim() // Only pause simulation, don't update UI
 {
     if( m_state <= SIM_PAUSED ) return;
+    waitThread();
     m_oldState = m_state;
     m_state = SIM_PAUSED;
 }

@@ -96,8 +96,8 @@ void NumVal::on_valueBox_valueChanged( double val )
     m_blocked = true;
 
     prepareChange();
-    if( m_useMult ) m_property->setValStr( getValWithUnit() );
-    else            m_property->setValStr( QString::number( valueBox->value() ) );
+    if( m_useMult ) setValStr( getValWithUnit() );
+    else            setValStr( QString::number( valueBox->value() ) );
     m_blocked = false;
     m_propDialog->updtValues();
     saveChanges();
@@ -108,7 +108,7 @@ void NumVal::on_unitBox_currentTextChanged( QString unit )
     if( m_blocked ) return;
     m_blocked = true;
 
-    m_property->setValStr( getValWithUnit() );
+    setValStr( getValWithUnit() );
     m_blocked = false;
     m_propDialog->updtValues();
     m_propDialog->changed();

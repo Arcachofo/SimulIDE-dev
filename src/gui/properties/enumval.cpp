@@ -79,7 +79,7 @@ void EnumVal::on_valueBox_currentIndexChanged( int index )
     prepareChange();
     //int index = valueBox->currentIndex();
     QString valStr = m_enums.at( index );
-    m_property->setValStr( valStr );
+    setValStr( valStr );
 
     if( showVal->isChecked() ) m_component->setPropStr("ValLabelText", valStr ); //setValLabelText( val );
     saveChanges();

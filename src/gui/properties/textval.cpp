@@ -48,7 +48,7 @@ void TextVal::setup( bool )
 
 void TextVal::on_textBox_textChanged()
 {
-    m_property->setValStr( textToXml( textBox->toPlainText() ) );
+    setValStr( textToXml( textBox->toPlainText() ) );
     m_propDialog->changed();
 }
 
