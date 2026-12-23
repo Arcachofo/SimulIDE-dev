@@ -360,7 +360,13 @@ void Simulator::solveCircuit()
                 m_nonLinear->voltChanged();
                 m_nonLinear = m_nonLinear->nextChanged;
             }
-            if( m_maxNlstp && (m_NLstep++ >= m_maxNlstp) ) { m_warning = 1; return; } // Max iterations reached
+            if( m_converged && !m_changedNode ) break;                    // Converged
+            if( m_maxNlstp && (m_NLstep++ >= m_maxNlstp) )                // Max iterations reached
+            {
+                m_warning = 1;
+                m_NLstep  = m_maxNlstp - m_maxNlstp/1000; // Keep trying in next events with less iterations until converged
+                return;
+            }
             if( m_state < SIM_RUNNING ){ m_converged = false; break; }    // Loop broken without converging
             if( m_changedNode ) solveMatrix();
         }
