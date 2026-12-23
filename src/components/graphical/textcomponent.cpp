@@ -21,6 +21,7 @@
 #include "doubleprop.h"
 #include "boolprop.h"
 #include "intprop.h"
+#include "proputils.h"
 
 #define tr(str) simulideTr("TextComponent",str)
 
@@ -213,15 +214,12 @@ void TextComponent::setFixedW( bool fixedW )
 
 QString TextComponent::getText()
 {
-    QString text = m_textString;
-    return text.replace("\n", "&#xa;").replace("\"", "&#x22;")
-            .replace("=", "&#x3D").replace("<", "&#x3C").replace(">", "&#x3E");
+    return textToXml( m_textString );
 }
 
 void TextComponent::setText( QString text )
 {
-    m_textString = text.replace("&#xa;", "\n").replace("&#x22;", "\"")
-            .replace("&#x3D", "=").replace("&#x3C", "<").replace("&#x3E", ">");
+    m_textString = textFromXml( text );
     m_changed = true;
     if( !Simulator::self()->isRunning() ) updateStep();
 }

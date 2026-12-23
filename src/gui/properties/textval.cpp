@@ -9,6 +9,7 @@
 //#include "scripted.h"
 #include "comproperty.h"
 #include "propdialog.h"
+#include "proputils.h"
 //#include "mainwindow.h"
 
 TextVal::TextVal( PropDialog* parent, CompBase* comp, ComProperty* prop )
@@ -25,10 +26,7 @@ void TextVal::setup( bool )
     //font.setPixelSize( 11.0*scale );
     //textBox->setFont( font );
 
-    QString text = m_property->getValStr();
-    text = text.replace("&#xa;", "\n").replace("&#x22;", "\"")
-            .replace("&#x3D", "=").replace("&#x3C", "<").replace("&#x3E", ">");
-    textBox->setText( text );
+    textBox->setPlainText( textFromXml( m_property->getValStr() ) ); // setText() would read text with tags as html
     updatValue();
     this->adjustSize();
 }
@@ -50,7 +48,7 @@ void TextVal::setup( bool )
 
 void TextVal::on_textBox_textChanged()
 {
-    m_property->setValStr( textBox->toPlainText() );
+    m_property->setValStr( textToXml( textBox->toPlainText() ) );
     m_propDialog->changed();
 }
 

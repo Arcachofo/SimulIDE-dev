@@ -77,3 +77,17 @@ propStr_t parseProp( QString token )
     return { name, value };
 }
 
+QString textToXml( QString text )
+{
+    return text.replace("&", "&#x26;") // Must be the first one
+               .replace("\n", "&#xa;").replace("\"", "&#x22;")
+               .replace("=", "&#x3d;").replace("<", "&#x3c;").replace(">", "&#x3e;");
+}
+
+QString textFromXml( QString text )
+{
+    return text.replace("&#xa;", "\n").replace("&#x22;", "\"")
+               .replace("&#x3d;", "=").replace("&#x3c;", "<").replace("&#x3e;", ">")
+               .replace("&#x3D", "=").replace("&#x3C", "<").replace("&#x3E", ">") // Old files: uppercase without ";"
+               .replace("&#x26;", "&"); // Must be the last one
+}

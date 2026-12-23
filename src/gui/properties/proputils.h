@@ -26,3 +26,6 @@ QVector<propStr_t> parseXmlProps( QString line );
 QVector<propStr_t> parseProps( QString line );
 propStr_t parseProp( QString token );
 
+QString textToXml( QString text );   // Text to valid xml attribute
+QString textFromXml( QString text );
+
