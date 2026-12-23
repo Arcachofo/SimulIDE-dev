@@ -70,8 +70,8 @@ void ADC::stamp()
 void ADC::voltChanged()
 {
     double volt = m_inpPin[0]->getVoltage();
-    m_nextOutVal = volt*m_ratio+0.1;
-    if( m_nextOutVal > m_maxValue ) m_nextOutVal = m_maxValue;
+    double value = volt*m_ratio+0.1;
+    m_nextOutVal = qBound( 0.0, value, (double)m_maxValue ); // Limit before converting to unsigned
     LogicComponent::scheduleOutPuts( this );
 }
 
