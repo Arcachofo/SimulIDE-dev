@@ -25,7 +25,7 @@ class RTD : public ThermistorBase
         static LibraryItem* libraryItem();
 
         double getR0() { return m_r0; }
-        void setR0( double r0 ) { m_r0 = r0; }
+        void setR0( double r0 ) { m_r0 = r0; m_needUpdate = true; }
 
         virtual void updateStep() override;
 

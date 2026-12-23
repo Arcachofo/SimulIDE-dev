@@ -144,12 +144,14 @@ void Strain::setRefTemp( double t )
 {
     m_ref_temp = t;
     updateParameters();
+    m_needUpdate = true;
 }
 
 void Strain::setTemp( double t)
 {
     m_temp= t;
     updateParameters();
+    m_needUpdate = true;
 }
 
 void Strain::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )
