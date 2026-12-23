@@ -58,6 +58,7 @@ TouchPad::TouchPad( QString type, QString id )
     m_RxMax = 500;
     m_RyMin = 100;
     m_RyMax = 500;
+    m_Rtouch = 500;
 
     m_transparent = false;
 
@@ -71,7 +72,7 @@ TouchPad::TouchPad( QString type, QString id )
     m_pin[1] = m_vrx_m;
 
     m_vry_p = new Pin( 270, QPoint( 4, 16+8 ), id+"-vry_p", 0, this );
-    m_vry_p->setLabelText( " Yp" );
+    m_vry_p->setLabelText( " YP" );
     m_pin[2] = m_vry_p;
 
     m_vry_m = new Pin( 270, QPoint( 12, 16+8 ), id+"-vry_m", 0, this );
@@ -124,6 +125,9 @@ TouchPad::TouchPad( QString type, QString id )
 
         new DoubProp<TouchPad>("RyMax", tr("RyMax"),"Ω"
                               , this, &TouchPad::RyMax, &TouchPad::setRyMax,0,"uint" ),
+
+        new DoubProp<TouchPad>("Rtouch", tr("Contact Resistance"),"Ω"
+                              , this, &TouchPad::Rtouch, &TouchPad::setRtouch,0,"uint" ),
     }, 0} );
 }
 TouchPad::~TouchPad(){}
@@ -161,12 +165,12 @@ void TouchPad::updateStep()
 
         if( xPos < 0 )       // Not touching
         {
-            xResA = xResB = (m_RxMax-m_RxMin)/2;
+            xResA = xResB = (m_RxMax+m_RxMin)/2;
             tAdmit = 0;
         }else{
             xResA = m_RxMin + (m_RxMax-m_RxMin)*xPos/m_width;
             xResB = m_RxMin + m_RxMax - xResA;
-            tAdmit = 1;
+            tAdmit = 1/m_Rtouch;
         }
         m_resXA.setResistance( xResA );
         m_resXB.setResistance( xResB );
@@ -180,12 +184,12 @@ void TouchPad::updateStep()
 
         if( xPos < 0 )       // Not touching
         {
-            yResA = yResB = (m_RyMax-m_RyMin)/2;
+            yResA = yResB = (m_RyMax+m_RyMin)/2;
             tAdmit = 0;
         }else{
             yResA = m_RyMin + (m_RyMax-m_RyMin)*yPos/m_height;
             yResB = m_RyMin + m_RyMax - yResA;
-            tAdmit = 1;
+            tAdmit = 1/m_Rtouch;
         }
         m_resYA.setResistance( yResA );
         m_resYB.setResistance( yResB );
@@ -210,8 +214,8 @@ void TouchPad::setHeight( int h )
 
 void TouchPad::setRxMin( double min )
 {
-    if( min > m_RxMax ) return;
     if( min < 1e-3 ) min = 1e-3;
+    if( min > m_RxMax ) m_RxMax = min; // Max can be loaded after Min
     m_RxMin = min;
 }
 
@@ -223,8 +227,8 @@ void TouchPad::setRxMax( double max )
 
 void TouchPad::setRyMin( double min )
 {
-    if( min > m_RyMax ) return;
     if( min < 1e-3 ) min = 1e-3;
+    if( min > m_RyMax ) m_RyMax = min; // Max can be loaded after Min
     m_RyMin = min;
 }
 
@@ -232,6 +236,12 @@ void TouchPad::setRyMax( double max )
 {
     if( max < m_RyMin ) return;
     m_RyMax = max;
+}
+
+void TouchPad::setRtouch( double r )
+{
+    if( r < 1e-3 ) r = 1e-3;
+    m_Rtouch = r;
 }
 
 void TouchPad::updateSize()

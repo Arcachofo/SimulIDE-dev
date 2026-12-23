@@ -50,6 +50,9 @@ class TouchPad : public Component, public eElement
         double RyMax() { return m_RyMax; }
         void setRyMax( double max );
 
+        double Rtouch() { return m_Rtouch; }
+        void setRtouch( double r );
+
         virtual QPainterPath shape() const override;
         virtual void paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w ) override;
 
@@ -67,6 +70,7 @@ class TouchPad : public Component, public eElement
         double m_RxMax;
         double m_RyMin;
         double m_RyMax;
+        double m_Rtouch;     // Resistance between layers when touching
 
         eNode* m_eNodeX;
         eNode* m_eNodeY;
