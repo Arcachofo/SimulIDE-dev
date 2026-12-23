@@ -25,6 +25,7 @@ class OpAmp : public Component, public eElement
         void initialize() override;
         void stamp() override;
         void updateStep() override;
+        void runEvent() override;
         void voltChanged() override;
 
         double gain() { return m_gain; }
@@ -52,18 +53,22 @@ class OpAmp : public Component, public eElement
         virtual void slotProperties() override;
         void updtProperties();
 
+        enum region_t{ reg_none=0, reg_low, reg_linear, reg_high };
+
+        region_t getRegion();
+        void setRegion( region_t region );
+        void stampRegion();
+
         bool m_powerPins;
         bool m_switchPins;
 
-        double m_accuracy;
+        region_t m_region;
+        region_t m_lastRegion;
+        int      m_returns; // Times returning to the same saturation from linear region
+
         double m_gain;
-        double m_k;
-        double m_voltPos;
-        double m_voltNeg;
         double m_voltPosDef;
         double m_voltNegDef;
-        double m_lastOut;
-        double m_lastIn;
         double m_outImp;
 
         IoPin* m_inputP;

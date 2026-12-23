@@ -70,6 +70,9 @@ OpAmp::OpAmp( QString type, QString id )
     m_pin[4]->setLabelText("–");  // U+2013
     m_pin[4]->setLabelColor( QColor( 0, 0, 0 ) );
     
+    // Helper ePins to stamp the dependency of the output on pins 0, 1, 3 and 4,
+    setNumEpins( 8 ); // 0-3 at output node, 4-7 at pin 0, 1, 3, 4 nodes
+
     m_switchPins = false;
     setPowerPins( false );
 
@@ -77,6 +80,8 @@ OpAmp::OpAmp( QString type, QString id )
     m_outImp = low_imp;
     m_voltPosDef = 5;
     m_voltNegDef = 0;
+
+    Simulator::self()->addToUpdateList( this );
 
     addPropGroup( { tr("Main"), {
         new DoubProp<OpAmp>("Gain", tr("Gain"),""
@@ -104,24 +109,46 @@ OpAmp::~OpAmp(){}
 
 void OpAmp::initialize()
 {
-    m_accuracy = 5e-6;
-
-    added = false;
-    m_step = 0;
-    m_lastOut = 0;
-    m_lastIn  = 0;
-    m_k = 1e-6/m_gain;
+    m_region     = reg_none;
+    m_lastRegion = reg_none;
+    m_returns    = 0;
 }
 
 void OpAmp::stamp()
 {
-    if( m_inputP->isConnected() ) m_inputP->getEnode()->addToNoLinList(this);
-    if( m_inputN->isConnected() ) m_inputN->getEnode()->addToNoLinList(this);
-    if( m_output->isConnected() )
+    if( !m_output->isConnected() ) return;
+
+    eNode* outNode = m_output->getEnode();
+
+    for( int i=0; i<4; ++i ) // V+in, V-in, V+, V-
     {
-        m_output->getEnode()->addToNoLinList(this);
-        m_output->createCurrent();
+        m_ePin[i]->setEnode( nullptr );
+        m_ePin[i+4]->setEnode( nullptr );
+
+        if( i > 1 && !m_powerPins ) continue;
+
+        eNode* node = m_pin[i<2 ? i : i+1]->getEnode();
+        if( !node ) continue;
+
+        node->addToNoLinList( this );
+        if( node == outNode ) continue; // Goes to output admitance
+
+        m_ePin[i]->setEnode( outNode );
+        m_ePin[i]->addSingAdm( node, 0 );
+        m_ePin[i+4]->setEnode( node );       // The output doesn't affect this node,
+        m_ePin[i+4]->addSingAdm( outNode, 0 ); // but both must be solved together
     }
+    outNode->addToNoLinList( this );
+
+    m_output->createCurrent();
+    m_output->setImpedance( m_outImp );
+
+    Simulator::self()->addEvent( 1, this ); // Set the region even if no voltage changes
+}
+
+void OpAmp::runEvent()
+{
+    if( m_region == reg_none ) setRegion( reg_low );
 }
 
 void OpAmp::updateStep()
@@ -129,55 +156,88 @@ void OpAmp::updateStep()
     if( !m_changed ) return;
     m_changed = false;
 
-    m_output->setImpedance( m_outImp );
-    voltChanged();
+    stampRegion();
 }
 
 void OpAmp::voltChanged() // Called when any pin node change volt
 {
-    if( m_powerPins )
+    if( !m_output->isConnected() ) return;
+
+    region_t region = getRegion();
+
+    if( region == m_region ) // Converged: the matrix already solved the output
     {
-        m_voltPos = m_pin[3]->getVoltage();
-        m_voltNeg = m_pin[4]->getVoltage();
-    } else {
-        m_voltPos = m_voltPosDef;
-        m_voltNeg = m_voltNegDef;
+        m_lastRegion = reg_none;
+        m_returns = 0;
+        return;
     }
-    double vd = m_inputP->getVoltage()-m_inputN->getVoltage();
-
-    double out = vd * m_gain;
-    if     ( out > m_voltPos ) out = m_voltPos;
-    else if( out < m_voltNeg ) out = m_voltNeg;
-
-    if( (m_step==0)
-     && (qFabs(m_lastIn-vd) < m_accuracy )
-     && (qFabs(out-m_lastOut) < m_accuracy) )
-    { m_step = 0; return; }         // Converged
-
-    Simulator::self()->notCorverged();
-
-    if( m_step==0 )                  // First step after a convergence
+    if( m_region == reg_linear && region == m_lastRegion ) // Returning to the same saturation
     {
-        double dOut = -1e-6;         // Do a tiny step to se what happens
-        if( vd>0 ) dOut = 1e-6;
-
-        out = m_lastOut + dOut;
-        m_step = 1;
-    } else {
-        if( m_lastIn != vd ) // We problably are in a close loop configuration
+        if( ++m_returns > 1 ) // Positive feedback: linear region is not stable, go to the other side
         {
-            double dIn  = qFabs(m_lastIn-vd); // Input diff with last step
-            out = (m_lastOut*dIn + vd*1e-6)/(dIn + m_k); // Guess next converging output:
+            region = (region == reg_high) ? reg_low : reg_high;
+            m_returns = 0;
         }
-        m_step = 0;
     }
-    if     ( out >= m_voltPos ) out = m_voltPos;
-    else if( out <= m_voltNeg ) out = m_voltNeg;
+    setRegion( region );
+}
 
-    m_lastIn  = vd;
-    m_lastOut = out;
+OpAmp::region_t OpAmp::getRegion() // Region for the actual voltages
+{
+    if( m_region == reg_none ) return reg_low; // Always start here
 
-    m_output->stampCurrent( out/m_outImp );
+    double voltPos = m_powerPins ? m_pin[3]->getVoltage() : m_voltPosDef;
+    double voltNeg = m_powerPins ? m_pin[4]->getVoltage() : m_voltNegDef;
+
+    double out = m_gain*(m_inputP->getVoltage()-m_inputN->getVoltage());
+    double tol = 1e-6 + m_gain*1e-12; // Avoid jumping between regions at the limit
+
+    if( m_region == reg_linear )
+    {
+        if( out > voltPos+tol ) return reg_high;
+        if( out < voltNeg-tol ) return reg_low;
+        return reg_linear;
+    }
+    bool keep = (m_region == reg_high) ? out > voltPos-tol
+                                       : out < voltNeg+tol;
+
+    return keep ? m_region : reg_linear; // Always try the linear region before going to the other side
+}
+
+void OpAmp::setRegion( region_t region )
+{
+    m_lastRegion = m_region;
+    m_region = region;
+    stampRegion();
+    Simulator::self()->notCorverged();
+}
+
+void OpAmp::stampRegion() // Output: voltage source depending on inputs or supply
+{
+    if( !m_output->isConnected() || m_region == reg_none ) return;
+
+    double admit = 1/m_outImp;
+    double source[4] = { 0, 0, 0, 0 }; // Dependency on: V+in, V-in, V+, V-
+    double current = 0;
+
+    if( m_region == reg_linear )
+    {
+        source[0] = admit*m_gain;
+        source[1] =-admit*m_gain;
+    }
+    else if( m_powerPins ) source[m_region == reg_high ? 2 : 3] = admit;
+    else current = admit*(m_region == reg_high ? m_voltPosDef : m_voltNegDef);
+
+    double outAdmit = admit;
+    for( int i=0; i<4; ++i )
+    {
+        if( i > 1 && !m_powerPins ) break;
+
+        if( m_ePin[i]->isConnected() ) m_ePin[i]->stampSingAdm( source[i] );
+        else if( m_pin[i<2 ? i : i+1]->getEnode() == m_output->getEnode() ) outAdmit -= source[i];
+    }
+    m_output->stampAdmitance( outAdmit );
+    m_output->stampCurrent( current );
 }
 
 void OpAmp::setOutImp( double imp )
