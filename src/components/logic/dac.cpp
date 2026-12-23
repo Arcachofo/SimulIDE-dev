@@ -67,8 +67,8 @@ void DAC::stamp()
 {
     for( uint i=0; i<m_inpPin.size(); ++i ) m_inpPin[i]->changeCallBack( this );
 
-    m_outPin[0]->setOutState( true );
-    m_val = -1;
+    voltChanged(); // Inputs could never change
+    runEvent();    // Start with correct output voltage
 }
 
 void DAC::voltChanged()
