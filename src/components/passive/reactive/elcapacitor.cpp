@@ -36,6 +36,8 @@ elCapacitor::~elCapacitor(){}
 
 void elCapacitor::updateStep()
 {
+    if( m_changed ) CapacitorBase::updateStep(); // Capacitance changed
+
     double volt = m_ePin[0]->getVoltage() - m_ePin[1]->getVoltage();
     bool crashed = ( volt < -1e-6 );
     if( crashed || (crashed != m_crashed) )
