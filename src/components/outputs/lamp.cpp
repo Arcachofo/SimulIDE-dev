@@ -130,7 +130,9 @@ void Lamp::updateBright()
 
     if( m_lastPeriod > psPF/2 ) // Update 2 times per frame
     {
-        m_avgCurrent = m_totalCurrent/m_lastPeriod;
+        double current = m_totalCurrent/m_lastPeriod;
+        double heating = 1-exp( -m_lastPeriod/1e11 ); // Filament thermal inertia: 100 ms time constant
+        m_avgCurrent += (current-m_avgCurrent)*heating;
         m_brightness = pow( m_avgCurrent/m_maxCurrent, 1.0/2.0 );
 
         m_totalCurrent  = 0;
