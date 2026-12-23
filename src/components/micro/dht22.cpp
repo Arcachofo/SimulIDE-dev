@@ -184,18 +184,19 @@ void Dht22::calcData()
     uint64_t tempI, tempD, humiI, humiD;
     if( m_DHT22 )
     {
-        uint64_t temp = qFabs( m_temp*10 );
+        uint64_t temp = qRound( qFabs( m_temp*10 ) );
         if( m_temp < 0 ) temp |= 1<<15;
         tempI = temp >> 8;
         tempD = temp & 0xFF;
 
-        uint64_t humi = m_humi*10;
+        uint64_t humi = qRound( m_humi*10 );
         humiI = humi >> 8;
         humiD = humi & 0xFF;
     }else{                          // Using ASAIR DHT11 specifications
-        tempI = m_temp;
-        tempD = (m_temp-tempI)*10;
-        if( m_temp < 0 ) tempD |= 1<<8;
+        uint64_t temp = qRound( qFabs( m_temp*10 ) );
+        tempI = temp/10;
+        tempD = temp%10;
+        if( m_temp < 0 ) tempD |= 1<<7; // Sign bit
         humiI = m_humi;
         humiD = 0; //(m_humi-humiI)*10;
     }
@@ -210,8 +211,10 @@ void Dht22::setTemperature( double t )
     m_temp = t;
     if( m_DHT22) {
         if( m_temp > 80 )  m_temp = 80;
+        if( m_temp < -40 ) m_temp = -40;
     }else{                             // Using ASAIR DHT11 specifications
-        if( m_temp > 60 ) m_temp = 60;
+        if( m_temp > 60 )  m_temp = 60;
+        if( m_temp < -20 ) m_temp = -20;
     }
     m_changed = true;
     update();
@@ -235,6 +238,7 @@ void Dht22::setHumidity( double h )
     }else{                             // Using ASAIR DHT11 specifications
         if( m_humi > 95 ) m_humi = 95;
     }
+    if( m_humi < 0 ) m_humi = 0;
     m_changed = true;
     update();
 }
@@ -259,7 +263,8 @@ void Dht22::setModel( QString model )
         setBackground("dht11.svg");
         m_start = 18e9;
     }
-    m_changed = true;
+    setTemperature( m_temp ); // Limits depend on model
+    setHumidity( m_humi );
 }
 
 QString Dht22::model() { return m_DHT22 ? "DHT22" : "DHT11"; }
