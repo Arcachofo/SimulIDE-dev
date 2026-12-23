@@ -21,6 +21,7 @@ class MAINMODULE_EXPORT UartRx : public UartTR
         virtual void voltChanged() override;
         virtual void runEvent() override;
         virtual uint8_t getData() override;
+        virtual void callBack() override;     // Rx interrupt finished
 
         void ignoreData( bool i ) { m_ignoreData = i; }
         void setFifoSize( uint8_t s ) { m_fifoSize = s; }

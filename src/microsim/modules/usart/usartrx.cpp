@@ -38,6 +38,8 @@ void UartRx::enable( uint8_t en )
         Simulator::self()->cancelEvents( this );
     }
 
+    if( m_interrupt && m_fifoSize > 1 ) m_interrupt->exitCallBack( this, enabled );
+
     m_ioPin->changeCallBack( this, enabled );  // Wait for start bit if enabled
     m_frame = 0;
 }
@@ -131,6 +133,14 @@ uint8_t UartRx::getData()
     else if( m_interrupt ) m_interrupt->clearFlag(); // Fifo empty
 
     return data;
+}
+
+void UartRx::callBack() // Rx interrupt finished
+{
+    if( !m_enabled || m_fifoP == -1 ) return;
+
+    m_interrupt->clearFlag();                    // There are still data in the fifo:
+    m_interrupt->raise();                        // Raise interrupt again
 }
 
 void UartRx::setRxFlags()
