@@ -66,6 +66,9 @@ Potentiometer::Potentiometer( QString type, QString id )
     m_resB.setEpin( 1, &m_pinB );
     m_resB.setEpin( 0, &m_ePinB );
 
+    m_ePinA.setCircuitPin( &m_pinM ); // Middle Pin gets the current of both resistors
+    m_ePinB.setCircuitPin( &m_pinM );
+
     setValLabelPos( 15,-20, 0 );
     setLabelPos(-16,-40, 0);
 
