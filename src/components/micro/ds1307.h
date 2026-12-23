@@ -50,6 +50,11 @@ class DS1307 : public Component, public TwiModule
 
         bool m_timeUpdtd;
 
+        bool m_datePend; // Date written is not valid yet
+        int  m_day;
+        int  m_month;
+        int  m_year;
+
         uint8_t m_addrPtr;
         uint8_t m_data[64];
 

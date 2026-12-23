@@ -70,6 +70,7 @@ void DS1307::initialize()
     TwiModule::initialize();
 
     m_phase = 0;
+    m_datePend = false;
     for( int i=0; i<64; i++ ) m_data[i] = 0x00;
 
     if( m_timeUpdtd )
@@ -119,13 +120,18 @@ void DS1307::writeByte()               // Read from RAM
             case 2: {
                 int hour = m_clock.m_time.hour();
                 uint8_t ampm = m_data[2] & (1<<6); // 12/24 hour
-                if( ampm && hour > 12 ) hour -= 12; // 12 hour PM
+                if( ampm )
+                {
+                    if( hour >= 12 ) ampm |= 1<<5; // PM
+                    hour %= 12;
+                    if( hour == 0 ) hour = 12;
+                }
                 m_txReg = ampm | decToBcd( hour );
             }break;
             case 3: m_txReg = decToBcd( m_clock.m_date.dayOfWeek() ); break;
-            case 4: m_txReg = decToBcd( m_clock.m_date.day() ); break;
-            case 5: m_txReg = decToBcd( m_clock.m_date.month() ); break;
-            case 6: m_txReg = decToBcd( m_clock.m_date.year() - 2000 ); break;
+            case 4: m_txReg = decToBcd( m_datePend ? m_day   : m_clock.m_date.day() ); break;
+            case 5: m_txReg = decToBcd( m_datePend ? m_month : m_clock.m_date.month() ); break;
+            case 6: m_txReg = decToBcd( ( m_datePend ? m_year : m_clock.m_date.year() )-2000 ); break;
         }
     }
     else m_txReg = m_data[m_addrPtr];
@@ -143,32 +149,45 @@ void DS1307::I2Cstop()
 
 void DS1307::updtTime()
 {
+    int hour = m_clock.m_time.hour();
+    int min  = m_clock.m_time.minute();
+    int sec  = m_clock.m_time.second();
+
     switch( m_addrPtr ){
         case 0: {
             m_clock.disable( m_data[0] & 1<<7 );
-            m_clock.m_time.setHMS( m_clock.m_time.hour(), m_clock.m_time.minute(), bcdToDec( m_rxReg & ~(1<<7) ) ); break;
-        }
-        case 1: m_clock.m_time.setHMS( m_clock.m_time.hour(), bcdToDec( m_rxReg ), m_clock.m_time.second() ); break;
+            sec = bcdToDec( m_rxReg & ~(1<<7) );
+        } break;
+        case 1: min = bcdToDec( m_rxReg ); break;
         case 2: {
-            int hour;
-            if( m_rxReg >= 0x40 ) // 12 hour
+            if( m_rxReg & (1<<6) ) // 12 hour: 12 AM = 0, 12 PM = 12
             {
-                hour = bcdToDec( m_rxReg & 0b00011111 );
+                hour = bcdToDec( m_rxReg & 0b00011111 )%12;
                 if( m_rxReg & (1<<5) ) hour += 12;       // PM
             }
-            else hour = bcdToDec( m_rxReg & 0b00111111 ); // 24 hout
-            m_clock.m_time.setHMS( hour, m_clock.m_time.minute(), m_clock.m_time.second() );
+            else hour = bcdToDec( m_rxReg & 0b00111111 ); // 24 hour
         }
     }
+    if( QTime::isValid( hour, min, sec ) ) m_clock.m_time.setHMS( hour, min, sec );
 }
 
 void DS1307::updtDate()
 {
-    switch( m_addrPtr ){
-        case 4: m_clock.m_date.setDate( m_clock.m_date.year()   , m_clock.m_date.month(), bcdToDec( m_rxReg )  ); break;
-        case 5: m_clock.m_date.setDate( m_clock.m_date.year()   , bcdToDec( m_rxReg )   , m_clock.m_date.day() ); break;
-        case 6: m_clock.m_date.setDate( 2000+bcdToDec( m_rxReg ), m_clock.m_date.month(), m_clock.m_date.day() );
+    if( !m_datePend )
+    {
+        m_day   = m_clock.m_date.day();
+        m_month = m_clock.m_date.month();
+        m_year  = m_clock.m_date.year();
     }
+    switch( m_addrPtr ){
+        case 4: m_day   = bcdToDec( m_rxReg );      break;
+        case 5: m_month = bcdToDec( m_rxReg );      break;
+        case 6: m_year  = 2000+bcdToDec( m_rxReg ); break;
+        default: return;
+    }
+    // Registers are written one by one: date can be invalid until all are written, for example 31/11 -> 31/01
+    m_datePend = !QDate::isValid( m_year, m_month, m_day );
+    if( !m_datePend ) m_clock.m_date.setDate( m_year, m_month, m_day );
 }
 
 void DS1307::updtCtrl()
