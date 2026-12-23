@@ -40,6 +40,7 @@ class Ds18b20 : public Component , public OneWire
         double temp() { return m_temp; }
         void setTemp( double t );
 
+        void stamp() override;
         void updateStep() override;
 
         void paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w ) override;

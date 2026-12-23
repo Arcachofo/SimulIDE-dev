@@ -59,8 +59,6 @@ Ds18b20::Ds18b20( QString type, QString id )
     m_vdd.setUnused( true );
     m_gnd.setUnused( true );
 
-    srand( time(0) );
-
     m_parPower = false;
     m_tempInc  = 0.5;
     setTemp( 22 );
@@ -70,16 +68,6 @@ Ds18b20::Ds18b20( QString type, QString id )
     m_TH  = 0x4B;
     m_TL  = 0x46;
     m_CFG = 0x7F;
-
-    m_scratchpad[0] = 0xFF;
-    m_scratchpad[1] = 0x07;
-    m_scratchpad[2] = m_TH;  /// TH  reg, default value
-    m_scratchpad[3] = m_TL;  /// TL  reg, default value
-    m_scratchpad[4] = m_CFG; /// CFG reg, default value
-    m_scratchpad[5] = 0xFF;
-    m_scratchpad[6] = 0x01;
-    m_scratchpad[7] = 0x10;
-    m_scratchpad[8] = 0x2F;
 
     UpDoButton* u_button = new UpDoButton( true );
     QGraphicsProxyWidget* proxy = Circuit::self()->addWidget( u_button );
@@ -114,6 +102,21 @@ Ds18b20::Ds18b20( QString type, QString id )
     },0} );
 }
 Ds18b20::~Ds18b20(){}
+
+void Ds18b20::stamp()        // Power on: Scratchpad default values
+{
+    m_scratchpad[0] = 0x50; // 85 ºC
+    m_scratchpad[1] = 0x05;
+    m_scratchpad[2] = m_TH;  // TH, TL and CFG come from EEPROM
+    m_scratchpad[3] = m_TL;
+    m_scratchpad[4] = m_CFG;
+    m_scratchpad[5] = 0xFF;
+    m_scratchpad[6] = 0x01;
+    m_scratchpad[7] = 0x10;
+    m_scratchpad[8] = crc8( m_scratchpad, 8 );
+
+    OneWire::stamp();
+}
 
 void Ds18b20::updateStep()
 {

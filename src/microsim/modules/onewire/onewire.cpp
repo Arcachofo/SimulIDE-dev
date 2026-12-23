@@ -7,6 +7,8 @@
 
 #include <math.h>
 
+#include <stdlib.h>
+#include <time.h>
 #include <QDebug>
 
 #include "onewire.h"
@@ -287,6 +289,9 @@ uint8_t OneWire::crc8( uint8_t* addr, uint8_t len ) // OneWire crc8 calc
 
 void OneWire::generateROM( uint8_t familyCode ) // Generate unique ROM address
 {
+  static bool seeded = false; // Seed only once: devices created at same second must be different
+  if( !seeded ){ srand( time(0) ); seeded = true; }
+
   // 8-bit CRC | 48 bit S/N | 8-BIT FAMILY CODE, MSB - LSB
   m_ROM[0] = familyCode;
   m_ROM[1] = rand();
