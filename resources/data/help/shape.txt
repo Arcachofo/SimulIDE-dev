@@ -14,6 +14,11 @@ Main:
    Negative values stack behind other components
    Higher values stack on top of lower ones.
 
+- Lock: (no)
+   The component can't be moved, rotated or flipped.
+   Mouse clicks go through it, use Ctrl+click to select it.
+   Right click to open Properties and unlock it.
+
 Color:
 - Color: (#a0a0a4)
    Click on the color box to choose a new color.

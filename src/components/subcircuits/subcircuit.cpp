@@ -256,6 +256,7 @@ void SubCircuit::loadSubCircuit( QString doc )
                 continue;
             }
             comp->setIdLabel( uid ); // Avoid parent Uids in label
+            comp->remProperty("Lock"); // Items can't be locked inside Subcircuits
 
             Mcu* mcu = nullptr;
             if( comp->itemType() == "MCU" )

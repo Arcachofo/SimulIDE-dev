@@ -80,6 +80,9 @@ class MAINMODULE_EXPORT Component : public CompBase, public QGraphicsItem, publi
 
         bool isGraphical() { return m_graphical; }
 
+        bool locked() { return m_locked; }
+        virtual void setLocked( bool l );
+
         QPointF boardPos() { return m_boardPos; }
         void    setBoardPos( QPointF pos ) { m_boardPos = pos; }
 
@@ -201,6 +204,7 @@ class MAINMODULE_EXPORT Component : public CompBase, public QGraphicsItem, publi
         bool m_crashed;
         bool m_hidden;
         bool m_moveFree;
+        bool m_locked;      // Can't be moved, rotated or flipped by user
         bool m_ansiSymbol;
 
         QPointF m_boardPos;

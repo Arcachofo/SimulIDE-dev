@@ -478,6 +478,7 @@ void Circuit::loadStrDoc( QString &doc )
         m_idMap.clear();
 
         for( Component* comp : compList ){
+            comp->setLocked( false );   // Copies can be placed
             comp->setSelected( true );
             comp->move( m_deltaMove );
             addComponent( comp );
@@ -1201,7 +1202,7 @@ void Circuit::keyPressEvent( QKeyEvent* event )
         else if( key == Qt::Key_O ) CircuitWidget::self()->openCirc();
         else if( key == Qt::Key_A )
         {
-            for( Component* com : m_compList ) com->setSelected( true );
+            for( Component* com : m_compList ) if( !com->locked() ) com->setSelected( true );
             for( Node*      nod : m_nodeList ) nod->setSelected( true );
             for( Connector* con : m_connList ) con->setSelected( true );
         }

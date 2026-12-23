@@ -95,7 +95,10 @@ TextComponent::TextComponent( QString type, QString id )
                                    , this, &TextComponent::colorStr,&TextComponent::setColorStr,0,"color" ),
 
         new DoubProp<TextComponent>("Opacity", tr("Opacity"),""
-                                   , this, &TextComponent::opac, &TextComponent::setOpac )
+                                   , this, &TextComponent::opac, &TextComponent::setOpac ),
+
+        new BoolProp<Component>("Lock", tr("Lock"),""
+                                   , this, &Component::locked, &Component::setLocked )
     }, groupNoCopy} );
 
     addPropGroup( { tr("Text"), {
@@ -171,6 +174,13 @@ void TextComponent::setOpac( qreal op )
     else if( op < 0 ) op = 0;
     m_opac = op;
     update();
+}
+
+void TextComponent::setLocked( bool l )
+{
+    Component::setLocked( l );
+    if( l ) m_text->unsetCursor();
+    else    m_text->setCursor( Qt::OpenHandCursor );
 }
 
 void TextComponent::setFont( QString font )

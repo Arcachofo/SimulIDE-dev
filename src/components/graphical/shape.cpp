@@ -12,6 +12,7 @@
 #include "stringprop.h"
 #include "doubleprop.h"
 #include "intprop.h"
+#include "boolprop.h"
 
 #define tr(str) simulideTr("Shape",str)
 
@@ -46,7 +47,10 @@ Shape::Shape( QString type, QString id )
                            , this, &Shape::border, &Shape::setBorder ),
 
         new DoubProp<Shape>("Z_Value", tr("Z Value"), ""
-                           , this, &Shape::zVal, &Shape::setZVal )
+                           , this, &Shape::zVal, &Shape::setZVal ),
+
+        new BoolProp<Component>("Lock", tr("Lock"), ""
+                           , this, &Component::locked, &Component::setLocked )
     },0} );
 
     addPropGroup( { tr("Color"), {

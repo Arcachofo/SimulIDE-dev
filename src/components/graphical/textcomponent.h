@@ -56,6 +56,8 @@ class TextComponent : public LinkerComponent
         qreal opac() { return m_opac; }
         void setOpac( qreal op );
 
+        void setLocked( bool l ) override;
+
         void createLinks( QList<Component*>*compList ) override;
         void compSelected( Component* comp ) override;
         void setLinkedString( QString str, int i=0 ) override;
