@@ -48,6 +48,13 @@ void ConnBase::registerEnode( eNode* enode, int n )
     }
 }
 
+QVector<Pin*> ConnBase::jointPins( Pin* pin )
+{
+    for( int i=0; i<m_size; ++i )
+        if( pin == m_pin[i] || pin == m_sockPins[i] ) return QVector<Pin*>( { m_pin[i], m_sockPins[i] } );
+    return QVector<Pin*>();
+}
+
 void ConnBase::createPins( int c )
 {
     int start = m_size;

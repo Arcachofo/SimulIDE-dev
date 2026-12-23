@@ -112,13 +112,19 @@ void KeyPad::stamp()
                 if( m_direction ){
                     buttonEpin0->setEnode( colNode );
                     diodeEpin1->setEnode( rowNode);
+                    buttonEpin0->setCircuitPin( colPin );
+                    diodeEpin1->setCircuitPin( rowPin );
                 }else{
                     buttonEpin0->setEnode( rowNode );
                     diodeEpin1->setEnode( colNode);
+                    buttonEpin0->setCircuitPin( rowPin );
+                    diodeEpin1->setCircuitPin( colPin );
                 }
             }else{
                 buttonEpin0->setEnode( rowNode );
                 buttonEpin1->setEnode( colNode );
+                buttonEpin0->setCircuitPin( rowPin );
+                buttonEpin1->setCircuitPin( colPin );
             }
         }
     }

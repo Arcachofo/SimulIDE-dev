@@ -88,6 +88,8 @@ void LedMatrix::stamp()
             LedSmd* lsmd = m_led[row][col];
             lsmd->getEpin(0)->setEnode( rowEnode );
             lsmd->getEpin(1)->setEnode( colEnode );
+            lsmd->getEpin(0)->setCircuitPin( m_rowPin[row] );
+            lsmd->getEpin(1)->setCircuitPin( m_colPin[col] );
 }   }   }
 
 void LedMatrix::setupMatrix( int rows, int cols )

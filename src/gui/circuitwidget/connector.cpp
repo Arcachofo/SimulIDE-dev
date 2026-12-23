@@ -503,13 +503,8 @@ double Connector::getVoltage() { return m_startPin->getVoltage(); }
 
 double Connector::getCurrent()
 {
-    Pin* pin = (Pin*) m_startPin;
-    double current = pin->getCurrent();
-    if( current == 0 )
-    {
-        pin = (Pin*) m_endPin;
-        current = -pin->getCurrent();
-    }
+    double current = m_startPin->getCurrent(); // Not accurate if both Pins are voltage sources
+    if( !m_startPin->hasCurrent() && m_endPin->hasCurrent() ) current = -m_endPin->getCurrent();
     if( fabs( current ) < 1e-6 ) current = 0;
     return current;
 }

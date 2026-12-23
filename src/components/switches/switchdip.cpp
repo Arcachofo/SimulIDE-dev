@@ -83,6 +83,8 @@ void SwitchDip::stamp()
         else              node0 = m_pin[pin1]->getEnode();
         eNode* node1 = m_pin[pin2]->getEnode();
 
+        m_pin[pin1]->setCircuitPin( m_commonPin ? m_pin[0] : m_pin[pin1] ); // Current goes to visible Pin
+
         //if( node0 ) node0->setSwitched( true );
         //if( node1 ) node1->setSwitched( true );
 

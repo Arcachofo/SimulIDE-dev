@@ -75,6 +75,10 @@ Triac::Triac( QString type, QString id )
     m_resistGa->setEpin( 0, m_pin[2] );
     m_resistGa->setEpin( 1, m_ePin[5] );
 
+    m_ePin[0]->setCircuitPin( m_pin[0] );
+    m_ePin[3]->setCircuitPin( m_pin[0] );
+    m_ePin[5]->setCircuitPin( m_pin[1] );
+
     Simulator::self()->addToUpdateList( this );
 
     addPropGroup( { tr("Main"), {

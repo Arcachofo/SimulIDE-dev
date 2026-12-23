@@ -41,7 +41,7 @@ class MAINMODULE_EXPORT ePin
         void stampSingAdm( double admit );
 
         void createCurrent();
-        inline void stampCurrent( double c ) { if( m_enode ) { m_sourceCurrent = c; m_enode->stampCurrent( this, c ); } }
+        inline void stampCurrent( double c ) { if( m_enode ) m_enode->stampCurrent( this, c ); }
         
         QString getId()  { return m_id; }
         void setId( QString id );
@@ -73,5 +73,4 @@ class MAINMODULE_EXPORT ePin
         ePin* m_circuitPin;
 
         double m_current;
-        double m_sourceCurrent;
 };

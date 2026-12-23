@@ -68,6 +68,9 @@ Diac::Diac( QString type, QString id )
     m_resistor->setEpin( 0, m_ePin[4] );
     m_resistor->setEpin( 1, m_pin[1] );
 
+    m_ePin[0]->setCircuitPin( m_pin[0] );
+    m_ePin[3]->setCircuitPin( m_pin[0] );
+
     Simulator::self()->addToUpdateList( this );
 
     addPropGroup( { tr("Main"), {

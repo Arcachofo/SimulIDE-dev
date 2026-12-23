@@ -78,6 +78,11 @@ Stepper::Stepper( QString type, QString id )
     m_resB1.setEpin( 1, &m_ePinB1Co );
     m_resB2.setEpin( 0, &m_pinB2 );
     m_resB2.setEpin( 1, &m_ePinB2Co );
+
+    m_ePinA1Co.setCircuitPin( &m_pinCo );
+    m_ePinA2Co.setCircuitPin( &m_pinCo );
+    m_ePinB1Co.setCircuitPin( &m_pinCo );
+    m_ePinB2Co.setCircuitPin( &m_pinCo );
     
     setResistance( 100 );
     setShowId( true );

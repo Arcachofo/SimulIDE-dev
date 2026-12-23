@@ -72,6 +72,18 @@ void Bus::registerEnode( eNode* enode, int n )
     if( m_pin[i]->conPin() ) m_pin[i]->registerPinsW( enode, -1 );
 }
 
+QVector<Pin*> Bus::jointPins( Pin* pin )
+{
+    QVector<Pin*> pins; // Lines of all Buses at same eNode
+    if( pin->isBus() || !pin->getEnode() ) return pins;
+    for( ePin* epin : pin->getEnode()->getEpins() )
+    {
+        Pin* busPin = epin->getPin();
+        if( busPin && dynamic_cast<Bus*>( busPin->component() ) ) pins.append( busPin );
+    }
+    return pins;
+}
+
 void Bus::setNumLines( int lines )
 {
     if( Simulator::self()->isRunning() ) CircuitWidget::self()->powerCircOff();

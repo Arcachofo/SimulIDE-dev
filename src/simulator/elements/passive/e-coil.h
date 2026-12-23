@@ -26,7 +26,7 @@ class eCoil : public eResistor
         void setAdmit( double a ) { m_admit = a; }
         void setBaseInd( double i ) { inductance = i*relation*relation; }
 
-        void setEnode( int n, eNode* e );
+        void setPin( int n, ePin* pin );
 
         double getVolt();
 

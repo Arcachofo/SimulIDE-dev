@@ -130,6 +130,7 @@ class MAINMODULE_EXPORT Component : public CompBase, public QGraphicsItem, publi
         virtual void setBackground( QString bck );
 
         virtual void registerEnode( eNode*, int n=-1 ) {;}
+        virtual QVector<Pin*> jointPins( Pin* ) { return QVector<Pin*>(); } // Pins joined to this Pin (Node, Tunnel...)
 
         virtual void pinMessage( int ){;}
 

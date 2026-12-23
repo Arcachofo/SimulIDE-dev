@@ -36,6 +36,7 @@ class Tunnel : public Component
         virtual void remove() override;
 
         virtual void registerEnode( eNode* enode, int n=-1 ) override;
+        QVector<Pin*> jointPins( Pin* pin ) override;
 
         QString tunnelUid() { return m_tunUid; }
         void setTunnelUid( QString uid ) { m_tunUid = uid; }

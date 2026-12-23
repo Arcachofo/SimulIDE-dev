@@ -173,9 +173,9 @@ void Transformer::setupInducts( winding_t* w )  // Setup Inductances
     {
         if( coil->index == 0 ) pinIndex++;
 
-        coil->setEnode( 0, w->pins.at( pinIndex )->getEnode() );
+        coil->setPin( 0, w->pins.at( pinIndex ) );
         pinIndex++;
-        coil->setEnode( 1, w->pins.at( pinIndex )->getEnode() );
+        coil->setPin( 1, w->pins.at( pinIndex ) );
         coil->setBaseInd( m_baseInd );
 
         m_coils.append( coil );

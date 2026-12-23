@@ -45,12 +45,17 @@ void MechContact::stamp()
     if( m_ButHidden ) return;
     for( int i=0; i<m_numPoles; ++i )
     {
-        eNode* enode = m_pin[m_pin0/2+i*(1+m_numthrows)]->getEnode();
+        Pin* pin = m_pin[m_pin0/2+i*(1+m_numthrows)];
+        eNode* enode = pin->getEnode();
 
         int epinN = m_pin0+i*m_numthrows*2;
         m_ePin[ epinN ]->setEnode( enode );
+        m_ePin[ epinN ]->setCircuitPin( pin );
 
-        if( m_numthrows > 1 ) m_ePin[ epinN+2 ]->setEnode( enode );
+        if( m_numthrows > 1 ){
+            m_ePin[ epinN+2 ]->setEnode( enode );
+            m_ePin[ epinN+2 ]->setCircuitPin( pin );
+        }
     }
     setSwitch( m_nClose );
 }

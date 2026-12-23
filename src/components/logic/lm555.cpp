@@ -97,6 +97,11 @@ Lm555::Lm555( QString type, QString id )
     m_resD.setEpin( 0, &m_ePinD );
     m_resD.setEpin( 1, m_discharge );
 
+    m_ePinA.setCircuitPin( m_cv );
+    m_ePinB.setCircuitPin( m_cv );
+    m_ePinC.setCircuitPin( m_Gnd );
+    m_ePinD.setCircuitPin( m_Gnd );
+
     m_propDelay = 10*1000; // 10 ns
 }
 Lm555::~Lm555(){}

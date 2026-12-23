@@ -76,6 +76,7 @@ void MuxAnalog::stamp()
     for( int i=0; i<m_channels; ++i )
     {
         m_ePin[i]->setEnode( enode );
+        m_ePin[i]->setCircuitPin( m_zPin );
         double admit = (i == 0) ? m_admit : low_imp;
         m_resistor[i]->setAdmit( admit );
     }

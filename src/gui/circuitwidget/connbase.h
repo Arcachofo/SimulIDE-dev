@@ -21,6 +21,7 @@ class ConnBase : public Component, public eElement
         void setSize( int size );
 
         virtual void registerEnode( eNode*, int n=-1 ) override;
+        QVector<Pin*> jointPins( Pin* pin ) override;
 
         virtual void setHidden( bool hid, bool hidArea=false, bool hidLabel=false ) override;
 

@@ -142,46 +142,9 @@ void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (5
             m_updtTime = m_timerTime;
         }
     }
-    if( Circuit::self()->animateCurr() )  // TODO:  optimize
+    if( Circuit::self()->animateCurr() )
     {
-        QStringList pinNames = Circuit::self()->m_pinMap.keys();
-        //pinNames.sort();
-        for( QString pinName : pinNames )
-        {
-            Pin* pin = Circuit::self()->m_pinMap.value( pinName );
-            if( !pin ) continue;
-            pin->resetCurrent();
-        }
-        for( eNode* node : m_eNodeList) node->updateCurrents();
-
-        QList<Node*> nodeCompList = Circuit::self()->m_nodeList;
-        bool progress = true;
-        int passes = 0;
-        while( !nodeCompList.isEmpty() && progress && passes < 100 )
-        {
-            progress = false;
-            passes++;
-            for( int i=nodeCompList.size()-1; i>=0; --i ) // Reverse: removeAt keeps remaining indexes valid
-            {
-                if( nodeCompList[i]->hasCurrents() )
-                {
-                    nodeCompList.removeAt( i );
-                    progress = true;
-                }
-            }
-        }
-        // Warn once per incomplete episode instead of on every timer tick
-        static bool currWarned = false;
-        if( !nodeCompList.isEmpty() )
-        {
-            if( !currWarned )
-            {
-                qWarning() << "Node current propagation incomplete:" << nodeCompList.size() << "nodes unresolved after" << passes << "passes";
-                currWarned = true;
-            }
-        }
-        else currWarned = false;
-
+        updateCurrents();
         Circuit::self()->update();                       // Diagonal wires don't update
     }
 
@@ -304,6 +267,82 @@ void Simulator::runCircuit()
     if     ( m_state >  SIM_WAITING ) m_circTime = endRun;
     //else if( m_state == SIM_WAITING ) m_state = SIM_PAUSED;
     //qDebug() << "\n---------------------------------------------\n";
+}
+
+void Simulator::updateCurrents() // Calculate current at all Pins (current animation)
+{
+    const QMap<QString, Pin*>& pinMap = Circuit::self()->m_pinMap;
+
+    for( Pin* pin : pinMap ) if( pin ) pin->resetCurrent();
+    for( eNode* node : m_eNodeList ) node->updateCurrents(); // Pins of Components
+
+    QList<QVector<Pin*>> joints; // Groups of Pins joined together: Nodes, Tunnels...
+    QSet<Pin*> added;
+    for( Pin* pin : pinMap )
+    {
+        if( !pin || !pin->component() || added.contains( pin ) ) continue;
+        QVector<Pin*> joint = pin->component()->jointPins( pin );
+        if( joint.isEmpty() ) continue;
+        for( Pin* jPin : joint ) added.insert( jPin );
+        joints.append( joint );
+    }
+    while( !joints.isEmpty() )
+    {
+        bool progress = false;
+        for( int i=joints.size()-1; i>=0; --i ) // Reverse: removeAt keeps remaining indexes valid
+        {
+            if( !solveJoint( joints.at( i ) ) ) continue;
+            joints.removeAt( i );
+            progress = true;
+        }
+        if( !progress ) forceCurrent( joints );
+    }
+}
+
+bool Simulator::solveJoint( const QVector<Pin*>& joint ) // Total current is 0: all but 1 must be known
+{
+    Pin*   unknown = nullptr;
+    double current = 0;
+    for( Pin* pin : joint )
+    {
+        Pin* conPin = pin->conPin();
+        if( !conPin ) continue;
+        if( conPin->hasCurrent() ) current += conPin->getCurrent();
+        else if( unknown ) return false;
+        else               unknown = pin;
+    }
+    for( Pin* pin : joint )
+    {
+        Pin* conPin = pin->conPin();
+        if( !conPin ) continue;
+        pin->setCurrent( pin == unknown ? current : -conPin->getCurrent() );
+        pin->setHasCurrent( true );
+    }
+    return true;
+}
+
+void Simulator::forceCurrent( const QList<QVector<Pin*>>& joints ) // There are several solutions: choose one
+{
+    for( const QVector<Pin*>& joint : joints ) // Several voltage sources: use calculated current in one of them
+        for( Pin* pin : joint )
+        {
+            Pin* conPin = pin->conPin();
+            if( !conPin || conPin->hasCurrent() ) continue;
+            if( conPin->component() && !conPin->component()->jointPins( conPin ).isEmpty() ) continue;
+            conPin->setHasCurrent( true );
+            return;
+        }
+    for( const QVector<Pin*>& joint : joints ) // Wires in a closed loop: no current in one of them
+        for( Pin* pin : joint )
+        {
+            Pin* conPin = pin->conPin();
+            if( !conPin || conPin->hasCurrent() ) continue;
+            pin->setCurrent( 0 );
+            pin->setHasCurrent( true );
+            conPin->setCurrent( 0 );
+            conPin->setHasCurrent( true );
+            return;
+        }
 }
 
 void Simulator::solveCircuit()

@@ -90,9 +90,6 @@ class MAINMODULE_EXPORT IoPin : public Pin, public eElement
         void setRiseTime( double time ) { m_timeRis = time; }
         void setFallTime( double time ) { m_timeFal = time; }
 
-        double getCurrent() override;
-        bool hasCurrent() override { return m_pinMode != source; }
-
  static QStringList registerScript( asIScriptEngine* engine );
 
     protected:

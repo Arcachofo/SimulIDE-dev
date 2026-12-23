@@ -19,7 +19,6 @@ ePin::ePin( QString id, int index )
     m_hasCurrent = false;
 
     m_current = 0;
-    m_sourceCurrent = 0;
 }
 ePin::~ePin()
 {

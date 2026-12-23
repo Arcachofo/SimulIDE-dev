@@ -29,6 +29,7 @@ class Bus : public Component, public eElement
         void setStartBit( int bit );
 
         void registerEnode( eNode* enode, int n=-1 ) override;
+        QVector<Pin*> jointPins( Pin* pin ) override;
 
         void paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* widget );
         

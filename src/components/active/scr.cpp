@@ -68,6 +68,7 @@ SCR::SCR( QString type, QString id )
     m_resistGa = new eResistor( m_elmId+"-resistorC");
     m_resistGa->setEpin( 0, m_pin[2] );
     m_resistGa->setEpin( 1, m_ePin[2] );
+    m_ePin[2]->setCircuitPin( m_pin[1] );
 
     Simulator::self()->addToUpdateList( this );
 

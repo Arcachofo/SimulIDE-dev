@@ -54,10 +54,11 @@ void eCoil::stampCoil()
     eResistor::stamp();
 }
 
-void eCoil::setEnode( int n, eNode* e )
+void eCoil::setPin( int n, ePin* pin )
 {
-    if( n == 0 ) m_resistor0.getEpin(0)->setEnode( e );
-    else         m_resistor1.getEpin(0)->setEnode( e );
+    ePin* epin = ( n == 0 ) ? m_resistor0.getEpin(0) : m_resistor1.getEpin(0);
+    epin->setEnode( pin->getEnode() );
+    epin->setCircuitPin( pin );
 }
 
 double eCoil::getVolt()

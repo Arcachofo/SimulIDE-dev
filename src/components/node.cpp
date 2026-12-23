@@ -53,33 +53,10 @@ void Node::registerEnode( eNode* enode, int n )
         if( m_pin[i]->conPin() ) m_pin[i]->registerPinsW( enode, n );
 }
 
-bool Node::hasCurrents() // calculate current when 2 pins already have current
+QVector<Pin*> Node::jointPins( Pin* )
 {
-    int noCurrent = -1;
-    int currents = 0;
-    double current = 0;
-    for( int i=0; i<3; i++ )
-    {
-        Pin* conPin = m_pin[i]->conPin();
-        if( conPin && conPin->hasCurrent() )
-        {
-            double curr = conPin->getCurrent();
-            m_pin[i]->setHasCurrent( true );
-            m_pin[i]->setCurrent( -curr );
-            currents ++;
-            current += curr;
-        }
-        else noCurrent = i;
-    }
-    if( currents == 2 )
-    {
-        m_pin[noCurrent]->setHasCurrent( true );
-        m_pin[noCurrent]->setCurrent( current );
-        currents = 3;
-    }
-    //if( currents == 3 ) m_color = Qt::black;
-    //else                m_color = Qt::red;
-    return currents == 3;
+    if( m_isBus ) return QVector<Pin*>();
+    return QVector<Pin*>( { m_pin[0], m_pin[1], m_pin[2] } );
 }
 
 bool Node::checkRemove() // Only remove if there are less than 3 connectors

@@ -110,6 +110,10 @@ void LedRgb::stamp()
     {
         eNode* node = m_pin[i]->getEnode();
         eLed* led   = m_led[i];
+        int  anode  = m_commonCathode ? 0 : 1; // ePin connected to color Pin
+
+        led->getEpin( anode   )->setCircuitPin( m_pin[i] );
+        led->getEpin( 1-anode )->setCircuitPin( m_pin[3] );
 
         if( m_commonCathode ){
             led->getEpin(0)->setEnode( node );

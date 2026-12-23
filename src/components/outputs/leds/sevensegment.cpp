@@ -115,9 +115,13 @@ void SevenSegment::stamp()
             {
                 m_cathodePin[pin]->setEnode( commonEnode );
                 m_anodePin[pin]->setEnode( m_enode[j] );
+                m_cathodePin[pin]->setCircuitPin( m_commonPin[i] );
+                m_anodePin[pin]->setCircuitPin( m_pin[j] );
             }else{
                 m_anodePin[pin]->setEnode( commonEnode );
                 m_cathodePin[pin]->setEnode( m_enode[j] );
+                m_anodePin[pin]->setCircuitPin( m_commonPin[i] );
+                m_cathodePin[pin]->setCircuitPin( m_pin[j] );
 }   }   }   }
 
 QString SevenSegment::colorStr()

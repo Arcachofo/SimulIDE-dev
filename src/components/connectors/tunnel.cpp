@@ -117,6 +117,15 @@ void Tunnel::registerEnode( eNode* enode, int n ) // called by m_pin[0]
     m_blocked = false;
 }
 
+QVector<Pin*> Tunnel::jointPins( Pin* pin )
+{
+    QVector<Pin*> pins;
+    if( isBus() ) return pins;
+    for( Tunnel* tunnel : getTunnels( m_name ) ) pins.append( tunnel->getPin() );
+    if( pins.isEmpty() ) pins.append( pin ); // No name: not joined to any other
+    return pins;
+}
+
 void Tunnel::setName( QString name )
 {
     setGroupName( name, true );
