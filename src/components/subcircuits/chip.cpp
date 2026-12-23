@@ -5,6 +5,8 @@
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
+#include <cstring>
+
 #include "chip.h"
 #include "circuitwidget.h"
 #include "mainwindow.h"
@@ -590,20 +592,23 @@ void Chip::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )
         {
             p->setRenderHint( QPainter::Antialiasing, true );
 
-            double w = m_backData->size();
-            double h = m_backData->at(0).size();
+            int w = m_backData->size();
+            int h = m_backData->at(0).size();
 
-            QImage img( w*3, h*3, QImage::Format_RGB32 );
-            QPainter painter;
-            painter.begin( &img );
-
-            for( int col=0; col<w; col++ )
+            QImage img( w*3, h*3, QImage::Format_RGB32 ); // Each pixel is 3x3
+            for( int y=0; y<h; y++ )
             {
-                int x = col*3;
-                for( int y=0; y<h; y++ )
-                    painter.fillRect( QRectF( x, y*3, 3, 3 ), QColor(m_backData->at(col).at(y) ) );
+                QRgb* line = (QRgb*)img.scanLine( y*3 );
+                for( int col=0; col<w; col++ )
+                {
+                    QRgb color = 0xFF000000 | m_backData->at(col).at(y);
+                    *line++ = color;
+                    *line++ = color;
+                    *line++ = color;
+                }
+                memcpy( img.scanLine( y*3+1 ), img.constScanLine( y*3 ), img.bytesPerLine() );
+                memcpy( img.scanLine( y*3+2 ), img.constScanLine( y*3 ), img.bytesPerLine() );
             }
-            painter.end();
             p->drawImage( imgArea, img );
         }
         else if( !this->isBoard() && !m_isLS /*&& m_background.isEmpty()*/ ) // Chip arc
