@@ -7,6 +7,11 @@ Circuit Canvas
    Wires will get Red if Volts>2.5, Blue otherwise.
    Login Pins will show type and logic state.
 
+- Show Links: (true)
+   Show lines between linked Components.
+   If disabled, only the lines of selected Components are shown.
+   Saved with the Circuit.
+
 - Grid: (Lines)
   Grid style: None, Lines, Dots, Crosses or Lines + Major (darker line every 5 cells).
 

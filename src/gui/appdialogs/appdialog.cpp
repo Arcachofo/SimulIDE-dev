@@ -52,6 +52,7 @@ AppDialog::AppDialog( QWidget* parent )
     animate_logic->setChecked( Circuit::self()->animateLogic() );
     animate_curr->setChecked( Circuit::self()->animateCurr() );
     ansiSymbols->setChecked( Circuit::self()->ansiSymbols() );
+    show_links->setChecked( Circuit::self()->showLinks() );
     canvasWidth->setValue( Circuit::self()->sceneWidth() );
     canvasHeight->setValue( Circuit::self()->sceneHeight() );
     fps->setValue( Simulator::self()->fps() );
@@ -201,6 +202,11 @@ void AppDialog::on_animate_curr_toggled( bool ani )
 void AppDialog::on_ansiSymbols_toggled( bool ans )
 {
     Circuit::self()->setAnsiSymbols( ans );
+}
+
+void AppDialog::on_show_links_toggled( bool show )
+{
+    Circuit::self()->setShowLinks( show );
 }
 
 void AppDialog::on_canvasWidth_editingFinished()

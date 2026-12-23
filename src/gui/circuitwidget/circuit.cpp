@@ -62,6 +62,7 @@ Circuit::Circuit( int width, int height, CircuitView* parent )
     m_animateLogic = false;
     m_animateCurr = false;
     m_ansiSymbols = false;
+    m_showLinks   = true;
     m_pasting    = false;
     m_deleting   = false;
     m_loading    = false;
@@ -94,12 +95,16 @@ Circuit::Circuit( int width, int height, CircuitView* parent )
     connect( &m_bckpTimer, &QTimer::timeout,
                      this, &Circuit::saveBackup );
 
+    connect( this, &QGraphicsScene::selectionChanged, // Lines of selected Linkers are highlighted
+             this, [this](){ if( !m_linkers.isEmpty() ) update(); } );
+
     qDebug() << Qt::endl << "-------------------------------------------------";
     qDebug() << "                   NEW CIRCUIT                   "<<Qt::endl;
 }
 
 Circuit::~Circuit()
 {
+    disconnect( this, &QGraphicsScene::selectionChanged, this, nullptr );
     delete m_simulator;
 
     m_bckpTimer.stop();
@@ -455,6 +460,7 @@ void Circuit::loadStrDoc( QString &doc )
                 else if( prop.name == "animate" ) m_animateLogic = prop.value.toInt();
                 else if( prop.name == "anicurr" ) m_animateCurr = prop.value.toInt();
                 else if( prop.name == "ansi"    ) m_ansiSymbols = prop.value.toInt();
+                else if( prop.name == "links"   ) m_showLinks = prop.value.toInt();
                 else if( prop.name == "width"   ) m_sceneWidth  = prop.value.toInt();
                 else if( prop.name == "height"  ) m_sceneHeight = prop.value.toInt();
                 else if( prop.name == "rev"     )
@@ -528,6 +534,7 @@ QString Circuit::circuitHeader()
     header += "animate=\"" + QString::number( m_animateLogic ? 1 : 0 )+"\" ";
     header += "anicurr=\"" + QString::number( m_animateCurr ? 1 : 0 )+"\" ";
     header += "ansi=\""    + QString::number( m_ansiSymbols ? 1 : 0 )+"\" ";
+    header += "links=\""   + QString::number( m_showLinks ? 1 : 0 )+"\" ";
     header += "width=\""   + QString::number( m_sceneWidth )+"\" ";
     header += "height=\""  + QString::number( m_sceneHeight )+"\" ";
     header += ">\n";
@@ -1298,23 +1305,30 @@ void Circuit::drawBackground( QPainter* painter, const QRectF &rect )
     //painter->fillRect( m_scenerect, QColor( 240, 240, 210 ) );
     //painter->setPen( QColor( 210, 210, 210 ) );
 
-    if( m_gridType == gridNone ) return; // Keep old behavior: no border/linkers without grid
-    drawGrid( painter, rect );
+    if( m_gridType != gridNone ) // No border without grid
+    {
+        drawGrid( painter, rect );
 
-    QPen pen( QColor( 60, 60, 70 ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
-    painter->setPen( pen );
-    painter->setBrush( Qt::transparent );
-    painter->drawRect( m_scenerect );
-
+        QPen pen( QColor( 60, 60, 70 ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
+        painter->setPen( pen );
+        painter->setBrush( Qt::transparent );
+        painter->drawRect( m_scenerect );
+    }
     if( m_linkers.isEmpty() ) return;
-    painter->setOpacity( 0.3 );
     QPen pen2( QColor( 80, 80, 200 ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
     painter->setPen( pen2 );
     for( Component* linker : m_linkers )
     {
         Linker* l = dynamic_cast<Linker*>(linker);
+        bool selected = linker->isSelected() || l == Linker::m_selecComp;
         for( Component* comp : l->m_linkedComp )
+        {
+            bool highlight = selected || comp->isSelected(); // Selected Components always show their links
+            if( !m_showLinks && !highlight ) continue;
+
+            painter->setOpacity( highlight ? 0.8 : 0.15 );
             painter->drawLine( linker->pos(), comp->pos() );
+        }
     }
 }
 
@@ -1461,6 +1475,13 @@ void Circuit::setAnsiSymbols( bool an )
     for( Component* comp : m_compList ) comp->setAnsiSymbol( an );
     update();
 }
+
+void Circuit::setShowLinks( bool show )
+{
+    m_showLinks = show;
+    update();
+}
+
 int Circuit::autoBck() { return MainWindow::self()->autoBck(); }
 void Circuit::setAutoBck( int secs )
 {

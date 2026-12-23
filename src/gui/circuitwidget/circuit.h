@@ -52,6 +52,9 @@ class Circuit : public QGraphicsScene
         bool ansiSymbols() { return m_ansiSymbols; }
         void setAnsiSymbols( bool an );
 
+        bool showLinks() { return m_showLinks; }
+        void setShowLinks( bool show );
+
         int sceneWidth() { return m_sceneWidth; }
         void setSceneWidth( int w );
 
@@ -211,6 +214,7 @@ class Circuit : public QGraphicsScene
         bool m_animateLogic;
         bool m_animateCurr;
         bool m_ansiSymbols;
+        bool m_showLinks;
         bool m_changed;
         bool m_busy;
         bool m_undo;
