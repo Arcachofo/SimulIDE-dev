@@ -163,13 +163,13 @@ void Lm555::voltChanged()
         changed = true;
     }
 
-    double resetVolt = m_Reset->getVoltage() - m_voltNeg;  // Reset Voltage
+    bool reset = m_Reset->isConnected() && (m_Reset->getVoltage()-m_voltNeg < 0.7); // Not connected: no Reset
     double refThre   = m_thrEnode->getVolt();              // Voltage at Threshold Ref node.
     double refTrig   = m_voltNeg + (refThre-m_voltNeg)/2;  // Voltage at Trigger Ref node.
 
     bool outState = m_outState;
 
-    if( resetVolt < 0.7 ) outState = false;                   // Reset
+    if( reset ) outState = false;                             // Reset
     else{
         bool TrigComp = refTrig > m_trigger->getVoltage();
         if( TrigComp ) outState = true;                       // Trigger
