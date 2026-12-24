@@ -88,8 +88,6 @@ Ds18b20::Ds18b20( QString type, QString id )
     m_font.setLetterSpacing( QFont::PercentageSpacing, 100 );
     setLabelPos(-24,-28 );
 
-    Simulator::self()->addToUpdateList( this );
-
     addPropGroup( { tr("Main"), {
         new StrProp <Ds18b20>("ROM","ROM", ""
                              , this, &Ds18b20::getROM, &Ds18b20::setROM, propNoCopy ),
@@ -116,12 +114,6 @@ void Ds18b20::stamp()        // Power on: Scratchpad default values
     m_scratchpad[8] = crc8( m_scratchpad, 8 );
 
     OneWire::stamp();
-}
-
-void Ds18b20::updateStep()
-{
-    setTemp( m_temp );
-    Simulator::self()->remFromUpdateList( this );
 }
 
 void Ds18b20::readByte()
@@ -238,16 +230,12 @@ void Ds18b20::setTemp( double t ) // This should convert temp wrote in UI
 
 void Ds18b20::upbuttonclicked()
 {
-    m_temp += m_tempInc;
-    if( Simulator::self()->isRunning() ) Simulator::self()->addToUpdateList( this );
-    else updateStep();
+    setTemp( m_temp + m_tempInc );
 }
 
 void Ds18b20::downbuttonclicked()
 {
-    m_temp -= m_tempInc;
-    if( Simulator::self()->isRunning() ) Simulator::self()->addToUpdateList( this );
-    else updateStep();
+    setTemp( m_temp - m_tempInc );
 }
 
 void Ds18b20::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )
