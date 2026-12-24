@@ -97,3 +97,13 @@ void eReactive::updtReactStep()
     m_tStep = (double)m_timeStep/1e12;         // Time in seconds
     eResistor::setResistance( updtRes() );
 }
+
+void eReactive::updtCapCurrent() // Capacitance changed while running: keep voltage
+{
+    if( !m_ePin[0]->isConnected() || !m_ePin[1]->isConnected() ) return;
+
+    m_curSource = updtCurr(); // Current source must match the new admitance
+
+    m_ePin[0]->stampCurrent( m_curSource );
+    m_ePin[1]->stampCurrent(-m_curSource );
+}

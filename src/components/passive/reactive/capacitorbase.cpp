@@ -42,6 +42,13 @@ CapacitorBase::CapacitorBase( QString type, QString id )
 }
 CapacitorBase::~CapacitorBase(){}
 
+void CapacitorBase::updateStep()
+{
+    bool changed = m_changed;
+    Reactive::updateStep();
+    if( changed ) updtCapCurrent();
+}
+
 void CapacitorBase::setCurrentValue( double c )
 {
     m_capacitance = c;

@@ -116,6 +116,7 @@ void VarCapacitor::updateStep()
     m_capacitance = Dialed::m_value;
 
     updtReactStep();
+    updtCapCurrent();
     if( m_propDialog ) m_propDialog->updtValues();
     else setValLabelText( getPropStr( showProp() ) );
 

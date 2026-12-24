@@ -15,6 +15,8 @@ class CapacitorBase : public Reactive
         CapacitorBase( QString type, QString id );
         ~CapacitorBase();
 
+        void updateStep() override;
+
         void setCurrentValue( double c ) override;
 
     protected:
