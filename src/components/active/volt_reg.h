@@ -8,11 +8,11 @@
 #pragma once
 
 #include "component.h"
-#include "e-resistor.h"
+#include "e-element.h"
 
 class LibraryItem;
 
-class VoltReg : public Component, public eResistor
+class VoltReg : public Component, public eElement
 {
     public:
         VoltReg( QString type, QString id );
@@ -21,6 +21,7 @@ class VoltReg : public Component, public eResistor
  static Component* construct( QString type, QString id );
  static LibraryItem* libraryItem();
 
+        void initialize() override;
         void stamp() override;
         void updateStep() override;
         void voltChanged() override;
@@ -31,8 +32,13 @@ class VoltReg : public Component, public eResistor
         void paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w );
 
     private:
+        enum region_t{ reg_off=0, reg_regulate, reg_dropout };
+
+        region_t getRegion();
+        void stampRegion();
+
         double m_vRef;
-        double m_lastCurrent;
 
         bool m_connected;
+        region_t m_region;
 };
