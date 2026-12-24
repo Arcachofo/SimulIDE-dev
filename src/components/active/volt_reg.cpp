@@ -19,9 +19,10 @@
 
 #define tr(str) simulideTr("VoltReg",str)
 
-static const double regAdmit = 1e4; // Output admitance: 0.1 mOhm
-static const double dropVolt = 0.7; // Minimum voltage between input and output
-static const double tol      = 1e-10; // Avoid jumping between regions at the limit: 1 uA
+static const double regAdmit = 1e4;  // Output admitance: 0.1 mOhm
+static const double leakAdm  = 1e-9; // Avoid a floating output
+static const double currTol  = 1e-6; // Avoid jumping between regions at the limit
+static const double gndVolt  = 1;    // Ground current is complete from this voltage at input
 
 Component* VoltReg::construct( QString type, QString id )
 { return new VoltReg( type, id ); }
@@ -61,18 +62,34 @@ VoltReg::VoltReg( QString type, QString id )
     m_pin[2]->setLabelColor( QColor( 0, 0, 0 ) );
 
     // Helper ePins to stamp one-way dependencies between pins
-    setNumEpins( 8 ); // 3: out<-in, 4: out<-ref, 5: in<-out, 6: in<-ref, 7: ref<-out
+    setNumEpins( 10 ); // 3: out<-in, 4: out<-ref, 5: in<-out, 6: in<-ref, 7: ref<-out, 8-9: ground current
 
     for( int i=3; i<7; ++i ) m_ePin[i]->setCircuitPin( m_ePin[i<5 ? 1 : 0] ); // Current animation
+    m_ePin[8]->setCircuitPin( m_ePin[0] );
+    m_ePin[9]->setCircuitPin( m_ePin[2] );
 
     m_connected = false;
-    m_region = reg_off;
+    m_region    = reg_off;
+    m_gndRegion = gnd_off;
+
+    m_dropOut    = 0.7;
+    m_maxCurrent = 0;
+    m_gndCurrent = 0;
 
     Simulator::self()->addToUpdateList( this );
 
     addPropGroup( { tr("Main"), {
         new DoubProp<VoltReg>("Voltage", tr("Output Voltage"),"V"
-                             , this, &VoltReg::outVolt, &VoltReg::setOutVolt )
+                             , this, &VoltReg::outVolt, &VoltReg::setOutVolt ),
+
+        new DoubProp<VoltReg>("Dropout", tr("Dropout Voltage"),"V"
+                             , this, &VoltReg::dropOut, &VoltReg::setDropOut ),
+
+        new DoubProp<VoltReg>("MaxCurrent", tr("Maximum Current"),"A"
+                             , this, &VoltReg::maxCurrent, &VoltReg::setMaxCurrent ),
+
+        new DoubProp<VoltReg>("GndCurrent", tr("Ground Current"),"mA"
+                             , this, &VoltReg::gndCurrent, &VoltReg::setGndCurrent )
     },0 } );
 
     setShowProp("Voltage");
@@ -82,12 +99,13 @@ VoltReg::~VoltReg(){}
 
 void VoltReg::initialize()
 {
-    m_region = reg_off;
+    m_region    = reg_off;
+    m_gndRegion = gnd_off;
 }
 
 void VoltReg::stamp()
 {
-    for( int i=3; i<8; ++i ) m_ePin[i]->setEnode( nullptr );
+    for( int i=3; i<10; ++i ) m_ePin[i]->setEnode( nullptr );
 
     eNode* in  = m_ePin[0]->getEnode();
     eNode* out = m_ePin[1]->getEnode();
@@ -117,7 +135,17 @@ void VoltReg::stamp()
         m_ePin[i+3]->setEnode( row[i] );
         m_ePin[i+3]->addSingAdm( col[i], 0 );
     }
+    if( in != ref )
+    {
+        m_ePin[8]->setEnode( in );
+        m_ePin[9]->setEnode( ref );
+        m_ePin[8]->setEnodeComp( ref );
+        m_ePin[9]->setEnodeComp( in );
+        m_ePin[8]->createCurrent();
+        m_ePin[9]->createCurrent();
+    }
     stampRegion();
+    stampGndCurrent();
 }
 
 void VoltReg::updateStep()
@@ -125,7 +153,10 @@ void VoltReg::updateStep()
     if( !m_changed ) return;
     m_changed = false;
 
-    if( m_connected ) stampRegion();
+    if( !m_connected ) return;
+    stampRegion();
+    stampGndCurrent();
+    voltChanged(); // Region can change even if no voltage changes
 }
 
 void VoltReg::voltChanged() // Called when any pin node change volt
@@ -133,31 +164,62 @@ void VoltReg::voltChanged() // Called when any pin node change volt
     if( !m_connected ) return;
 
     region_t region = getRegion();
-    if( region == m_region ) return; // Converged: the matrix already solved the output
-
-    m_region = region;
-    stampRegion();
-    Simulator::self()->notCorverged();
+    if( region != m_region )
+    {
+        m_region = region;
+        stampRegion();
+        Simulator::self()->notCorverged();
+    }
+    gnd_t gndRegion = getGndRegion();
+    if( gndRegion != m_gndRegion )
+    {
+        m_gndRegion = gndRegion;
+        stampGndCurrent();
+        Simulator::self()->notCorverged();
+    }
 }
 
 VoltReg::region_t VoltReg::getRegion() // Region for the actual voltages
 {
-    double outVolt  = m_ePin[1]->getVoltage();
-    double regulate = m_ePin[2]->getVoltage() + m_vRef;
-    double dropout  = m_ePin[0]->getVoltage() - dropVolt;
+    double outVolt = m_ePin[1]->getVoltage();
 
-    if( m_region == reg_off ) // Current only goes from input to output
+    // Output current needed to reach each voltage. The lowest one is the valid one
+    double regulate = regAdmit*( m_ePin[2]->getVoltage()+m_vRef    - outVolt );
+    double dropout  = regAdmit*( m_ePin[0]->getVoltage()-m_dropOut - outVolt );
+    double limit    = m_maxCurrent > 0 ? m_maxCurrent : 1e12;
+
+    switch( m_region )
     {
-        if( outVolt > qMin( regulate, dropout )-tol ) return reg_off;
-        return dropout < regulate ? reg_dropout : reg_regulate;
+        case reg_off:       // Current only goes from input to output
+            if( qMin( regulate, dropout ) < currTol ) return reg_off;
+            break;
+        case reg_regulate:  // First check input: it can be too low for this current
+            if( dropout  < regulate-currTol ) return reg_dropout;
+            if( regulate < -currTol         ) return reg_off;
+            if( regulate > limit+currTol    ) return reg_limit;
+            return reg_regulate;
+        case reg_dropout:
+            if( dropout  < -currTol         ) return reg_off;
+            if( regulate < dropout-currTol  ) return reg_regulate;
+            if( dropout  > limit+currTol    ) return reg_limit;
+            return reg_dropout;
+        case reg_limit:
+            if( qMin( regulate, dropout ) > limit-currTol ) return reg_limit;
+            break;
     }
-    if( m_region == reg_regulate )
-    {
-        if( dropout < regulate-tol ) return reg_dropout;
-        return outVolt > regulate+tol ? reg_off : reg_regulate;
-    }
-    if( outVolt > dropout+tol ) return reg_off;
-    return dropout > regulate+tol ? reg_regulate : reg_dropout;
+    return dropout < regulate ? reg_dropout : reg_regulate;
+}
+
+VoltReg::gnd_t VoltReg::getGndRegion()
+{
+    if( m_gndCurrent == 0 ) return gnd_off;
+
+    double volt = m_ePin[0]->getVoltage()-m_ePin[2]->getVoltage();
+    double tol  = 1e-9;
+
+    if( volt < (m_gndRegion == gnd_off ? tol : -tol) ) return gnd_off;
+    if( volt > gndVolt+(m_gndRegion == gnd_on ? -tol : tol) ) return gnd_on;
+    return gnd_start;
 }
 
 void VoltReg::stampRegion()
@@ -180,13 +242,14 @@ void VoltReg::stampRegion()
     {
         admIn   = regAdmit;
         admOut  = regAdmit;
-        current =-regAdmit*dropVolt;
+        current =-regAdmit*m_dropOut;
     }
-    else                                    // Off: only avoid a floating output
+    else                                    // Off or limit: current doesn't depend on voltages
     {
-        admOut  = 1e-9;
-        outIn   =-1e-9;
-        outRef  = 1e-9;
+        admOut  = leakAdm;
+        outIn   =-leakAdm;
+        outRef  = leakAdm;
+        if( m_region == reg_limit ) current = m_maxCurrent;
     }
     m_ePin[0]->stampAdmitance( admIn );
     m_ePin[1]->stampAdmitance( admOut );
@@ -196,6 +259,37 @@ void VoltReg::stampRegion()
 
     m_ePin[0]->stampCurrent(-current );
     m_ePin[1]->stampCurrent( current );
+}
+
+void VoltReg::stampGndCurrent() // From input to ref
+{
+    if( !m_ePin[8]->isConnected() ) return;
+
+    double adm     = (m_gndRegion == gnd_start) ? m_gndCurrent/gndVolt : 0; // Grows with input voltage
+    double current = (m_gndRegion == gnd_on   ) ? m_gndCurrent : 0;
+
+    m_ePin[8]->stampAdmitance( adm );
+    m_ePin[9]->stampAdmitance( adm );
+    m_ePin[8]->stampCurrent(-current );
+    m_ePin[9]->stampCurrent( current );
+}
+
+void VoltReg::setDropOut( double v )
+{
+    m_dropOut = qMax( 0.0, v );
+    m_changed = true;
+}
+
+void VoltReg::setMaxCurrent( double c )
+{
+    m_maxCurrent = qMax( 0.0, c );
+    m_changed = true;
+}
+
+void VoltReg::setGndCurrent( double c )
+{
+    m_gndCurrent = qMax( 0.0, c );
+    m_changed = true;
 }
 
 void VoltReg::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )

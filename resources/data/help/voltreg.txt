@@ -4,3 +4,18 @@ Property: (default value)
 
 - Output Voltage: (1.2 V)
    Output voltage in reference to "R" pin.
+
+- Dropout Voltage: (0.7 V)
+   Minimum voltage between input and output.
+   With less voltage at input, output is: input - Dropout Voltage.
+
+- Maximum Current: (0 A)
+   Maximum output current. Output voltage goes down to not exceed it.
+   0 = no limit.
+
+- Ground Current: (0 mA)
+   Current used by the regulator itself. It goes from input to "R" pin.
+
+Example values:
+   7805:  Output 5 V,    Dropout 2 V,   Max. Current 1.5 A,  Ground Current 5 mA.
+   LM317: Output 1.25 V, Dropout 2 V,   Max. Current 1.5 A,  Ground Current 0.05 mA.
