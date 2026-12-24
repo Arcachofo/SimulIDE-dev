@@ -100,6 +100,8 @@ void SCR::stamp()
     // Pin0--diode1--ePin0--midEnode--ePin1--resistor--Pin1
     // Pin2-------------------------resistGa--ePin2---|
     m_state = false;
+    m_offTime  = 0;
+    m_offCount = 0;
 
     eNode* nodeA = m_pin[0]->getEnode();
     eNode* nodeC = m_pin[1]->getEnode();
@@ -124,29 +126,28 @@ void SCR::updateStep()
     if( !m_changed ) return;
     m_changed = false;
 
+    m_resistGa->setResistance( m_gateRes );
     voltChanged();
 }
 
 void SCR::voltChanged()
 {
-    double voltAC = m_pin[0]->getVoltage() - m_pin[1]->getVoltage();
-    double voltGC = m_pin[2]->getVoltage() - m_pin[1]->getVoltage();
-    if( qFabs( voltAC ) < .01 && qFabs( voltGC ) < .01 ) return;  // Converged
-    Simulator::self()->notCorverged();
+    double anodCurr = m_resistor->current();
+    double gateCurr = m_resistGa->current();
+    if( gateCurr < 0 ) gateCurr = 0;          // Reverse Gate current can't turn it off
 
-    double anodCurr =  m_resistor->current();
-    double cathCurr = -m_resistGa->current() - anodCurr;
-    double cmult = 1/m_trigCurr;
-    double amult = 1/m_holdCurr - cmult;
+    bool state;
+    if( m_state ) state = gateCurr*m_holdCurr + anodCurr*m_trigCurr > m_trigCurr*m_holdCurr;
+    else          state = gateCurr > m_trigCurr; // Leakage current can't trigger it
 
-    bool state = -cathCurr*cmult + anodCurr*amult > 1;
+    if( m_state == state ) return;
 
-    if( m_state != state )
-    {
-        m_state = state;
-        double res = state ? 0.0105 : 10e5;
-        m_resistor->setResistance( res );
-    }
+    uint64_t time = Simulator::self()->circTime();
+    if( m_offTime != time ) { m_offTime = time; m_offCount = 0; }
+    if( !state && ++m_offCount > 10 ) return; // Trigger and Holding currents can't agree: keep it On
+
+    m_state = state;
+    m_resistor->setResistance( state ? 0.0105 : 10e5 );
 }
 
 void SCR::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )

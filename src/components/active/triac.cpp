@@ -108,6 +108,8 @@ void Triac::initialize()
 void Triac::stamp()
 {
     m_state = false;
+    m_offTime  = 0;
+    m_offCount = 0;
 
     eNode* nodeT2 = m_pin[0]->getEnode();
     eNode* nodeT1 = m_pin[1]->getEnode();
@@ -148,12 +150,14 @@ void Triac::voltChanged()
     if( qFabs(current1) < m_holdCurr ) state = false; /// Mingw needs qFabs
     if( qFabs(currentG) > m_trigCurr ) state = true;
 
-    if( m_state != state )
-    {
-        m_state = state;
-        double res = state ? 0.01 : 10e5;
-        m_resistor->setResistance( res );
-    }
+    if( m_state == state ) return;
+
+    uint64_t time = Simulator::self()->circTime();
+    if( m_offTime != time ) { m_offTime = time; m_offCount = 0; }
+    if( !state && ++m_offCount > 10 ) return; // Trigger and Holding currents can't agree: keep it On
+
+    m_state = state;
+    m_resistor->setResistance( state ? 0.01 : 10e5 );
 }
 
 void Triac::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )

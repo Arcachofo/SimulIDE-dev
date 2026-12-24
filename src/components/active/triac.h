@@ -46,6 +46,9 @@ class Triac : public Component, public eElement
 
         bool m_state;
 
+        uint64_t m_offTime;  // Last time it was turned Off
+        int      m_offCount; // Times turned Off at m_offTime
+
         eNode*     m_midEnode;
         eResistor* m_resistor;
         eResistor* m_resistGa;
