@@ -17,8 +17,6 @@
 #include "lachannel.h"
 #include "lawidget.h"
 #include "datalawidget.h"
-#include "tunnel.h"
-#include "e-node.h"
 #include "iopin.h"
 
 #include "stringprop.h"
@@ -154,19 +152,7 @@ void LAnalizer::updateStep()
         {
             bool connected = m_pin[i]->connector();
 
-            if( !connected && !m_pin[i]->isBus() )
-            {
-                QString chTunnel = m_channel[i]->m_chTunnel;
-
-                eNode* enode = Tunnel::getEnode( chTunnel );
-                m_pin[i]->setEnode( enode );
-                if( enode )
-                {
-                    enode->voltChangedCallback( m_channel[i] );
-                    connected = true;
-                }
-                display()->connectChannel( i, connected );
-            }
+            if( !connected && !m_pin[i]->isBus() ) connected = connectTunnel( i );
             m_channel[i]->m_connected = connected;
             if( !connected ) m_channel[i]->initialize();
             m_channel[i]->m_trigIndex = m_channel[i]->m_bufferCounter;

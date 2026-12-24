@@ -13,6 +13,7 @@
 #include "propdialog.h"
 #include "iopin.h"
 #include "batchtest.h"
+#include "tunnel.h"
 #include "utils.h"
 
 #include "stringprop.h"
@@ -137,11 +138,37 @@ bool PlotBase::propNotFound( QString prop, QString val )
 
 void PlotBase::initialize()
 {
+    if( Simulator::self()->simState() == SIM_STARTING )
+    {
+        for( int i=0; i<m_numChannels; ++i ) // Channels connected by Tunnel name: Pins will stamp their admitance
+        {
+            if( m_inPin[i]->connector() || m_inPin[i]->isBus() ) continue;
+            m_inPin[i]->setEnode( Tunnel::getEnode( m_channel[i]->m_chTunnel ) );
+        }
+    }
     if( m_testTime )
     {
         Simulator::self()->addEvent( m_testTime*1e12, this );
         if( m_doTest && BatchTest::isRunning() ) BatchTest::addTestUnit( this );
     }
+}
+
+bool PlotBase::connectTunnel( int ch ) // Connect channel to Tunnel with same name, called from updateStep()
+{
+    IoPin* pin   = m_inPin[ch];
+    eNode* enode = Tunnel::getEnode( m_channel[ch]->m_chTunnel );
+
+    if( pin->getEnode() != enode ) // Tunnel name changed
+    {
+        pin->changeCallBack( m_channel[ch], false );
+        pin->stampAdmitance( 0 );  // Remove admitance from old eNode
+        pin->setEnode( enode );
+        if( enode ) pin->stamp();
+    }
+    if( enode ) enode->voltChangedCallback( m_channel[ch] );
+    m_display->connectChannel( ch, enode != nullptr );
+
+    return enode != nullptr;
 }
 
 void PlotBase::runEvent() // Test time reached, make comparison

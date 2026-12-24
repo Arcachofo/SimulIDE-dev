@@ -102,6 +102,8 @@ class PlotBase : public Component, public ScriptBase
         virtual void slotProperties() override;
         void updtProperties();
 
+        bool connectTunnel( int ch );
+
         int m_bufferSize;
         int m_trigger;
 
