@@ -715,6 +715,7 @@ void Circuit::removeConnector( Connector* conn )
 {
     if( !m_connList.contains(conn) ) return;
     conn->remove();
+    Simulator::self()->remFromUpdateList( conn ); // It can be deleted much later
     m_connList.removeOne( conn );
     m_compMap.remove( conn->getUid() );
     if( !m_removedComps.contains( conn ) ) m_removedComps.append( conn );

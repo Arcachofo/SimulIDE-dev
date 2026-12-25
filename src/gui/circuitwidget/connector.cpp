@@ -503,6 +503,8 @@ double Connector::getVoltage() { return m_startPin->getVoltage(); }
 
 double Connector::getCurrent()
 {
+    if( !m_startPin || !m_endPin ) return 0;       // Not connected yet (User drawing it) or already removed
+
     double current = m_startPin->getCurrent(); // Not accurate if both Pins are voltage sources
     if( !m_startPin->hasCurrent() && m_endPin->hasCurrent() ) current = -m_endPin->getCurrent();
     if( fabs( current ) < 1e-6 ) current = 0;
