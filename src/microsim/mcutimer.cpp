@@ -22,6 +22,7 @@ McuTimer::McuTimer( eMcu* mcu, QString name )
     m_countL = nullptr;
     m_countH = nullptr;
     m_ICunit = nullptr;
+    m_maxCount = 0xFFFF;
     McuTimer::initialize();
 }
 
@@ -90,6 +91,7 @@ void McuTimer::sleep( int mode )
 void McuTimer::clockStep()  // Timer driven by external clock
 {
     m_countVal++;
+    if( m_countVal > m_maxCount && m_ovfMatch < m_maxCount ) m_countVal = 0; // Counter was above ovfMatch: restart after maxCount
     for( McuOcUnit* ocUnit : m_ocUnit ) ocUnit->clockStep( m_countVal ); ///
     if( m_countVal == m_ovfMatch+(uint)1 ) runEvent();
 }
@@ -125,7 +127,7 @@ void McuTimer::sheduleEvents()
         for( McuOcUnit* ocUnit : m_ocUnit ) Simulator::self()->cancelEvents( ocUnit );
     }else{
         uint64_t ovfPeriod = m_ovfPeriod;
-        if( m_countVal > m_ovfMatch ) ovfPeriod += m_maxCount; // OVF before counter: next OVF missed
+        if( m_countVal > m_ovfMatch ) ovfPeriod += m_maxCount+1; // OVF before counter: count to maxCount, restart, then OVF
 
         uint64_t time2ovf = (ovfPeriod-m_countVal)*m_psPerTick+0.5; // time in ps from now to OVF
         if( m_timeOffset ) time2ovf -= m_psPerTick-m_timeOffset;
@@ -193,6 +195,19 @@ void McuTimer::calcCounter()
     uint64_t time2ovf   = m_ovfTime-circTime; // Next overflow time - current time
     uint64_t cycles2ovf = time2ovf/m_psPerTick; // Number of Timer ticks to OVF
 
+    if( m_countVal > m_ovfMatch )               // Counter was above ovfMatch
+    {
+        uint64_t offset = time2ovf%m_psPerTick;
+        uint64_t ticks  = offset ? cycles2ovf+1 : cycles2ovf;
+        if( ticks > m_ovfPeriod )               // Still counting to maxCount
+        {
+            m_countVal   = m_ovfPeriod+m_maxCount+1-ticks;
+            m_timeOffset = offset;
+            return;
+        }
+        m_countVal   = 0;                       // Counter already restarted
+        m_timeOffset = offset;
+    }
     if( m_ovfMatch > cycles2ovf )
     {
         m_countVal   = m_ovfMatch-cycles2ovf;

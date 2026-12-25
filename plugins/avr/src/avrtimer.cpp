@@ -610,7 +610,7 @@ void AvrTimer16bit::topReg0Changed( uint8_t val )
 
 void AvrTimer16bit::ICRXLchanged( uint8_t val )
 {
-    //if( *m_topReg1L == val ) return;
+    updtCount();
     *m_topReg1L = val;
     updtWgm();
 }

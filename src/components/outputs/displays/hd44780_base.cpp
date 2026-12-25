@@ -169,7 +169,7 @@ void Hd44780_Base::cursorHome()
 void Hd44780_Base::setDDaddr( int addr )
 {
     if( (m_lineLength==40) && (addr>63) ) addr -= 24;
-    m_DDaddr = addr & 0b01111111;
+    m_DDaddr = (addr & 0b01111111) % 80; // DDRAM size is 80
     
     m_writeDDRAM = true;
 }

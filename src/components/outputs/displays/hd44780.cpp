@@ -70,22 +70,49 @@ Hd44780::~Hd44780(){}
 
 void Hd44780::updateStep() { update(); }
 
-void Hd44780::initialize() { Hd44780_Base::init(); }
+void Hd44780::initialize()
+{
+    Hd44780_Base::init();
+
+    m_reading  = false;
+    m_readByte = 0;
+    releaseBus();
+}
 
 void Hd44780::stamp()
 {
     m_pinEn->changeCallBack( this );// Register for clk changes callback
+    m_pinRW->changeCallBack( this );// Data pins must be released if RW goes Low
 }
 
 void Hd44780::voltChanged()             // Called when clock Pin changes 
 {
-    if( m_pinEn->getInpState() )                      // Clk Pin is High
+    bool enable = m_pinEn->getInpState();
+    bool read   = m_pinRW->getInpState();
+
+    if( enable )                                      // Clk Pin is High
     {
+        if( !m_lastClock )                            // Rising edge
+        {
+            m_reading = read;
+            if( read ) driveBus();
+        }
+        else if( m_reading && !read ) releaseBus();
         m_lastClock = true;
-        return; 
+        return;
     }else{                                             // Clk Pin is Low
         if( m_lastClock == false ) return;         // Not a Falling edge
         m_lastClock = false;
+    }
+    if( m_reading || read )                        // End of Read cycle
+    {
+        bool done = m_dataLength == 8 || m_nibble == 1;
+        if( m_dataLength == 4 ) m_nibble = 1-m_nibble;
+
+        if( m_reading ) releaseBus();
+        if( m_reading && done && m_readRS ) advance();
+        m_reading = false;
+        return;
     }
                                    // We Had  a Falling Edge: Read input
     if( m_dataLength == 8 )                                // 8 bit mode
@@ -115,26 +142,55 @@ void Hd44780::voltChanged()             // Called when clock Pin changes
             m_nibble = 0;
     }   }
 
-    if( m_pinRW->getInpState() ) // Read
+    // Write: Get RS state: data or command
+    if( m_pinRS->getInpState() ) writeData( m_input );
+    else                         proccessCommand( m_input );
+}
+
+void Hd44780::driveBus() // Read cycle: output data while Enable is High
+{
+    if( m_dataLength == 8 || m_nibble == 0 )
     {
-        if( m_pinRS->getInpState() ) readData();
-        else                         readBusy();
+        m_readRS   = m_pinRS->getInpState();
+        m_readByte = m_readRS ? readData() : readBusy();
     }
-    else // Write: Get RS state: data or command
+    uint8_t data = m_readByte;
+    if( m_dataLength == 4 && m_nibble == 1 ) data <<= 4;  // Low nibble in D4-D7
+
+    for( int i=(m_dataLength == 8) ? 0 : 4; i<8; i++ )
     {
-        if( m_pinRS->getInpState() ) writeData( m_input );
-        else                         proccessCommand( m_input );
+        m_dataPin[i]->setOutState( data & 1<<i );
+        m_dataPin[i]->setPinMode( output );
     }
 }
 
-void Hd44780::readData()
+void Hd44780::releaseBus()
 {
-
+    for( IoPin* pin : m_dataPin ) pin->setPinMode( input );
 }
 
-void Hd44780::readBusy()
+uint8_t Hd44780::readData()
 {
+    return m_writeDDRAM ? m_DDram[m_DDaddr] : m_CGram[m_CGaddr];
+}
 
+uint8_t Hd44780::readBusy() // Busy flag always 0: commands are executed instantly
+{
+    if( !m_writeDDRAM ) return m_CGaddr;
+
+    if( m_lineLength == 40 && m_DDaddr > 39 ) return m_DDaddr+24; // Second line starts at 0x40
+    return m_DDaddr;
+}
+
+void Hd44780::advance() // Data was read: update address counter (reading doesn't shift the display)
+{
+    if( m_writeDDRAM )
+    {
+        m_DDaddr += m_direction;
+        if( m_DDaddr > 79 ) m_DDaddr = 0;
+        if( m_DDaddr < 0  ) m_DDaddr = 79;
+    }
+    else if( ++m_CGaddr > 63 ) m_CGaddr = 0;
 }
 
 void Hd44780::initPuPin( int n, QString l, IoPin* pin )

@@ -80,6 +80,7 @@ void McuOcUnit::sheduleEvents( uint32_t ovf, uint32_t countVal, int rot )
         countVal <<= rot;
     }
     uint64_t match;
+    uint64_t last = ovf;
 
     if( m_timer->reverse() )
     {
@@ -94,8 +95,15 @@ void McuOcUnit::sheduleEvents( uint32_t ovf, uint32_t countVal, int rot )
     if( m_timer->extClocked() ) // Using external clock
     {
         m_extMatch = match;
+        return;
     }
-    else if( match <= ovf && match >= countVal ) // be sure next comp match is still ahead
+    if( countVal > ovf ) // Counter above ovf: it will count to maxCount and restart
+    {
+        uint64_t period = (uint64_t)(m_timer->maxCount()+1)<<rot;
+        if( match <= ovf ) match += period; // Comp match after restart
+        last = period+ovf;
+    }
+    if( match <= last && match >= countVal ) // be sure next comp match is still ahead
     {
         uint64_t psPerTick  = m_timer->psPerTick();
         uint64_t timeOffset = m_timer->timeOffset();

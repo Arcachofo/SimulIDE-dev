@@ -30,8 +30,15 @@ class Hd44780 : public Hd44780_Base, public eElement
         void showPins( bool show );
 
     private:
-        void readData();
-        void readBusy();
+        uint8_t readData();
+        uint8_t readBusy();
+        void driveBus();
+        void releaseBus();
+        void advance();
+
+        bool m_reading;     // Current Enable cycle is a Read
+        bool m_readRS;      // Reading data (true) or Busy flag + address (false)
+        uint8_t m_readByte;
 
         void initPuPin( int n, QString l, IoPin* pin );
         IoPin* m_pinRS;

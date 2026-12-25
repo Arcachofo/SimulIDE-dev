@@ -59,6 +59,7 @@ class MAINMODULE_EXPORT McuTimer : public McuPrescaled, public eElement
         QString  name()      { return m_name; }
         uint64_t psPerTick() { return m_psPerTick; }
         uint16_t ovfMatch()  { return m_ovfMatch; }
+        uint16_t maxCount()  { return m_maxCount; }
         bool     reverse()   { return m_reverse; }
         uint64_t timeOffset(){ return m_timeOffset; }
 
