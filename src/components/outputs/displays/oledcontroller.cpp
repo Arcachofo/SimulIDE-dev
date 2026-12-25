@@ -125,7 +125,7 @@ void OledController::updateStep()
 void OledController::reset()
 {
     //m_cdr  = 1;
-    m_mr   = 63;
+    m_mr   = (m_height > 64) ? 127 : 63;
     //m_fosc = 370000;
     //m_frm  = m_fosc/(m_cdr*54*m_mr);
 
@@ -211,8 +211,7 @@ void OledController::writeData()
 void OledController::clearDDRAM()
 {
     for( int col=0; col<m_width; col++ )
-        for( int row=0; row<m_rows; row++ )
-            m_DDRAM[col][row] = 0;
+        for( uint8_t &byte : m_DDRAM[col] ) byte = 0;
 }
 
 void OledController::setColorStr( QString color )
@@ -305,52 +304,29 @@ void OledController::paint( QPainter* p, const QStyleOptionGraphicsItem*, QWidge
         painter.begin( &img );
         painter.fillRect( 0, 0, m_width*3, m_height*3, Qt::black );
 
-        for( int col=0; col<m_width; col++ ){
-            for( int row=0; row<m_rows; row++ )
+        int ramLines = m_DDRAM[0].size()*8;
+        int lastRow  = qMin( (int)m_mr, m_height-1 );      // Multiplex Ratio: last row driven
+
+        for( int row=0; row<=lastRow; row++ )
+        {
+            int ramY = (row+m_ramOffset) % ramLines;       // Display Start Line
+            int page = ramY/8;
+            uint8_t mask = 1<<(ramY%8);
+
+            int screenY = m_scanInv ? lastRow-row-m_dispOffset : row+m_dispOffset;
+            screenY %= m_height;
+            if( screenY < 0 ) screenY += m_height;
+            if( m_rotate ) screenY = m_height-1-screenY;
+
+            for( int col=0; col<m_width; col++ )
             {
-                int ramY = row*8;
-                if( m_ramOffset ){
-                    ramY += m_ramOffset;
-                    if( ramY >= m_height ) ramY -= m_height;
-                }
-                if( ramY > m_mr ) continue;
+                bool pixel = m_DDRAM[col][page] & mask;
+                if( pixel == m_dispInv ) continue;         // Pixel Off
 
-                uint8_t rowByte = ramY/8;
-                uint8_t byte0 = m_DDRAM[col][rowByte];
-                if( m_dispInv ) byte0 = ~byte0;          // Display Inverted
+                int screenX = m_remap ? m_width-1-col : col;
+                if( m_rotate ) screenX = m_width-1-screenX;
 
-
-                uint8_t startBit = ramY%8;
-                uint8_t byte1 = 0;
-                if( startBit ){                          // bits spread 2 bytes
-                    rowByte++;
-                    byte1 = m_DDRAM[col][rowByte];
-                    if( m_dispInv ) byte1 = ~byte1;      // Display Inverted
-                }
-                int dy = row*8;
-                if( m_dispOffset ){
-                    dy += m_dispOffset;
-                    if( dy >= m_height ) dy -= m_height;
-                }
-
-                for( int bit=startBit; bit<startBit+8; bit++ )
-                {
-                    uint8_t pixel;
-                    if( bit < 8 ) pixel = byte0 & 1<<bit;
-                    else          pixel = byte1 & 1<<(bit-startBit);
-
-                    if( pixel ){
-                        int screenY = m_scanInv ? m_height-1-dy : dy;
-                        int screenX = m_remap   ? m_width-1-col : col;
-                        if( m_rotate ){
-                            screenY = m_height-1-screenY;
-                            screenX = m_width-1-screenX;
-                        }
-                        painter.fillRect( screenX*3, screenY*3, 3, 3, m_foreground );
-                    }
-                    dy++;
-                    if( dy >= m_height ) dy -= m_height;
-                }
+                painter.fillRect( screenX*3, screenY*3, 3, 3, m_foreground );
             }
         }
         painter.end();

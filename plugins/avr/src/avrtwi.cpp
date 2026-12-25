@@ -8,6 +8,7 @@
 #include "e_mcu.h"
 #include "mcuinterrupts.h"
 #include "datautils.h"
+#include "simulator.h"
 
 AvrTwi::AvrTwi( eMcu* mcu, QString name )
       : McuTwi( mcu, name )
@@ -64,8 +65,15 @@ void AvrTwi::configureA( uint8_t newTWCR ) // TWCR is being written
     bool newStart = getRegBitsBool( newTWCR, m_TWSTA );
     if( newStart && !oldStart )            /// Generate Start Condition
     {
-        if( m_mode != TWI_MASTER ) setMode( TWI_MASTER );
-        masterStart();
+        if( m_mode != TWI_MASTER )
+        {
+            setMode( TWI_MASTER ); // SCL and SDA are being released now: send Start when they are High
+            m_i2cState  = I2C_START;
+            m_lastState = I2C_IDLE;
+            Simulator::self()->cancelEvents( this );
+            Simulator::self()->addEvent( m_clockPeriod, this );
+        }
+        else masterStart();
     }
 
     bool oldStop = getRegBitsBool( *m_TWCR, m_TWSTO );

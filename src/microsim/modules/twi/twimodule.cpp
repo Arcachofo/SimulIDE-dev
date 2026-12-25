@@ -76,8 +76,15 @@ void TwiModule::runEvent()
         case I2C_START :         // Send Start Condition
         {
             if     ( clkLow )     setSCL( true );  // Step 1: Clock Low, Raise Clock
-            else if( m_sdaState ) setSDA( false ); // Step 2: SDA is High, Lower it
-            else if( !clkLow )                     // Step 3: SDA Already Low, Lower Clock
+            else if( m_lastState != I2C_START )    // Step 2: Lower SDA, but it must be High before
+            {
+                if( m_sdaState ){
+                    setSDA( false );
+                    m_lastState = I2C_START;       // We lowered SDA: Start Condition is in the bus
+                }
+                else setSDA( true );               // SDA still Low: release it and wait until it is High
+            }
+            else                                   // Step 3: SDA lowered, Lower Clock
             {
                 setSCL( false ); //m_toggleScl = true;
                 m_lastState = I2C_IDLE;
@@ -322,6 +329,7 @@ void TwiModule::ACK()
 void TwiModule::masterStart()
 {
     m_i2cState = I2C_START;
+    m_lastState = I2C_IDLE;   // SDA not lowered yet
     Simulator::self()->cancelEvents( this );
     runEvent();               // Start Clock
 }
