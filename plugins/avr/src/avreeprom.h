@@ -23,6 +23,8 @@ class AvrEeprom : public McuEeprom
 
         virtual void writeEeprom() override;
 
+        virtual void callBack() override;
+
     private:
         uint64_t m_nextCycle;
 

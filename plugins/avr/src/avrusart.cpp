@@ -77,7 +77,7 @@ void AvrUsart::configureA( uint8_t newUCSRnA )
 void AvrUsart::configureB( uint8_t newUCSRnB ) // UCSRnB changed
 {
     m_ucsz2 =  getRegBitsVal( newUCSRnB, m_UCSZ2 ) <<2;
-    setDataBits( m_ucsz01+m_ucsz2+5 );
+    updtDataBits();
 
     uint8_t txEn = getRegBitsVal( newUCSRnB, m_txEn );
     if( txEn != m_sender->isEnabled() )
@@ -120,7 +120,7 @@ void AvrUsart::configureC( uint8_t newUCSRnC ) // UCSRnC changed
     m_mode     = getRegBitsVal( newUCSRnC, m_modeRB );    // UMSELn1, UMSELn0
     m_stopBits = getRegBitsVal( newUCSRnC, m_stopRB )+1;  // UPMn1, UPMno
     m_ucsz01   = getRegBitsVal( newUCSRnC, m_UCSZ01 );
-    setDataBits( m_ucsz01+m_ucsz2+5 );
+    updtDataBits();
 
     uint8_t par = getRegBitsVal( newUCSRnC, m_pariRB );
     if( par >= 2 ) m_parity = (parity_t)(par);
@@ -133,6 +133,15 @@ void AvrUsart::configureC( uint8_t newUCSRnC ) // UCSRnC changed
             /// setPeriod(  m_mcu->psInst() );// Fixed baudrate 32 or 64
         }
     }*/
+}
+
+void AvrUsart::updtDataBits()
+{
+    uint8_t ucsz = m_ucsz2 | m_ucsz01;
+
+    if     ( ucsz < 4  ) setDataBits( ucsz+5 ); // 5, 6, 7, 8 bits
+    else if( ucsz == 7 ) setDataBits( 9 );
+    else                 setDataBits( 8 );      // Reserved values
 }
 
 void AvrUsart::setUBRRnL( uint8_t v )

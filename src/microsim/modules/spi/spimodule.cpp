@@ -53,6 +53,12 @@ void SpiModule::runEvent()
 
     if( m_toggleSck )
     {
+        if( m_bitCount == 8 && m_sampleEdge != m_leadEdge ) // CPHA=1: last bit sampled in last edge, SCK is already Idle
+        {
+            m_toggleSck = false;
+            endTransaction();
+            return;
+        }
         m_clkPin->toggleOutState();
         m_toggleSck = false;
         m_clkState = m_clkPin->getOutState() ? Clock_Rising : Clock_Falling;

@@ -11,6 +11,7 @@
 #include "avreeprom.h"
 #include "datautils.h"
 #include "e_mcu.h"
+#include "mcuinterrupts.h"
 #include "simulator.h"
 
 AvrEeprom::AvrEeprom( eMcu* mcu, QString name )
@@ -32,19 +33,31 @@ void AvrEeprom::initialize()
 {
     m_mode = 0;
     McuEeprom::initialize();
+
+    if( m_interrupt ) m_interrupt->exitCallBack( this, true );
 }
 
 void AvrEeprom::runEvent() // Write cycle end reached
 {
     bool eempe = getRegBitsBool( *m_EECR, m_EEMPE );
     if( eempe ) clearRegBits( m_EEMPE );            // No read operation took place: clear EEMPE
-    else        clearRegBits( m_EEPE );             // Read operation took place: clear EEPE
+    else{
+        clearRegBits( m_EEPE );                     // Write finished: clear EEPE
+        if( m_interrupt ) m_interrupt->raise();     // EEPROM Ready
+    }
+}
+
+void AvrEeprom::callBack() // EEPROM Ready interrupt finished
+{
+    // Level interrupt: keep it raised while EEPROM is ready (EEPE = 0)
+    if( !getRegBitsBool( *m_EECR, m_EEPE ) ) m_interrupt->raise();
 }
 
 void AvrEeprom::configureA( uint8_t newEECR ) // EECR is being written
 {
     bool eempe = getRegBitsBool( newEECR, m_EEMPE );
     bool eepe  = getRegBitsBool( newEECR, m_EEPE );
+    bool oldEepe = getRegBitsBool( *m_EECR, m_EEPE );
 
     if( !eepe )
     {
@@ -59,13 +72,12 @@ void AvrEeprom::configureA( uint8_t newEECR ) // EECR is being written
     }
     if( eempe )
     {
-        bool oldEepe = getRegBitsBool( *m_EECR, m_EEPE );
-
         if( !oldEepe && eepe ) // Write triggered
         {
             m_mcu->m_regOverride = newEECR & ~(m_EEMPE.mask); // Clear EEMPE: it happens after 4 cycles but we need to cancel it now
             Simulator::self()->cancelEvents( this );          // Cancel EEMPE clear event
             m_mcu->cyclesDone += 2;
+            if( m_interrupt ) m_interrupt->clearFlag();       // EEPROM not Ready until write finished
             writeEeprom();
             return;
         }
@@ -73,6 +85,7 @@ void AvrEeprom::configureA( uint8_t newEECR ) // EECR is being written
         if( !oldEempe ) // Shedule EEMPE clear: 4 cycles
             Simulator::self()->addEvent( m_mcu->psInst()*4, this );
     }
+    if( !oldEepe && m_interrupt ) m_interrupt->raise(); // EEPROM Ready: triggers if EERIE is enabled
 }
 
 void AvrEeprom::writeEeprom()

@@ -39,6 +39,8 @@ class AvrUsart : public McuUsart
         uint8_t*  m_UBRRnH;
         uint8_t  m_UBRRHval;
 
+        void updtDataBits();
+
         uint8_t m_ucsz01;
         uint8_t m_ucsz2;
 

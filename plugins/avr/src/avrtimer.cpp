@@ -601,10 +601,9 @@ void AvrTimer16bit::updtWgm()
 
 void AvrTimer16bit::topReg0Changed( uint8_t val )
 {
-    if( *m_topReg0L == val ) return;
-    *m_topReg0L = val;
+    updtCount();
+    *m_topReg0L = val;  // Always update: high byte could have changed
     updtWgm();
-
 
     m_OCA->ocrWriteL( val );
 }
