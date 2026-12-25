@@ -68,6 +68,9 @@ class ScriptCpu : public ScriptBase, public Mcu8bits
         void cancelEvents();
         uint64_t circTime();
 
+        void startTest();         // Called from script (in reset()): register as a test unit in batch test
+        void endTest( bool ok );  // Called from script: test finished, reported to batch test in updateStep()
+
         int  readPGM( uint addr );
         void writePGM( uint addr, int value );
         int  readRAM( uint addr );
@@ -92,6 +95,9 @@ class ScriptCpu : public ScriptBase, public Mcu8bits
         void setLinkedString( int index, const string str, int i=0 ); // Called from script
 
         uint m_progWordMask;
+
+        bool m_testRunning;  // Registered as a test unit in batch test
+        int  m_testResult;   // -1 = not finished, 0 = failed, 1 = passed
 
         Mcu* m_mcuComp;
         asIScriptFunction* m_initialize;

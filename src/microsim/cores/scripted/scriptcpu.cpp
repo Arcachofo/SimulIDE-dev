@@ -22,6 +22,7 @@
 #include "as_module.h"
 
 #include "scriptprop.h"
+#include "batchtest.h"
 
 
 ScriptCpu::ScriptCpu( eMcu* mcu )
@@ -29,6 +30,8 @@ ScriptCpu::ScriptCpu( eMcu* mcu )
          , Mcu8bits( mcu )
 {
     m_watcher  = nullptr;
+    m_testRunning = false;
+    m_testResult  = -1;
 
     m_progWordMask = 0;
     for( uint i=0; i<mcu->wordSize(); ++i )
@@ -113,6 +116,16 @@ ScriptCpu::ScriptCpu( eMcu* mcu )
     memberList << "circTime()";
     m_aEngine->RegisterObjectMethod("ScriptCpu", "uint64 circTime()"
                                    , asMETHODPR( ScriptCpu, circTime, (), uint64_t)
+                                   , asCALL_THISCALL );
+
+    memberList << "startTest()";
+    m_aEngine->RegisterObjectMethod("ScriptCpu", "void startTest()"
+                                   , asMETHOD( ScriptCpu, startTest )
+                                   , asCALL_THISCALL );
+
+    memberList << "endTest( bool ok )";
+    m_aEngine->RegisterObjectMethod("ScriptCpu", "void endTest( bool ok )"
+                                   , asMETHODPR( ScriptCpu, endTest, (bool), void)
                                    , asCALL_THISCALL );
 
     memberList << "readPGM( uint address )";
@@ -326,6 +339,12 @@ void ScriptCpu::updateStep()
 {
     if( m_updateStep ) callFunction( m_updateStep );
 
+    if( m_testRunning && m_testResult >= 0 ) // Report test result to batch test (in GUI thread, like TestUnit)
+    {
+        m_testRunning = false;
+        BatchTest::testCompleted( m_mcuComp, m_testResult == 1 );
+    }
+
     //m_aEngine->GarbageCollect( asGC_FULL_CYCLE );  // Automatic garbage collection is disabled, doing it manually
 
     if( !m_changed ) return;
@@ -337,6 +356,8 @@ void ScriptCpu::reset()
 {
     m_mcuComp->setShowVal( true );
     m_value = "";
+    m_testRunning = false;
+    m_testResult  = -1;
 
     if( m_reset ) callFunction( m_reset );
 }
@@ -567,6 +588,16 @@ void ScriptCpu::setProp( ComProperty* p, QString val )
 void ScriptCpu::addEvent( uint64_t time ) { Simulator::self()->addEvent( time, this ); }
 void ScriptCpu::cancelEvents()        { Simulator::self()->cancelEvents( this ); }
 uint64_t ScriptCpu::circTime()        { return Simulator::self()->circTime(); }
+
+void ScriptCpu::startTest()
+{
+    if( !BatchTest::isRunning() ) return;
+    m_testRunning = true;
+    m_testResult  = -1;
+    BatchTest::addTestUnit( m_mcuComp );
+}
+
+void ScriptCpu::endTest( bool ok ) { if( m_testRunning ) m_testResult = ok ? 1 : 0; }
 
 int  ScriptCpu::readPGM( uint addr )         { if( addr < m_progSize       ) return m_progMem[addr] & m_progWordMask ; return -1; }
 void ScriptCpu::writePGM( uint addr, int v ) { if( addr < m_progSize       ) m_progMem[addr] = v & m_progWordMask; }
