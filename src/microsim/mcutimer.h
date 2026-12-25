@@ -68,6 +68,7 @@ class MAINMODULE_EXPORT McuTimer : public McuPrescaled, public eElement
         virtual void updtCycles();
         void clockStep();
         void calcCounter();
+        void setPsPerTick( uint64_t psPerTick );
 
         uint64_t m_psPerTick;  // Picoseconds per timer Tick
 

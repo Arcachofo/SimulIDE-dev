@@ -9,6 +9,7 @@
 #include "avricunit.h"
 #include "e_mcu.h"
 #include "mcupin.h"
+#include "mcuinterrupts.h"
 #include "simulator.h"
 #include "regwatcher.h"
 
@@ -44,6 +45,20 @@ void AvrTimer::initialize()
     m_wgmMode = wgmNORM;
     m_wgm10Val = 0;
     m_wgm32Val = 0;
+}
+
+void AvrTimer::runEvent()            // Overflow
+{
+    if( !m_running ) return;
+
+    if( m_countVal > m_ovfMatch )    // Counter was above TOP: restart after MAX
+    {
+        if( m_wgmMode == wgmCTC && m_interrupt ) m_interrupt->raise();
+        if( m_wgmMode == wgmFAST ) for( McuOcUnit* ocUnit : m_ocUnit ) ocUnit->tov();
+        McuTimer::runEvent();
+    }
+    else if( m_wgmMode == wgmCTC && m_ovfMatch < m_maxCount ) resetTimer(); // CTC: TOV is only set at MAX
+    else McuTimer::runEvent();
 }
 
 void AvrTimer::addOcUnit( McuOcUnit* ocUnit )
@@ -98,15 +113,14 @@ void AvrTimer::configureClock()
 {
     m_prescaler = m_prescList.at( m_prIndex );
 
-    if( m_prescaler >= 0x8000 )      // Ext clock
+    bool extClock = m_prescaler >= 0x8000;
+    if( extClock )
     {
         m_clkEdge = m_prescaler & 1; // 0 = falling edge, 1 = rising edge
         m_prescaler = 1;
-        enableExtClock( true );
     }
-    else enableExtClock( false );
-
-    m_psPerTick = m_prescaler*m_mcu->psInst();
+    setPsPerTick( m_prescaler*m_mcu->psInst() );
+    enableExtClock( extClock );
 }
 
 void AvrTimer::configureOcUnits( bool wgm3 )
@@ -166,11 +180,17 @@ AvrTimer8bit::~AvrTimer8bit(){}
 
 void AvrTimer8bit::updtWgm()
 {
+    updtCount(); // Update counter with old period
+
     m_wgmMode = (wgmMode_t)m_wgm10Val;
     if( m_wgmMode != wgmPHAS ) m_reverse = false;
 
+    uint32_t ovfPeriod = m_ovfPeriod;
     configureOcUnits( !m_wgm32Val );
+    bool shedule = ( m_ovfPeriod != ovfPeriod ); // Changed to/from Phase Correct
+
     topReg0Changed( *m_topReg0L );
+    if( shedule ) sheduleEvents();
 }
 
 void AvrTimer8bit::topReg0Changed( uint8_t val )
@@ -268,15 +288,14 @@ void AvrTimer801::configureClock() // This Timer is not derived from AvrTimer
 {
     m_prescaler = m_prescList.at( m_prIndex );
 
-    if( m_prescaler >= 0x8000 )      // Ext clock
+    bool extClock = m_prescaler >= 0x8000;
+    if( extClock )
     {
         m_clkEdge = m_prescaler & 1; // 0 = falling edge, 1 = rising edge
         m_prescaler = 1;
-        enableExtClock( true );
     }
-    else enableExtClock( false );
-
-    m_psPerTick = m_prescaler*m_mcu->psInst();
+    setPsPerTick( m_prescaler*m_mcu->psInst() );
+    enableExtClock( extClock );
 }
 
 //--------------------------------------------------
@@ -375,10 +394,13 @@ void AvrTimer810::updateOcUnit( McuOcUnit* ocUnit, bool pwm )
 
 void AvrTimer810::updateMode()
 {
+    updtCount(); // Update counter with old period
+
     if( m_mode ) m_ovfMatch = *m_topReg0L;// Top = OCR1C
     else         m_ovfMatch = 0xFF;
 
     m_ovfPeriod = m_ovfMatch + 1;
+    sheduleEvents();
 }
 
 void AvrTimer810::topReg0Changed( uint8_t val )
@@ -530,8 +552,10 @@ void AvrTimer16bit::runEvent()            // Overflow
 {
     if( !m_running ) return;
 
-    if( m_wgmMode == wgmFAST && m_useICR && m_ICunit ) m_ICunit->getInterrupt()->raise();
-    McuTimer::runEvent();
+    if( m_useICR && m_ICunit && !m_reverse && m_countVal <= m_ovfMatch ) // ICRn used as TOP: set ICFn at TOP
+        m_ICunit->getInterrupt()->raise();
+
+    AvrTimer::runEvent();
 }
 
 void AvrTimer16bit::configureC( uint8_t newTCCRXC )
@@ -557,6 +581,8 @@ void AvrTimer16bit::configureC( uint8_t newTCCRXC )
 
 void AvrTimer16bit::updtWgm()
 {
+    updtCount(); // Update counter with old period
+
     m_wgmVal = m_wgm32Val + m_wgm10Val;
 
     wgmMode_t mode = wgmNORM;
@@ -591,12 +617,13 @@ void AvrTimer16bit::updtWgm()
     if( m_OCB ) m_OCB->setOcrMask( mask );
     if( m_OCC ) m_OCC->setOcrMask( mask );
 
+    uint32_t ovfPeriod = m_ovfPeriod;
     bool shedule = (m_ovfMatch != ovf);
     m_ovfMatch = ovf;
     bool wgm3 = (m_wgm32Val & 1<<3)==0;
     configureOcUnits( wgm3 );
 
-    if( shedule ) sheduleEvents();
+    if( shedule || m_ovfPeriod != ovfPeriod ) sheduleEvents();
 }
 
 void AvrTimer16bit::topReg0Changed( uint8_t val )

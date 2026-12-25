@@ -27,6 +27,7 @@ class AvrTimer : public McuTimer
  static McuTimer* createTimer( eMcu* mcu, QString name, int type );
 
         virtual void initialize() override;
+        virtual void runEvent() override;
 
         virtual void addOcUnit( McuOcUnit* ocUnit ) override;
         virtual McuOcUnit* getOcUnit( QString name ) override;
