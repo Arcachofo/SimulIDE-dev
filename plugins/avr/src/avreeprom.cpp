@@ -91,7 +91,7 @@ void AvrEeprom::configureA( uint8_t newEECR ) // EECR is being written
 void AvrEeprom::writeEeprom()
 {
     uint8_t data = *m_dataReg;
-    uint64_t time;
+    uint64_t time = 3400*1e6; // picoseconds
 
     if( m_EEPM.mask ) // Has EEPM bits: atmega328 and friends
     {
@@ -102,8 +102,10 @@ void AvrEeprom::writeEeprom()
                 break;
             case 1:     // 1.8 ms - Erase Only
                 data = 0xFF;
-                // fallthrough
-            case 2:     // 1.8 ms - Write Only
+                time = 1800*1e6; // picoseconds
+                break;
+            case 2:     // 1.8 ms - Write Only: no erase, bits can only change from 1 to 0
+                data &= m_mcu->getRomValue( m_address );
                 time = 1800*1e6; // picoseconds
                 break;
         }

@@ -105,9 +105,7 @@ void Ssd1306::proccessCommand()
         case 0x2C:                            // One Column Horizontal Right Scroll Setup
         case 0x2D: m_readBytes = 6;    break; // One Column Horizontal Left Scroll Setup
         case 0x2E: m_scroll = false;   break; // Deactivate scroll
-        case 0x2F: m_scroll = true;           // Activate scroll
-            m_scrollCount = 0;
-            break;
+        case 0x2F: startScroll();      break; // Activate scroll
         case 0x81: m_readBytes = 1;    break; // Contrast Control
         case 0x8D: m_readBytes = 1;    break; // Charge Pump
         case 0xA0: m_remap = false;    break; // Segment Re-map OFF
@@ -156,8 +154,9 @@ void Ssd1306::parameter()
         case 0x29:                                       // Vertical and Horizontal Right Scroll Setup
         case 0x2A: configScroll( m_lastCommand ); break; // Vertical and Horizontal Left Scroll Setup
         case 0x2C:                                       // One Column Horizontal Right Scroll Setup
-        case 0x2D: m_scrollSingle = true;                // One Column Horizontal Left Scroll Setup
+        case 0x2D:                                       // One Column Horizontal Left Scroll Setup
             configScroll( m_lastCommand-6 );             // Same than 0x26/27
+            if( !m_readBytes ) scrollStep();             // Last parameter: move one column
             break;
         case  0xA3:{                                     // Vertical Scroll Area
             switch( m_readIndex ) {
@@ -170,6 +169,7 @@ void Ssd1306::parameter()
             uint8_t muxRatio = m_rxReg & m_lineMask;  // 0b00111111
             if( muxRatio > 14 ) m_mr = muxRatio;
         }break;
+        case 0xD5: m_cdr = (m_rxReg & 0x0F)+1; break;    // Display Clock Divide Ratio
         case 0xD3: m_dispOffset = m_rxReg & m_lineMask; break; // Display Offset Set vertical shift by COM from 0d~63d
     }
 }

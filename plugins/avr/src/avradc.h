@@ -37,6 +37,8 @@ class AvrAdc : public McuAdc
         virtual void autotriggerConf(){;}
         virtual void endConversion() override;
 
+        double voltToAdc( double volt, double steps );
+
         void toAdcMux();
 
         bool m_acme;

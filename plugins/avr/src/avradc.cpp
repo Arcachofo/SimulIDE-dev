@@ -149,6 +149,12 @@ void AvrAdc::setChannel( uint8_t newADMUX ) // ADMUX
     if( m_acme && !m_enabled ) m_aComp->setPinN( m_adcPin[m_channel] );
 }
 
+double AvrAdc::voltToAdc( double volt, double steps )
+{
+    if( m_vRefP <= 0 ) return 0; // No reference voltage
+    return volt*steps/m_vRefP;
+}
+
 void AvrAdc::endConversion()
 {
     clearRegBits( m_ADSC ); // Clear ADSC bit
@@ -263,7 +269,7 @@ void AvrAdc03::specialConv()
 {
     m_converting = true;
 
-    if     ( m_channel == 30 ) m_adcValue = 1.22*512/m_vRefP;
+    if     ( m_channel == 30 ) m_adcValue = voltToAdc( 1.22, 512 );
     else if( m_channel == 31 ) m_adcValue = 0;
     else{
         updtVref();
@@ -292,7 +298,7 @@ void AvrAdc03::specialConv()
         double voltN = m_adcPin[chN+m_chOffset]->getVoltage();
         if( voltP < 0 ) voltP = 0;
         if( voltN < 0 ) voltN = 0;
-        m_adcValue = (voltP-voltN)*gain*512/m_vRefP;
+        m_adcValue = voltToAdc( (voltP-voltN)*gain, 512 );
         if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
     }
     Simulator::self()->addEvent( m_convTime, this );
@@ -411,7 +417,7 @@ void AvrAdc11::startConversion()
     case  9: chP = 0; chN = 0; gain = 20;   break;
     case 10: chP = 0; chN = 1; gain =  1;   break;
     case 11: chP = 0; chN = 1; gain = 20;   break;
-    case 12: m_adcValue = 1024*1.1/m_vRefP; break; // V BG
+    case 12: m_adcValue = voltToAdc( 1.1, 1024 ); break; // V BG
     case 13:                                       // Gnd
     case 14: m_adcValue = 0;                break; // N/A
     case 15: m_adcValue = 325*2;            break; //ADC4 temp;
@@ -427,7 +433,7 @@ void AvrAdc11::startConversion()
         if( voltP < 0 ) voltP = 0;
         if( voltN < 0 ) voltN = 0;
 
-        m_adcValue = (voltP-voltN)*gain*512/m_vRefP;
+        m_adcValue = voltToAdc( (voltP-voltN)*gain, 512 );
         if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
     }
     Simulator::self()->addEvent( m_convTime, this );

@@ -19,6 +19,8 @@ AvrUsart::~AvrUsart(){}
 
 void AvrUsart::setup()
 {
+    m_receiver->setHoldFrame( true ); // Third frame waits in Shift Register
+
     QString n = m_name.right(1);
     bool ok = false;
     n.toInt( &ok );

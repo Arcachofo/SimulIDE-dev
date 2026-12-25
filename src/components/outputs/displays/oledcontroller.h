@@ -57,6 +57,10 @@ class OledController : public Component, public TwiModule
         virtual void writeData();
         void reset();
         void clearDDRAM();
+        void startScroll();
+        void updateScroll();
+        void scrollStep();
+        uint64_t scrollPeriod();
         void setSize( int w, int h );
         void updateSize();
 
@@ -101,9 +105,8 @@ class OledController : public Component, public TwiModule
         uint8_t m_scrollTop;
         uint8_t m_scrollRows;
         uint8_t m_vScrollOffset;
-        uint8_t m_scrollSingle;
         uint16_t m_scrollStep;
-        uint16_t m_scrollCount;
+        uint64_t m_nextScroll;  // Simulation time of next scroll step
 
         uint8_t m_dispOn;
         uint8_t m_dispFull;
@@ -112,7 +115,7 @@ class OledController : public Component, public TwiModule
         uint8_t m_remap;
 
         uint8_t m_mr;      // Multiplex Ratio
-        //int m_cdr;       // Clock Divide Ratio
+        uint8_t m_cdr;     // Clock Divide Ratio
         //int m_fosc;      // Oscillator Frequency
         //int m_frm;       // Frame Frequency
 

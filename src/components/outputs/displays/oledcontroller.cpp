@@ -63,17 +63,35 @@ void OledController::stamp()
 void OledController::updateStep()
 {
     update();
-    if( !m_scrollSingle && !m_scroll ) return;
-    if( Simulator::self()->isPaused() ) return;
+    updateScroll();
+}
 
-    if( m_scrollSingle ){
-        m_scrollSingle = false;
-    }else{
-        m_scrollCount++;
-        if( m_scrollCount < m_scrollStep ) return;
-        m_scrollCount = 0;
+uint64_t OledController::scrollPeriod() // Time in ps between scroll steps
+{
+    double frame = 54.0*(m_mr+1)*m_cdr/370e3; // Frame time in seconds, typical Fosc = 370 kHz
+    return frame*m_scrollStep*1e12;
+}
+
+void OledController::startScroll()
+{
+    m_scroll = true;
+    m_nextScroll = Simulator::self()->circTime()+scrollPeriod();
+}
+
+void OledController::updateScroll() // Do all steps pending at current simulation time
+{
+    if( !m_scroll ) return;
+
+    uint64_t circTime = Simulator::self()->circTime();
+    while( m_nextScroll <= circTime )
+    {
+        scrollStep();
+        m_nextScroll += scrollPeriod();
     }
+}
 
+void OledController::scrollStep()
+{
     int maxX = m_width-1;
     bool scrollRight = false;
     if( m_scrollV ) scrollRight = m_scrollDir == 1;
@@ -96,7 +114,7 @@ void OledController::updateStep()
     }
     if( !m_scrollV ) return;
 
-    for( int col=0; col<maxX; ++col )
+    for( int col=0; col<m_width; ++col )
     {
         uint64_t ramCol = 0;
 
@@ -124,7 +142,7 @@ void OledController::updateStep()
 
 void OledController::reset()
 {
-    //m_cdr  = 1;
+    m_cdr  = 1;
     m_mr   = (m_height > 64) ? 127 : 63;
     //m_fosc = 370000;
     //m_frm  = m_fosc/(m_cdr*54*m_mr);
@@ -139,11 +157,11 @@ void OledController::reset()
     m_scroll   = false;
     m_scrollV  = false;
     m_scrollDir = false;
-    m_scrollSingle = false;
     m_scrollStartY = 0;
     m_scrollEndY   = 7;
     m_scrollStep   = 5;
     m_vScrollOffset = 0;
+    m_nextScroll = 0;
 
     m_dispOffset = 0;
     m_ramOffset = 0;
@@ -166,6 +184,8 @@ void OledController::startWrite()
 void OledController::readByte()
 {
     TwiModule::readByte();
+
+    updateScroll(); // Pending scroll steps must be done before changing anything
 
     if( m_start )  // Read Control byte
     {

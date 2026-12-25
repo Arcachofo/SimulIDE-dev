@@ -17,6 +17,10 @@ UartRx::UartRx( UsartModule* usart, eMcu* mcu, QString name )
     m_period = 0;
     m_fifoSize = 2;
     m_ignoreData = false;
+    m_holdFrame = false;
+    m_frameHeld = false;
+    m_frameLost = false;
+    m_heldFrame = 0;
 }
 UartRx::~UartRx( ){}
 
@@ -32,6 +36,8 @@ void UartRx::enable( uint8_t en )
         m_framesize = 1+mDATABITS+(mPARITY > parNONE ? 1 : 0)+mSTOPBITS;
         m_currentBit = 0;
         m_fifoP = -1;
+        m_frameHeld = false;
+        m_frameLost = false;
         m_startHigh = m_ioPin->getInpState();
     }else{
         m_state = usartSTOPPED;
@@ -72,6 +78,11 @@ void UartRx::readBit()
         if( m_currentBit == 0 ){ rxEnd(); return; } // Start bit error
         m_frame += 1<<m_currentBit;                 // Get bit into frame
     }
+    else if( m_currentBit == 0 && m_frameHeld )     // Valid Start bit: frame waiting in Shift Register is lost
+    {
+        m_frameHeld = false;
+        m_frameLost = true;
+    }
     if( ++m_currentBit == m_framesize )
     {
         m_frame >>= 1;           // Remove Start bit
@@ -96,7 +107,14 @@ void UartRx::byteReceived( uint16_t frame )
 {
     if( mDATABITS == 9 && m_ignoreData && (frame & 1<<8) == 0 ) return; // Multi-proccesor data frame
 
-    if( m_fifoP == m_fifoSize-1 )                         // Overrun error
+    bool fifoFull = m_fifoP == m_fifoSize-1;
+
+    if( m_holdFrame )
+    {
+        if( m_frameLost ) frame |= dataOverrun;         // Frames lost before this one
+        m_frameLost = false;
+    }
+    else if( fifoFull )                                 // Overrun error
     {
         m_fifoP--;                                      // Overwite FIFO
         frame |= dataOverrun;
@@ -110,9 +128,15 @@ void UartRx::byteReceived( uint16_t frame )
         bool parityBit = frame & 1<<mDATABITS;
         if( parity != parityBit ) frame |= parityError; // Parity error
     }
-    m_fifoP++;
-    m_fifo[m_fifoP] = frame;
-    if( m_fifoP == 0 ) setRxFlags();                    // First byte received
+    if( m_holdFrame && fifoFull )                       // Wait in Shift Register
+    {
+        m_heldFrame = frame;
+        m_frameHeld = true;
+    }else{
+        m_fifoP++;
+        m_fifo[m_fifoP] = frame;
+        if( m_fifoP == 0 ) setRxFlags();                // First byte received
+    }
 
     m_usart->byteReceived( frame & mDATAMASK );
 }
@@ -128,6 +152,11 @@ uint8_t UartRx::getData()
     if( m_fifoSize > 1 && m_fifoP == 0 )             // Advance fifo
     {
         m_fifo[0] = m_fifo[1];
+        if( m_frameHeld )                            // Get frame waiting in Shift Register
+        {
+            m_frameHeld = false;
+            m_fifo[++m_fifoP] = m_heldFrame;
+        }
         setRxFlags();
     }
     else if( m_interrupt ) m_interrupt->clearFlag(); // Fifo empty

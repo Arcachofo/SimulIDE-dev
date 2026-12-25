@@ -56,11 +56,11 @@ void McuAdc::startConversion()
     if( m_channel < m_adcPin.size() )
         volt = m_adcPin[m_channel+m_chOffset]->getVoltage() - m_vRefN;
 
-    if( volt < 0       ) volt = 0;
-    if( volt > m_vRefP ) volt = m_vRefP;
+    double vRef = m_vRefP-m_vRefN;
 
-    m_adcValue = (double)m_maxValue*volt/(m_vRefP-m_vRefN);
-    if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
+    if     ( volt <= 0 || vRef <= 0 ) m_adcValue = 0; // vRef <= 0: no reference voltage
+    else if( volt >= vRef           ) m_adcValue = m_maxValue;
+    else                              m_adcValue = (double)m_maxValue*volt/vRef;
 
     Simulator::self()->addEvent( m_convTime, this );
 }
