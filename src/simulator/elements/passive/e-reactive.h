@@ -27,6 +27,7 @@ class eReactive : public eResistor
 
     protected:
         void updtReactStep();
+        virtual void stepChanged() { updtReactStep(); }
         void updtCapCurrent();
 
         virtual double updtRes(){ return 0.0;}

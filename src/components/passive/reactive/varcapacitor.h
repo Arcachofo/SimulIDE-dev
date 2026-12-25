@@ -34,6 +34,7 @@ class VarCapacitor : public Dialed, public eReactive
         void updateProxy() override;
         double updtRes()  override { return m_tStep/m_capacitance; }
         double updtCurr() override { return m_volt*m_admit; }
+        void stepChanged() override { updtReactStep(); m_curSource = updtCurr(); } // Current source must match new admitance
 
     private:
         eNode* m_midEnode;

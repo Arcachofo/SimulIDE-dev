@@ -22,6 +22,7 @@ class CapacitorBase : public Reactive
     protected:
         double updtRes()  override { return m_tStep/m_capacitance; }
         double updtCurr() override { return m_volt*m_admit; }
+        void stepChanged() override { updtReactStep(); m_curSource = updtCurr(); } // Current source must match new admitance
 
         double m_capacitance;
 };

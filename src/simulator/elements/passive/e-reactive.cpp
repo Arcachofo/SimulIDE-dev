@@ -75,7 +75,9 @@ void eReactive::runEvent()
 {
     double volt = m_ePin[0]->getVoltage() - m_ePin[1]->getVoltage();
 
-    if( m_volt != volt )
+    bool newStep = m_timeStep != AnalogClock::self()->getStep(); // Step can change while running (WaveGen frequency)
+
+    if( m_volt != volt || newStep )
     {
         /*if( m_voltChanged )
         {
@@ -84,7 +86,8 @@ void eReactive::runEvent()
             m_lastTime = 0;
         }*/
         m_volt = volt;
-        m_curSource = updtCurr();
+        m_curSource = updtCurr();        // Last step: still with old admitance
+        if( newStep ) stepChanged();
 
         m_ePin[0]->stampCurrent( m_curSource );
         m_ePin[1]->stampCurrent(-m_curSource );
