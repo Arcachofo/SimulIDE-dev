@@ -10,6 +10,7 @@
 #include <QString>
 #include <QMap>
 #include <map>
+#include <vector>
 
 #include "mcutypes.h"
 
@@ -79,6 +80,18 @@ class MAINMODULE_EXPORT Interrupt
         QList<McuModule*> m_exitCallBacks;
 };
 
+// Interrupt with flag cleared by hardware when vector is executed (AVR, 8051 Timers...)
+// If raised again while running, it will be executed again after RETI
+class MAINMODULE_EXPORT AutoClearInterrupt : public Interrupt
+{
+    public:
+        AutoClearInterrupt( QString name, uint16_t vector, eMcu* mcu );
+        ~AutoClearInterrupt();
+
+        virtual void execute() override;
+        virtual void exitInt() override;
+};
+
 //------------------------               ------------------------
 //---------------------------------------------------------------
 class MAINMODULE_EXPORT Interrupts
@@ -114,7 +127,7 @@ class MAINMODULE_EXPORT Interrupts
         Interrupt* m_active;    // Active interrupt
 
         Interrupt* m_pending;  // First pending Interrupt (linked list)
-        Interrupt* m_running;  // First running Interrupt (linked list)
+        std::vector<Interrupt*>* m_running; // Interrupts being interrupted by others (last is the most recent)
 
         QMap<QString, Interrupt*> m_intList;         // Access Interrupts by name
 };

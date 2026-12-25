@@ -23,6 +23,7 @@
 #include "avrwdt.h"
 #include "avrsleep.h"
 #include "e_mcu.h"
+#include "mcuinterrupts.h"
 #include "iopin.h"
 #include "regwatcher.h"
 
@@ -65,6 +66,11 @@ void AvrCreator::connectPortInReg( McuPort* port, uint16_t addr )
 
 void AvrCreator::watchIntFlag( Interrupt* iv, QString flag )
 {
+}
+
+Interrupt* AvrCreator::newInterrupt( QString name, uint16_t vector )
+{
+    return new AutoClearInterrupt( name, vector, m_eMcu );
 }
 
 McuEeprom* AvrCreator::newEeprom( QString name )

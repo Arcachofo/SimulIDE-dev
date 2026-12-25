@@ -8,6 +8,7 @@
 #include "i51port.h"
 #include "i51timer.h"
 #include "i51usart.h"
+#include "mcuinterrupts.h"
 
 I51Creator::I51Creator()
 {
@@ -17,6 +18,12 @@ I51Creator::~I51Creator() {}
 Cpu8bits* I51Creator::createCore( eMcu* eMcu )
 {
     return new I51Core( eMcu );
+}
+
+Interrupt* I51Creator::newInterrupt( QString name, uint16_t vector )
+{
+    if( name.startsWith("USART") ) return nullptr; // RI & TI are not cleared by hardware when vector is executed
+    return new AutoClearInterrupt( name, vector, m_eMcu );
 }
 
 McuPort* I51Creator::newMcuPort( QString name )

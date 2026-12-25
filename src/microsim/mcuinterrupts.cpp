@@ -68,7 +68,7 @@ void Interrupt::flagCleared( uint8_t )  // Interrupt flag was cleared by softwar
 void Interrupt::writeFlag( uint8_t v ) // Clear Interrupt flag by writting 1 to it
 {
     int overrided = m_mcu->m_regOverride;
-    if( overrided > 0 ) v = overrided;      // Get previous overrides
+    if( overrided >= 0 ) v = overrided;     // Get previous overrides
 
     if( v & m_flagMask ){
         m_mcu->m_regOverride = v & ~m_flagMask; // Clear flag
@@ -145,11 +145,35 @@ void Interrupt::exitCallBack( McuModule* mod, bool call )
 //------------------------               ------------------------
 //---------------------------------------------------------------
 
+AutoClearInterrupt::AutoClearInterrupt( QString name, uint16_t vector, eMcu* mcu )
+                  : Interrupt( name, vector, mcu )
+{
+}
+AutoClearInterrupt::~AutoClearInterrupt(){}
+
+void AutoClearInterrupt::execute()
+{
+    if( m_autoClear ) clearFlag(); // From now on it can be raised again
+    Interrupt::execute();
+}
+
+void AutoClearInterrupt::exitInt() // Flag was already cleared at execute()
+{
+    for( McuModule* mod : m_exitCallBacks ) mod->callBack();
+}
+
+//------------------------               ------------------------
+//---------------------------------------------------------------
+
 Interrupts::Interrupts( eMcu* mcu )
 {
     m_mcu = mcu;
+    m_running = new std::vector<Interrupt*>();
 }
-Interrupts::~Interrupts(){}
+Interrupts::~Interrupts()
+{
+    delete m_running;
+}
 
 void Interrupts::resetInts()
 {
@@ -158,7 +182,7 @@ void Interrupts::resetInts()
     m_reti    = false;
     m_active  = nullptr;
     m_pending = nullptr;
-    m_running = nullptr;
+    m_running->clear();
 
     for( QString inte : m_intList.keys() ) m_intList.value( inte )->reset();
 }
@@ -171,17 +195,17 @@ void Interrupts::runInterrupts()
 
         if( !m_active ) {
             qDebug() << "Interrupts::retI Error: No active Interrupt"; return; }
-        m_active->exitInt();
+        Interrupt* exited = m_active;
+        exited->exitInt();
 
-        if( m_running )                         // Some interrupt was interrupted by this one
+        if( m_running->empty() ) m_active = nullptr;
+        else                                    // Some interrupt was interrupted by this one
         {
-            m_active  = m_running;
-            m_running = m_running->m_nextInt;   // Remove from running list
+            m_active = m_running->back();
+            m_running->pop_back();              // Remove from running list
         }
-        else{
-            if( m_active->isContinuous() && m_active->raised() ) addToPending( m_active );
-            m_active = nullptr;
-        }
+        if( exited->isContinuous() && exited->raised() && exited->enabled() ) addToPending( exited );
+
         writeGlobalFlag( 1 );                   // Enable Global Interrupts
         return;
     }
@@ -194,14 +218,13 @@ void Interrupts::runInterrupts()
     {
         if( m_pending->priority() > m_active->priority() )// Only interrupt other Interrupts with lower priority
         {
-            m_active->m_nextInt = m_running;
-            m_running = m_active;               // An interrupt being interrupted, add to running list.
+            m_running->push_back( m_active );   // An interrupt being interrupted, add to running list.
         }
         else return;
     }
-    m_pending->execute();
     m_active  = m_pending;
-    m_pending = m_pending->m_nextInt;
+    m_pending = m_pending->m_nextInt;           // Remove from pending list before executing: it can be raised again
+    m_active->execute();
 }
 
 void Interrupts::writeGlobalFlag( uint8_t flag )

@@ -269,7 +269,7 @@ void AvrAdc03::specialConv()
 {
     m_converting = true;
 
-    if     ( m_channel == 30 ) m_adcValue = voltToAdc( 1.22, 512 );
+    if     ( m_channel == 30 ) m_adcValue = voltToAdc( 1.22, 1024 ); // Single ended
     else if( m_channel == 31 ) m_adcValue = 0;
     else{
         updtVref();
