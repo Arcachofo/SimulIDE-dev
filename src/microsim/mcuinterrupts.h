@@ -36,6 +36,7 @@ class MAINMODULE_EXPORT Interrupt
         uint8_t raised() { return m_raised; }
         void clearFlag();
         void flagCleared( uint8_t f=0 );
+        void flagWritten( uint8_t f ); // Same, but only if flag bit is written to 0
         void writeFlag( uint8_t v );
         void enableFlag( uint8_t en );
 
@@ -94,6 +95,12 @@ class MAINMODULE_EXPORT AutoClearInterrupt : public Interrupt
 
 //------------------------               ------------------------
 //---------------------------------------------------------------
+struct runningInts_t
+{
+    std::vector<Interrupt*> list; // Interrupts being interrupted by others (last is the most recent)
+    bool nestAll = false;         // Any interrupt can interrupt a running one
+};
+
 class MAINMODULE_EXPORT Interrupts
 {
         friend class McuCreator;
@@ -110,6 +117,7 @@ class MAINMODULE_EXPORT Interrupts
         void remove();
         void resetInts();
         void writeGlobalFlag( uint8_t flag );
+        void setNestAll( bool n ); // Any interrupt can interrupt a running one (AVR), not only higher priority
 
         void addToPending( Interrupt* newInt );
         void remFromPending( Interrupt* remInt );
@@ -127,7 +135,7 @@ class MAINMODULE_EXPORT Interrupts
         Interrupt* m_active;    // Active interrupt
 
         Interrupt* m_pending;  // First pending Interrupt (linked list)
-        std::vector<Interrupt*>* m_running; // Interrupts being interrupted by others (last is the most recent)
+        runningInts_t* m_running;
 
         QMap<QString, Interrupt*> m_intList;         // Access Interrupts by name
 };

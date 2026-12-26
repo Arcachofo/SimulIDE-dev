@@ -170,7 +170,7 @@ void Ssd1306::parameter()
             if( muxRatio > 14 ) m_mr = muxRatio;
         }break;
         case 0xD5: m_cdr = (m_rxReg & 0x0F)+1; break;    // Display Clock Divide Ratio
-        case 0xD3: m_dispOffset = m_rxReg & m_lineMask; break; // Display Offset Set vertical shift by COM from 0d~63d
+        case 0xD3: m_dispOffset = m_height - (m_rxReg & m_lineMask)%m_height; break; // Display Offset: moves COMn to COM0 (opposite to SH1107)
     }
 }
 

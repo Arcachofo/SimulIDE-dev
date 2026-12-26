@@ -35,6 +35,7 @@ AvrCreator::~AvrCreator() {}
 IoPin* AvrCreator::newResetPin( int angle, QPoint pos, QString id, int index, Component* parent )
 {
     IoPin* pin = new IoPin( angle, pos, id, index, parent, input );
+    pin->setOutHighV( 5 );  // Pull-up voltage
     pin->setPullup( 1e5 ); // AVR Reset Pull-up Resistor (RRST)
     return pin;
 }
@@ -70,6 +71,7 @@ void AvrCreator::watchIntFlag( Interrupt* iv, QString flag )
 
 Interrupt* AvrCreator::newInterrupt( QString name, uint16_t vector )
 {
+    m_eMcu->interrupts()->setNestAll( true ); // Priority only used to choose between pending interrupts
     return new AutoClearInterrupt( name, vector, m_eMcu );
 }
 

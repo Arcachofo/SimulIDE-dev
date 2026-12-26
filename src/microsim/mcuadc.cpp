@@ -53,7 +53,7 @@ void McuAdc::startConversion()
     updtVref();
 
     double volt = 0;
-    if( m_channel < m_adcPin.size() )
+    if( m_channel+m_chOffset < m_adcPin.size() )
         volt = m_adcPin[m_channel+m_chOffset]->getVoltage() - m_vRefN;
 
     double vRef = m_vRefP-m_vRefN;

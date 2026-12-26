@@ -9,6 +9,7 @@
 #include "i51timer.h"
 #include "i51usart.h"
 #include "mcuinterrupts.h"
+#include "regwatcher.h"
 
 I51Creator::I51Creator()
 {
@@ -24,6 +25,11 @@ Interrupt* I51Creator::newInterrupt( QString name, uint16_t vector )
 {
     if( name.startsWith("USART") ) return nullptr; // RI & TI are not cleared by hardware when vector is executed
     return new AutoClearInterrupt( name, vector, m_eMcu );
+}
+
+void I51Creator::watchIntFlag( Interrupt* iv, QString flag )
+{
+    watchBitNames( flag, R_WRITE, iv, &Interrupt::flagWritten, m_eMcu );
 }
 
 McuPort* I51Creator::newMcuPort( QString name )

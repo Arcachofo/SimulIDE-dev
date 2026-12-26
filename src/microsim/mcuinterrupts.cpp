@@ -65,6 +65,11 @@ void Interrupt::flagCleared( uint8_t )  // Interrupt flag was cleared by softwar
     m_interrupts->remFromPending( this );
 }
 
+void Interrupt::flagWritten( uint8_t f ) // Flag register was written: other flags can be written to their old value
+{
+    if( !f ) flagCleared();
+}
+
 void Interrupt::writeFlag( uint8_t v ) // Clear Interrupt flag by writting 1 to it
 {
     int overrided = m_mcu->m_regOverride;
@@ -168,7 +173,7 @@ void AutoClearInterrupt::exitInt() // Flag was already cleared at execute()
 Interrupts::Interrupts( eMcu* mcu )
 {
     m_mcu = mcu;
-    m_running = new std::vector<Interrupt*>();
+    m_running = new runningInts_t;
 }
 Interrupts::~Interrupts()
 {
@@ -182,7 +187,7 @@ void Interrupts::resetInts()
     m_reti    = false;
     m_active  = nullptr;
     m_pending = nullptr;
-    m_running->clear();
+    m_running->list.clear();
 
     for( QString inte : m_intList.keys() ) m_intList.value( inte )->reset();
 }
@@ -198,11 +203,11 @@ void Interrupts::runInterrupts()
         Interrupt* exited = m_active;
         exited->exitInt();
 
-        if( m_running->empty() ) m_active = nullptr;
+        if( m_running->list.empty() ) m_active = nullptr;
         else                                    // Some interrupt was interrupted by this one
         {
-            m_active = m_running->back();
-            m_running->pop_back();              // Remove from running list
+            m_active = m_running->list.back();
+            m_running->list.pop_back();         // Remove from running list
         }
         if( exited->isContinuous() && exited->raised() && exited->enabled() ) addToPending( exited );
 
@@ -216,9 +221,9 @@ void Interrupts::runInterrupts()
 
     if( m_active )                              // An interrupt is running,
     {
-        if( m_pending->priority() > m_active->priority() )// Only interrupt other Interrupts with lower priority
+        if( m_running->nestAll || m_pending->priority() > m_active->priority() ) // Only interrupt others with lower priority, except AVR
         {
-            m_running->push_back( m_active );   // An interrupt being interrupted, add to running list.
+            m_running->list.push_back( m_active ); // An interrupt being interrupted, add to running list.
         }
         else return;
     }
@@ -233,6 +238,8 @@ void Interrupts::writeGlobalFlag( uint8_t flag )
 
     m_enabled = flag;                       // Enable/Disable interrupts
 }
+
+void Interrupts::setNestAll( bool n ) { m_running->nestAll = n; }
 
 void Interrupts::enableGlobal( uint8_t en )
 {
