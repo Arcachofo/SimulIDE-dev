@@ -17,7 +17,7 @@
 #define GPIO_IN_REG                0x03C
 #define GPIO_IN1_REG               0x040
 #define GPIO_PIN_REG_BASE          0x074
-#define GPIO_FUNC_IN_SEL_BASE      0x130
+#define GPIO_FUNC_IN_SEL_BASE      0x154
 #define GPIO_FUNC_OUT_SEL_BASE     0x554
 
 #define C3_PIN_COUNT 22
