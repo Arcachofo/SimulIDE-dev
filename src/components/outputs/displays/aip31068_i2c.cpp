@@ -100,14 +100,15 @@ void Aip31068_i2c::startWrite() { m_phase = 0; }
 
 void Aip31068_i2c::readByte()
 {
-    if( m_phase == 0 )
+    if( m_phase == 0 )           // Control byte: Co, RS
     {
         m_phase++;
         m_controlByte = m_rxReg;
     }
-    else if( m_phase == 1 )
+    else if( m_phase == 1 )      // Data byte
     {
-        m_phase++;
+        if( m_controlByte & 0x80 ) m_phase = 0; // Co = 1: another control byte follows, Co = 0: only data bytes until Stop
+
         int data = m_rxReg;
         int rs = m_controlByte & 0x40;
 
