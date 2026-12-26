@@ -114,8 +114,8 @@ void I51Timer::updtCycles() // Recalculate ovf, comps, etc
         case 2: // 8 bits
         {
             //m_ovfMatch = m_ovfPeriod-m_countH;
-            m_countVal   = COUNT_H;
-            m_countStart = COUNT_H;
+            m_countVal   = COUNT_L;
+            m_countStart = COUNT_H; // Reload value at overflow
         } break;
         case 3: // 8+8 bits
         {
