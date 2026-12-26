@@ -23,6 +23,9 @@ class Hd44780_Base : public Component
         int rows() { return m_rows; }
         void setRows( int rows );
 
+        bool strictBusy() { return m_strictBusy; }
+        void setStrictBusy( bool s ) { m_strictBusy = s; }
+
         void init();
 
         void showPins( bool show );
@@ -44,7 +47,7 @@ class Hd44780_Base : public Component
 
         bool isBusy();
         void setBusy( uint64_t time );
-        void checkBusy(); // Call it when an instruction is received
+        bool checkBusy(); // Call it when an instruction is received, returns false if it must be ignored
         
         QImage m_fontImg;          //Characters image
 
@@ -84,6 +87,8 @@ class Hd44780_Base : public Component
 
         uint64_t m_busyEnd;     // Simulation time (ps) when last instruction finishes
         bool m_busyWarned;      // Early instruction already reported in this run
+        bool m_startWarned;     // Instruction before power on time already reported in this run
+        bool m_strictBusy;      // Ignore instructions received while busy, like real hardware
 
         //Inputs
         Pin* m_pinRS;

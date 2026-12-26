@@ -13,6 +13,7 @@
 #include "iopin.h"
 #include "utils.h"
 
+#include "boolprop.h"
 #include "doubleprop.h"
 #include "intprop.h"
 
@@ -69,6 +70,9 @@ Aip31068_i2c::Aip31068_i2c( QString type, QString id )
 
         new DoubProp<Aip31068_i2c>("Frequency",tr("I2C Frequency"), "_kHz"
                                   , this, &Aip31068_i2c::freqKHz, &Aip31068_i2c::setFreqKHz ),
+
+        new BoolProp<Aip31068_i2c>("StrictBusy", tr("Ignore commands while busy"), ""
+                                  , this, &Aip31068_i2c::strictBusy, &Aip31068_i2c::setStrictBusy ),
     }, groupNoCopy} );
 }
 Aip31068_i2c::~Aip31068_i2c(){}
@@ -112,9 +116,11 @@ void Aip31068_i2c::readByte()
         int data = m_rxReg;
         int rs = m_controlByte & 0x40;
 
-        checkBusy();             // Busy flag can't be read by I2C
-        if( rs ) writeData( data );
-        else     proccessCommand( data );
+        if( checkBusy() )        // Busy flag can't be read by I2C
+        {
+            if( rs ) writeData( data );
+            else     proccessCommand( data );
+        }
     }
     TwiModule::readByte();
 }

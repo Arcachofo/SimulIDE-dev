@@ -14,6 +14,7 @@
 #include "iopin.h"
 #include "utils.h"
 
+#include "boolprop.h"
 #include "intprop.h"
 
 #define tr(str) simulideTr("Hd44780",str)
@@ -64,6 +65,9 @@ Hd44780::Hd44780( QString type, QString id )
 
         new IntProp <Hd44780>("Cols", tr("Columns"), ""
                              , this, &Hd44780::cols, &Hd44780::setCols ,0,"uint"  ),
+
+        new BoolProp<Hd44780>("StrictBusy", tr("Ignore commands while busy"), ""
+                             , this, &Hd44780::strictBusy, &Hd44780::setStrictBusy ),
     }, groupNoCopy} );
 }
 Hd44780::~Hd44780(){}
@@ -76,6 +80,7 @@ void Hd44780::initialize()
 
     m_reading  = false;
     m_readByte = 0;
+    m_ignore   = false;
     releaseBus();
 }
 
@@ -114,7 +119,7 @@ void Hd44780::voltChanged()             // Called when clock Pin changes
         if( m_dataLength == 4 ) m_nibble = 1-m_nibble;
 
         if( m_reading ) releaseBus();
-        if( m_reading && done && m_readRS )
+        if( m_reading && done && m_readRS && (!m_strictBusy || checkBusy()) )
         {
             advance();
             setBusy( m_dataTime );
@@ -122,7 +127,7 @@ void Hd44780::voltChanged()             // Called when clock Pin changes
         m_reading = false;
         return;
     }
-    checkBusy();
+    if( m_dataLength == 8 || m_nibble == 0 ) m_ignore = !checkBusy();
                                    // We Had  a Falling Edge: Read input
     if( m_dataLength == 8 )                                // 8 bit mode
     {
@@ -150,6 +155,8 @@ void Hd44780::voltChanged()             // Called when clock Pin changes
                     
             m_nibble = 0;
     }   }
+
+    if( m_ignore ) return;
 
     // Write: Get RS state: data or command
     if( m_pinRS->getInpState() ) writeData( m_input );

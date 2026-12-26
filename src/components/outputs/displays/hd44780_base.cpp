@@ -26,6 +26,7 @@ Hd44780_Base::Hd44780_Base( QString type, QString id )
     m_clearTime   = 1520000000; // 1.52 ms (HD44780 datasheet, 270 kHz oscillator)
     m_commandTime =   37000000; // 37 us
     m_dataTime    =   37000000; // 37 us
+    m_strictBusy  = false;
 
     setLabelPos( 70,-82, 0);
     setShowId( true );
@@ -34,8 +35,9 @@ Hd44780_Base::~Hd44780_Base(){}
 
 void Hd44780_Base::init()
 {
-    m_busyEnd    = POWER_ON_TIME;
-    m_busyWarned = false;
+    m_busyEnd     = POWER_ON_TIME;
+    m_busyWarned  = false;
+    m_startWarned = false;
 
     m_lastCircTime = Simulator::self()->circTime();
     m_lastClock = false;
@@ -69,15 +71,26 @@ bool Hd44780_Base::isBusy() { return Simulator::self()->circTime() < m_busyEnd; 
 
 void Hd44780_Base::setBusy( uint64_t time ) { m_busyEnd = Simulator::self()->circTime()+time; }
 
-void Hd44780_Base::checkBusy() // Instructions received while busy are executed, real hardware ignores them
+bool Hd44780_Base::checkBusy() // Instructions received while busy are executed, unless Strict Busy is enabled
 {
-    if( m_busyWarned || !isBusy() ) return;
+    if( !isBusy() ) return true;
 
     uint64_t time = Simulator::self()->circTime();
-    if( time < POWER_ON_TIME ) return; // Pins can change while MCUs start
-
-    m_busyWarned = true;
-    qDebug() << "    Warning!!"<<idLabel()<<"instruction received while busy at"<<time/1e9<<"ms: real hardware will ignore it\n";
+    if( time < POWER_ON_TIME ) // Pins can change while MCUs start: report only if ignored
+    {
+        if( m_strictBusy && !m_startWarned )
+        {
+            m_startWarned = true;
+            qDebug() << "    Warning!!"<<idLabel()<<"instruction ignored at"<<time/1e9<<"ms: display needs"<<POWER_ON_TIME/1e9<<"ms to start\n";
+        }
+    }
+    else if( !m_busyWarned )
+    {
+        m_busyWarned = true;
+        if( m_strictBusy ) qDebug() << "    Warning!!"<<idLabel()<<"instruction received while busy at"<<time/1e9<<"ms: ignored\n";
+        else               qDebug() << "    Warning!!"<<idLabel()<<"instruction received while busy at"<<time/1e9<<"ms: real hardware will ignore it\n";
+    }
+    return !m_strictBusy;
 }
 
 void Hd44780_Base::writeData( int data )
