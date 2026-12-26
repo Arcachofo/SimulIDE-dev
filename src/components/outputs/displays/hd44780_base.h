@@ -41,6 +41,10 @@ class Hd44780_Base : public Component
         void cursorHome();
         void setDDaddr( int addr );
         void setCGaddr( int addr );
+
+        bool isBusy();
+        void setBusy( uint64_t time );
+        void checkBusy(); // Call it when an instruction is received
         
         QImage m_fontImg;          //Characters image
 
@@ -72,6 +76,14 @@ class Hd44780_Base : public Component
         bool m_blinking;
 
         uint64_t m_lastCircTime;
+
+        // Execution times in ps
+        uint64_t m_clearTime;   // Clear display and Cursor home
+        uint64_t m_commandTime; // Other commands
+        uint64_t m_dataTime;    // Read or write data
+
+        uint64_t m_busyEnd;     // Simulation time (ps) when last instruction finishes
+        bool m_busyWarned;      // Early instruction already reported in this run
 
         //Inputs
         Pin* m_pinRS;

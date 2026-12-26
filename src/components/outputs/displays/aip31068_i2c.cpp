@@ -37,6 +37,10 @@ Aip31068_i2c::Aip31068_i2c( QString type, QString id )
 {
     m_address = m_cCode = 0x3E;
 
+    m_clearTime   = 1530000000; // 1.53 ms
+    m_commandTime =   39000000; // 39 us
+    m_dataTime    =   43000000; // 43 us
+
     m_pin.resize( 2 );
 
     m_pinSda = new IoPin( 270, QPoint(16, 8), id+"PinSDA", 0, this, openCo );
@@ -107,6 +111,7 @@ void Aip31068_i2c::readByte()
         int data = m_rxReg;
         int rs = m_controlByte & 0x40;
 
+        checkBusy();             // Busy flag can't be read by I2C
         if( rs ) writeData( data );
         else     proccessCommand( data );
     }

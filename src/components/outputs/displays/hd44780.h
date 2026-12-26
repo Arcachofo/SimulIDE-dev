@@ -26,6 +26,7 @@ class Hd44780 : public Hd44780_Base, public eElement
         virtual void stamp() override;
         virtual void updateStep() override;
         virtual void voltChanged() override;
+        virtual void runEvent() override;
 
         void showPins( bool show );
 

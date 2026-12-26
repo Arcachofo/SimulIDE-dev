@@ -12,6 +12,8 @@
 #include "hd44780_base.h"
 #include "utils.h"
 
+#define POWER_ON_TIME 10000000000ULL // 10 ms in ps
+
 Hd44780_Base::Hd44780_Base( QString type, QString id )
             : Component( type, id )
             , m_fontImg( ":font2.png" )
@@ -21,6 +23,10 @@ Hd44780_Base::Hd44780_Base( QString type, QString id )
     m_rows = 2;
     m_cols = 16;
 
+    m_clearTime   = 1520000000; // 1.52 ms (HD44780 datasheet, 270 kHz oscillator)
+    m_commandTime =   37000000; // 37 us
+    m_dataTime    =   37000000; // 37 us
+
     setLabelPos( 70,-82, 0);
     setShowId( true );
 }
@@ -28,6 +34,9 @@ Hd44780_Base::~Hd44780_Base(){}
 
 void Hd44780_Base::init()
 {
+    m_busyEnd    = POWER_ON_TIME;
+    m_busyWarned = false;
+
     m_lastCircTime = Simulator::self()->circTime();
     m_lastClock = false;
     m_writeDDRAM = true;
@@ -55,8 +64,25 @@ void Hd44780_Base::init()
     clearLcd();
 }
 
+bool Hd44780_Base::isBusy() { return Simulator::self()->circTime() < m_busyEnd; }
+
+void Hd44780_Base::setBusy( uint64_t time ) { m_busyEnd = Simulator::self()->circTime()+time; }
+
+void Hd44780_Base::checkBusy() // Instructions received while busy are executed, real hardware ignores them
+{
+    if( m_busyWarned || !isBusy() ) return;
+
+    uint64_t time = Simulator::self()->circTime();
+    if( time < POWER_ON_TIME ) return; // Pins can change while MCUs start
+
+    m_busyWarned = true;
+    qDebug() << "    Warning!!"<<idLabel()<<"instruction received while busy at"<<time/1e9<<"ms: real hardware will ignore it\n";
+}
+
 void Hd44780_Base::writeData( int data )
 {
+    setBusy( m_dataTime );
+
     if( m_writeDDRAM )                                 // Write to DDRAM
     {
         m_DDram[m_DDaddr] = data;
@@ -83,6 +109,8 @@ void Hd44780_Base::writeData( int data )
 void Hd44780_Base::proccessCommand( int command )
 {
     //qDebug() << "Hd44780_Base::proccessCommand: " << command;
+    setBusy( (command > 0 && command < 4) ? m_clearTime : m_commandTime );
+
     if( command == 0 )  return;
     if( command & 128){ setDDaddr( command-128 );return; } //1....... Set DDRAM address    Sets the DDRAM address. DDRAM data are sent and received after this setting 37 μs
     if( command & 64) { setCGaddr( command-64 ); return; } //01...... Set CGRAM address    Sets the CGRAM address. CGRAM data are sent and received after this setting 37 μs
