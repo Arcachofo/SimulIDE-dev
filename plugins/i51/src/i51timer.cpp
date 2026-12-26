@@ -39,6 +39,7 @@ void I51Timer::initialize()
     m_ovfMatch = 0x1FFF;
     m_ovfPeriod = m_ovfMatch+1;
     m_gate = 0;
+    m_clkEdge = 0; // External clock: count falling edges
 }
 
 void I51Timer::voltChanged()
