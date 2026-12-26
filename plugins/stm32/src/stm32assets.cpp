@@ -6,10 +6,18 @@
 #include <QDebug>
 #include <QDir>
 #include <QFile>
-#include <QFileInfo>
 #include <QStandardPaths>
 
 #include "stm32assets.h"
+
+static bool sameContent( const QString& pathA, const QString& pathB )
+{
+    QFile a( pathA );
+    QFile b( pathB );
+    if( a.size() != b.size() ) return false;
+    if( !a.open( QIODevice::ReadOnly ) || !b.open( QIODevice::ReadOnly ) ) return false;
+    return a.readAll() == b.readAll();
+}
 
 QString stm32QemuPath()
 {
@@ -39,8 +47,8 @@ QString stm32QemuPath()
 #endif
     const QString target = dir.filePath( fileName );
 
-    QFileInfo ti( target );
-    if( !ti.exists() || ti.size() != src.size() )
+    // Different versions of qemu can have the same size
+    if( !QFile::exists( target ) || !sameContent( src.fileName(), target ) )
     {
         // Copy to a temporary name first, so an interrupted copy never leaves a partial binary
         const QString tmp = target + ".tmp";

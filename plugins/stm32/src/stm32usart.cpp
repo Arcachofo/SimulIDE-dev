@@ -273,6 +273,6 @@ void Stm32Usart::byteReceived( uint8_t data )
 void Stm32Usart::freqChanged()
 {
     if( !m_divider ) return;
-    setBaudRate( *m_frequency/m_divider );
+    setBaudRate( *m_frequency/(16*m_divider) ); // Baud rate = fck/(16*USARTDIV)
     qDebug() <<"Stm32Usart::freqChanged" << m_name << m_baudRate; // << *m_frequency << m_divider;
 }
