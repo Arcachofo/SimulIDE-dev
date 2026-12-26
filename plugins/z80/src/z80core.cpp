@@ -484,6 +484,10 @@ void Z80Core::stamp()
     specialReset = false;               /// reset flag specialReset
     rstCount = 0;                       /// reset TState counter for reset
     m_nextClock = true; /// ???
+
+    // Not changed by RESET pin, undefined in real hardware at power on
+    for( uint8_t& reg : regs    ) reg = 0xFF;
+    for( uint8_t& reg : regsAlt ) reg = 0xFF;
 }
 
 void Z80Core::runEvent()

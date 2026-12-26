@@ -57,7 +57,7 @@ class ULA_ZX48k : public Cpu8bits, public eElement
         inline void generatePhicpu();
         inline void portIO();
 
-        bool m_isSrceen;
+        bool m_isSrceen = false;
         uint64_t m_vidCasDelayFall;
         uint64_t m_vidCasDelayFallFirst;
         uint64_t m_vidCasDelayRise;

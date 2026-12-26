@@ -250,6 +250,12 @@ void ULA_ZX48k::stamp()
     m_portWr = false;
 
     m_borderColour = 0;
+    m_dataLatch = 0;
+    m_shiftReg  = 0;
+    m_attrDataLatch     = 0;
+    m_attrOutLatchInk   = 0;
+    m_attrOutLatchPaper = 0;
+    m_attrOutLatchFlBr  = 0;
     m_evenScanLine = false;
 
     m_a14Pin->setPinMode( input );
