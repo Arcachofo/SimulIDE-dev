@@ -27,8 +27,18 @@ static bool ensureCacheDir( const QString& path )
     return false;
 }
 
-// Copy resource resPath to target unless an equal-size copy already exists.
-static bool extractFile( const QString& resPath, const QString& target, bool executable )
+static bool sameContent( const QString& pathA, const QString& pathB )
+{
+    QFile a( pathA );
+    QFile b( pathB );
+    if( a.size() != b.size() ) return false;
+    if( !a.open( QIODevice::ReadOnly ) || !b.open( QIODevice::ReadOnly ) ) return false;
+    return a.readAll() == b.readAll();
+}
+
+// Copy resource resPath to target unless an equal copy already exists.
+// writable: QEMU can modify the copy, so keep it if it has the same size.
+static bool extractFile( const QString& resPath, const QString& target, bool executable, bool writable=false )
 {
     QFile src( resPath );
     if( !src.exists() )
@@ -38,7 +48,9 @@ static bool extractFile( const QString& resPath, const QString& target, bool exe
     }
 
     QFileInfo ti( target );
-    if( !ti.exists() || ti.size() != src.size() )
+    bool upToDate = ti.exists() && ( writable ? ti.size() == src.size()
+                                              : sameContent( resPath, target ) );
+    if( !upToDate )
     {
         // Copy to a temporary name first, so an interrupted copy never leaves a partial file
         const QString tmp = target + ".tmp";
@@ -143,7 +155,7 @@ QString espressifEfusePath()
     if( !ensureCacheDir( dir ) ) return QString();
 
     const QString target = dir + "/esp32.efuse";
-    if( !extractFile( ":/espressif/bin/esp32/esp32.efuse", target, false ) ) return QString();
+    if( !extractFile( ":/espressif/bin/esp32/esp32.efuse", target, false, true ) ) return QString();
 
     path = target;
     return path;
