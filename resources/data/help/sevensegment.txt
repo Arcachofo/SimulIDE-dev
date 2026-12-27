@@ -18,11 +18,11 @@ Electric:
 - Common Cathode: (yes)
    Determines if common cathode or common anode.
 
-- Fordward Voltage: (2.4 V)
-   Voltage drop when fordward biased.
+- Forward Voltage: (2.4 V)
+   Voltage drop when forward biased.
 
 - Max Current: (20 mA)
-   Maximum current (it will blink if exeeded).
+   Maximum current (it will blink if exceeded).
    Maximum brightness is reached at this current.
 
 - Resistance: (1 Ω)

@@ -2,7 +2,7 @@ Configurable DC motor.
 
 It shows graphic indication or rotation speed and direction:
 Green: below nominal speed.
-Red: nominal speed is exeeded.
+Red: nominal speed is exceeded.
 
 For simplicity and speed, Motor Coil is modelled as a resistor.
 
