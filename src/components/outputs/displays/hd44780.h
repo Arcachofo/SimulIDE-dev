@@ -35,7 +35,7 @@ class Hd44780 : public Hd44780_Base, public eElement
         uint8_t readBusy();
         void driveBus();
         void releaseBus();
-        void advance();
+        void updtAddress();
 
         bool m_reading;     // Current Enable cycle is a Read
         bool m_readRS;      // Reading data (true) or Busy flag + address (false)

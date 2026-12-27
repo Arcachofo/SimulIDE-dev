@@ -121,7 +121,7 @@ void Hd44780::voltChanged()             // Called when clock Pin changes
         if( m_reading ) releaseBus();
         if( m_reading && done && m_readRS && (!m_strictBusy || checkBusy()) )
         {
-            advance();
+            updtAddress();
             setBusy( m_dataTime );
         }
         m_reading = false;
@@ -210,7 +210,7 @@ uint8_t Hd44780::readBusy() // Busy flag in bit 7, address counter in bits 0-6
     return busy | m_DDaddr;
 }
 
-void Hd44780::advance() // Data was read: update address counter (reading doesn't shift the display)
+void Hd44780::updtAddress() // Data was read: update address counter (reading doesn't shift the display)
 {
     if( m_writeDDRAM )
     {
