@@ -1,6 +1,6 @@
 <!DOCTYPE SimulIDE>
 
-<mcu name="mega32" core="AVR" data="2144" prog="32768" progword="2" eeprom="1024"
+<mcu name="mega32" core="AVR" data="2144" prog="16384" progword="2" eeprom="1024"
             inst_cycle="1" freq="16000000" >
 
     <include file="avr/avr_gpr.xml" />

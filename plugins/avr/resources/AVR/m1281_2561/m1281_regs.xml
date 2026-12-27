@@ -124,7 +124,7 @@
                bits="TOIE1,OCIE1A,OCIE1B,OCIE1C,0,ICIE1,0,0" />
                
     <register  name="TIMSK2"  addr="0x0070"  reset=""  mask="00000111" 
-               bits="TOIE2A,OCIE2A,OCIE2B,0,0,0,0,0" />
+               bits="TOIE2,OCIE2A,OCIE2B,0,0,0,0,0" />
                
     <register  name="TIMSK3"  addr="0x0071"  reset=""  mask="00101111" 
                bits="TOIE3,OCIE3A,OCIE3B,OCIE3C,0,ICIE3,0,0" />

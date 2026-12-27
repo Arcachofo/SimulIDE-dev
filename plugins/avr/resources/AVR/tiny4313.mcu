@@ -5,6 +5,11 @@
 
     <include file="avr/avr_gpr.xml" />
     <include file="tinyx313/tinyx313_regs.xml" />
+    <regblock  name="I/O_REG" start="0x003E" end="0x003E" offset="32">
+      <register  name="SPH"     addr="0x003E"  reset=""  mask="" bits="" />
+    </regblock>
+    <stack  spreg="SPL,SPH" increment="postdec" />
+
     <datablock name="RAM" start="0x0060" end="0x015F"/>
 
     <include file="tinyx313/tinyx313_int.xml" />

@@ -31,7 +31,7 @@
         <interrupt name="USART1_R" enable="RXCIE1" flag="RXC1"  priority="07" vector="0x0038" autoclear="0"/>
         <interrupt name="USART1_U" enable="UDRIE1" flag="UDRE1" priority="06" vector="0x003A" autoclear="0"/>
         <interrupt name="USART1_T" enable="TXCIE1" flag="TXC1"  priority="05" vector="0x003C" clear="1"/>
-        <interrupt name="T3CAP"    enable=""       flag=""      priority="04" vector="0x003E" clear="1"/>
+        <interrupt name="T3CAP"    enable="ICIE3"  flag="ICF3"  priority="04" vector="0x003E" clear="1"/>
         <interrupt name="T3COA"    enable="OCIE3A" flag="OCF3A" priority="03" vector="0x0040" clear="1"/>
         <interrupt name="T3COB"    enable="OCIE3B" flag="OCF3B" priority="02" vector="0x0042" clear="1"/>
         <interrupt name="T3_OVF"   enable="TOIE3"  flag="TOV3"  priority="01" vector="0x0044" clear="1"/>

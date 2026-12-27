@@ -105,7 +105,7 @@
                bits="SELFPRGEN,PGERS,PGWRT,RFLB,CTPB,0,0,0" />
     
     <register  name="TIFR"    addr="0x0038"  reset=""  mask="11101111" 
-               bits=",OCF0A,TOV0,OCF0B,ICF1,0,OCF1B,OCF1A,TOV1" />
+               bits="OCF0A,TOV0,OCF0B,ICF1,0,OCF1B,OCF1A,TOV1" />
     
     <register  name="TIMSK"   addr="0x0039"  reset=""  mask="11101111" 
                bits="OCIE0A,TOIE0,OCIE0B,ICIE1,0,OCIE1B,OCIE1A,TOIE1" />
