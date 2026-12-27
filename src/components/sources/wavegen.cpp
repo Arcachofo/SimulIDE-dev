@@ -108,6 +108,7 @@ WaveGen::WaveGen( QString type, QString id )
 }
 WaveGen::~WaveGen()
 {
+    AnalogClock::self()->remClkElement( this );
     delete m_wavePixmap;
 }
 

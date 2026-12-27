@@ -5,12 +5,14 @@
  *                                                                         *
  ***( see copyright.txt file at root folder )*******************************/
 
+#include <QCoreApplication>
 #include <QTimer>
 #include <QDebug>
 
 #include "batchtest.h"
 #include "component.h"
 #include "circuitwidget.h"
+#include "circuit.h"
 #include "simulator.h"
 
 bool BatchTest::m_running = false;
@@ -25,6 +27,7 @@ void BatchTest::doBatchTest( QString folder )
     if( !dir.exists() )
     {
         qDebug() <<"Folder doesn't exist:" << Qt::endl << folder;
+        QCoreApplication::exit( 1 );
         return;
     }
     m_failedTests.clear();
@@ -32,6 +35,12 @@ void BatchTest::doBatchTest( QString folder )
 
     prepareTest( dir );
 
+    if( m_circFiles.isEmpty() )
+    {
+        qDebug() << "No Circuits to test in:" << Qt::endl << folder;
+        QCoreApplication::exit( 1 );
+        return;
+    }
     m_running = true;
     runNextCircuit();
 }
@@ -67,6 +76,8 @@ void BatchTest::runNextCircuit()
             qDebug() << m_failedTests.size() << "Tests failed:";
             for( QString file : m_failedTests ) qDebug() << file;
         }
+        Circuit::self()->clearCircuit(); // Components must be deleted before closing
+        QCoreApplication::exit( m_failedTests.isEmpty() ? 0 : 1 ); // Exit code for scripts
         return;
     }
     m_currentFile = m_circFiles.takeFirst();

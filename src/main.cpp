@@ -101,7 +101,7 @@ int main( int argc, char *argv[] )
             i++;
             if( i >= argc ){
                 qDebug() <<"ERROR: missing argument for"<< arg;
-                break;
+                return 1;
             }
             arg = QString::fromStdString( argv[i] );
             QTimer::singleShot( 500, [arg](){ BatchTest::doBatchTest( arg ); } );

@@ -113,7 +113,8 @@ SerialTerm::SerialTerm( QString type, QString id )
 }
 SerialTerm::~SerialTerm()
 {
-    m_terminal->close();
+    m_terminal->disconnect(); // Don't call this object from here
+    delete m_terminal;
 }
 
 void SerialTerm::stamp()
