@@ -611,10 +611,9 @@ void Circuit::importCircuit()
 
     QString doc = fileToString( filePath, "Circuit::importCirc" );
     if( isSimu && !convertSimu( doc ) ) return;
-    QApplication::clipboard()->setText( doc );
 
     m_eventpoint = QPointF(0,0);
-    paste( QPointF(0,0) );
+    pasteDoc( doc, QPointF(0,0) );
     showNotLoaded();
 }
 
@@ -1011,6 +1010,11 @@ void Circuit::copy( QPointF eventpoint )
 
 void Circuit::paste( QPointF eventpoint )
 {
+    pasteDoc( QApplication::clipboard()->text(), eventpoint );
+}
+
+void Circuit::pasteDoc( QString circuit, QPointF eventpoint )
+{
     if( m_conStarted ) return;
     if( m_simulator->isRunning() ) CircuitWidget::self()->powerCircOff();
 
@@ -1020,8 +1024,6 @@ void Circuit::paste( QPointF eventpoint )
     for( QGraphicsItem*item : selectedItems() ) item->setSelected( false );
 
     m_deltaMove = toGrid( eventpoint ) - m_eventpoint;
-
-    QString circuit = QApplication::clipboard()->text();
 
     beginUndoStep();
     loadStrDoc( circuit );

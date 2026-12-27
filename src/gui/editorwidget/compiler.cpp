@@ -226,7 +226,7 @@ int Compiler::compile( bool debug )
             else arguments = arguments.replace( "$device", m_device );
         }
         error = runBuildStep( command, splitCommandLine( arguments ) );
-        if( error > 0 ) break;
+        if( error != 0 ) break;
     }
     if( error == 0 ) compiled( m_buildPath+m_fileName+".hex" );
 
@@ -250,7 +250,22 @@ int Compiler::runBuildStep( QString program, QStringList arguments )
     m_compProcess.start( program, arguments );
     m_compProcess.waitForFinished(-1);
 
-    return getErrors();
+    int error = getErrors();
+    if( error == 0 ) // No error line found, but process could have failed (ex: linker errors)
+    {
+        bool failed = m_compProcess.error() == QProcess::FailedToStart
+                   || m_compProcess.exitStatus() != QProcess::NormalExit;
+
+        bool cleaning = QFileInfo( program ).fileName() == "rm" || arguments == QStringList("clean"); // Nothing to clean is not an error
+
+        if( failed || ( m_compProcess.exitCode() != 0 && !cleaning ) )
+        {
+            error = -1;
+            m_outPane->appendLine( "ERROR: "+program+( failed ? QString(" failed")
+                                 : " returned "+QString::number( m_compProcess.exitCode() ) )+"\n" );
+        }
+    }
+    return error;
 }
 
 void Compiler::compiled( QString firmware )

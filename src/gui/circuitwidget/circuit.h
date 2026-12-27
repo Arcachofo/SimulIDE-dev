@@ -164,6 +164,7 @@ class Circuit : public QGraphicsScene
     public slots:
         void copy( QPointF eventpoint );
         void paste( QPointF eventpoint );
+        void pasteDoc( QString circuit, QPointF eventpoint );
         void undo();
         void redo();
         void importCircuit();
