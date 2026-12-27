@@ -109,11 +109,11 @@ void LogicFamily::setFamilyData( logicFamily_t lf )
 
     m_inpHighVp = lf.inpLHp;
     m_inpLowVp  = lf.inpHLp;
-    m_inpImp    = lf.inpImp;
+    setInputImp( lf.inpImp ); // Pins must be updated
 
     m_outHighVp = lf.outHip;
     m_outLowVp  = lf.outLop;
-    m_outImp    = lf.outImp;
+    setOutImp( lf.outImp );
 
     updateData();
 }

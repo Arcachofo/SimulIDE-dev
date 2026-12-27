@@ -1,0 +1,12 @@
+74TTL; supply=5; inpLHp=0.28; inpHLp=0.28; inpImp=1e9; inpPul=0; outHip=0.68; outLop=0; outImp=50; outPul=0
+74LS; supply=5; inpLHp=0.28; inpHLp=0.28; inpImp=1e9; inpPul=0; outHip=0.68; outLop=0; outImp=50; outPul=0
+74F; supply=5; inpLHp=0.28; inpHLp=0.28; inpImp=1e9; inpPul=0; outHip=0.68; outLop=0; outImp=25; outPul=0
+74HC; supply=-1; inpLHp=0.5; inpHLp=0.5; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=45; outPul=0
+74HCT; supply=5; inpLHp=0.28; inpHLp=0.28; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=45; outPul=0
+74AC; supply=-1; inpLHp=0.5; inpHLp=0.5; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=20; outPul=0
+74ACT; supply=5; inpLHp=0.28; inpHLp=0.28; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=20; outPul=0
+74LVC; supply=-1; inpLHp=0.424; inpHLp=0.424; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=25; outPul=0
+CD4000; supply=-1; inpLHp=0.5; inpHLp=0.5; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=400; outPul=0
+74HC_Schmitt; supply=-1; inpLHp=0.556; inpHLp=0.356; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=45; outPul=0
+74LS_Schmitt; supply=5; inpLHp=0.32; inpHLp=0.16; inpImp=1e9; inpPul=0; outHip=0.68; outLop=0; outImp=50; outPul=0
+CD4000_Schmitt; supply=-1; inpLHp=0.58; inpHLp=0.38; inpImp=1e9; inpPul=0; outHip=1; outLop=0; outImp=400; outPul=0

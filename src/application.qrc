@@ -39,6 +39,9 @@
         <file alias="qt_sk.qm">../resources/qm/qt_sk.qm</file>
         <file alias="qt_tr.qm">../resources/qm/qt_tr.qm</file>
 
+        <file alias="diodes.model">../resources/data/diodes.model</file>
+        <file alias="logic_families.model">../resources/data/logic_families.model</file>
+
         <file alias="angelscript.xml">../resources/data/codeeditor/compilers/compilers/angelscript.xml</file>
         <file alias="arduino.xml">../resources/data/codeeditor/compilers/compilers/arduino.xml</file>
 
