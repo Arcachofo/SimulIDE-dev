@@ -49,6 +49,9 @@ WaveGen::WaveGen( QString type, QString id )
     m_floating = false;
     m_voltBase = -2.5;
     m_phaseShift = 0;
+    m_startTime  = 0;
+    m_startHigh  = false;
+    m_stopped    = true;
     m_voltMid  = 0;
     m_lastVout = 0;
     m_minSteps = 100;
@@ -119,13 +122,31 @@ bool WaveGen::propNotFound( QString prop, QString val )
     return true;
 }
 
+void WaveGen::updateStep()
+{
+    if( !m_changed ) return;
+
+    if( m_isRunning )  // Output is set in runEvent()
+    {
+        m_changed = false;
+        if( m_stopped && Simulator::self()->isRunning() ) initialize(); // Restart events
+        update();
+    }
+    else{
+        FixedVolt::updateStep();
+        m_lastVout = -1; // Force output update when started again
+    }
+}
+
 void WaveGen::initialize()
 {
     Simulator::self()->cancelEvents( this );
     AnalogClock::self()->remClkElement( this );
 
+    m_stopped = !m_isRunning;
+
     if     ( m_waveType == Wav    ) m_eventTime = m_psPerCycleInt;
-    else if( m_waveType == Square ) m_eventTime = m_psPerCycleDbl-m_halfW;
+    else if( m_waveType == Square ) startSquare();
     else if( m_waveType == Random ) m_eventTime = m_psPerCycleInt/3;
     else{
         m_eventTime = 0;
@@ -139,7 +160,8 @@ void WaveGen::stamp()
 {
     //ClockBase::stamp();
     m_phaseTime = m_psPerCycleInt*m_phaseShift/360;
-    m_lastVout = m_vOut = 0;
+    m_lastVout = -1; // Force output update in first event
+    m_vOut = 0;
     m_index = 0;
 
     if( m_bipolar && m_floating )
@@ -169,7 +191,7 @@ void WaveGen::stamp()
 
 void WaveGen::runEvent()
 {
-    if( !m_isRunning ) return;
+    if( !m_isRunning ){ m_stopped = true; return; }
 
     m_time = fmod( Simulator::self()->circTime() - m_phaseTime, m_psPerCycleDbl );
     if( m_time < 0 ) m_time += m_psPerCycleDbl;
@@ -222,17 +244,38 @@ void WaveGen::genTriangle()
     else                    m_vOut = m_time/m_halfW;
 }
 
+void WaveGen::startSquare() // Set initial state and its duration
+{
+    double phase = fmod( m_psPerCycleDbl*m_phaseShift/360, m_psPerCycleDbl ); // Wave is delayed this time
+    if( phase < 0 ) phase += m_psPerCycleDbl;
+
+    m_startHigh = phase > 0 && phase <= m_halfW;
+
+    if     ( m_startHigh ) m_startTime = phase;
+    else if( phase > 0   ) m_startTime = phase-m_halfW;
+    else                   m_startTime = m_psPerCycleDbl-m_halfW;
+
+    m_eventTime = 1; // First event sets initial state
+}
+
 void WaveGen::genSquare()
 {
-    if( m_vOut == 1 )
+    bool   high = (m_vOut != 1);
+    double time = high ? m_halfW : m_psPerCycleDbl-m_halfW;
+
+    if( m_startTime > 0 ) // First event
     {
-        m_vOut = 0;
-        m_eventTime = m_psPerCycleDbl-m_halfW;
-    }else{
-        m_vOut = 1;
-        m_eventTime = m_halfW;
+        high = m_startHigh;
+        time = m_startTime;
+        m_startTime = 0;
     }
+    if     ( m_halfW <= 0               ){ high = false; time = m_psPerCycleDbl; } // Duty 0%
+    else if( m_halfW >= m_psPerCycleDbl ){ high = true;  time = m_psPerCycleDbl; } // Duty 100%
+
+    m_vOut = high ? 1 : 0;
+    m_eventTime = time;
     m_eventTime += getRemainer();
+    if( m_eventTime == 0 ) m_eventTime = 1;
 }
 
 void WaveGen::genRandom()

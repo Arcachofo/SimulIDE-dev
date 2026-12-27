@@ -31,7 +31,7 @@ class WaveGen : public ClockBase
 
         bool propNotFound( QString prop, QString val ) override;
 
-        //void updateStep() override{;}
+        void updateStep() override;
         void initialize() override;
         void stamp() override;
         void runEvent() override;
@@ -79,6 +79,7 @@ class WaveGen : public ClockBase
         void genSine();
         void genSaw();
         void genTriangle();
+        void startSquare();
         void genSquare();
         void genRandom();
         void genWav();
@@ -102,6 +103,9 @@ class WaveGen : public ClockBase
         double m_time;
         double m_phaseShift;
         double m_phaseTime;
+        double m_startTime;  // Square: duration of initial state
+        bool   m_startHigh;  // Square: initial state
+        bool   m_stopped;    // Events are not running
         
         //int      m_steps;
         uint64_t m_minSteps;
