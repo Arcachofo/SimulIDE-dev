@@ -10,7 +10,7 @@
 #include "simulator.h"
 #include "utils.h"
 
-SerialMonitor::SerialMonitor( QWidget* parent, TransModule* module, bool send )
+SerialMonitor::SerialMonitor( QWidget* parent, TransModule* module )
              : QDialog( parent )
              , Updatable()
              , m_uartInPanel(this)
@@ -28,24 +28,8 @@ SerialMonitor::SerialMonitor( QWidget* parent, TransModule* module, bool send )
     panelLayout->addWidget( &m_uartInPanel );
     panelLayout->addWidget( &m_uartOutPanel );
 
-    if( !send ){
-        sendLayout->removeWidget( text );
-        sendLayout->removeWidget( value );
-        sendLayout->removeWidget( addCrButton );
-        sendLayout->removeWidget( textLabel );
-        sendLayout->removeWidget( sendLabel );
-        sendLayout->deleteLater();
-
-        line->setVisible( false );
-        text->setVisible( false );
-        value->setVisible( false );
-        addCrButton->setVisible( false );
-        textLabel->setVisible( false );
-        sendLabel->setVisible( false );
-    }
     m_module = module;
     m_printMode = 0;
-    m_addCR = false;
     m_paused = false;
 
     Simulator::self()->addToUpdateList( this );
@@ -57,13 +41,6 @@ void SerialMonitor::updateStep()
         m_uartInPanel.updateStep();
         m_uartOutPanel.updateStep();
     }
-
-    //if( m_outBuffer.isEmpty() ) return;
-
-    //for( int i=0; i<m_outBuffer.size(); i++ )
-    //    m_module->sendByte( m_outBuffer.at(i) );
-
-    //m_outBuffer.clear();
 }
 
 void SerialMonitor::on_pauseButton_clicked()
@@ -71,20 +48,6 @@ void SerialMonitor::on_pauseButton_clicked()
     m_paused = pauseButton->isChecked();
     if( m_paused ) pauseButton->setText( tr("Resume") );
     else           pauseButton->setText( tr("Pause") );
-}
-
-void SerialMonitor::on_text_returnPressed()
-{
-    if( m_paused ) return;
-    m_outBuffer.append( text->text().toLocal8Bit() );
-
-    if( m_addCR ) m_outBuffer.append( 13 );//    m_usart->uartIn( 13 );
-}
-
-void SerialMonitor::on_value_returnPressed()
-{
-    if( m_paused ) return;
-    m_outBuffer.append( value->text().toInt() );
 }
 
 void SerialMonitor::on_printBox_currentIndexChanged( int index )
@@ -119,15 +82,6 @@ QString SerialMonitor::valToString( int val )
         case 4: text = decToBase( byte,  2, 8 )+" ";        // BIN
     }
     return text;
-}
-
-void SerialMonitor::activateSend()
-{
-    text->setVisible( true );
-    value->setVisible( true );
-    addCrButton->setVisible( true );
-    textLabel->setVisible( true );
-    sendLabel->setVisible( true );
 }
 
 void SerialMonitor::closeEvent( QCloseEvent* event )

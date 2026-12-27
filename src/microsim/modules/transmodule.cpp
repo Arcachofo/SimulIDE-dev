@@ -17,10 +17,10 @@ TransModule::TransModule( QString name )
 }
 TransModule::~TransModule(){}
 
-void TransModule::openMonitor( QString id, int num, bool send )
+void TransModule::openMonitor( QString id, int num )
 {
     if( !m_monitor )
-        m_monitor = new SerialMonitor( CircuitWidget::self(), this, send );
+        m_monitor = new SerialMonitor( CircuitWidget::self(), this );
 
     //if( num > 0 ) id.append( QString::number(num) );
     setMonitorTittle( id );

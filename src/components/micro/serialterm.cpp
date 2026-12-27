@@ -195,8 +195,7 @@ void SerialTerm::setIdLabel( QString id )
 
 void SerialTerm::slotOpenTerm()
 {
-    UsartModule::openMonitor( idLabel(), 0, /*send=*/false );
-    //m_monitor->activateSend();
+    UsartModule::openMonitor( idLabel(), 0 );
 }
 
 void SerialTerm::setSerialMon( bool s )

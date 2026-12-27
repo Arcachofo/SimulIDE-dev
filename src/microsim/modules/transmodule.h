@@ -25,7 +25,7 @@ class MAINMODULE_EXPORT TransModule
         bool monitorOpen() { return m_monOpen; }
 
         void closeMonitor();
-        void openMonitor( QString id, int num=0, bool send=false );
+        void openMonitor( QString id, int num=0 );
         void setMonitorTittle( QString t );
         virtual void monitorClosed();
 
