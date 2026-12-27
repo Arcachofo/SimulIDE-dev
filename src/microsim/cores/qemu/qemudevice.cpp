@@ -235,7 +235,7 @@ void QemuDevice::runQemu()
 
     while( !m_arena->running )   // Wait for Qemu running
     {
-        if( m_arena->simuAction )
+        if( m_arena->simuTime )  // Qemu writes simuTime last: simuAction can be set but not ready yet
         {
             if     ( m_arena->simuAction == SIM_FREQ  ) updtFrequency();
             else if( m_arena->simuAction != SIM_EVENT ) doAction();
