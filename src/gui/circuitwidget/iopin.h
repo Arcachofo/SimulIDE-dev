@@ -53,6 +53,8 @@ class MAINMODULE_EXPORT IoPin : public Pin, public eElement
         double outLowV() { return m_outLowV; }
         void  setOutLowV( double v ) { m_outLowV = v; }
 
+        void updtOutVolt();
+
         virtual void setOutputImp( double imp );
         virtual void setOpenImp( double imp );
         virtual void setImpedance( double imp );

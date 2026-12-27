@@ -247,9 +247,10 @@ void IoComponent::setOutHighV( double volt )
     if( m_outHighV == volt ) return;
     m_outHighV = volt;
 
-    for( IoPin* pin : m_inpPin )   pin->setOutHighV( volt );
-    for( IoPin* pin : m_outPin )   pin->setOutHighV( volt );
-    for( IoPin* pin : m_otherPin ) pin->setOutHighV( volt );
+    Simulator::self()->waitThread();
+    for( IoPin* pin : m_inpPin )   { pin->setOutHighV( volt ); pin->updtOutVolt(); }
+    for( IoPin* pin : m_outPin )   { pin->setOutHighV( volt ); pin->updtOutVolt(); }
+    for( IoPin* pin : m_otherPin ) { pin->setOutHighV( volt ); pin->updtOutVolt(); }
     LogicFamily::setOutHighV( volt );
 }
 
@@ -260,9 +261,10 @@ void IoComponent::setOutLowV( double volt )
     if( m_outLowV == volt ) return;
     m_outLowV = volt;
 
-    for( IoPin* pin : m_inpPin )   pin->setOutLowV( volt );
-    for( IoPin* pin : m_outPin )   pin->setOutLowV( volt );
-    for( IoPin* pin : m_otherPin ) pin->setOutLowV( volt );
+    Simulator::self()->waitThread();
+    for( IoPin* pin : m_inpPin )   { pin->setOutLowV( volt ); pin->updtOutVolt(); }
+    for( IoPin* pin : m_outPin )   { pin->setOutLowV( volt ); pin->updtOutVolt(); }
+    for( IoPin* pin : m_otherPin ) { pin->setOutLowV( volt ); pin->updtOutVolt(); }
     LogicFamily::setOutLowV( volt );
 }
 

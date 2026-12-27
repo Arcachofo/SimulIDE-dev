@@ -71,11 +71,11 @@ void BatchTest::runNextCircuit()
     }
     m_currentFile = m_circFiles.takeFirst();
 
+    m_running = true; // Before loading: no message boxes
     qDebug() << "Testing" << m_currentFile;
     CircuitWidget::self()->loadCirc( m_currentFile );
 
     m_testUnits.clear();
-    m_running = true;
     CircuitWidget::self()->powerCircOn();   // Test units in this Circuit are added here
 
     if( m_testUnits.isEmpty() )

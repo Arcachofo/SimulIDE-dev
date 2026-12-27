@@ -214,6 +214,25 @@ void IoPin::setOutState( bool high ) // Set Output to Hight or Low
         ePin::stampCurrent( m_outVolt*m_admit );
 }   }
 
+void IoPin::updtOutVolt() // Output voltages changed: update Pin voltage without changing the state
+{
+    if( m_stateZ ){ stampZ(); return; }
+
+    switch( m_pinMode )
+    {
+        case undef_mode: return;
+        case input:
+        case openCo: updtState(); return; // Pullups
+        case output:
+        case source: break;
+    }
+    if( m_step ) return; // Changing state: next step will use the new voltages
+
+    bool high = m_inverted ? !m_outState : m_outState;
+    m_outVolt = high ? m_outHighV : m_outLowV;
+    ePin::stampCurrent( m_outVolt*m_admit );
+}
+
 void IoPin::setStateZ( bool z )
 {
     m_stateZ = z;

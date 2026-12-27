@@ -45,8 +45,8 @@ TestUnit::TestUnit( QString type, QString id )
     m_period = 1e-7; // 100 ns
     m_truthTable = nullptr;
 
-    setInputs("O");
-    setOutputs("I0,I1");
+    setInputs("I0,I1");
+    setOutputs("O");
 
     Simulator::self()->addToUpdateList( this );
 

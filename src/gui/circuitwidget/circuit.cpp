@@ -34,6 +34,7 @@
 #include "currentwidget.h"
 #include "thememanager.h"
 #include "simuconverter.h"
+#include "batchtest.h"
 
 Circuit* Circuit::m_pSelf = nullptr;
 
@@ -214,7 +215,7 @@ void Circuit::loadCircuit( QString filePath )
         qDebug() << "Circuit Loaded: ";
         qDebug() << filePath;
     }
-    if( isSimu ) showNotLoaded();
+    showNotLoaded();
 }
 
 bool Circuit::convertSimu( QString &doc ) // Convert old .simu file to current format
@@ -232,12 +233,12 @@ bool Circuit::convertSimu( QString &doc ) // Convert old .simu file to current f
     return false;
 }
 
-void Circuit::showNotLoaded() // Inform about Components in .simu file not available in this version
+void Circuit::showNotLoaded() // Inform about Components in file not available in this version: they will be lost if saved
 {
     if( m_notLoaded.isEmpty() ) return;
 
     qDebug() << "Components not loaded:" << m_notLoaded;
-    if( !CircuitWidget::self()->isHiddenGui() )
+    if( !CircuitWidget::self()->isHiddenGui() && !BatchTest::isRunning() ) // Don't block batch tests
     {
         QStringList list = m_notLoaded.mid( 0, 20 );
         if( m_notLoaded.size() > 20 ) list.append("...");
@@ -614,7 +615,7 @@ void Circuit::importCircuit()
 
     m_eventpoint = QPointF(0,0);
     paste( QPointF(0,0) );
-    if( isSimu ) showNotLoaded();
+    showNotLoaded();
 }
 
 void Circuit::addNode( Node* node )
