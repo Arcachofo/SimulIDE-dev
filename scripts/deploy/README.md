@@ -34,12 +34,19 @@ at the first failure:
 3. `build_app.sh <linux|win> [--clean]`: SimulIDE in `build_dist_L64/` or `build_dist_W64/`. The Windows build also writes `lib/libsimulide.a`.
 4. `build_plugins.sh <linux|win>`: clean build of every plugin except testplugin. On Windows it must run after step 3.
 5. `package_linux.sh` / `package_win.sh`: produce the AppImage or the zip, plus a headless launch test. The Windows launch test runs only if wine is installed.
-6. `package_plugins.sh <linux|win>`, then `package_plugins.sh catalog`.
+6. `package_plugins.sh <linux|win>`, then `package_plugins.sh data` (sets without plugin, listed in `data_sets.txt`) and `package_plugins.sh catalog`.
+
+Before step 1, `release.sh` stops if SimulIDE or the components repository have
+uncommitted changes (`--allow-dirty` accepts them), or if the catalog template
+or a data set is missing. `package_linux.sh` stops if the AppImage has no Qt
+sound plugins (package `libqt5multimedia5-plugins`).
 
 ## Settings
 
 All settings are in `config.sh`, and each one can be overridden from the environment:
 `MXE_SHARED` ($HOME/mxe-shared), `MXE_QEMU`, `QMAKE`, `QEMU_QT_DIR`,
+`COMPONENTS_DIR` (catalog template, the sets without plugin and their last published
+zips; not in git), `COMPONENTS_REPO` (components repository, for the 74 set),
 `TOOLS_DIR`, `EXAMPLES_DIR` (optional examples/ folder for the packages),
 `DIST_DIR`, `JOBS`, `PLUGIN_STAMP`.
 
@@ -50,7 +57,9 @@ The plugin-to-set mapping (avr→AVR, stm32→STM32, …) is in `plugin_sets.txt
 
 The plugin version stamp (yymmddHHMM) is created by each `release.sh` run and
 saved in `dist/<ver>/plugin_stamp`, so users are offered the new plugins as an
-update. `package_plugins.sh` run on its own reuses the saved stamp. Set
+update. A data set gets it only if its content changed since the zip in
+`COMPONENTS_DIR`. After publishing, copy the new data set zips and
+`components2.txt` there. `package_plugins.sh` run on its own reuses the saved stamp. Set
 `PLUGIN_STAMP` to force a value. If you build Linux and Windows in separate
 runs, upload `components/` after the last one.
 

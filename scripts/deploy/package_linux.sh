@@ -76,6 +76,10 @@ cd "$WORK"
     --output appimage
 
 [ -f "$OUTPUT" ] || die "linuxdeploy did not produce $OUTPUT"
+# Without these plugins SimulIDE runs, but without sound
+for d in audio mediaservice; do
+    ls "$APPDIR/usr/plugins/$d/"*.so >/dev/null 2>&1 || { rm -f "$OUTPUT"; die "no Qt $d plugins in the AppImage (install libqt5multimedia5-plugins)"; }
+done
 manifest "linux glibc floor (build host): $(ldd --version | head -1 | awk '{print $NF}')"
 
 if [ "$SMOKE" = 1 ]; then

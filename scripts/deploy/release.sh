@@ -6,7 +6,7 @@
 # Options:
 #   --skip-qemu     don't build/stage qemu_qt; use the binaries already staged
 #                   in plugins/*/resources/bin/<os>/
-#   --allow-dirty   accept a qemu_qt worktree with uncommitted changes
+#   --allow-dirty   accept SimulIDE, qemu_qt and components worktrees with uncommitted changes
 #   --incremental   don't clean the SimulIDE build dirs (faster, not for releases)
 #   --no-smoke      skip the launch tests
 #
@@ -41,6 +41,14 @@ for a in "$@"; do
     esac
 done
 [ "$DO_LINUX" = 0 ] && [ "$DO_WIN" = 0 ] && { DO_LINUX=1; DO_WIN=1; }
+
+# Checks that would make a wrong release: before building anything
+if [ -z "$ALLOW_DIRTY" ]; then
+    for r in "$REPO_ROOT" "$COMPONENTS_REPO"; do
+        [ -z "$(git -C "$r" status --porcelain --untracked-files=no)" ] || die "$r has uncommitted changes; commit them or pass --allow-dirty"
+    done
+fi
+bash "$DEPLOY_DIR/package_plugins.sh" check
 
 mkdir -p "$LOG_DIR"
 export PLUGIN_STAMP
@@ -104,6 +112,7 @@ if [ "$DO_WIN" = 1 ]; then
     step plugin-sets-win      bash "$D/package_plugins.sh" win
 fi
 
+step data-sets                bash "$D/package_plugins.sh" data
 step catalog                  bash "$D/package_plugins.sh" catalog
 
 manifest ""

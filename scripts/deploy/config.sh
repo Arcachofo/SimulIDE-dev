@@ -22,6 +22,8 @@ TOOLS_DIR="${TOOLS_DIR:-$HOME/tools}"                       # linuxdeploy*.AppIm
 # Sources
 QEMU_QT_DIR="${QEMU_QT_DIR:-$REPO_ROOT/qemu_qt}"
 [ -d "$QEMU_QT_DIR" ] || QEMU_QT_DIR="$REPO_ROOT/../qemu_qt"
+COMPONENTS_DIR="${COMPONENTS_DIR:-$REPO_ROOT/resources/components}"   # catalog template and sets without plugin (not in git)
+COMPONENTS_REPO="${COMPONENTS_REPO:-$REPO_ROOT/../components}"        # components repository (74 set)
 EXAMPLES_DIR="${EXAMPLES_DIR:-}"     # optional folder copied as examples/ into the releases
 
 # Build and output folders
