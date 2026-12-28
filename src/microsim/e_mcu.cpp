@@ -212,7 +212,7 @@ void eMcu::setFreq( double freq )
 void eMcu::forceFreq( double freq )
 {
     if     ( freq < 0       ) freq = 0;
-    else if( freq > 100*1e6 ) freq = 100*1e6;
+    //else if( freq > 100*1e6 ) freq = 100*1e6;
 
     if( freq > 0 )
     {
