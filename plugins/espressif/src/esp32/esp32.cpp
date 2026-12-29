@@ -109,6 +109,7 @@ bool Esp32::createArgs()
     if( !isFullFlashImage( m_firmPath, 0x1000, esp32Sizes ) )
     {
         qDebug() << "ESP32: not a full flash image (.bin, 2/4/8/16 MB, bootloader at 0x1000):" << m_firmPath;
+        qDebug() << "Use the .merged.bin file from Arduino";
         return false;
     }
 

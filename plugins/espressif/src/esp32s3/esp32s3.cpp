@@ -99,6 +99,7 @@ bool Esp32S3::createArgs()
         if( !isFullFlashImage( m_firmPath, 0x0, s3Sizes ) )
         {
             qDebug() << "ESP32-S3: not a full flash image (.bin, 2/4/8/16 MB, bootloader at 0x0):" << m_firmPath;
+            qDebug() << "Use the .merged.bin file from Arduino";
             return false;
         }
 

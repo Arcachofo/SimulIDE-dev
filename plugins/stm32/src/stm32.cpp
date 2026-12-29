@@ -5,6 +5,7 @@
 
 #include <QDebug>
 #include <QPainter>
+#include <QFile>
 #include <QFileInfo>
 
 #include "stm32.h"
@@ -167,6 +168,17 @@ bool Stm32::createArgs()
     m_executable = stm32QemuPath();
     if( m_executable.isEmpty() ) return false;
 
+    if( m_firmPath.isEmpty() ) return false;
+
+    QFile file( m_firmPath );
+    if( !file.open( QIODevice::ReadOnly ) ) return false;
+
+    QByteArray vectors = file.read( 4 ); // Initial Stack pointer: must be in RAM
+    if( vectors.size() < 4 || uchar( vectors.at(3) ) != 0x20 || vectors.at(2) & 0xF0 )
+    {
+        qDebug() << "STM32: not a flash image (.bin file)";
+        return false;
+    }
     //QFileInfo fi = QFileInfo( m_firmware );
 
     /*if( fi.size() != 1048576 )

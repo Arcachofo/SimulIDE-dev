@@ -125,6 +125,7 @@ class MAINMODULE_EXPORT QemuDevice : public Chip
  static QHash<QString, createDevicePtr> m_devices;
 
         void runQemu();
+        void qemuFailed( QString error );
         virtual bool createArgs(){ return false;}
         virtual QString serialPortName( int index ) const;
 

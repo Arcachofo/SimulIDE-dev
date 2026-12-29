@@ -174,6 +174,7 @@ void QemuDevice::initialize()
     //updateStep();
 
     m_qemuLaunched = false;
+    m_crashed = false;
     for( QemuModule* module : m_modules )
     {
         //qDebug() << "QemuDevice::initialize" << module->name();
@@ -186,6 +187,7 @@ void QemuDevice::stamp()
     if( m_shMemId == -1 ) return;
 
     m_qemuLaunched = false;
+    m_crashed = false;
     m_eventModule = nullptr;
 
     //m_lastTime = 0;
@@ -214,9 +216,26 @@ void QemuDevice::stamp()
     runQemu();
 }
 
+void QemuDevice::qemuFailed( QString error ) // The rest of the circuit keeps running
+{
+    qDebug() << "\nError:" << idLabel().toUtf8().data() << error.toUtf8().data() << "\n";
+    m_qemuLaunched = false;
+    m_crashed = true;
+    update();
+}
+
 void QemuDevice::runQemu()
 {
-    if( !createArgs() ) return;
+    if( !m_firmPath.isEmpty() && !QFileInfo::exists( m_firmPath ) )
+    {
+        qemuFailed( tr("Firmware file doesn't exist:")+"\n"+m_firmPath );
+        return;
+    }
+    if( !createArgs() )
+    {
+        qemuFailed( m_firmPath.isEmpty() ? tr("No firmware loaded") : tr("Not started, see message above") );
+        return;
+    }
 
     QString executable = m_executable;
 #ifdef _WIN32
@@ -225,6 +244,7 @@ void QemuDevice::runQemu()
     if( !QFileInfo::exists( executable ) )
     {
         qDebug() << "Error: QemuDevice::runQemu executable does not exist:" << Qt::endl << executable;
+        qemuFailed( tr("Qemu can't start") );
         return;
     }
     m_qemuProcess.start( executable, m_arguments );
@@ -232,6 +252,7 @@ void QemuDevice::runQemu()
     constexpr qint64 waitTimeoutMs = 5000;
     QElapsedTimer timer;
     timer.start();
+    qint64 nextCheck = 0;
 
     while( !m_arena->running )   // Wait for Qemu running
     {
@@ -246,7 +267,13 @@ void QemuDevice::runQemu()
             runModuleEvent();
         }
 
-        bool timedOut = timer.elapsed() >= waitTimeoutMs;
+        qint64 elapsed = timer.elapsed();
+        if( elapsed >= nextCheck )   // The state is only updated here: event loop is not running
+        {
+            nextCheck = elapsed+20;
+            m_qemuProcess.waitForFinished( 0 );
+        }
+        bool timedOut = elapsed >= waitTimeoutMs;
         bool exited   = m_qemuProcess.state() == QProcess::NotRunning;
 
         if( timedOut || exited ) // Don't wait forever, and stop if Qemu already exited
@@ -270,6 +297,7 @@ void QemuDevice::runQemu()
                 qDebug() << m_qemuProcess.state();
             }
             //                    m_qemuProcess.kill();
+            qemuFailed( tr("Qemu can't start") );
             return;
         }
     }
@@ -299,6 +327,7 @@ void QemuDevice::voltChanged()
 
     if( reset )
     {
+        m_crashed = false;
         m_arena->running = 0;
 
         if( m_qemuProcess.state() > QProcess::NotRunning )
@@ -307,7 +336,7 @@ void QemuDevice::voltChanged()
             m_qemuProcess.kill();
         }
     }
-    else if( m_qemuProcess.state() == QProcess::NotRunning ) stamp();
+    else if( !m_crashed && m_qemuProcess.state() == QProcess::NotRunning ) stamp(); // If it failed, try again after a reset
 }
 
 void QemuDevice::runModuleEvent()
@@ -326,6 +355,13 @@ void QemuDevice::runEvent()
     //    runQemu();
     //    //return;
     //}
+    if( !m_qemuLaunched ) return; // Qemu didn't start: nothing to wait for
+
+    if( !m_arena->simuTime && m_qemuProcess.state() == QProcess::NotRunning ) // Don't wait forever
+    {
+        qemuFailed( tr("Qemu stopped: the firmware can be wrong") );
+        return;
+    }
     uint64_t now = Simulator::self()->circTime();
     //qDebug() << "   QemuDevice::runEvent"<< now;
 
