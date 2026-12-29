@@ -93,33 +93,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QComboBox" name="printBox">
-       <item>
-        <property name="text">
-         <string>ASCII</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>HEX</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>DEC</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>OCT</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>BIN</string>
-        </property>
-       </item>
-      </widget>
+      <widget class="QComboBox" name="printBox"/>
      </item>
     </layout>
    </item>

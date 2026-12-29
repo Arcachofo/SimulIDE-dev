@@ -28,8 +28,13 @@ SerialMonitor::SerialMonitor( QWidget* parent, TransModule* module )
     panelLayout->addWidget( &m_uartInPanel );
     panelLayout->addWidget( &m_uartOutPanel );
 
+    printBox->addItem( tr("ASCII"), "ASCII" ); // Translated label, id
+    printBox->addItem( tr("HEX")  , "HEX" );
+    printBox->addItem( tr("DEC")  , "DEC" );
+    printBox->addItem( tr("OCT")  , "OCT" );
+    printBox->addItem( tr("BIN")  , "BIN" );
+
     m_module = module;
-    m_printMode = 0;
     m_paused = false;
 
     Simulator::self()->addToUpdateList( this );
@@ -50,11 +55,6 @@ void SerialMonitor::on_pauseButton_clicked()
     else           pauseButton->setText( tr("Pause") );
 }
 
-void SerialMonitor::on_printBox_currentIndexChanged( int index )
-{
-    m_printMode = index;
-}
-
 void SerialMonitor::printIn( int value ) // Receive one byte on Uart
 {
     if( m_paused ) return;
@@ -71,16 +71,15 @@ QString SerialMonitor::valToString( int val )
 {
     uint8_t byte = val & 0xFF;
 
+    QString mode = printBox->currentData().toString();
     QString text = "";
 
-    switch( m_printMode )
-    {
-        case 0: text.append( QChar(byte) );          break; // ASCII
-        case 1: text = decToBase( byte, 16, 2 )+" "; break; // HEX
-        case 2: text = decToBase( byte, 10, 3 )+" "; break; // DEC
-        case 3: text = decToBase( byte,  8, 3 )+" "; break; // OCT
-        case 4: text = decToBase( byte,  2, 8 )+" ";        // BIN
-    }
+    if     ( mode == "ASCII" ) text.append( QChar(byte) );
+    else if( mode == "HEX"   ) text = decToBase( byte, 16, 2 )+" ";
+    else if( mode == "DEC"   ) text = decToBase( byte, 10, 3 )+" ";
+    else if( mode == "OCT"   ) text = decToBase( byte,  8, 3 )+" ";
+    else if( mode == "BIN"   ) text = decToBase( byte,  2, 8 )+" ";
+
     return text;
 }
 

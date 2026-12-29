@@ -19,6 +19,15 @@ Terminal::Terminal( QWidget* parent )
 {
     setupUi( this );
 
+    for( QComboBox* box : { printBox, sendBox } ) // Translated label, id
+    {
+        box->addItem( tr("ASCII"), "ASCII" );
+        box->addItem( tr("HEX")  , "HEX" );
+        box->addItem( tr("DEC")  , "DEC" );
+        box->addItem( tr("OCT")  , "OCT" );
+        box->addItem( tr("BIN")  , "BIN" );
+    }
+
     splitter->setSizes({200,100});
 
     ThemeManager::self()->onThemeChange( this, [this](){
@@ -46,7 +55,7 @@ void Terminal::updateStep()
 
 void Terminal::on_sendButton_clicked()
 {
-    QString mode = sendBox->currentText();
+    QString mode = sendBox->currentData().toString();
     if   ( mode == "ASCII" ) sendText();
     else if( mode == "HEX" ) sendValue( 16 );
     else if( mode == "DEC" ) sendValue( 10 );
@@ -83,7 +92,7 @@ void Terminal::sendValue( int base )
 
 void Terminal::received(uint8_t byte  )
 {
-    QString mode = printBox->currentText();
+    QString mode = printBox->currentData().toString();
 
     if( mode == "ASCII") {
         QString text;
