@@ -29,6 +29,10 @@ OledController::OledController( QString type, QString id )
 
     m_rotate = false;
 
+    m_width  = 0; // setWidth() and setHeight() do nothing if value doesn't change
+    m_height = 0;
+    m_rows   = 0;
+
     m_pin.resize( 2 );
     m_pin[0] = m_clkPin = new IoPin( 270, QPoint(-48, 48), id+"-PinSck", 0, this, openCo );
     m_clkPin->setLabelText("SCL");
