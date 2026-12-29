@@ -559,7 +559,7 @@
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
+        <source>Firmware Uploaded to </source>
         <translation>Firmvér nahraný do </translation>
     </message>
     <message>
@@ -2683,7 +2683,7 @@ Súbor nemožno nájsť:
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation>Spúšťam ladenie...</translation>
     </message>
     <message>

@@ -547,7 +547,7 @@
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
+        <source>Firmware Uploaded to </source>
         <translation>固件上传到 </translation>
     </message>
     <message>
@@ -2581,7 +2581,7 @@ Do you want to save your changes?
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation>启动调试器...</translation>
     </message>
     <message>

@@ -539,7 +539,7 @@
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
+        <source>Firmware Uploaded to </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2536,7 +2536,7 @@ Can&apos;t find file:
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

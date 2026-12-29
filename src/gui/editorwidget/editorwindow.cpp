@@ -99,7 +99,7 @@ bool EditorWindow::uploadFirmware( bool debug )
 void EditorWindow::debug()
 {
     m_outPane.appendLine( "-------------------------------------------------------\n" );
-    m_outPane.appendLine( tr("Starting Debbuger...")+"\n" );
+    m_outPane.appendLine( tr("Starting Debugger...")+"\n" );
     initDebbuger();
 }
 

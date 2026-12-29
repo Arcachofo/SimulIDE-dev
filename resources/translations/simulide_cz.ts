@@ -557,7 +557,7 @@
     <name>BaseDebugger</name>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
+        <source>Firmware Uploaded to </source>
         <translation>Firmware je nahraný do </translation>
     </message>
     <message>
@@ -2715,7 +2715,7 @@ Chcete uložit změny?
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation>Spouštění debuggeru...</translation>
     </message>
     <message>

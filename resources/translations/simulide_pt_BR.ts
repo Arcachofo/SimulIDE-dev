@@ -567,7 +567,7 @@
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
+        <source>Firmware Uploaded to </source>
         <translation type="unfinished">Firmware carregado em </translation>
     </message>
     <message>
@@ -2699,7 +2699,7 @@ Arquivo não encontrado:
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation type="unfinished">Iniciando o depurador...</translation>
     </message>
     <message>

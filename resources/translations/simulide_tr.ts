@@ -555,7 +555,7 @@
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
+        <source>Firmware Uploaded to </source>
         <translation type="unfinished">Firmware şuraya yüklendi: </translation>
     </message>
     <message>
@@ -2643,7 +2643,7 @@ Dosya bulunamadı:
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation type="unfinished">Hata ayıklayıcı başlatılıyor...</translation>
     </message>
     <message>

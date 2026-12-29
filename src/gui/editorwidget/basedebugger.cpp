@@ -45,7 +45,7 @@ bool BaseDebugger::upload()
     if( !m_firmware.isEmpty() )
     {
         ok = Mcu::self()->load( m_firmware );
-        if( ok ) m_outPane->appendText( "\n"+tr("FirmWare Uploaded to ") );
+        if( ok ) m_outPane->appendText( "\n"+tr("Firmware Uploaded to ") );
         else     m_outPane->appendText( "\n"+tr("Error uploading firmware to ") );
         m_outPane->appendLine( Mcu::self()->idLabel()+"("+ Mcu::self()->device() +")" );
         m_outPane->appendLine( m_firmware+"\n" );

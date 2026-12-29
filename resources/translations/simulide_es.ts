@@ -568,8 +568,8 @@
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="48"/>
-        <source>FirmWare Uploaded to </source>
-        <translation>FirmWare Cargado en </translation>
+        <source>Firmware Uploaded to </source>
+        <translation>Firmware Cargado en </translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/basedebugger.cpp" line="49"/>
@@ -2686,7 +2686,7 @@ No se pudo encontrar el archivo:
     <name>EditorWindow</name>
     <message>
         <location filename="../../src/gui/editorwidget/editorwindow.cpp" line="102"/>
-        <source>Starting Debbuger...</source>
+        <source>Starting Debugger...</source>
         <translation>Iniciando Depurador...</translation>
     </message>
     <message>
