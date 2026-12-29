@@ -140,6 +140,7 @@ void EditorWindow::reset()
     m_lastCycle = 0;
     m_lastTime = 0;
     m_state = DBG_PAUSED;
+    m_debugger->reset();
     CircuitWidget::self()->powerCircDebug();
 
     m_debugDoc->setDebugLine( 1 );

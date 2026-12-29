@@ -34,6 +34,7 @@ class BaseDebugger : public Compiler    // Base Class for all debuggers
         void pause();
         bool stepFromLine( bool over=false );
         void stepDebug();
+        void reset();
 
         void setLstType( int type ) { m_lstType = type; }
         void setLangLevel( int level ) { m_langLevel = level; }
@@ -62,6 +63,7 @@ class BaseDebugger : public Compiler    // Base Class for all debuggers
         bool m_over;
 
         codeLine_t m_prevLine;
+        int        m_linePC;   // Address where m_prevLine was reached
 
         int  m_exitPC;
         //QList<int>* m_brkPoints;

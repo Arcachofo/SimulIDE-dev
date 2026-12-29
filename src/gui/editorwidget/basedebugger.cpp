@@ -219,6 +219,12 @@ void BaseDebugger::run()
     stepFromLine();
 }
 
+void BaseDebugger::reset() // Next step goes to the first line
+{
+    m_prevLine.lineNumber = -1;
+    m_linePC = -1;
+}
+
 void BaseDebugger::pause()
 {
     m_running = false;
@@ -239,7 +245,7 @@ bool BaseDebugger::stepFromLine( bool over )
             ok = false;
         }
     }
-    m_over = over;
+    m_over = over && m_prevLine.lineNumber != -1; // First step: go to first line, don't step over main function
     m_exitPC = 0;
     m_debugStep = true;
 
@@ -250,7 +256,8 @@ void BaseDebugger::stepDebug()
 {
     if( !m_debugStep ) return;
 
-    int lastPC = eMcu::self()->cpu()->getPC();
+    int lastPC  = eMcu::self()->cpu()->getPC();
+    int lastRet = eMcu::self()->cpu()->RET_ADDR();
     eMcu::self()->stepCpu();
     int PC = eMcu::self()->cpu()->getPC();
 
@@ -259,10 +266,15 @@ void BaseDebugger::stepDebug()
         if( m_over ){                                 // Step Over entry
             if( m_functions.values().contains( PC ) )
             {
-                m_exitPC = eMcu::self()->cpu()->RET_ADDR();
-                m_over = false;
-                if( PC == m_exitPC ) m_exitPC = 0;
-                else return;
+                int retPC = eMcu::self()->cpu()->RET_ADDR();
+                bool call = retPC > lastPC && retPC <= lastPC+4; // Not a jump or interrupt: it will not return to RET_ADDR
+                if( !call ) call = retPC == lastPC && retPC != lastRet;
+                if( call && PC != retPC )
+                {
+                    m_exitPC = retPC;
+                    m_over = false;
+                    return;
+                }
             }
         }
         if( m_exitPC )                               // Step Over exit
@@ -273,8 +285,9 @@ void BaseDebugger::stepDebug()
         if( m_flashToSource.contains( PC ) )
         {
             codeLine_t line = m_flashToSource.value( PC );
-            if( line != m_prevLine )
+            if( line != m_prevLine || PC == m_linePC ) // New line or same line again (loop)
             {
+                m_linePC = PC;
                 m_prevLine = line;
                 EditorWindow::self()->lineReached( line );
 }   }   }   }
