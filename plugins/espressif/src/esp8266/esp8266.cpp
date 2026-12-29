@@ -268,8 +268,6 @@ bool Esp8266::createArgs()
     //m_arguments << "-D";
     //m_arguments << "/tmp/x.log";
 
-    if( !m_extraArgs.isEmpty() )
-        m_arguments << m_extraArgs.split( ' ', Qt::SkipEmptyParts );
     return true;
 }
 

@@ -96,9 +96,6 @@ class MAINMODULE_EXPORT QemuDevice : public Chip
         QString firmware() { return m_firmware; }
         void setFirmware( QString file );
 
-        QString extraArgs()  { return m_extraArgs; }
-        void setExtraArgs( QString a ){ m_extraArgs = a; }
-
         void setPackageFile( QString package );
 
         std::vector<uint32_t>* getIoMem() { return &m_ioMem; }
@@ -144,7 +141,7 @@ class MAINMODULE_EXPORT QemuDevice : public Chip
         QString m_executable;
         QString m_packageFile;
 
-        QString m_extraArgs;
+        QString m_extraArgs;  // Not used: installed plugins need same class layout
 
         volatile qemuArena_t* m_arena;
 
