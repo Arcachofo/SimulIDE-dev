@@ -101,12 +101,20 @@ uint8_t* DataSpace::getReg( QString reg )      // Get pointer to Reg data by nam
 
 uint8_t DataSpace::getRamValue( int address ) // Read RAM from Mcu Monitor
 {
+    if( address < 0 || address >= (int)m_addrMap.size() ) return 0;
+    uint16_t addr = getMapperAddr( address );
+    if( addr >= m_dataMem.size() ) return 0; // Address doesn't exist
+
     m_isCpuRead = false;
-    uint8_t value = readReg( getMapperAddr(address) );
+    uint8_t value = readReg( addr );
     m_isCpuRead = true;
     return value;
 }
 
 void DataSpace::setRamValue( int address, uint8_t value ) // Setting RAM from external source (McuMonitor)
-{ writeReg( getMapperAddr(address), value ); }
+{
+    if( address < 0 || address >= (int)m_addrMap.size() ) return;
+    uint16_t addr = getMapperAddr( address );
+    if( addr < m_dataMem.size() ) writeReg( addr, value ); // Else address doesn't exist
+}
 

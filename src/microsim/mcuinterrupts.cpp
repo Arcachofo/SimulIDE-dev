@@ -24,6 +24,16 @@ Interrupt::Interrupt( QString name, uint16_t vector, eMcu* mcu )
     m_nextInt = nullptr;
     m_intPin  = nullptr;
 
+    m_enabled    = 0;     // Registers can be read (Mcu Monitor) before first reset
+    m_raised     = false;
+    m_continuous = false;
+
+    m_interrupts = nullptr;
+    m_number     = 0;
+    m_priority   = 0;
+    m_flagMask   = 0;
+    m_flagReg    = 0;
+
     m_ram = mcu->getRam();
 }
 Interrupt::~Interrupt(){}
@@ -174,6 +184,11 @@ Interrupts::Interrupts( eMcu* mcu )
 {
     m_mcu = mcu;
     m_running = new runningInts_t;
+
+    m_enabled = 0;
+    m_reti    = false;
+    m_active  = nullptr;
+    m_pending = nullptr;
 }
 Interrupts::~Interrupts()
 {
