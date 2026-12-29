@@ -28,7 +28,8 @@ Esp32Led::~Esp32Led(){}
 
 void Esp32Led::reset()
 {
-    for( int i=0; i<8; ++i ) m_timers[i]->m_leds.clear();
+    for( LedTimer* timer : m_timers ) timer->initialize(); // Can be running if Reset pin was used
+    for( LedPwm*   led   : m_leds   ) led->initialize();
 
     for( int i=0;  i<8; ++i ) m_leds[i]->setTimer( m_timers[0] );
     for( int i=8; i<16; ++i ) m_leds[i]->setTimer( m_timers[4] );
@@ -150,6 +151,7 @@ LedPwm::~LedPwm(){}
 
 void LedPwm::initialize()
 {
+    Simulator::self()->cancelEvents( this );
     m_duty = 0;
     m_timer = nullptr;
 }
@@ -235,6 +237,7 @@ LedTimer::~LedTimer(){}
 
 void LedTimer::initialize()
 {
+    Simulator::self()->cancelEvents( this );
     m_period = 0;
     m_resolution = 0;
     m_pendingPeriod = 0;

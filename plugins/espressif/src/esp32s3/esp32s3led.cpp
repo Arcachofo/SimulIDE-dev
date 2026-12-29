@@ -42,7 +42,8 @@ Esp32S3Led::~Esp32S3Led(){}
 
 void Esp32S3Led::reset()
 {
-    for( int i=0; i<4; ++i ) m_timers[i]->m_leds.clear();
+    for( LedTimer* timer : m_timers ) timer->initialize(); // Can be running if Reset pin was used
+    for( LedPwm*   led   : m_leds   ) led->initialize();
     for( int i=0; i<8; ++i ) m_leds[i]->setTimer( m_timers[0] );
 
     m_globalConf = 0;

@@ -5,6 +5,7 @@
 
 #include <qtconcurrentrun.h>
 #include <QElapsedTimer>
+#include <QThread>
 #include <QLibrary>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -81,6 +82,8 @@ QemuDevice::QemuDevice( QString type, QString id )
 {
     m_pSelf = this;
     m_rstPin = nullptr;
+    m_restart   = 0;
+    m_startTime = 0;
 
     m_firmware = "";
 
@@ -175,6 +178,7 @@ void QemuDevice::initialize()
 
     m_qemuLaunched = false;
     m_crashed = false;
+    m_restart = 0;
     for( QemuModule* module : m_modules )
     {
         //qDebug() << "QemuDevice::initialize" << module->name();
@@ -188,6 +192,8 @@ void QemuDevice::stamp()
 
     m_qemuLaunched = false;
     m_crashed = false;
+    m_restart = 0;
+    m_startTime = Simulator::self()->circTime();
     m_eventModule = nullptr;
 
     //m_lastTime = 0;
@@ -328,15 +334,57 @@ void QemuDevice::voltChanged()
     if( reset )
     {
         m_crashed = false;
+        m_restart = 0;
+        m_qemuLaunched = false;
+        m_eventModule  = nullptr;
         m_arena->running = 0;
+        Simulator::self()->cancelEvents( this );
 
-        if( m_qemuProcess.state() > QProcess::NotRunning )
+        for( QemuModule* module : m_modules )
         {
-            Simulator::self()->cancelEvents( this );
-            m_qemuProcess.kill();
+            eElement* element = dynamic_cast<eElement*>( module );
+            if( element ) Simulator::self()->cancelEvents( element );
+            module->reset();
         }
+        for( QemuUsart* usart : m_usarts ) usart->enable( false );
+
+        for( Pin* pin : m_pin ) // Pins are inputs during reset
+        {
+            IoPin* ioPin = dynamic_cast<IoPin*>( pin );
+            if( ioPin && ioPin != m_rstPin ) ioPin->setPinMode( input );
+        }
+        QMetaObject::invokeMethod( &m_qemuProcess, [=](){ stopQemu(); }, Qt::QueuedConnection );
     }
-    else if( !m_crashed && m_qemuProcess.state() == QProcess::NotRunning ) stamp(); // If it failed, try again after a reset
+    else if( !m_crashed && !m_qemuLaunched && !m_restart ) // If it failed, try again after a reset
+    {
+        m_restart = 1;
+        Simulator::self()->cancelEvents( this );
+        Simulator::self()->addEvent( 1, this );  // Circuit time stops in runEvent() until Qemu is started
+        QMetaObject::invokeMethod( &m_qemuProcess, [=](){ restart(); }, Qt::QueuedConnection );
+    }
+}
+
+void QemuDevice::stopQemu() // GUI thread: QProcess can't be used in simulation thread
+{
+    if( m_qemuLaunched || m_qemuProcess.state() == QProcess::NotRunning ) return;
+    m_qemuProcess.kill();
+    m_qemuProcess.waitForFinished( 500 );
+}
+
+void QemuDevice::restart() // GUI thread
+{
+    Simulator::self()->waitThread();
+    if( !m_restart ) return; // Simulation stopped or reset again
+
+    stopQemu();
+    Simulator::self()->cancelEvents( this );
+
+    for( Pin* pin : m_pin ) // Pins to default state, like at simulation start
+    {
+        IoPin* ioPin = dynamic_cast<IoPin*>( pin );
+        if( ioPin && ioPin != m_rstPin ) ioPin->stamp();
+    }
+    stamp();
 }
 
 void QemuDevice::runModuleEvent()
@@ -355,6 +403,12 @@ void QemuDevice::runEvent()
     //    runQemu();
     //    //return;
     //}
+    if( m_restart ) // Wait for restart() in GUI thread
+    {
+        while( Simulator::self()->simState() >= SIM_RUNNING ) QThread::usleep( 100 );
+        Simulator::self()->addEvent( 1, this );
+        return;
+    }
     if( !m_qemuLaunched ) return; // Qemu didn't start: nothing to wait for
 
     if( !m_arena->simuTime && m_qemuProcess.state() == QProcess::NotRunning ) // Don't wait forever
@@ -380,7 +434,7 @@ void QemuDevice::runEvent()
                 return;
             }
         }
-        nextTime = m_arena->simuTime;
+        nextTime = m_startTime + m_arena->simuTime;
 
         if( nextTime < now ){
             qDebug() << "QemuDevice::runEvent ERROR: overdue action"

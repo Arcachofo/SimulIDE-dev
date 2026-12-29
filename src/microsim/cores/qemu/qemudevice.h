@@ -125,6 +125,8 @@ class MAINMODULE_EXPORT QemuDevice : public Chip
  static QHash<QString, createDevicePtr> m_devices;
 
         void runQemu();
+        void stopQemu();
+        void restart();
         void qemuFailed( QString error );
         virtual bool createArgs(){ return false;}
         virtual QString serialPortName( int index ) const;
@@ -148,8 +150,8 @@ class MAINMODULE_EXPORT QemuDevice : public Chip
 
         QemuModule* m_dummyModule;
         QemuModule* m_eventModule;
-        uint64_t m_nextEvent;
-        uint64_t m_lastEvent;
+        uint64_t m_restart;   // Reset pin released: waiting for GUI thread to start Qemu
+        uint64_t m_startTime; // Circuit time when Qemu started: Qemu time starts at 0
 
         uint32_t m_ioMemStart;
 
