@@ -153,6 +153,7 @@ Component* SubCircuit::construct( QString type, QString id )
     if( m_error > 0 )
     {
         Circuit::self()->compList()->removeOne( subcircuit );
+        Circuit::self()->setSubcircuit( nullptr );
         delete subcircuit;
         m_error = 0;
         return nullptr;
@@ -187,6 +188,8 @@ void SubCircuit::loadSubCircuit( QString doc )
     Circuit* circ = Circuit::self();
 
     QList<Linker*> linkList;   // Linked  Component list
+
+    QString subcDir = s_subcDir; // Our folder: nested Subcircuits change s_subcDir
 
     int prevFileRev = Component::s_fileRev;
     Component::s_fileRev = 0;
@@ -250,6 +253,9 @@ void SubCircuit::loadSubCircuit( QString doc )
 
             if( type == "Node" ) comp = new Node( type, newUid );
             else                 comp = circ->createItem( type, newUid, false );
+
+            circ->setSubcircuit( this ); // Changed if comp is a Subcircuit
+            s_subcDir = subcDir;
 
             if( !comp ){
                 qDebug() << "SubCircuit:"<<m_name<<m_id<< "ERROR Creating Subcircuit Component: "<<type<<uid;
