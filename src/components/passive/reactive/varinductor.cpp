@@ -73,8 +73,8 @@ VarInductor::VarInductor( QString type, QString id )
         new DoubProp<VarInductor>("Resistance" , tr("Resistance"), "µΩ"
                                   , this, &VarInductor::resist , &VarInductor::setResist ),
 
-        new DoubProp<VarInductor>("InitVolt"   , tr("Initial Voltage"), "V"
-                                  , this, &VarInductor::initVolt, &VarInductor::setInitVolt ),
+        new DoubProp<VarInductor>("InitCurr"   , tr("Initial Current"), "A"
+                                  , this, &VarInductor::initCurr, &VarInductor::setInitCurr ),
 
         new DoubProp<VarInductor>("Dial_Step", tr("Dial Step"), "mH"
                                  , this, &VarInductor::getStep, &VarInductor::setStep ),
