@@ -50,6 +50,9 @@ class TftController : public Component
         uint16_t m_width;
         uint16_t m_height;
 
+        uint16_t m_offsetX;  // Position of the panel in RAM
+        uint16_t m_offsetY;
+
         uint16_t m_maxWidth;
         uint16_t m_maxHeight;
 

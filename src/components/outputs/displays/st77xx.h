@@ -27,6 +27,12 @@ class St77xx : public TftController, public Spi5Pins
         int height() { return m_height; }
         virtual void setHeight( int h );
 
+        int offsetX() { return m_offsetX; }
+        void setOffsetX( int x );
+
+        int offsetY() { return m_offsetY; }
+        void setOffsetY( int y );
+
         double scale() { return m_scale; }
         void setScale( double s );
 
@@ -35,6 +41,8 @@ class St77xx : public TftController, public Spi5Pins
     protected:
         void displayReset() override;
         virtual void updateSize();
+        virtual void updateRam(){;}
+        void addOffsetProps();
         virtual void setPixelMode() override;
         virtual void writeRam() override;
 

@@ -22,6 +22,8 @@ TftController::TftController( QString type, QString id )
 
     m_maxX = 0;
     m_maxY = 0;
+    m_offsetX = 0;
+    m_offsetY = 0;
     m_scale = 1;
     m_addrBytes = 1;
 
@@ -319,7 +321,7 @@ void TftController::setEndY( uint16_t ey )
 
 uint32_t TftController::getPixel( int col, int row )
 {
-    uint32_t pixel = m_DDRAM[col][row];
+    uint32_t pixel = m_DDRAM[col+m_offsetX][row+m_offsetY];
     if( m_BGR ){
         uint32_t r = (pixel & 0xFF0000);
         uint32_t g = (pixel & 0x00FF00);

@@ -7,7 +7,9 @@
 
 #include "st77xx.h"
 #include "circuit.h"
+#include "circuitwidget.h"
 #include "simulator.h"
+#include "propdialog.h"
 
 #include "intprop.h"
 #include "doubleprop.h"
@@ -158,6 +160,7 @@ void St77xx::setWidth( int w )
 
     setDisplaySize( w, m_height );
     updateSize();
+    if( m_propDialog ) m_propDialog->updtValues(); // Offset can change
 }
 
 void St77xx::setHeight( int h )
@@ -170,6 +173,31 @@ void St77xx::setHeight( int h )
     //m_rows = h/8;
     setDisplaySize( m_width, h );
     updateSize();
+    if( m_propDialog ) m_propDialog->updtValues(); // Offset can change
+}
+
+void St77xx::addOffsetProps()
+{
+    addProperty( tr("Main"),
+        new IntProp<St77xx>("Offset_X", tr("Column offset in RAM"), "_px"
+                            , this, &St77xx::offsetX, &St77xx::setOffsetX, propNoCopy,"uint" ) );
+    addProperty( tr("Main"),
+        new IntProp<St77xx>("Offset_Y", tr("Row offset in RAM"), "_px"
+                            , this, &St77xx::offsetY, &St77xx::setOffsetY, propNoCopy,"uint" ) );
+}
+
+void St77xx::setOffsetX( int x )
+{
+    if( Simulator::self()->isRunning() ) CircuitWidget::self()->powerCircOff();
+    m_offsetX = qBound( 0, x, m_maxWidth-m_width );
+    updateRam();
+}
+
+void St77xx::setOffsetY( int y )
+{
+    if( Simulator::self()->isRunning() ) CircuitWidget::self()->powerCircOff();
+    m_offsetY = qBound( 0, y, m_maxHeight-m_height );
+    updateRam();
 }
 
 void St77xx::setScale( double s )
