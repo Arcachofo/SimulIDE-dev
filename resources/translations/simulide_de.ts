@@ -2535,7 +2535,7 @@ Sollen die Änderungen gespeichert werden?
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="864"/>
         <source>UpLoad</source>
-        <translation>UpLoad</translation>
+        <translation>Upload</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/editorwidget.cpp" line="865"/>
