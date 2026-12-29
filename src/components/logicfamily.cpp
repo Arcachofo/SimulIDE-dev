@@ -136,8 +136,8 @@ void LogicFamily::updateData()
 
 void LogicFamily::getFamilies() // Static
 {
-    m_families["Default"] = { -1, 0.5, 0.5, 1e9, 0, 1, 0, 40, 0 };
-    m_families["Custom"]  = { -1, 0.5, 0.5, 1e9, 0, 1, 0, 40, 0 };
+    m_families["Default"] = { -1, 0.5, 0.5, 1e9, 1, 0, 40 };
+    m_families["Custom"]  = { -1, 0.5, 0.5, 1e9, 1, 0, 40 };
 
     QString modelsFile = MainWindow::self()->getDataFilePath("logic_families.model");
     if( !QFile::exists( modelsFile ) ) return;
@@ -161,11 +161,9 @@ void LogicFamily::getFamilies() // Static
             else if( propName == u"inpLHp") family.inpLHp = propValue;
             else if( propName == u"inpHLp") family.inpHLp = propValue;
             else if( propName == u"inpImp") family.inpImp = propValue;
-            else if( propName == u"inpPul") family.inpPul = propValue;
             else if( propName == u"outHip") family.outHip = propValue;
             else if( propName == u"outLop") family.outLop = propValue;
             else if( propName == u"outImp") family.outImp = propValue;
-            else if( propName == u"outPul") family.outPul = propValue;
         }
         m_families[familyName] = family;
     }
@@ -185,11 +183,9 @@ void LogicFamily::getFamilies() // Static
             else if( propName == "inpLHp") family.inpLHp = propValue;
             else if( propName == "inpHLp") family.inpHLp = propValue;
             else if( propName == "inpImp") family.inpImp = propValue;
-            else if( propName == "inpPul") family.inpPul = propValue;
             else if( propName == "outHip") family.outHip = propValue;
             else if( propName == "outLop") family.outLop = propValue;
             else if( propName == "outImp") family.outImp = propValue;
-            else if( propName == "outPul") family.outPul = propValue;
         }
         m_families[familyName] = family;
     }*/

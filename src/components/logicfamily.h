@@ -14,11 +14,9 @@ struct logicFamily_t{
     double inpLHp;
     double inpHLp;
     double inpImp;
-    double inpPul;
     double outHip;
     double outLop;
     double outImp;
-    double outPul;
 };
 
 class LogicFamily
