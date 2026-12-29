@@ -117,7 +117,7 @@ InoDebugger::InoDebugger( CodeEditor* parent, OutPanelText* outPane )
     m_boardMap.insert( "Uno", "arduino:avr:uno" );
     m_boardMap.insert( "Mega", "arduino:avr:megaADK" );
     m_boardMap.insert( "Nano", "arduino:avr:nano" );
-    m_boardMap.insert( "Duemilanove", "arduino:avr:diecimila" );
+    m_boardMap.insert( "Duemilanove", "arduino:avr:diecimila:cpu=atmega168" );
 
     m_defaultBoards = "Uno,Mega,Nano,Duemilanove";
 

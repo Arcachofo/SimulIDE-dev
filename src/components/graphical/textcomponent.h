@@ -29,6 +29,8 @@ class TextComponent : public LinkerComponent
 
         void updateStep() override;
 
+        QString toString() override;
+
         int  margin();
         void setMargin( int margin );
         

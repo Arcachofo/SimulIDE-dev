@@ -234,6 +234,14 @@ void TextComponent::setText( QString text )
     if( !Simulator::self()->isRunning() ) updateStep();
 }
 
+QString TextComponent::toString()
+{
+    QString item = LinkerComponent::toString();
+    if( m_textString.isEmpty() ) // Empty properties are not saved: default text would be loaded
+        item.insert( item.lastIndexOf("/>"), "Text=\"\" " );
+    return item;
+}
+
 void TextComponent::createLinks( QList<Component*>* compList )
 {
     m_changed = true;

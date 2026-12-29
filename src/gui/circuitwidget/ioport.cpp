@@ -163,22 +163,21 @@ IoPin* IoPort::getPinN( uint8_t i )
 
 IoPin* IoPort::getPin( QString pinName )
 {
-    IoPin* pin = nullptr;
-    if( pinName.startsWith( m_name ) || pinName.startsWith( m_shortName ) )
+    for( IoPin* pin : m_pins )     // Search by name: "RW" or "PORTIRW"
     {
-        QString pinId = pinName.remove( m_name ).remove( m_shortName );
-        int pinNumber = pinId.toInt();
-        pin = getPinN( pinNumber );
-    }else{
-        for( IoPin* ioPin : m_pins )
-        {
-            QString pid = ioPin->pinId();
-            pid = pid.split("-").last().remove( m_name );
-            if( pid == pinName )
-                return ioPin;
-        }
+        if( !pin ) continue;
+        QString pinId = pin->pinId().split("-").last();
+        if( pinId == pinName || pinId == m_name+pinName ) return pin;
     }
-    return pin;
+    QString number;               // Search by number: "PORTB3" or "PB3"
+    if     ( pinName.startsWith( m_name )      ) number = pinName.mid( m_name.size() );
+    else if( pinName.startsWith( m_shortName ) ) number = pinName.mid( m_shortName.size() );
+
+    bool ok = false;
+    int pinNumber = number.split(",").first().toInt( &ok ); // "PORTA5,PORTA2": use first one
+    if( !ok ) return nullptr;
+
+    return getPinN( pinNumber );
 }
 
 // ---- Script Engine -------------------
