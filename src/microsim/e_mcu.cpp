@@ -192,11 +192,11 @@ void eMcu::sleep( bool s )
     {
         mode = m_sleepModule->mode();
         m_state = mcuSleeping;
-        qDebug() << "eMcu::sleep: Sleeping";
     }else{
+        if( m_state != mcuSleeping ) return;
         m_state = mcuRunning;    // Wakeup
+        Simulator::self()->cancelEvents( this ); // Event of SLEEP instruction can be still there
         runEvent();
-        qDebug() << "eMcu::sleep: Wakeup";
     }
 
     for( McuModule* module : m_modules ) module->sleep( mode );

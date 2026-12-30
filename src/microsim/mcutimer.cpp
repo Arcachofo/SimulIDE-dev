@@ -73,9 +73,11 @@ void McuTimer::voltChanged()  // External Clock Pin changed voltage
 
 void McuTimer::sleep( int mode )
 {
+    bool sleeping = m_sleeping;
     McuModule::sleep( mode );
 
     if( m_extClock ) return;
+    if( !sleeping && !m_sleeping ) return; // Timer keeps running in this sleep mode
 
     if( m_sleeping ) // Sleep
     {

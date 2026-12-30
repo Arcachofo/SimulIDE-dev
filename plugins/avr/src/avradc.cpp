@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "avradc.h"
+#include "avrsleep.h"
 #include "avrtimer.h"
 #include "mcuocunit.h"
 #include "mcuicunit.h"
@@ -108,6 +109,17 @@ void AvrAdc::configureA( uint8_t newADCSRA ) // ADCSRA
             m_convTime = m_mcu->psInst()*13*m_prescList[prs];
         }
     }
+}
+
+void AvrAdc::sleep( int mode )
+{
+    McuAdc::sleep( mode );
+
+    if( mode != sleepIdle && mode != sleepAdcNR ) return;
+    if( !m_enabled || m_converting ) return;
+
+    setRegBits( m_ADSC );       // Entering these modes with ADC enabled starts a conversion
+    configureA( *m_ADSC.reg );
 }
 
 void AvrAdc::configureB( uint8_t newADCSRB ) // ADCSRB / SFIOR(Atmega32)

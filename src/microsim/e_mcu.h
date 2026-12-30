@@ -59,6 +59,7 @@ class MAINMODULE_EXPORT eMcu : public DataSpace, public eIou
         void runEvent() override;
 
         inline mcuState_t state() { return m_state; }
+        bool hasSleep() { return m_sleepModule != nullptr; }
         inline int sleepMode() { return m_sleepModule->mode(); }
 
         void stepCpu();

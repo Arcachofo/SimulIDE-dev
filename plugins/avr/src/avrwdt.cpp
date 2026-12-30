@@ -58,6 +58,7 @@ void AvrWdt::runEvent()
         else if( m_ovfReset ) // No interrupt, just Reset
         {
             qDebug() << "AvrWdt::runEvent - Watchdog Reset\n";
+            m_mcu->sleep( false );  // Reset wakes up the MCU
             m_mcu->cpu()->reset();
         }
         Simulator::self()->addEvent( m_ovfPeriod, this );

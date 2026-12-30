@@ -50,6 +50,9 @@ class MAINMODULE_EXPORT Interrupt
         void callBack( McuModule* mod, bool call );
         void exitCallBack( McuModule* mod, bool call );
 
+        uint8_t wakeUp() { return m_wakeup; }
+        void setWakeUp( uint8_t w ) { m_wakeup = w; } // Sleep modes this interrupt can wake up from: bit 0 = mode 0...
+
         Interrupt* m_nextInt;
 
     protected:
@@ -112,6 +115,7 @@ class MAINMODULE_EXPORT Interrupts
         void enableGlobal( uint8_t en ) ;
         uint8_t enabled() { return m_enabled; }
         bool pending() { return m_pending != nullptr; }
+        bool canWakeUp();
 
         void runInterrupts();
         void retI() { m_reti = true; }

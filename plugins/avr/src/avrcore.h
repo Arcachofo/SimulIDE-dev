@@ -27,6 +27,7 @@ class AvrCore : public Mcu8bits
         void writeFlash();
 
         bool m_enableInt; // SEI: interrupts are enabled after next instruction
+        bool m_wakeUp;    // Next step is the wake up from SLEEP
 
         uint16_t m_bootStart;
 

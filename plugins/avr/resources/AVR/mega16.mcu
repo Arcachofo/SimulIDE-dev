@@ -5,6 +5,10 @@
 
     <include file="avr/avr_gpr.xml" />
     <include file="mega32/mega32_regs.xml" />
+    <regblock name="MCUCR" start="0x0055" end="0x0055" offset="0x0020"> <!-- SE and SM2 swapped in mega32 -->
+        <register name="MCUCR" addr="0x0035" reset="00000000" mask="11111111"
+                  bits="ISC00,ISC01,ISC10,ISC11,SM0,SM1,SE,SM2" />
+    </regblock>
     <datablock name="RAM" start="0x0060" end="0x045F"/>
 
     <include file="mega32/mega16_int.xml" />

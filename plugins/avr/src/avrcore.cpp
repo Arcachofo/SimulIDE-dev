@@ -48,6 +48,7 @@ void AvrCore::reset()
     Mcu8bits::reset();
 
     m_enableInt = false;
+    m_wakeUp    = false;
 
     uint16_t ramEnd = m_dataMemEnd-1;
     if( m_spl ) *m_spl = ramEnd;
@@ -225,6 +226,12 @@ void AvrCore::writeFlash()
 
 void AvrCore::runStep()
 {
+    if( m_wakeUp ) // Wake up: interrupt is executed after 4 cycles and before the instruction following SLEEP
+    {
+        m_wakeUp = false;
+        m_mcu->cyclesDone = 4;
+        return;
+    }
     m_mcu->cyclesDone = 0;
     uint16_t instruction = m_progMem[m_PC];
 
@@ -463,8 +470,9 @@ void AvrCore::runStep()
                     // Don't sleep if there are interrupts about to be serviced
                     if( m_mcu->interrupts()->enabled() && m_mcu->interrupts()->pending() ) break;
 
-                    qDebug() <<"Warning: AVR SLEEP instruction not Fully implemented";
+                    if( !m_mcu->hasSleep() ) qDebug() <<"Warning: AVR SLEEP instruction not implemented for this MCU";
                     m_mcu->sleep( true );
+                    m_wakeUp = m_mcu->state() == mcuSleeping;
                 }    break;
                 case 0x9598: { // BREAK -- 1001 0101 1001 1000
                     qDebug() <<"ERROR: AVR BREAK instruction not implemented";

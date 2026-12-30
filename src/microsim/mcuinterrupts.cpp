@@ -123,7 +123,8 @@ void Interrupt::raise( uint8_t v )
             if( m_intPin ) m_intPin->setOutState( false );
 
             if( m_mcu->state() == mcuSleeping
-             && (m_wakeup & m_mcu->sleepMode()) )
+             && (m_wakeup & 1<<m_mcu->sleepMode()) // One bit for each sleep mode
+             && m_interrupts->canWakeUp() )
                 m_mcu->sleep( false ); // Exit sleep
         }
 
@@ -254,6 +255,11 @@ void Interrupts::writeGlobalFlag( uint8_t flag )
     if( m_enGlobalFlag.regAddr ) writeRegBits( m_enGlobalFlag, flag );   // Set/Clear Enable Global Interrupts flag
 
     m_enabled = flag;                       // Enable/Disable interrupts
+}
+
+bool Interrupts::canWakeUp() // AVR: only wakes up if Global Interrupts are enabled
+{
+    return m_enabled || !m_running->nestAll;
 }
 
 void Interrupts::setNestAll( bool n ) { m_running->nestAll = n; }

@@ -25,6 +25,5 @@ McuSleep::~McuSleep(){}
 
 void McuSleep::callBack()
 {
-    qDebug() << "McuSleep Exit Sleep\n";
     m_mcu->sleep( false );
 }

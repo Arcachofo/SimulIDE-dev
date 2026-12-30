@@ -30,20 +30,21 @@ class AvrSleep : public McuSleep
         virtual void initialize() override;
         virtual void configureA( uint8_t newVal ) override;
 
-        //virtual void sleep() override;
+        virtual void reset() override;
+        virtual void sleep( int mode ) override;
 
     protected:
-        //sleepMode_t m_sleepMode;
+        void addWakeUp( QString name, std::vector<Interrupt*>* ints, std::vector<uint8_t>* modes );
+
+        bool m_asyncEdge; // INT0, INT1 edges are detected without I/O clock
 
         regBits_t m_SM;
+        regBits_t m_SM2;
         regBits_t m_SE;
+        regBits_t m_AS2;
 
-        std::vector<Interrupt*> m_wakeUps;
+        std::vector<Interrupt*> m_extInts;
+        std::vector<Interrupt*> m_t2Ints;
+        std::vector<uint8_t>    m_extModes;
+        std::vector<uint8_t>    m_t2Modes;
 };
-
-/*class AvrSleep00 : public AvrSleep
-{
-    public:
-        AvrSleep00( eMcu* mcu, QString name );
-        ~AvrSleep00();
-}*/
