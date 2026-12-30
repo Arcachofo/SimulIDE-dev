@@ -149,6 +149,7 @@ void OpAmp::stamp()
 void OpAmp::runEvent()
 {
     if( m_region == reg_none ) setRegion( reg_low );
+    else                       voltChanged(); // First region could be wrong and not change any voltage: check again
 }
 
 void OpAmp::updateStep()
