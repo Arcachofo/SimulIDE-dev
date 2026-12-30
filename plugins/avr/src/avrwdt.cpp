@@ -59,6 +59,7 @@ void AvrWdt::runEvent()
         else if( m_ovfReset ) // No interrupt, just Reset
         {
             qDebug() << "AvrWdt::runEvent - Watchdog Reset\n";
+            setRegBits( m_WDRF );   // MCUSR.WDRF
             m_mcu->sleep( false );  // Reset wakes up the MCU
             m_mcu->cpu()->reset();
         }
@@ -70,6 +71,7 @@ void AvrWdt::callBack() // WDT Overflow Interrupt just executed
 {
     if( !m_wdtFuse && m_disabled ) return;
     qDebug() << "AvrWdt::callBack - Watchdog Reset\n";
+    setRegBits( m_WDRF );
     m_mcu->cpu()->reset();
 }
 
@@ -110,7 +112,6 @@ void AvrWdt::wdtEnable()
 
 void AvrWdt::reset()
 {
-    setRegBits( m_WDRF ); // MCUSR.WDRF
     Simulator::self()->cancelEvents( this );
     if( m_wdtFuse || !m_disabled ) Simulator::self()->addEvent( m_ovfPeriod, this );
 }
