@@ -6,6 +6,7 @@
 #include "avrwdt.h"
 #include "e_mcu.h"
 #include "cpu8bits.h"
+#include "mcuinterrupts.h"
 #include "simulator.h"
 #include "datautils.h"
 
@@ -142,18 +143,22 @@ void AvrWdt00::configureA( uint8_t newWDTCSR ) // WDTCSR Written
     if( clearWdif )  /// Writting 1 to WDIF clears the flag
     {
         newWDTCSR &= ~m_WDIF.mask; // Clear WDIF flag
+        if( m_interrupt ) m_interrupt->flagCleared(); // It can be raised again
     }
+    else newWDTCSR = overrideBits( newWDTCSR, m_WDIF ); // Keep WDIF flag
+
     m_ovfInter = getRegBitsVal( newWDTCSR, m_WDIE );
 
+    bool allowed = m_allowChanges;
     AvrWdt::configureA( newWDTCSR );
 
-    if( !m_allowChanges ) // WDP & WDE changes not allowed, keep old values
+    if( !allowed && !m_allowChanges ) // WDP & WDE changes not allowed, keep old values
     {
         newWDTCSR = overrideBits( newWDTCSR, m_WDE );   // Keep old WDE
         newWDTCSR = overrideBits( newWDTCSR, m_WDP02 ); // Keep old WDP
         newWDTCSR = overrideBits( newWDTCSR, m_WDP3 );  // Keep old WDP
-        m_mcu->m_regOverride = newWDTCSR;
     }
+    m_mcu->m_regOverride = newWDTCSR;
 }
 
 void AvrWdt00::updtPrescaler( uint8_t newWDTCSR )
@@ -176,9 +181,10 @@ AvrWdt01::~AvrWdt01(){}
 
 void AvrWdt01::configureA( uint8_t newWDTCSR ) // WDTCSR Written
 {
+    bool allowed = m_allowChanges;
     AvrWdt::configureA( newWDTCSR );
 
-    if( !m_allowChanges ) // WDP & WDE changes not allowed, keep old values
+    if( !allowed && !m_allowChanges ) // WDP & WDE changes not allowed, keep old values
     {
         newWDTCSR = overrideBits( newWDTCSR, m_WDE );   // Keep old WDE
         newWDTCSR = overrideBits( newWDTCSR, m_WDP02 ); // Keep old WDP
