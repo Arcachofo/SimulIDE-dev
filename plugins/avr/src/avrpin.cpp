@@ -37,7 +37,13 @@ void AvrPin::setResetPullup( bool on )
 void AvrPin::ConfExtInt( uint8_t bits )
 {
     if( !m_extInt ) return;
-    m_extIntTrigger = (extIntTrig_t)getRegBitsVal( bits, m_extIntBits );
+    uint8_t mode = getRegBitsVal( bits, m_extIntBits );
+    uint8_t mask = m_extIntBits.mask;
+    bool singleBit = (mask & (mask-1)) == 0;
+
+    if( singleBit ) m_extIntTrigger = mode ? pinRising : pinFalling; // mega16/32 INT2: only edges
+    else            m_extIntTrigger = (extIntTrig_t)mode;
+
     m_extInt->setContinuous( m_extIntTrigger == pinLow );
     voltChanged();
 }
