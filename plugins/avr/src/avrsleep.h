@@ -40,16 +40,17 @@ class AvrSleep : public McuSleep
     protected:
         void addWakeUp( QString name, std::vector<Interrupt*>* ints, std::vector<uint8_t>* modes );
 
-        bool m_asyncEdge; // INT0, INT1 edges are detected without I/O clock
+        bool m_hasSMCR;   // Older MCUs have sleep bits in MCUCR
 
-        regBits_t m_SM;
+        regBits_t m_SM0;
+        regBits_t m_SM1;
         regBits_t m_SM2;
         regBits_t m_SE;
-        regBits_t m_AS2;
+        regBits_t m_ASx; // Asynchronous Timer: Timer2 (Timer0 in mega64, mega128)
 
-        std::vector<Interrupt*> m_extInts;
-        std::vector<Interrupt*> m_t2Ints;
+        std::vector<Interrupt*> m_extInts; // External interrupts with edges detected only with I/O clock
+        std::vector<Interrupt*> m_asyInts; // Interrupts of asynchronous Timer
         std::vector<uint8_t>    m_extModes;
-        std::vector<uint8_t>    m_t2Modes;
+        std::vector<uint8_t>    m_asyModes;
         std::vector<Interrupt*> m_lostInts; // Interrupts which can't be detected in current sleep mode
 };

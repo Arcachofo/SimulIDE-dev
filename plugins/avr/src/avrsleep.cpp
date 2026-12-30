@@ -17,17 +17,22 @@ AvrSleep::~AvrSleep(){}
 
 void AvrSleep::setup()
 {
-    m_SM  = getRegBits("SM0,SM1", m_mcu );
-    m_SM2 = getRegBits("SM2", m_mcu ); // Not always next to SM1 (mega16)
+    m_SM0 = getRegBits("SM0", m_mcu ); // Not always in consecutive bits (mega16, tiny2313)
+    m_SM1 = getRegBits("SM1", m_mcu );
+    m_SM2 = getRegBits("SM2", m_mcu );
     m_SE  = getRegBits("SE", m_mcu );
-    m_AS2 = getRegBits("AS2", m_mcu );
 
-    m_asyncEdge = m_mcu->regInfo()->contains("SMCR"); // Not in older MCUs, with sleep bits in MCUCR
+    m_hasSMCR = m_mcu->regInfo()->contains("SMCR");
 
-    addWakeUp("INT0", &m_extInts, &m_extModes );
-    addWakeUp("INT1", &m_extInts, &m_extModes );
+    // INT0-INT3 edges are asynchronous in MCUs with EICRA, except mega328PB (the only one with 2 SPI)
+    bool asyncEdge = m_mcu->regInfo()->contains("EICRA") && !m_mcu->regInfo()->contains("SPCR1");
+    if( !asyncEdge ) for( QString name : {"INT0","INT1"} ) addWakeUp( name, &m_extInts, &m_extModes );
 
-    for( QString name : {"T2CO","T2COA","T2COB","T2_OVF"} ) addWakeUp( name, &m_t2Ints, &m_t2Modes );
+    for( QString name : {"INT4","INT5","INT6","INT7"} ) addWakeUp( name, &m_extInts, &m_extModes );
+
+    QString n = m_mcu->bitMasks()->contains("AS0") ? "0" : "2"; // Asynchronous Timer
+    m_ASx = getRegBits("AS"+n, m_mcu );
+    for( QString name : {"CO","COA","COB","_OVF"} ) addWakeUp( "T"+n+name, &m_asyInts, &m_asyModes );
 }
 
 void AvrSleep::addWakeUp( QString name, std::vector<Interrupt*>* ints, std::vector<uint8_t>* modes )
@@ -52,7 +57,7 @@ void AvrSleep::reset()
 void AvrSleep::configureA( uint8_t newVal )
 {
     m_enabled   = getRegBitsBool( newVal, m_SE );
-    m_sleepMode = getRegBitsVal( newVal, m_SM ) | getRegBitsBool( newVal, m_SM2 )<<2;
+    m_sleepMode = getRegBitsBool( newVal, m_SM0 ) | getRegBitsBool( newVal, m_SM1 )<<1 | getRegBitsBool( newVal, m_SM2 )<<2;
 }
 
 void AvrSleep::sleep( int mode ) // Wake up modes (attribute "wakeup") which depend on configuration
@@ -68,23 +73,23 @@ void AvrSleep::sleep( int mode ) // Wake up modes (attribute "wakeup") which dep
     const uint8_t idle  = 1<<sleepIdle;
     const uint8_t adcNR = 1<<sleepAdcNR;
 
-    for( uint i=0; i<m_extInts.size(); ++i ) // INT0, INT1: edges need I/O clock in older MCUs, low level doesn't
+    for( uint i=0; i<m_extInts.size(); ++i ) // Edges need I/O clock, low level doesn't
     {
-        bool allModes = m_asyncEdge || m_extInts[i]->isContinuous();
-        m_extInts[i]->setWakeUp( allModes ? m_extModes[i] : m_extModes[i] & idle );
+        bool level = m_extInts[i]->isContinuous();
+        m_extInts[i]->setWakeUp( level ? m_extModes[i] : m_extModes[i] & idle );
 
-        if( !allModes && mode != sleepIdle && !m_extInts[i]->raised() ) m_lostInts.push_back( m_extInts[i] );
+        if( !level && mode != sleepIdle && !m_extInts[i]->raised() ) m_lostInts.push_back( m_extInts[i] );
     }
 
-    bool async = getRegBitsBool( m_AS2 );
-    for( uint i=0; i<m_t2Ints.size(); ++i )  // Timer2 without asynchronous clock
+    bool async = getRegBitsBool( m_ASx );
+    for( uint i=0; i<m_asyInts.size(); ++i ) // Timer without asynchronous clock
     {
-        uint8_t modes = m_t2Modes[i];
+        uint8_t modes = m_asyModes[i];
         if( !async )
         {
-            if( m_asyncEdge ) modes &= ~adcNR;         // mega48-328: runs in Power-save and Extended Standby
-            else              modes &= idle | adcNR;   // mega16, mega32
+            if( m_hasSMCR ) modes &= ~adcNR;         // Runs in Power-save and Extended Standby
+            else            modes &= idle | adcNR;   // mega8, mega16, mega32, mega64, mega128
         }
-        m_t2Ints[i]->setWakeUp( modes );
+        m_asyInts[i]->setWakeUp( modes );
     }
 }

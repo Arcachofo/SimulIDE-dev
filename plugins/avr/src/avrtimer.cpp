@@ -477,6 +477,20 @@ void AvrTimer821::setup()
 
     QString n = m_name.right(1);
     m_FOCA = getRegBits("FOC"+n, m_mcu );
+
+    m_hasAsync = m_mcu->bitMasks()->contains("AS"+n ); // Timer0 in mega64/128, Timer2 in the others
+    m_ASx = getRegBits("AS"+n, m_mcu );
+}
+
+void AvrTimer821::sleep( int mode )
+{
+    m_sleepMode = stopNoClkIO;
+    if( m_hasAsync ) // Also runs in ADC-NR. Power-save and Extended Standby only if asynchronous
+    {
+        m_sleepMode &= ~(1<<sleepAdcNR);
+        if( getRegBitsBool( m_ASx ) ) m_sleepMode &= ~(1<<sleepPowSa | 1<<sleepExtSt);
+    }
+    McuTimer::sleep( mode );
 }
 
 void AvrTimer821::configureA( uint8_t newTCCRx )
@@ -506,13 +520,6 @@ AvrTimer822::AvrTimer822( eMcu* mcu, QString name) // mega32 Timer2
     m_AS2 = getRegBits("AS2", mcu );
 }
 AvrTimer822::~AvrTimer822(){}
-
-void AvrTimer822::sleep( int mode ) // Timer2 also runs in ADC-NR. Power-save and Extended Standby only if asynchronous
-{
-    m_sleepMode = stopNoClkIO & ~(1<<sleepAdcNR);
-    if( getRegBitsBool( m_AS2 ) ) m_sleepMode &= ~(1<<sleepPowSa | 1<<sleepExtSt);
-    McuTimer::sleep( mode );
-}
 
 void AvrTimer822::voltChanged()  // External Clock Pin changed voltage
 {

@@ -143,8 +143,13 @@ class AvrTimer821 : public AvrTimer8bit
         ~AvrTimer821();
 
         virtual void setup() override;
+        virtual void sleep( int mode ) override;
 
         virtual void configureA( uint8_t newTCCRx ) override;
+
+    private:
+        bool m_hasAsync;
+        regBits_t m_ASx;
 };
 
 class AvrTimer822 : public AvrTimer821
@@ -153,7 +158,6 @@ class AvrTimer822 : public AvrTimer821
         AvrTimer822( eMcu* mcu, QString name );
         ~AvrTimer822();
 
-        virtual void sleep( int mode ) override;
         virtual void voltChanged() override;
 
         virtual void configureB( uint8_t newASSR ) override;

@@ -1,6 +1,7 @@
 <!DOCTYPE SimulIDE>
 
 <parts>
+  <sleep name="SLEEP" configregsA="MCUCR"/>
   <port name="PORTB" pins="6" outreg="PORTB" inreg="PINB" dirreg="DDRB"
                      resetpin="PORTB5">
     <interrupt name="PCINT" mask="PCMSK"/>

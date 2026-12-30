@@ -1,6 +1,7 @@
 <!DOCTYPE SimulIDE>
 
 <parts>
+  <sleep name="SLEEP" configregsA="SMCR"/>
   <port name="PORTA" pins="8" outreg="PORTA" inreg="PINA" dirreg="DDRA">
     <interrupt name="PCINT0" mask="PCMSK0"/>
   </port>

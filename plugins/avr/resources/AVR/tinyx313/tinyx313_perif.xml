@@ -1,6 +1,7 @@
 <!DOCTYPE SimulIDE>
 
 <parts>
+  <sleep name="SLEEP" configregsA="MCUCR"/> <!-- Modes 1 and 3 are Power-down, mode 2 is Standby. No ADC Noise Reduction -->
   
   <port name="PORTA" pins="3" outreg="PORTA" inreg="PINA" dirreg="DDRA" 
                      resetpin="PORTA2">

@@ -1,6 +1,7 @@
 <!DOCTYPE SimulIDE>
 
 <parts>
+  <sleep name="SLEEP" configregsA="MCUCR"/>
   <port name="PORTA" pins="8" outreg="PORTA" inreg="PINA" dirreg="DDRA"/>
   <port name="PORTB" pins="8" outreg="PORTB" inreg="PINB" dirreg="DDRB"/>
   <port name="PORTC" pins="8" outreg="PORTC" inreg="PINC" dirreg="DDRC"/>
