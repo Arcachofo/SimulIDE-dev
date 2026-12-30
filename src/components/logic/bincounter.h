@@ -34,6 +34,15 @@ class BinCounter : public LogicComponent
         bool bidirectional() { return m_bidirectional; }
         void setBidirectional( bool b );
 
+        bool useEnable() { return m_useEnable; }
+        void setUseEnable( bool e );
+
+        QString resetTrigger() { return m_syncReset ? "Clock" : "Enable"; }
+        void setResetTrigger( QString t ) { m_syncReset = (t == "Clock"); }
+
+        QString loadTrigger() { return m_syncLoad ? "Clock" : "Enable"; }
+        void setLoadTrigger( QString t ) { m_syncLoad = (t == "Clock"); }
+
         //bool srInv() { return m_resetInv; }
         //void setSrInv( bool inv );
 
@@ -57,8 +66,12 @@ class BinCounter : public LogicComponent
         bool m_parallelIn;
         bool m_bidirectional;
         bool m_countUp;
+        bool m_useEnable;
+        bool m_syncReset; // Reset at clock edge
+        bool m_syncLoad;  // Load at clock edge
 
         IoPin* m_dirPin;
+        IoPin* m_enPin;
         IoPin* m_ldPin;
         IoPin* m_rstPin;
         IoPin* m_rcoPin;
