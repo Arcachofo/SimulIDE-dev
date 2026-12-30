@@ -50,7 +50,7 @@
                         counter="TCNT2"
                         clockpin="PORTD7"
                         interrupt="T2_OVF"
-                        prescalers="0,1,8,32,64,128,256,1024"
+                        prescalers="0,1,8,64,256,1024,EXT_F,EXT_R"
                         prselect="CS20,CS21,CS22" >
 
     <ocunit name="OC2A" pin="PORTB7" ocreg="OCR2" bits="COM20,COM21" interrupt="T2CO" />

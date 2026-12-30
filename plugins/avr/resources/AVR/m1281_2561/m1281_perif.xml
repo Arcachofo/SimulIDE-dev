@@ -66,14 +66,14 @@
     <icunit name="IC3"  pin="PORTE7" icreg="ICR3L,ICR3H"   bits="ICES3,ICNC3"   interrupt="T3CAP" />
   </timer>
 
-  <usart name="USART0" number="1" configregsA="UCSR0C" configregsB="UCSR0B"
+  <usart name="USART0" number="1" configregsA="UCSR0A" configregsB="UCSR0B" configregsC="UCSR0C"
                        interrupt="USART0_U">
 
     <trunit type="tx" pin="PORTE1" register="UDR0" interrupt="USART0_T" />
     <trunit type="rx" pin="PORTE0"                 interrupt="USART0_R" />
   </usart>
 
-  <usart name="USART1" number="2" configregsA="UCSR1C" configregsB="UCSR1B"
+  <usart name="USART1" number="2" configregsA="UCSR1A" configregsB="UCSR1B" configregsC="UCSR1C"
                        interrupt="USART1_U">
 
     <trunit type="tx" pin="PORTD3" register="UDR1" interrupt="USART1_T" />
@@ -103,7 +103,7 @@
   <spi  name="SPI"  dataregs="SPDR" statusreg="SPSR" configregsA="SPCR"
                     interrupt="SPI"
                     prescalers="4,16,64,128,2,8,32,64"
-                    pins="PORTB3,PORTB2,PORTB1,PORTB0" /><!-- "MOSI,MISO,SCK,SS" -->
+                    pins="PORTB2,PORTB3,PORTB1,PORTB0" /><!-- "MOSI,MISO,SCK,SS" -->
 
   <wdt name="WDT00" configregsA="WDTCSR"
                     interrupt="WDT"

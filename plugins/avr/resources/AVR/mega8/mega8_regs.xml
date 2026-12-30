@@ -66,7 +66,7 @@
     <register  name="EEARH"   addr="0x001F"  reset=""  mask="00000001" 
                bits="EEAR8,0,0,0,0,0,0,0" />
     
-    <register  name="UCSRC"   addr="0x0020"  reset="00000110"  mask="" 
+    <register  name="UCSRC"   addr="0x0020"  reset="10000110"  mask="" 
                bits="UCPOL,UCSZ0,UCSZ1,USBS,UPM0,UPM1,UMSEL,URSEL" />
 
     <!-- kkregister  name="UBRRH"   addr="0x0020"  reset=""  mask="00001111" -->
