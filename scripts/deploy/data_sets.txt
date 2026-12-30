@@ -1,7 +1,7 @@
 # Component sets without a plugin, used by package_plugins.sh data
 # set;source folder (REPO: $COMPONENTS_REPO, SETS: $COMPONENTS_DIR)
 74;REPO/200/74
-Analog;SETS/Analog
-Arduino;SETS/Arduino
-Digipot;SETS/Digipot
-Tools;SETS/Tools
+Analog;REPO/200/Analog
+Arduino;REPO/200/Arduino
+Digipot;REPO/200/Digipot
+Tools;REPO/200/Tools

@@ -45,8 +45,8 @@ sound plugins (package `libqt5multimedia5-plugins`).
 
 All settings are in `config.sh`, and each one can be overridden from the environment:
 `MXE_SHARED` ($HOME/mxe-shared), `MXE_QEMU`, `QMAKE`, `QEMU_QT_DIR`,
-`COMPONENTS_DIR` (catalog template, the sets without plugin and their last published
-zips; not in git), `COMPONENTS_REPO` (components repository, for the 74 set),
+`COMPONENTS_DIR` (catalog template and the last published zips of the sets without
+plugin; not in git), `COMPONENTS_REPO` (components repository, with those sets),
 `TOOLS_DIR`, `EXAMPLES_DIR` (optional examples/ folder for the packages),
 `DIST_DIR`, `JOBS`, `PLUGIN_STAMP`.
 
