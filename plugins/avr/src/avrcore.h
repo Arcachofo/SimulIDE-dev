@@ -26,6 +26,8 @@ class AvrCore : public Mcu8bits
     private:
         void writeFlash();
 
+        bool m_enableInt; // SEI: interrupts are enabled after next instruction
+
         uint16_t m_bootStart;
 
         int m_pageSize;

@@ -111,6 +111,7 @@ class MAINMODULE_EXPORT Interrupts
 
         void enableGlobal( uint8_t en ) ;
         uint8_t enabled() { return m_enabled; }
+        bool pending() { return m_pending != nullptr; }
 
         void runInterrupts();
         void retI() { m_reti = true; }

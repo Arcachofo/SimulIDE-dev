@@ -47,6 +47,8 @@ void AvrCore::reset()
 {
     Mcu8bits::reset();
 
+    m_enableInt = false;
+
     uint16_t ramEnd = m_dataMemEnd-1;
     if( m_spl ) *m_spl = ramEnd;
     if( m_sph ) *m_sph = ramEnd >> 8;
@@ -225,6 +227,12 @@ void AvrCore::runStep()
 {
     m_mcu->cyclesDone = 0;
     uint16_t instruction = m_progMem[m_PC];
+
+    if( m_enableInt ) // Previous instruction was SEI: pending interrupts will run after this one
+    {
+        m_enableInt = false;
+        m_mcu->enableInterrupts( 1 );
+    }
 
     uint32_t new_pc = m_PC + 1;    // future "default" pc
     //m_RET_ADDR = -1; //new_pc;
@@ -443,18 +451,19 @@ void AvrCore::runStep()
                 uint8_t bit = (instruction >> 4) & 7;
                 bool set = (instruction & 0x0080) == 0;
                 write_S_Bit( bit, set );
-                if( bit == S_I ) m_mcu->enableInterrupts( set );
+                if( bit == S_I )
+                {
+                    if( set ) m_enableInt = true;
+                    else      m_mcu->enableInterrupts( 0 );
+                }
             }
             switch( instruction )
             {
                 case 0x9588: { // SLEEP -- 1001 0101 1000 1000
-                    /* Don't sleep if there are interrupts about to be serviced.
-                     * Without this check, it was possible to incorrectly enter a state
-                     * in which the cpu was sleeping and interrupts were disabled. For more
-                     * details, see the commit message. */
-                    qDebug() <<"Warning: AVR SLEEP instruction not Fully implemented";
-////////             if( !int_pending.empty() || !SREG[S_I]) state = cpu_Sleeping;
+                    // Don't sleep if there are interrupts about to be serviced
+                    if( m_mcu->interrupts()->enabled() && m_mcu->interrupts()->pending() ) break;
 
+                    qDebug() <<"Warning: AVR SLEEP instruction not Fully implemented";
                     m_mcu->sleep( true );
                 }    break;
                 case 0x9598: { // BREAK -- 1001 0101 1001 1000

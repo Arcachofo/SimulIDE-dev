@@ -213,7 +213,9 @@ void Interrupts::runInterrupts()
     {
         m_reti = false;
 
-        if( !m_active ) {
+        if( !m_active )
+        {
+            if( m_running->nestAll ){ writeGlobalFlag( 1 ); return; } // AVR: RETI always enables interrupts (ex: ISR called by another ISR)
             qDebug() << "Interrupts::retI Error: No active Interrupt"; return; }
         Interrupt* exited = m_active;
         exited->exitInt();
