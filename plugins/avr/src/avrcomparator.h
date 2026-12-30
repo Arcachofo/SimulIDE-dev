@@ -15,6 +15,7 @@ class AvrComp : public McuComp
         ~AvrComp();
 
         virtual void setup() override;
+        virtual void sleep( int mode ) override;
         virtual void initialize() override;
         virtual void voltChanged() override;
 

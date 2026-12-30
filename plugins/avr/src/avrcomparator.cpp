@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "avrcomparator.h"
+#include "avrsleep.h"
 #include "datautils.h"
 #include "regwatcher.h"
 #include "e_mcu.h"
@@ -12,6 +13,7 @@
 AvrComp::AvrComp( eMcu* mcu, QString name )
        : McuComp( mcu, name )
 {
+    m_sleepMode = stopNoClkIO;
 }
 AvrComp::~AvrComp(){}
 
@@ -41,9 +43,16 @@ void AvrComp::initialize()
     m_pinN = m_pins[1];
 }
 
+void AvrComp::sleep( int mode )
+{
+    bool sleeping = m_sleeping;
+    McuComp::sleep( mode );
+    if( sleeping && !m_sleeping && (m_acie || m_acoe) ) compare(); // Wakeup: update output
+}
+
 void AvrComp::voltChanged()
 {
-    compare();
+    if( !m_sleeping ) compare();
 }
 
 void AvrComp::configureA( uint8_t newACSR ) // ACSR is being written

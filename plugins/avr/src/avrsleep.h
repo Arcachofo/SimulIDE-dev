@@ -20,6 +20,10 @@ enum sleepMode_t{
     sleepNone
 };
 
+// Modules stopped in each sleep mode (one bit per mode)
+const uint8_t stopNoClkIO  = 0xFF & ~(1<<sleepIdle);                 // Modules using clkIO
+const uint8_t stopNoClkADC = 0xFF & ~(1<<sleepIdle | 1<<sleepAdcNR); // Modules using clkADC
+
 class AvrSleep : public McuSleep
 {
     public:
@@ -47,4 +51,5 @@ class AvrSleep : public McuSleep
         std::vector<Interrupt*> m_t2Ints;
         std::vector<uint8_t>    m_extModes;
         std::vector<uint8_t>    m_t2Modes;
+        std::vector<Interrupt*> m_lostInts; // Interrupts which can't be detected in current sleep mode
 };

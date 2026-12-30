@@ -50,6 +50,7 @@ void eElement::pauseEvents()
     if( eventTime )
     {
         m_pendingTime = eventTime - Simulator::self()->circTime();
+        if( !m_pendingTime ) m_pendingTime = 1; // Event is happening right now: don't lose it
         Simulator::self()->cancelEvents( this );
     }
     else m_pendingTime = 0;

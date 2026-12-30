@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "avrtwi.h"
+#include "avrsleep.h"
 #include "mcupin.h"
 #include "e_mcu.h"
 #include "mcuinterrupts.h"
@@ -13,6 +14,7 @@
 AvrTwi::AvrTwi( eMcu* mcu, QString name )
       : McuTwi( mcu, name )
 {
+    m_sleepMode = stopNoClkIO;
 }
 AvrTwi::~AvrTwi(){}
 
@@ -38,6 +40,31 @@ void AvrTwi::initialize()
 {
     McuTwi::initialize();
     m_bitRate = 0;
+}
+
+void AvrTwi::sleep( int mode )
+{
+    McuTwi::sleep( mode );
+
+    if( m_sleeping ) pauseEvents(); // Master
+    else             resumeEvents();
+
+    stopSlaveData();
+}
+
+void AvrTwi::voltChanged() // Used by slave
+{
+    McuTwi::voltChanged();
+    stopSlaveData();
+}
+
+void AvrTwi::stopSlaveData() // Only address match works without I/O clock, data doesn't
+{
+    if( !m_sleeping || m_mode != TWI_SLAVE ) return;
+    if( m_i2cState != I2C_READ && m_i2cState != I2C_WRITE && m_i2cState != I2C_READACK ) return;
+
+    m_i2cState = I2C_IDLE;
+    m_sda->scheduleState( true, 0 ); // Release SDA
 }
 
 void AvrTwi::configureA( uint8_t newTWCR ) // TWCR is being written

@@ -22,6 +22,12 @@ AvrIcUnit::AvrIcUnit( eMcu* mcu, QString name )
 }
 AvrIcUnit::~AvrIcUnit( ){}
 
+void AvrIcUnit::voltChanged()
+{
+    if( m_timer->isSleeping() ) m_inState = m_icPin->getInpState(); // No clock: edge not detected
+    else                        McuIcUnit::voltChanged();
+}
+
 void AvrIcUnit::configure( uint8_t val ) // ICES,ICNC
 {
     uint8_t ICbits = getRegBitsVal( val, m_ICbits );

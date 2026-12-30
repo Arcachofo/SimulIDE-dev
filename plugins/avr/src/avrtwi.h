@@ -18,6 +18,8 @@ class AvrTwi : public McuTwi
         ~AvrTwi();
 
         virtual void setup() override;
+        virtual void sleep( int mode ) override;
+        virtual void voltChanged() override;
         virtual void initialize() override;
 
         virtual void configureA( uint8_t newTWCR ) override;
@@ -35,6 +37,7 @@ class AvrTwi : public McuTwi
         virtual void setTwiState( twiState_t state ) override;
         uint8_t getStaus() { return *m_statReg & 0b11111000; }
         virtual void updateFreq() override;
+        void stopSlaveData();
 
         uint8_t m_bitRate;
 

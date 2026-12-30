@@ -74,19 +74,22 @@ void McuTimer::voltChanged()  // External Clock Pin changed voltage
 void McuTimer::sleep( int mode )
 {
     bool sleeping = m_sleeping;
+    if( !sleeping && mode >= 0 ) updtCount();     /// Update counter
     McuModule::sleep( mode );
 
     if( m_extClock ) return;
-    if( !sleeping && !m_sleeping ) return; // Timer keeps running in this sleep mode
+    if( sleeping == m_sleeping ) return; // Timer keeps running (or stopped) in this sleep mode
 
     if( m_sleeping ) // Sleep
     {
-        Simulator::self()->cancelEvents( this );
-        updtCount();                              /// Update counter
+        pauseEvents();
+        for( McuOcUnit* ocUnit : m_ocUnit ) ocUnit->pauseEvents();
     }
     else             // Wakeup
     {
-        updtCycles();                             /// update & Reshedule
+        resumeEvents();                           // Continue from same point
+        for( McuOcUnit* ocUnit : m_ocUnit ) ocUnit->resumeEvents();
+        if( eventTime ) m_ovfTime = eventTime;
     }
 }
 
@@ -199,7 +202,7 @@ void McuTimer::updtCount( uint8_t ) // Someone is reading Counter Registers: Wri
 
 void McuTimer::calcCounter()
 {
-    if( m_extClock ) return;
+    if( m_extClock || m_sleeping ) return;
 
     uint64_t circTime = Simulator::self()->circTime();
     if( m_circTime == circTime ) return;

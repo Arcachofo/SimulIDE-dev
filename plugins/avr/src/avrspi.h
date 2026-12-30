@@ -16,6 +16,8 @@ class AvrSpi : public McuSpi
         ~AvrSpi();
 
         virtual void setup() override;
+        virtual void sleep( int mode ) override;
+        virtual void voltChanged() override;
 
         virtual void setMode( spiMode_t mode ) override;
         virtual void ssChanged( bool enable ) override;

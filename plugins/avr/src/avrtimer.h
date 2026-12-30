@@ -128,8 +128,12 @@ class AvrTimer820 : public AvrTimer8bit
         ~AvrTimer820();
 
         virtual void setup() override;
+        virtual void sleep( int mode ) override;
 
         virtual void configureB( uint8_t newTCCRXB ) override;
+
+    private:
+        regBits_t m_AS2;
 };
 
 class AvrTimer821 : public AvrTimer8bit
@@ -149,6 +153,7 @@ class AvrTimer822 : public AvrTimer821
         AvrTimer822( eMcu* mcu, QString name );
         ~AvrTimer822();
 
+        virtual void sleep( int mode ) override;
         virtual void voltChanged() override;
 
         virtual void configureB( uint8_t newASSR ) override;

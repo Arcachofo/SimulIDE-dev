@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "avrusart.h"
+#include "avrsleep.h"
 #include "usarttx.h"
 #include "usartrx.h"
 #include "e_mcu.h"
@@ -14,6 +15,9 @@
 AvrUsart::AvrUsart( eMcu* mcu,  QString name, int number )
         : McuUsart( mcu, name, number )
 {
+    m_sleepMode = stopNoClkIO;
+    m_sender->setSleepMode( stopNoClkIO );
+    m_receiver->setSleepMode( stopNoClkIO );
 }
 AvrUsart::~AvrUsart(){}
 
@@ -63,6 +67,21 @@ void AvrUsart::setup()
 
     if( n == "" ) m_UPE = getRegBits( "PE", m_mcu );
     else          m_UPE = getRegBits( "UPE"+n, m_mcu );
+}
+
+void AvrUsart::sleep( int mode )
+{
+    McuUsart::sleep( mode );
+    m_sender->sleep( mode );
+    m_receiver->sleep( mode );
+
+    if( m_sleeping ){
+        m_sender->pauseEvents();
+        m_receiver->pauseEvents();
+    }else{
+        m_sender->resumeEvents();
+        m_receiver->resumeEvents();
+    }
 }
 
 void AvrUsart::configureA( uint8_t newUCSRnA )

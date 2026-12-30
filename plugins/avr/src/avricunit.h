@@ -13,6 +13,7 @@ class AvrIcUnit : public McuIcUnit
         AvrIcUnit( eMcu* mcu, QString name );
         virtual ~AvrIcUnit();
 
+        virtual void voltChanged() override;
         virtual void configure( uint8_t val ) override;
 
     protected:

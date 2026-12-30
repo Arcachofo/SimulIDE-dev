@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "avrspi.h"
+#include "avrsleep.h"
 #include "datautils.h"
 #include "iopin.h"
 #include "e_mcu.h"
@@ -12,6 +13,7 @@
 AvrSpi::AvrSpi( eMcu* mcu, QString name )
       : McuSpi( mcu, name )
 {
+    m_sleepMode = stopNoClkIO;
 }
 AvrSpi::~AvrSpi(){}
 
@@ -29,6 +31,26 @@ void AvrSpi::setup()
     m_CPOL  = getRegBits( "CPOL"+n, m_mcu );
     m_CPHA  = getRegBits( "CPHA"+n, m_mcu );
     m_SPI2X = getRegBits( "SPI2X"+n, m_mcu );
+}
+
+void AvrSpi::sleep( int mode )
+{
+    bool sleeping = m_sleeping;
+    McuSpi::sleep( mode );
+
+    if( m_sleeping ) pauseEvents();
+    else             resumeEvents();
+
+    if( sleeping && !m_sleeping && m_mode == SPI_SLAVE ) // Wakeup: update SCK and SS states
+    {
+        updateClock();
+        SpiModule::voltChanged();
+    }
+}
+
+void AvrSpi::voltChanged() // Slave mode: SCK or SS changed
+{
+    if( !m_sleeping ) SpiModule::voltChanged();
 }
 
 void AvrSpi::setMode( spiMode_t mode )

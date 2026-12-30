@@ -33,6 +33,7 @@ class MAINMODULE_EXPORT McuModule
         virtual void sleep( int mode );
 
         void setSleepMode( uint8_t m ) { m_sleepMode = m; }
+        bool isSleeping() { return m_sleeping; }
 
         virtual void setInterrupt( Interrupt* i ) { m_interrupt = i; }
         Interrupt* getInterrupt() { return m_interrupt; }

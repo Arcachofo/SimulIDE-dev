@@ -30,7 +30,8 @@ class AvrAdc : public McuAdc
         virtual void configureA( uint8_t newADCSRA ) override;
         virtual void configureB( uint8_t newADCSRB ) override;
         virtual void setChannel( uint8_t newADMUX ) override;
-        virtual void callBack() override { if( !m_converting ) startConversion(); }
+        virtual void reset() override;
+        virtual void callBack() override;
         virtual void sleep( int mode ) override;
 
     protected:

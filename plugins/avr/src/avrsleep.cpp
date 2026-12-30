@@ -57,7 +57,13 @@ void AvrSleep::configureA( uint8_t newVal )
 
 void AvrSleep::sleep( int mode ) // Wake up modes (attribute "wakeup") which depend on configuration
 {
-    if( mode < 0 ) return;
+    if( mode < 0 )           // Edges without I/O clock are not detected
+    {
+        for( Interrupt* inte : m_lostInts ) inte->clearFlag();
+        m_lostInts.clear();
+        return;
+    }
+    m_lostInts.clear();
 
     const uint8_t idle  = 1<<sleepIdle;
     const uint8_t adcNR = 1<<sleepAdcNR;
@@ -66,6 +72,8 @@ void AvrSleep::sleep( int mode ) // Wake up modes (attribute "wakeup") which dep
     {
         bool allModes = m_asyncEdge || m_extInts[i]->isContinuous();
         m_extInts[i]->setWakeUp( allModes ? m_extModes[i] : m_extModes[i] & idle );
+
+        if( !allModes && mode != sleepIdle && !m_extInts[i]->raised() ) m_lostInts.push_back( m_extInts[i] );
     }
 
     bool async = getRegBitsBool( m_AS2 );

@@ -196,10 +196,11 @@ void eMcu::sleep( bool s )
         if( m_state != mcuSleeping ) return;
         m_state = mcuRunning;    // Wakeup
         Simulator::self()->cancelEvents( this ); // Event of SLEEP instruction can be still there
-        runEvent();
     }
 
     for( McuModule* module : m_modules ) module->sleep( mode );
+
+    if( !s ) runEvent();         // Continue when all modules are awake
 }
 
 void eMcu::setFreq( double freq )

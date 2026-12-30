@@ -17,6 +17,7 @@ class AvrUsart : public McuUsart
         ~AvrUsart();
 
         virtual void setup() override;
+        virtual void sleep( int mode ) override;
 
         virtual void configureA( uint8_t newUCSRnA ) override;
         virtual void configureB( uint8_t newUCSRnB ) override;

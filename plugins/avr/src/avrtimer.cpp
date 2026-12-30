@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "avrtimer.h"
+#include "avrsleep.h"
 #include "datautils.h"
 #include "avrocunit.h"
 #include "avricunit.h"
@@ -32,6 +33,8 @@ AvrTimer::AvrTimer(  eMcu* mcu, QString name )
     m_OCA = nullptr;
     m_OCB = nullptr;
     m_OCC = nullptr;
+
+    m_sleepMode = stopNoClkIO;
 }
 AvrTimer::~AvrTimer(){}
 
@@ -261,6 +264,7 @@ AvrTimer801::AvrTimer801( eMcu* mcu, QString name)
            : McuTimer( mcu, name )
 {
     m_maxCount = 0xFF;
+    m_sleepMode = stopNoClkIO;
 }
 AvrTimer801::~AvrTimer801(){}
 
@@ -429,6 +433,15 @@ void AvrTimer820::setup()
 
     m_WGM10 = getRegBits( "WGM"+n+"0,WGM"+n+"1", m_mcu );
     m_WGM32 = getRegBits( "WGM"+n+"2", m_mcu );
+
+    m_AS2 = getRegBits("AS2", m_mcu );
+}
+
+void AvrTimer820::sleep( int mode ) // Timer2 also runs in Power-save and Extended Standby
+{
+    m_sleepMode = stopNoClkIO & ~(1<<sleepPowSa | 1<<sleepExtSt);
+    if( getRegBitsBool( m_AS2 ) ) m_sleepMode &= ~(1<<sleepAdcNR);
+    McuTimer::sleep( mode );
 }
 
 void AvrTimer820::configureB( uint8_t newTCCRXB ) // TCCRXB
@@ -493,6 +506,13 @@ AvrTimer822::AvrTimer822( eMcu* mcu, QString name) // mega32 Timer2
     m_AS2 = getRegBits("AS2", mcu );
 }
 AvrTimer822::~AvrTimer822(){}
+
+void AvrTimer822::sleep( int mode ) // Timer2 also runs in ADC-NR. Power-save and Extended Standby only if asynchronous
+{
+    m_sleepMode = stopNoClkIO & ~(1<<sleepAdcNR);
+    if( getRegBitsBool( m_AS2 ) ) m_sleepMode &= ~(1<<sleepPowSa | 1<<sleepExtSt);
+    McuTimer::sleep( mode );
+}
 
 void AvrTimer822::voltChanged()  // External Clock Pin changed voltage
 {

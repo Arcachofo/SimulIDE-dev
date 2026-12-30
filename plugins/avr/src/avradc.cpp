@@ -30,6 +30,7 @@ AvrAdc* AvrAdc::createAdc( eMcu* mcu, QString name, int type )
 AvrAdc::AvrAdc( eMcu* mcu, QString name )
       : McuAdc( mcu, name )
 {
+    m_sleepMode = stopNoClkADC;
 }
 AvrAdc::~AvrAdc(){}
 
@@ -111,9 +112,26 @@ void AvrAdc::configureA( uint8_t newADCSRA ) // ADCSRA
     }
 }
 
+void AvrAdc::reset()
+{
+    m_converting = false;
+    pauseEvents();              // Discard current conversion
+    m_pendingTime = 0;
+}
+
+void AvrAdc::callBack()         // Auto trigger
+{
+    if( m_converting ) return;
+    startConversion();
+    if( m_sleeping ) pauseEvents(); // No ADC clock: convert after wakeup
+}
+
 void AvrAdc::sleep( int mode )
 {
     McuAdc::sleep( mode );
+
+    if( m_sleeping ) pauseEvents(); // Conversion continues after wakeup
+    else             resumeEvents();
 
     if( mode != sleepIdle && mode != sleepAdcNR ) return;
     if( !m_enabled || m_converting ) return;
