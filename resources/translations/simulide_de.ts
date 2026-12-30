@@ -4364,7 +4364,7 @@ The plugin may have been built for a different SimulIDE version.</source>
     <message>
         <location filename="../../src/mainwindow.cpp" line="107"/>
         <source>Looks like SimulIDE crashed...</source>
-        <translation>Es scheint als wäre SimulIDE gechrasht 😢...</translation>
+        <translation>Es scheint als wäre SimulIDE gecrasht 😢...</translation>
     </message>
     <message>
         <location filename="../../src/mainwindow.cpp" line="108"/>
