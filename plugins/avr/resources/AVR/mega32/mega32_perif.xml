@@ -79,8 +79,8 @@
                    prescalers="4,16,64,128,2,8,32,64"
                    pins="PORTB5,PORTB6,PORTB7,PORTB4" /><!-- "MOSI,MISO,SCK,SS" -->
 
-  <wdt  name="WDT00" configregsA="WDTCR" 
-                     prescalers="512,256,128,64,32,16,8,4,2,1,1,1,1,1,1,1"/>
+  <wdt  name="WDT" type="02" configregsA="WDTCR" 
+                     prescalers="128,64,32,16,8,4,2,1"/>
 
   <rom  name="ROM"  configregsA="EECR"
                     dataregs="EEDR" 

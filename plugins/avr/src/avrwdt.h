@@ -72,3 +72,28 @@ class AvrWdt01 : public AvrWdt
     private:
         virtual void updtPrescaler( uint8_t newWDTCSR ) override;
 };
+
+class AvrWdt02 : public AvrWdt // mega16, mega32: only disabling needs a timed sequence
+{
+    public:
+        AvrWdt02( eMcu* mcu, QString name );
+        ~AvrWdt02();
+
+        virtual void setup() override;
+        virtual void initialize() override;
+        virtual void runEvent() override;
+        virtual void reset() override;
+
+        virtual void configureA( uint8_t newWDTCR ) override;
+
+    private:
+        void sheduleEvent();
+
+        bool m_wdtoe;
+
+        uint64_t m_startTime; // Last time Watchdog was restarted
+        uint64_t m_ovfTime;   // Time of next overflow
+        uint64_t m_wdtoeTime; // Time to clear WDTOE
+
+        regBits_t m_WDTOE;
+};

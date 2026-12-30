@@ -13,6 +13,7 @@ AvrWdt* AvrWdt::createWdt( eMcu* mcu, QString name, int type )
 {
     switch ( type ){
     case 01: return new AvrWdt01( mcu, name ); break;
+    case 02: return new AvrWdt02( mcu, name ); break;
     default: return new AvrWdt00( mcu, name ); break;
     }
 }
@@ -187,4 +188,106 @@ void AvrWdt01::configureA( uint8_t newWDTCSR ) // WDTCSR Written
 void AvrWdt01::updtPrescaler( uint8_t newWDTCSR )
 {
     setPrescIndex( getRegBitsVal( newWDTCSR, m_WDP02 ) );
+}
+
+//------------------------------------------------------
+//-- AVR WDT Type 02 -----------------------------------
+
+AvrWdt02::AvrWdt02( eMcu* mcu, QString name )
+        : AvrWdt( mcu, name )
+{
+    m_clkPeriod = 2.097152*1e12; // 2097152 cycles * 1000000 ps (1 MHz)
+}
+AvrWdt02::~AvrWdt02(){}
+
+void AvrWdt02::setup()
+{
+    AvrWdt::setup();
+
+    m_WDTOE = getRegBits("WDTOE", m_mcu );
+}
+
+void AvrWdt02::initialize()
+{
+    AvrWdt::initialize();
+    m_wdtoe = false;
+    m_startTime = 0;
+    m_ovfTime   = 0;
+    m_wdtoeTime = 0;
+}
+
+void AvrWdt02::configureA( uint8_t newWDTCR ) // WDTCR Written
+{
+    uint64_t now = Simulator::self()->circTime();
+    bool wde = getRegBitsBool( newWDTCR, m_WDE );
+
+    if( m_ovfReset && !wde && !m_allowChanges ) // Can't be disabled without WDTOE
+    {
+        wde = true;
+        m_mcu->m_regOverride = newWDTCR | m_WDE.mask;
+    }
+    if( !m_ovfReset && wde && !m_wdtFuse ) m_startTime = now; // Enabled now
+
+    m_ovfReset = wde;
+    m_disabled = !wde;
+
+    m_wdtoe = getRegBitsBool( newWDTCR, m_WDTOE );
+    m_allowChanges = m_wdtoe && getRegBitsBool( newWDTCR, m_WDE ); // WDE can be cleared for next 4 cycles
+    if( m_wdtoe ) m_wdtoeTime = now + 4*m_mcu->psInst();
+
+    setPrescIndex( getRegBitsVal( newWDTCR, m_WDP02 ) );
+    m_ovfPeriod = m_clkPeriod/m_prescaler;
+
+    sheduleEvent();
+}
+
+void AvrWdt02::sheduleEvent()
+{
+    Simulator::self()->cancelEvents( this );
+
+    uint64_t now  = Simulator::self()->circTime();
+    uint64_t next = 0;
+    m_ovfTime = 0;
+
+    if( m_wdtFuse || !m_disabled )
+    {
+        uint64_t periods = (now-m_startTime)/m_ovfPeriod + 1; // Changing prescaler doesn't restart the counter
+        m_ovfTime = m_startTime + periods*m_ovfPeriod;
+        next = m_ovfTime;
+    }
+    if( m_wdtoe && (!next || m_wdtoeTime < next) ) next = m_wdtoeTime;
+    if( next ) Simulator::self()->addEvent( next-now, this );
+}
+
+void AvrWdt02::runEvent()
+{
+    uint64_t now = Simulator::self()->circTime();
+
+    if( m_wdtoe && now >= m_wdtoeTime )
+    {
+        clearRegBits( m_WDTOE );
+        m_wdtoe = false;
+        m_allowChanges = false;
+    }
+    if( m_ovfTime && now >= m_ovfTime )
+    {
+        qDebug() << "AvrWdt::runEvent - Watchdog Reset\n";
+        initialize();            // WDTCR = 0 after reset
+        m_startTime = now;
+        clearRegBits( m_WDTOE );
+        clearRegBits( m_WDE );
+        clearRegBits( m_WDP02 );
+        setRegBits( m_WDRF );
+
+        m_mcu->sleep( false );   // Reset wakes up the MCU
+        m_mcu->cpu()->reset();
+    }
+    sheduleEvent();
+}
+
+void AvrWdt02::reset() // WDR instruction or MCU reset
+{
+    if( m_mcu->state() == mcuStopped ) initialize();
+    m_startTime = Simulator::self()->circTime();
+    sheduleEvent();
 }
