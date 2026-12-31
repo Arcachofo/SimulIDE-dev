@@ -1,6 +1,6 @@
 <parts>
-  <!-- v1 scope: ports + timers + interrupts. Other SFRs are declared
-       (storage) in p18F4520_regs.xml but no modules bound yet. -->
+  <!-- v1 scope: ports + timers + interrupts + CCP + MSSP + EUSART + data EEPROM.
+       Other SFRs are declared (storage) in p18F4520_regs.xml. -->
 
   <port name="PORTA" pins="8" outreg="PORTA,LATA" dirreg="!TRISA">
   </port>
@@ -59,6 +59,36 @@
                         ccpreg="CCPR2L,CCPR2H"
                         pin="PORTC1"
                         interrupt="CCP2" />
+
+  <msspunit name="MSSP1" type="00" configregsA="SSPCON1" >
+
+    <twi name="TWI"  configregsA="SSPCON1" configregsB="SSPCON2"
+                     dataregs="SSPBUF"
+                     addressreg="SSPADD"
+                     statusreg="SSPSTAT"
+                     interrupt="SSP"
+                     prescalers=""
+                     pins="PORTC4,PORTC3" />
+
+    <spi name="SPI"  configregsA="SSPCON1"
+                     dataregs="SSPBUF"
+                     statusreg="SSPSTAT"
+                     interrupt="SSP"
+                     prescalers="4,16,64,0"
+                     pins="PORTC5,PORTC4,PORTC3,PORTA5"/>
+  </msspunit>
+
+  <usart name="EUSART"  number="1" configregsA="TXSTA" configregsB="RCSTA"
+                        interrupt="USART_T">
+
+      <trunit type="tx" pin="PORTC6" register="TXREG"/>
+      <trunit type="rx" pin="PORTC7" register="RCREG" interrupt="USART_R" />
+  </usart>
+
+  <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
+                  dataregs="EEDATA"
+                  addressreg="EEADR"
+                  interrupt="EE" />
 
   <wdt name="WDT" type="01" configregsA="WDTCON"
                   prescalers="1"/>

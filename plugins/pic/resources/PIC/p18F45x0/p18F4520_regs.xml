@@ -65,7 +65,7 @@
       <register name="ADRESL" addr="0xFC3" bits=""/>
       <register name="ADRESH" addr="0xFC4" bits=""/>
 
-      <register name="SSPCON2" addr="0xFC5" bits="SEN,RSEN,PEN,RCEN,ACKEN,ACKDT,ACKSTAT,GCEN"/>
+      <register name="SSPCON2" addr="0xFC5" bits="SEN,RSEN,PEN,RCEN,ACKEN,ACKDT,ACKSTAT,GCEN|CGEN"/>
       <register name="SSPCON1" addr="0xFC6" bits="SSPM0,SSPM1,SSPM2,SSPM3,CKP,SSPEN,SSPOV,WCOL"/>
       <register name="SSPSTAT" addr="0xFC7" bits="BF,UA,RW|NOT_WRITE,S,P,D_A|NOT_ADDRESS,CKE,SMP"/>
       <register name="SSPADD"  addr="0xFC8" bits=""/>

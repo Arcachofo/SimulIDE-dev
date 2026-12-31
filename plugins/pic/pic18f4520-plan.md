@@ -496,3 +496,28 @@ Tests (`18F4520_test4..6.*`, generator `make_ccp_tests.py`):
   CCP2 capture rising; captured CCPR2L == 100 exactly.
 - test6: CCP1 compare-set polled via PORTC2 read-back.
 All pass, together with test1-3 regression.
+
+## 11. MSSP + EUSART + data EEPROM (post-v1 Phase 6b, implemented)
+
+XML-only additions to `p18F4520_perif.xml` (existing modules):
+- MSSP1: `PicMssp` + `PicSpi` (SPI master/slave, pins SDO=RC5, SDI=RC4,
+  SCK=RC3, SS=RA5) + `PicTwi` (I2C master/slave, SDA=RC4, SCL=RC3).
+  SSPM encoding matches the existing mode map exactly. I2C has no
+  dedicated functional test yet (construction/interrupt wiring only);
+  SPI is loopback-tested.
+- EUSART: `PicUsart` (TX=RC6, RX=RC7, SPBRG/SPBRGH, BRGH). No PPS on 4520.
+- Data EEPROM: existing `PicEeprom` with single-byte `EEDATA`/`EEADR`
+  (addressreg low byte only). Flash access (`EEPGD=1`) still returns
+  early in the module (not implemented).
+
+Tests (`18F4520_test7..9.*`, generator `make_mssp_tests.py`):
+- test7: SPI master loopback (SDO wired to SDI), send 0x5C, SSPIF poll.
+- test8: USART async loopback (TX wired to RX), send 0x5A, RCIF poll.
+- test9: EEPROM write 0xA6 @0x55 (WREN, then 55/AA/WR as in
+  the datasheet, 5 ms write),
+  read back via RD; TestUnit period lengthened to 8 ms for the write.
+All 9 tests (test1-9) pass; PIC14 EEPROM example still loads/runs.
+
+Still post-v1: ADC, comparators/CVR, VREF, PSP, HLVD, ECCP multi-output
+modes + auto-shutdown, CCP2MX mux, I2C functional test, XINST, sibling
+devices (18F4620, 18F45K20/25K22, USB parts).
