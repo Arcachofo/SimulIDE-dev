@@ -52,6 +52,7 @@ class Lm555 : public Component, public eElement
         eResistor m_resA;
         eResistor m_resB;
         eResistor m_resD;
+        eResistor m_resR;
 
         eNode* m_thrEnode;
 

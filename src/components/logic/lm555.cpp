@@ -37,6 +37,7 @@ Lm555::Lm555( QString type, QString id )
      , m_resA(  (id+"-resA") )
      , m_resB(  (id+"-resB") )
      , m_resD(  (id+"-resD") )
+     , m_resR(  (id+"-resR") )
 {
     m_area = QRect( 0, 0, 8*4, 8*5 );
     //m_color = QColor( 50, 50, 70 );
@@ -97,6 +98,9 @@ Lm555::Lm555( QString type, QString id )
     m_resD.setEpin( 0, &m_ePinD );
     m_resD.setEpin( 1, m_discharge );
 
+    m_resR.setEpin( 0, m_Vcc );
+    m_resR.setEpin( 1, m_Reset );
+
     m_ePinA.setCircuitPin( m_cv );
     m_ePinB.setCircuitPin( m_cv );
     m_ePinC.setCircuitPin( m_Gnd );
@@ -131,6 +135,7 @@ void Lm555::stamp()
     m_resA.setResistance( 5000 );
     m_resB.setResistance( 10000 );
     m_resD.setResistance( 1 );
+    m_resR.setResistance( 50000 );    // Reset Pin gives 0.1 mA at 5 V: no Reset if nothing drives it
 
     for( int i=0; i<8; ++i )
     {
