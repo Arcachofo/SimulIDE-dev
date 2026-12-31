@@ -518,6 +518,24 @@ Tests (`18F4520_test7..9.*`, generator `make_mssp_tests.py`):
   read back via RD; TestUnit period lengthened to 8 ms for the write.
 All 9 tests (test1-9) pass; PIC14 EEPROM example still loads/runs.
 
-Still post-v1: ADC, comparators/CVR, VREF, PSP, HLVD, ECCP multi-output
+## 12. ADC (implemented)
+
+- New `PicAdc18` (ADC type 30) in `picadc.{h,cpp}`:
+  ADCON0 = ADON, GO/DONE, CHS3:0; ADCON1 = PCFG3:0 (analog table per
+  DS39631 Register 19-2), VCFG1:0 (VREF- = AN2 / VSS, VREF+ = AN3 / VDD);
+  ADCON2 = ADCS2:0 (FOSC/2,8,32,FRC,4,16,64,FRC), ACQT (ignored: no
+  acquisition-time model), ADFM (left/right justify).
+- `<adc>` bound in `p18F4520_perif.xml` on AN0–AN12 (RA0-A3, RA5, RE0-2,
+  RB0-4) with VREF pins RA3/RA2. The `GO/DONE` bit alias is needed by
+  `PicAdc::setup()`.
+- Test `18F4520_test10`: 2.5 V on AN0 (Voltage Source, via a Node),
+  left-justified ADRESH expected 0x7F (2.5/5 * 255 = 127.5 truncated).
+- Bugs found and fixed while doing this: see `pic18-bug-report.md`
+  (BUG-4 GO/DONE alias, BUG-5 ADCS prescaler order).
+- Not implemented: acquisition time (ACQT), ADC interrupt timing
+  details beyond "raise at end of conversion", ADCON1 PCFG POR defaults
+  depending on PBADEN.
+
+Still post-v1: comparators/CVR, VREF, PSP, HLVD, ECCP multi-output
 modes + auto-shutdown, CCP2MX mux, I2C functional test, XINST, sibling
 devices (18F4620, 18F45K20/25K22, USB parts).

@@ -169,3 +169,24 @@ class PicAdc3 : public PicAdc
 
     protected:
 };
+
+// PIC18F4520 ADC: ADCON0 = ADON, GO/DONE, CHS3-0; ADCON1 = PCFG3-0, VCFG0/1;
+// ADCON2 = ADCS2-0, ACQT3-0, ADFM.
+class PicAdc18 : public PicAdc
+{
+    public:
+        PicAdc18( eMcu* mcu, QString name );
+        ~PicAdc18();
+
+        virtual void setup() override;
+        virtual void configureA( uint8_t newADCON0 ) override;
+        virtual void configureB( uint8_t newADCON1 ) override;
+        virtual void configureC( uint8_t newADCON2 ) override;
+
+    protected:
+        virtual void updtVref() override;
+
+        regBits_t m_PCFG;
+        regBits_t m_VCFG;
+        uint8_t m_vcfg;
+};

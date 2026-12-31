@@ -20,6 +20,7 @@ PicAdc* PicAdc::createAdc( eMcu* mcu, QString name, int type )
         case 10: return new PicAdc10( mcu, name ); break;
         case 11: return new PicAdc11( mcu, name ); break;
         case 20: return new PicAdc20( mcu, name ); break;
+        case 30: return new PicAdc18( mcu, name ); break; // PIC18F4520
         default: return nullptr;
    }
 }
@@ -420,5 +421,73 @@ PicAdc3::PicAdc3( eMcu* mcu, QString name )
 {
 }
 PicAdc3::~PicAdc3(){}
+
+//------------------------------------------------------
+//-- PIC ADC Type 30 p18F4520 --------------------------
+
+PicAdc18::PicAdc18( eMcu* mcu, QString name )
+        : PicAdc( mcu, name )
+{
+    m_vcfg = 0;
+    m_mode = 0xFF; // force PCFG decode on first ADCON1 write
+}
+
+PicAdc18::~PicAdc18(){}
+
+void PicAdc18::setup()
+{
+    PicAdc::setup();
+
+    m_ADSC = getRegBits("ADCS0,ADCS1,ADCS2", m_mcu ); // in ADCON2
+    m_CHS  = getRegBits("CHS0,CHS1,CHS2,CHS3", m_mcu ); // in ADCON0
+    m_PCFG = getRegBits("PCFG0,PCFG1,PCFG2,PCFG3", m_mcu ); // in ADCON1
+    m_VCFG = getRegBits("VCFG0,VCFG1", m_mcu ); // in ADCON1
+}
+
+void PicAdc18::configureA( uint8_t newADCON0 ) // ADCON0: ADON, GO/DONE, CHS
+{
+    m_enabled = getRegBitsBool( newADCON0, m_ADON );
+    m_channel = getRegBitsVal(  newADCON0, m_CHS );
+
+    bool convert = getRegBitsBool( newADCON0, m_GODO );
+    if( !m_converting && convert ) startConversion();
+}
+
+void PicAdc18::configureB( uint8_t newADCON1 ) // ADCON1: PCFG, VCFG
+{
+    m_vcfg = getRegBitsVal( newADCON1, m_VCFG );
+
+    uint8_t mode = getRegBitsVal( newADCON1, m_PCFG );
+    if( mode == m_mode ) return;
+    m_mode = mode;
+
+    // PCFG analog channels (4520, pin list is in AN0..AN12 order):
+    // 0,1,2 = all analog; 3..14 = AN0..AN(15-mode) analog; 15 = none.
+    uint16_t analog;
+    if( mode <= 2 )       analog = 0x1FFF;
+    else if( mode == 15 ) analog = 0;
+    else                  analog = (1 << (15 - mode)) - 1;
+
+    for( uint i=0; i<m_adcPin.size(); ++i )
+        if( m_adcPin[i] ) m_adcPin[i]->setAnalog( (analog >> i) & 1 );
+}
+
+void PicAdc18::configureC( uint8_t newADCON2 ) // ADCON2: ADCS, ACQT, ADFM
+{
+    m_leftAdjust = !getRegBitsBool( newADCON2, m_ADFM );
+
+    // ADCS2:0 -> FOSC/2, FOSC/8, FOSC/32, FRC, FOSC/4, FOSC/16, FOSC/64, FRC
+    // (FRC is 011 and 111; the XML prescaler list holds 0 for those).
+    uint8_t prs = getRegBitsVal( newADCON2, m_ADSC );
+    m_adcClock = (prs == 3 || prs == 7);
+    if( m_adcClock ) m_convTime = 4*12*1e6;
+    else             m_convTime = m_mcu->psInst()*12*m_prescList[prs];
+}
+
+void PicAdc18::updtVref()
+{
+    m_vRefP = (m_vcfg & 1 && m_pRefPin) ? m_pRefPin->getVoltage() : m_mcu->vdd();
+    m_vRefN = (m_vcfg & 2 && m_nRefPin) ? m_nRefPin->getVoltage() : 0;
+}
 
 

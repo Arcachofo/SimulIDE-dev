@@ -85,6 +85,13 @@
       <trunit type="rx" pin="PORTC7" register="RCREG" interrupt="USART_R" />
   </usart>
 
+  <adc name="ADC" type="30" bits="10" configregsA="ADCON0" configregsB="ADCON1" configregsC="ADCON2"
+                  dataregs="ADRESL,ADRESH"
+                  interrupt="AD"
+                  prescalers="2,8,32,0,4,16,64,0"
+                  adcpins="PORTA0,PORTA1,PORTA2,PORTA3,PORTA5,PORTE0,PORTE1,PORTE2,PORTB2,PORTB3,PORTB1,PORTB4,PORTB0"
+                  vrefpins="PORTA3,PORTA2"/>
+
   <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
                   dataregs="EEDATA"
                   addressreg="EEADR"

@@ -44,6 +44,34 @@ plugin as a whole, not only PIC18.
   safe for every core).
 - **Fixed in:** `290488c9`
 
+### BUG-4 — PIC18 ADC never started: GO/DONE bit alias missing
+- **Severity:** High for PIC18 ADC (conversions silently never start)
+- **Location:** `plugins/pic/resources/PIC/p18F45x0/p18F4520_regs.xml`
+  (ADCON0 `bits=`)
+- **Found by:** `18F4520_test10` — firmware polled GO/DONE forever.
+- **Root cause:** `PicAdc::setup()` looks up the bit name `GO/DONE`.
+  The XML declared the bit as `GO|NOT_DONE`, which only creates the
+  aliases `GO` and `NOT_DONE`. `getRegBits("GO/DONE")` therefore returned
+  mask 0, so `getRegBitsBool` was always false and `startConversion()`
+  was never reached.
+- **Fix:** bits attribute changed to `GO|GO/DONE|NOT_DONE`.
+- **Fixed in:** ADC commit (see git log)
+
+### BUG-5 — PIC18 ADC clock prescaler table in PIC14 order
+- **Severity:** Medium (wrong conversion time, and FRC not recognised)
+- **Location:** `plugins/pic/resources/PIC/p18F45x0/p18F4520_perif.xml`
+  (`<adc ... prescalers=>`), `plugins/pic/src/picadc.cpp`
+  (`PicAdc18::configureC`)
+- **Found by:** code review while debugging BUG-4.
+- **Root cause:** the list was copied from the PIC14 ADC order
+  (`2,4,8,0,32,64,128,0`). PIC18 ADCS2:0 is FOSC/2, FOSC/8, FOSC/32,
+  FRC, FOSC/4, FOSC/16, FOSC/64, FRC. The base `PicAdc::setAdcClock`
+  also treats only index 3 as FRC, so index 7 would have been treated as
+  a divider of 0.
+- **Fix:** prescalers `2,8,32,0,4,16,64,0`; `PicAdc18::configureC`
+  computes the clock itself, treating 3 and 7 as FRC.
+- **Fixed in:** ADC commit (see git log)
+
 ---
 
 ## Observed, not fixed (plugin)

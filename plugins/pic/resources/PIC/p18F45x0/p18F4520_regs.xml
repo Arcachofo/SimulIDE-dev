@@ -61,7 +61,7 @@
 
       <register name="ADCON2" addr="0xFC0" bits="ADCS0,ADCS1,ADCS2,ACQT0,ACQT1,ACQT2,ACQT3,ADFM"/>
       <register name="ADCON1" addr="0xFC1" reset="00001111" bits="PCFG0,PCFG1,PCFG2,PCFG3,VCFG0,VCFG1,0,0"/>
-      <register name="ADCON0" addr="0xFC2" bits="ADON,GO|NOT_DONE,CHS0,CHS1,CHS2,CHS3,0,0"/>
+      <register name="ADCON0" addr="0xFC2" bits="ADON,GO|GO/DONE|NOT_DONE,CHS0,CHS1,CHS2,CHS3,0,0"/>
       <register name="ADRESL" addr="0xFC3" bits=""/>
       <register name="ADRESH" addr="0xFC4" bits=""/>
 
