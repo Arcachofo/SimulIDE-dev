@@ -58,7 +58,7 @@ void TftController::displayReset()
     m_TFA = 0;      // Top Fixed Area
     m_BFA = 0;      // Bottom Fixed Area
     m_VSP = 0;      // Vertical Scrolling Pointer
-    m_VSA = m_maxY; // Vertical Scrolling Area
+    m_VSA = m_maxY+1; // Vertical Scrolling Area
 
     m_dataIndex = 0;
     m_data   = 0;
@@ -369,20 +369,20 @@ void TftController::printImage()
     for( int row=0; row<m_height; ++row )
     {
         int y = row*2;
-        int yRAM = row;
+        int yRAM = row+m_offsetY;         // Scroll parameters are RAM lines
         if( m_VSP > 0 )
         {
-            if( row >= m_TFA && row < m_width-m_BFA )
+            int scrollEnd = m_TFA+m_VSA;
+            if( yRAM >= m_TFA && yRAM < scrollEnd )
             {
-                int srcollEnd = m_TFA+m_VSA-1;
-                yRAM = m_VSP+row-m_TFA;
-                if     ( yRAM > srcollEnd ) yRAM -= m_VSA;
-                //else if( yRAM < 0   ) yRAM += 320;
+                yRAM += m_VSP-m_TFA;
+                if( yRAM >= scrollEnd ) yRAM -= m_VSA;
+                yRAM %= m_maxY+1;         // Wrong parameters: don't read out of RAM
             }
         }
         for( int col=0; col<m_width; ++col )
         {
-            uint32_t pixel = getPixel( col, row );
+            uint32_t pixel = getPixel( col, yRAM-m_offsetY );
             painter.fillRect( col*2, y, 2, 2, QColor(pixel).rgb() );
         }
     }
