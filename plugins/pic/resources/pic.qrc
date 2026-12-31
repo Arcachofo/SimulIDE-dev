@@ -129,9 +129,14 @@
     <file>PIC/packages/20pin.package</file>
     <file>PIC/packages/28pin.package</file>
     <file>PIC/packages/40pin.package</file>
+    <file>PIC/p18F4520.mcu</file>
+    <file>PIC/p18F45x0/p18F4520_int.xml</file>
+    <file>PIC/p18F45x0/p18F4520_perif.xml</file>
+    <file>PIC/p18F45x0/p18F4520_regs.xml</file>
     <file>PIC/pic/pic12_regs.xml</file>
     <file>PIC/pic/pic14e_regs.xml</file>
     <file>PIC/pic/pic14_regs.xml</file>
+    <file>PIC/pic/pic18_regs.xml</file>
     <file>PIC/pic/types.txt</file>
     <file>pics.xml</file>
 </qresource>

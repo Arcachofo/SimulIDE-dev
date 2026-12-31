@@ -1,0 +1,64 @@
+<parts>
+  <!-- v1 scope: ports + timers + interrupts. Other SFRs are declared
+       (storage) in p18F4520_regs.xml but no modules bound yet. -->
+
+  <port name="PORTA" pins="8" outreg="PORTA,LATA" dirreg="!TRISA">
+  </port>
+
+  <port name="PORTB" pins="8" outreg="PORTB,LATB" dirreg="!TRISB">
+    <interrupt name="RB" mask="11111111"/>
+    <extint    name="INT"  pin="PORTB0" configbits="INTEDG0"/>
+    <extint    name="INT1" pin="PORTB1" configbits="INTEDG1"/>
+    <extint    name="INT2" pin="PORTB2" configbits="INTEDG2"/>
+  </port>
+
+  <port name="PORTC" pins="8" outreg="PORTC,LATC" dirreg="!TRISC">
+  </port>
+
+  <port name="PORTD" pins="8" outreg="PORTD,LATD" dirreg="!TRISD">
+  </port>
+
+  <port name="PORTE" pins="4" outreg="PORTE,LATE" dirreg="!TRISE" inpmask="00001000" resetpin="PORTE3">
+  </port>
+
+  <intosc name="intosc" type="00" configregsA="OSCCON"
+                        clockpins="PORTA6,PORTA7" />
+
+  <timer name="TIMER0" type="800" configregsA="T0CON"
+                       counter="TMR0L,TMR0H"
+                       clockpin="PORTA4"
+                       interrupt="TMR0"
+                       prescalers="2,4,8,16,32,64,128,256"/>
+
+  <timer name="TIMER1" type="160" configregsA="T1CON"
+                       counter="TMR1L,TMR1H"
+                       clockpin="PORTC0"
+                       interrupt="TMR1"
+                       prescalers="1,2,4,8"/>
+
+  <timer name="TIMER2" type="820" configregsA="T2CON" configregsB="PR2"
+                       counter="TMR2"
+                       interrupt="TMR2"
+                       prescalers="1,4,16,16"/>
+
+  <timer name="TIMER3" type="830" configregsA="T3CON"
+                       counter="TMR3L,TMR3H"
+                       clockpin="PORTC0"
+                       interrupt="TMR3"
+                       prescalers="1,2,4,8"/>
+
+  <wdt name="WDT" type="01" configregsA="WDTCON"
+                  prescalers="1"/>
+
+  <configwords name="cfgWord" type="06">
+    <word name="CONFIG1" address="0x180000" value="0xFFFF" />
+    <word name="CONFIG2" address="0x180001" value="0xFFFF" />
+    <word name="CONFIG3" address="0x180002" value="0xFFFF" />
+    <word name="CONFIG4" address="0x180003" value="0xFFFF" />
+    <word name="CONFIG5" address="0x180004" value="0xFFFF" />
+    <word name="CONFIG6" address="0x180005" value="0xFFFF" />
+    <word name="CONFIG7" address="0x180006" value="0xFFFF" />
+    <word name="CONFIG8" address="0x180007" value="0xFFFF" />
+  </configwords>
+
+</parts>

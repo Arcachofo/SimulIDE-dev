@@ -18,12 +18,14 @@
 #include "pic12core.h"
 #include "pic14core.h"
 #include "pic14ecore.h"
+#include "pic18core.h"
 #include "picport.h"
 #include "pictimer.h"
 #include "picccpunit.h"
 #include "picicunit.h"
 #include "picinterrupt.h"
 #include "pic14einterrupt.h"
+#include "pic18interrupt.h"
 #include "picusart.h"
 #include "picmssp.h"
 #include "pictwi.h"
@@ -49,6 +51,7 @@ Cpu8bits* PicCreator::createCore( eMcu* eMcu )
     if( m_core == "Pic12" )  return new Pic12Core( eMcu );
     if( m_core == "Pic14" )  return new Pic14Core( eMcu );
     if( m_core == "Pic14e" ) return new Pic14eCore( eMcu );
+    if( m_core == "Pic18" )  return new Pic18Core( eMcu );
     return nullptr;
 }
 
@@ -132,6 +135,7 @@ int PicCreator::progMemValue()
     if     ( m_core == "Pic12" )  return 0x0FFF;
     else if( m_core == "Pic14" )  return 0x3FFF;
     else if( m_core == "Pic14e" ) return 0x3FFF;
+    else if( m_core == "Pic18" )  return 0xFFFF;
 
     return 0xFFFF;
 }
@@ -207,5 +211,6 @@ Interrupt* PicCreator::newInterrupt( QString intName, uint16_t intVector )
 {
     if     ( m_core == "Pic14" ) return new PicInterrupt( intName, intVector, m_eMcu );
     else if( m_core == "Pic14e") return new Pic14eInterrupt( intName, intVector, m_eMcu );
+    else if( m_core == "Pic18" ) return new Pic18Interrupt( intName, intVector, m_eMcu );
     return nullptr;
 }

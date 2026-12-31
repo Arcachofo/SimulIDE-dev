@@ -77,3 +77,14 @@ class PicConfigWord05 : public PicConfigWord
 
         virtual bool setCfgWord( uint16_t addr, uint16_t data ) override;
 };
+
+// PIC18F4520: config bytes at 0x300000.. (word addrs 0x180000..., truncated
+// to uint16_t by the host ConfigWord API: 0x0000, 0x0001, ...)
+class PicConfigWord06 : public PicConfigWord
+{
+    public:
+        PicConfigWord06( eMcu* mcu, QString name );
+        ~PicConfigWord06();
+
+        virtual bool setCfgWord( uint16_t addr, uint16_t data ) override;
+};

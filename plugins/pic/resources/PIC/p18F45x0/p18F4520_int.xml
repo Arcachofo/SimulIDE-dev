@@ -1,0 +1,32 @@
+<parts>
+    <!-- No enable= on <interrupts>: Pic18Core watches INTCON.GIEH/GIEL and
+         RCON.IPEN itself (dual global enables do not fit the host's single
+         global flag directly; see Pic18Core::updateGlobals).
+         All vectors are the HIGH vector in WORD addresses (byte 0x0008);
+         Pic18Interrupt selects low vector (word 0x000C, byte 0x0018) at
+         execute time from IPEN + the per-source IP bit.
+         Priority is assigned by Pic18Core from the IP bits (updatePriorities). -->
+    <interrupts>
+        <interrupt name="RESET"                                  priority="2" vector="0x0000"/>
+        <interrupt name="INT"    enable="INT0IE" flag="INT0IF"                vector="0x0004"/>
+        <interrupt name="RB"     enable="RBIE"   flag="RBIF"                  vector="0x0004"/>
+        <interrupt name="TMR0"   enable="TMR0IE" flag="TMR0IF"                vector="0x0004"/>
+        <interrupt name="INT1"   enable="INT1IE" flag="INT1IF"                vector="0x0004"/>
+        <interrupt name="INT2"   enable="INT2IE" flag="INT2IF"                vector="0x0004"/>
+        <interrupt name="TMR1"   enable="TMR1IE" flag="TMR1IF"                vector="0x0004"/>
+        <interrupt name="TMR2"   enable="TMR2IE" flag="TMR2IF"                vector="0x0004"/>
+        <interrupt name="CCP1"   enable="CCP1IE" flag="CCP1IF"                vector="0x0004"/>
+        <interrupt name="SSP"    enable="SSPIE"  flag="SSPIF"                 vector="0x0004"/>
+        <interrupt name="USART_T" enable="TXIE"  flag="TXIF"                  vector="0x0004"/>
+        <interrupt name="USART_R" enable="RCIE"  flag="RCIF"                  vector="0x0004"/>
+        <interrupt name="AD"     enable="ADIE"   flag="ADIF"                  vector="0x0004"/>
+        <interrupt name="PSP"    enable="PSPIE"  flag="PSPIF"                 vector="0x0004"/>
+        <interrupt name="CCP2"   enable="CCP2IE" flag="CCP2IF"                vector="0x0004"/>
+        <interrupt name="TMR3"   enable="TMR3IE" flag="TMR3IF"                vector="0x0004"/>
+        <interrupt name="HLVD"   enable="HLVDIE" flag="HLVDIF"                vector="0x0004"/>
+        <interrupt name="BCL"    enable="BCLIE"  flag="BCLIF"                 vector="0x0004"/>
+        <interrupt name="EE"     enable="EEIE"   flag="EEIF"                  vector="0x0004"/>
+        <interrupt name="CM"     enable="CMIE"   flag="CMIF"                  vector="0x0004"/>
+        <interrupt name="OSCF"   enable="OSCFIE" flag="OSCFIF"                vector="0x0004"/>
+    </interrupts>
+</parts>

@@ -51,6 +51,8 @@ class PicTimer0 : public PicTimer8bit
         regBits_t m_T0SE;
         regBits_t m_PSA;
         regBits_t m_PS;
+        regBits_t m_TMR0ON;   // PIC18 only (mask==0 on PIC14 OPTION)
+        regBits_t m_T08BIT;   // PIC18 only
 };
 
 class PicTimer2 : public PicTimer8bit
@@ -126,4 +128,22 @@ class PicTimer161 : public PicTimer16bit
     protected:
         virtual void configureClock() override;
         //virtual void sheduleEvents() override;
+};
+
+class PicTimer3 : public PicTimer16bit
+{
+    public:
+        PicTimer3( eMcu* mcu, QString name );
+        ~PicTimer3();
+
+        virtual void setup() override;
+        virtual void configureA( uint8_t NewT3CON ) override;
+
+    protected:
+        virtual void configureClock() override;
+
+        regBits_t m_TMR3ON;
+        regBits_t m_T3CKPS;
+        regBits_t m_TMR3CS;
+        regBits_t m_T3SYNC;
 };

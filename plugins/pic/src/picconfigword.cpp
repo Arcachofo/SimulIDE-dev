@@ -21,6 +21,7 @@ ConfigWord* PicConfigWord::createCfgWord( eMcu* mcu, QString name, QString type 
     else if( type == "03" ) return new PicConfigWord03( mcu, name ); // 10F20x
     else if( type == "04" ) return new PicConfigWord04( mcu, name ); // 16F182x
     else if( type == "05" ) return new PicConfigWord05( mcu, name ); // 12F50x
+    else if( type == "06" ) return new PicConfigWord06( mcu, name ); // 18F4520
     return nullptr;
 }
 
@@ -256,6 +257,71 @@ bool PicConfigWord05::setCfgWord( uint16_t addr, uint16_t data )
         }
         configWdt( data & 1<<2 );
         configRst( data & 1<<4 );
+    }
+    qDebug()<<"";
+    return true;
+}
+
+//-----------------------------
+// PIC18F4520 (type 06)
+// Hex loader pairs config bytes into words: byteAddr/2 = wordAddr.
+// Host ConfigWord API truncates addr to uint16_t, so:
+//   0x0000 = CONFIG1L | CONFIG1H<<8   (bytes 0x300000/1)
+//   0x0001 = CONFIG2L | CONFIG2H<<8   (bytes 0x300002/3)
+//   0x0002 = unused   | CONFIG3H<<8   (bytes 0x300004/5)
+//   0x0003 = CONFIG4L | CONFIG4H<<8   (bytes 0x300006/7)
+//   0x0004..0x0007  = CONFIG5..7 (code-protect, ignored; registered in XML
+//                      so the loader does not stop at unregistered words)
+
+PicConfigWord06::PicConfigWord06( eMcu* mcu, QString name )
+               : PicConfigWord( mcu, name )
+{
+}
+PicConfigWord06::~PicConfigWord06(){}
+
+bool PicConfigWord06::setCfgWord( uint16_t addr, uint16_t data )
+{
+    bool ok = ConfigWord::setCfgWord( addr, data );
+    if( !ok ) return true;
+
+    McuIntOsc* intOsc = m_mcu->intOsc();
+
+    if( addr == 0x0000 ) // CONFIG1H in high byte: FOSC<3:0> = bits 11-8
+    {
+        uint8_t fosc = (data >> 8) & 0x0F;
+        bool ioI = false; // RA7/OSC1 is general IO
+        bool ioO = false; // RA6/OSC2 is general IO
+        bool clO = false; // RA6/OSC2 outputs clock
+        QString msg = "      ";
+        switch( fosc ){
+            case 0:  msg += "LP osc:   Crystal OSC2/OSC1"; break;
+            case 1:  msg += "XT osc:   Crystal OSC2/OSC1"; break;
+            case 2:  msg += "HS osc:   Crystal OSC2/OSC1"; break;
+            case 3:  clO = true;       msg += "RC:       CLKOUT on RA6, RC on RA7"; break;
+            case 4:  clO = true;       msg += "EC:       CLKOUT on RA6, CLKIN on RA7"; break;
+            case 5:  ioO = true;       msg += "ECIO:     I/O on RA6, CLKIN on RA7"; break;
+            case 6:  msg += "HSPLL:    Crystal OSC2/OSC1, PLL x4";
+                     if( intOsc ) intOsc->setMultiplier( 4 );
+                     break;
+            case 7:  ioO = true;       msg += "RCIO:     I/O on RA6, RC on RA7"; break;
+            case 8:  ioI = ioO = true; msg += "INTOSCIO: I/O on RA6/RA7"; break;
+            case 9:  ioI = true; clO = true; msg += "INTOSC:   CLKOUT RA6, I/O RA7"; break;
+            default: clO = true;       msg += "RC:       CLKOUT on RA6, RC on RA7"; break;
+        }
+        qDebug()<<msg;
+        if( intOsc ) intOsc->configPins( ioI, ioO, clO );
+    }
+    else if( addr == 0x0001 ) // CONFIG2H in high byte: WDTEN = bit0
+    {
+        configWdt( (data >> 8) & 0x01 );
+    }
+    else if( addr == 0x0002 ) // CONFIG3H in high byte: MCLRE = bit7
+    {
+        configRst( (data >> 8) & 0x80 );
+    }
+    else if( addr == 0x0003 ) // CONFIG4L in low byte: XINST = bit6 (v1: log only)
+    {
+        if( data & 0x40 ) qDebug()<<"      XINST:    Enabled (not implemented, legacy decode used)";
     }
     qDebug()<<"";
     return true;

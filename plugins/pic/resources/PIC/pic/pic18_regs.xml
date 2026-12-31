@@ -1,0 +1,60 @@
+<parts>
+  <!-- PIC18 core SFRs. Canonical storage 0xFD8-0xFFF (4520 map).
+       Shadow registers are not data-addressable on PIC18; the dummy
+       regs at 0xF60-0xF62 exist only so the core can store FAST context. -->
+  <regblock name="SHAD" start="0x0F60" end="0x0F62">
+      <register name="WREG_SHAD"   addr="0xF60" bits=""/>
+      <register name="STATUS_SHAD" addr="0xF61" bits=""/>
+      <register name="BSR_SHAD"    addr="0xF62" bits=""/>
+  </regblock>
+
+  <regblock name="SFRC" start="0x0FD8" end="0x0FFF" streg="STATUS">
+      <register name="STATUS"  addr="0xFD8" reset="00000000" mask="00011111"
+                bits="C,DC,Z,OV,N,0,0,0"/>
+      <register name="FSR2L"   addr="0xFD9" bits=""/>
+      <register name="FSR2H"   addr="0xFDA" mask="00001111" bits=""/>
+      <register name="PLUSW2"  addr="0xFDB" bits=""/>
+      <register name="PREINC2" addr="0xFDC" bits=""/>
+      <register name="POSTDEC2" addr="0xFDD" bits=""/>
+      <register name="POSTINC2" addr="0xFDE" bits=""/>
+      <register name="INDF2"   addr="0xFDF" bits=""/>
+
+      <register name="BSR"     addr="0xFE0" reset="00000000" mask="00001111"
+                bits="BSR0,BSR1,BSR2,BSR3,0,0,0,0"/>
+      <register name="FSR1L"   addr="0xFE1" bits=""/>
+      <register name="FSR1H"   addr="0xFE2" mask="00001111" bits=""/>
+      <register name="PLUSW1"  addr="0xFE3" bits=""/>
+      <register name="PREINC1" addr="0xFE4" bits=""/>
+      <register name="POSTDEC1" addr="0xFE5" bits=""/>
+      <register name="POSTINC1" addr="0xFE6" bits=""/>
+      <register name="INDF1"   addr="0xFE7" bits=""/>
+
+      <register name="WREG"    addr="0xFE8" bits=""/>
+      <register name="FSR0L"   addr="0xFE9" bits=""/>
+      <register name="FSR0H"   addr="0xFEA" mask="00001111" bits=""/>
+      <register name="PLUSW0"  addr="0xFEB" bits=""/>
+      <register name="PREINC0" addr="0xFEC" bits=""/>
+      <register name="POSTDEC0" addr="0xFED" bits=""/>
+      <register name="POSTINC0" addr="0xFEE" bits=""/>
+      <register name="INDF0"   addr="0xFEF" bits=""/>
+
+      <register name="INTCON3" addr="0xFF0" bits="INT1IF,INT2IF,0,INT1IE,INT2IE,0,INT1IP,INT2IP"/>
+      <register name="INTCON2" addr="0xFF1" bits="RBIP,INT0IP,TMR0IP,0,INTEDG2,INTEDG1,INTEDG0,RBPU"/>
+      <register name="INTCON"  addr="0xFF2" bits="RBIF,INT0IF,TMR0IF,RBIE,INT0IE,TMR0IE,GIEL|PEIE,GIEH|GIE"/>
+      <register name="PRODL"   addr="0xFF3" bits=""/>
+      <register name="PRODH"   addr="0xFF4" bits=""/>
+      <register name="TABLAT"  addr="0xFF5" bits=""/>
+      <register name="TBLPTRL" addr="0xFF6" bits=""/>
+      <register name="TBLPTRH" addr="0xFF7" bits=""/>
+      <register name="TBLPTRU" addr="0xFF8" mask="00011111" bits=""/>
+      <register name="PCL"     addr="0xFF9" bits=""/>
+      <register name="PCLATH"  addr="0xFFA" bits=""/>
+      <register name="PCLATU"  addr="0xFFB" mask="00011111" bits=""/>
+      <register name="STKPTR"  addr="0xFFC" bits="SP0,SP1,SP2,SP3,SP4,0,STKUNF,STKFUL"/>
+      <register name="TOSL"    addr="0xFFD" bits=""/>
+      <register name="TOSH"    addr="0xFFE" bits=""/>
+      <register name="TOSU"    addr="0xFFF" mask="00011111" bits=""/>
+  </regblock>
+
+  <sleep name="SLEEP"/>
+</parts>

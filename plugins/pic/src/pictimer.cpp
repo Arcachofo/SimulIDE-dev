@@ -15,6 +15,7 @@ McuTimer* PicTimer::createTimer( eMcu* mcu, QString name, int type  ) // Static
     //else if( type == 821 ) return new AvrTimer821( mcu, name );
     else if( type == 160 ) return new PicTimer160( mcu, name );
     else if( type == 161 ) return new PicTimer161( mcu, name );
+    else if( type == 830 ) return new PicTimer3( mcu, name );   // PIC18 TMR3
     return nullptr;
 }
 
@@ -90,18 +91,32 @@ void PicTimer0::setup()
     m_T0SE = getRegBits("T0SE", m_mcu );
     m_PSA  = getRegBits("PSA", m_mcu );
     m_PS   = getRegBits("PS0,PS1,PS2", m_mcu );
+    m_TMR0ON = getRegBits("TMR0ON", m_mcu );  // PIC18 T0CON only (mask 0 on PIC14)
+    m_T08BIT = getRegBits("T08BIT", m_mcu );  // PIC18 T0CON only
 }
 
 void PicTimer0::initialize()
 {
     PicTimer::initialize();
 
-    m_running = true;
+    if( m_TMR0ON.mask ) m_running = getRegBitsBool( m_TMR0ON );
+    else                m_running = true;
     sheduleEvents();
 }
 
 void PicTimer0::configureA( uint8_t NewOPTION )
 {
+    if( m_T08BIT.mask ) // PIC18: switch 8/16-bit count range
+    {
+        uint16_t newMax = getRegBitsBool( NewOPTION, m_T08BIT ) ? 0x00FF : 0xFFFF;
+        if( newMax != m_maxCount ){
+            updtCount();
+            m_maxCount  = newMax;
+            m_ovfMatch  = newMax;
+            m_ovfPeriod = newMax + 1;
+        }
+    }
+
     uint8_t ps = getRegBitsVal( NewOPTION, m_PS );
 
     if( getRegBitsBool( NewOPTION, m_PSA ) )
@@ -120,6 +135,12 @@ void PicTimer0::configureA( uint8_t NewOPTION )
         enableExtClock( mode );
     }
     else sheduleEvents();
+
+    if( m_TMR0ON.mask ) // PIC18: TMR0ON bit in T0CON
+    {
+        bool en = getRegBitsBool( NewOPTION, m_TMR0ON );
+        if( en != m_running ) enable( en );
+    }
 }
 
 //--------------------------------------------------
@@ -279,8 +300,47 @@ void PicTimer161::configureClock()
         break;
     case 3: break;
         /// TODO: Timer1 clock source is Capacitive Sensing Oscillator (CAPOSC)
-    }
+    } 
 
 
+}
+
+//--------------------------------------------------
+// TIMER 3 (PIC18) ---------------------------------
+
+PicTimer3::PicTimer3( eMcu* mcu, QString name)
+           : PicTimer16bit( mcu, name )
+{
+}
+
+PicTimer3::~PicTimer3(){}
+
+void PicTimer3::setup()
+{
+    m_TMR3ON = getRegBits("TMR3ON", m_mcu );
+    m_T3CKPS = getRegBits("T3CKPS0,T3CKPS1", m_mcu );
+    m_TMR3CS = getRegBits("TMR3CS", m_mcu );
+    m_T3SYNC = getRegBits("T3SYNC", m_mcu );
+}
+
+void PicTimer3::configureA( uint8_t NewT3CON )
+{
+    m_t1sync = getRegBitsVal( NewT3CON, m_T3SYNC ) ? 0 : 1; // used for sleep mode
+    m_t1Osc  = false;                                        // no T1OSCEN equivalent
+
+    uint8_t ps = getRegBitsVal( NewT3CON, m_T3CKPS );
+    setPrescIndex( ps );
+
+    m_mode = getRegBitsVal( NewT3CON, m_TMR3CS );
+    configureClock();
+
+    bool en = getRegBitsBool( NewT3CON, m_TMR3ON );
+    if( en != m_running ) enable( en );
+}
+
+void PicTimer3::configureClock()
+{
+    m_psPerTick = m_prescaler*m_mcu->psInst();
+    enableExtClock( m_mode == 1 ); // TMR3CS=1: external clock on RC0/T13CKI
 }
 
