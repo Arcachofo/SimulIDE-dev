@@ -1,13 +1,6 @@
 <parts>
-  <!-- PIC18 core SFRs. Canonical storage 0xFD8-0xFFF (4520 map).
-       Shadow registers are not data-addressable on PIC18; the dummy
-       regs at 0xF60-0xF62 exist only so the core can store FAST context. -->
-  <regblock name="SHAD" start="0x0F60" end="0x0F62">
-      <register name="WREG_SHAD"   addr="0xF60" bits=""/>
-      <register name="STATUS_SHAD" addr="0xF61" bits=""/>
-      <register name="BSR_SHAD"    addr="0xF62" bits=""/>
-  </regblock>
-
+  <!-- PIC18 core SFRs, 0xFD8-0xFFF (common to the 45xx/46xx family).
+       FAST shadow registers are kept inside Pic18Core, not in data memory. -->
   <regblock name="SFRC" start="0x0FD8" end="0x0FFF" streg="STATUS">
       <register name="STATUS"  addr="0xFD8" reset="00000000" mask="00011111"
                 bits="C,DC,Z,OV,N,0,0,0"/>

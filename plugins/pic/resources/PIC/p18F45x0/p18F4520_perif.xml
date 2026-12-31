@@ -97,7 +97,7 @@
 
   <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
                   dataregs="EEDATA"
-                  addressreg="EEADR"
+                  addressreg="EEADR,EEADRH"
                   interrupt="EE" />
 
   <wdt name="WDT" type="01" configregsA="WDTCON"

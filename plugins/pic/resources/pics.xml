@@ -52,6 +52,7 @@
     </itemset>
     <itemset category="PIC/p18F" type="MCU">
         <item name="p18F4520" package="PIC/packages/40pin" data="PIC/p18F4520"></item>
+        <item name="p18F4620" package="PIC/packages/40pin" data="PIC/p18F4620"></item>
     </itemset>
     <itemset category="PIC/p16F (Enhanced)" type="MCU">
         <item name="p16F1823" package="PIC/packages/14pin" data="PIC/p16F1823"></item>

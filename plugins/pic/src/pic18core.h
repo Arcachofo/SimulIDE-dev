@@ -112,9 +112,9 @@ class Pic18Core : public Mcu8bits
         uint8_t* m_RCON;
         uint8_t* m_FSR_L[3];
         uint8_t* m_FSR_H[3];
-        uint8_t* m_WREG_SHAD;
-        uint8_t* m_STATUS_SHAD;
-        uint8_t* m_BSR_SHAD;
+        uint8_t m_WREG_SHAD;     // FAST shadow context (not data-addressable on PIC18)
+        uint8_t m_STATUS_SHAD;
+        uint8_t m_BSR_SHAD;
 
         uint16_t m_PCLaddr;
         uint16_t m_PCLATHaddr;

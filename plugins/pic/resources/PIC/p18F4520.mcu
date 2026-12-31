@@ -5,6 +5,7 @@
 
     <include file="pic/pic18_regs.xml" />
     <include file="p18F45x0/p18F4520_regs.xml" />
+    <include file="p18F45x0/p18F4520_ram.xml" />
     <include file="p18F45x0/p18F4520_int.xml" />
     <include file="p18F45x0/p18F4520_perif.xml" />
 

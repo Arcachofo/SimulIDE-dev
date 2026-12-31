@@ -1,0 +1,12 @@
+<!DOCTYPE SimulIDE>
+
+<mcu name="p18F4620" core="Pic18" data="4096" prog="32768" progword="2" eeprom="1024"
+            inst_cycle="4" freq="40000000">
+
+    <include file="pic/pic18_regs.xml" />
+    <include file="p18F45x0/p18F4520_regs.xml" />
+    <include file="p18F45x0/p18F4620_ram.xml" />
+    <include file="p18F45x0/p18F4520_int.xml" />
+    <include file="p18F45x0/p18F4520_perif.xml" />
+
+</mcu>

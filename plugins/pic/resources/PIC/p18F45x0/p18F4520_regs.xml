@@ -30,10 +30,11 @@
       <register name="PIR2" addr="0xFA1" mask="11110111" bits="CCP2IF,TMR3IF,HLVDIF,BCLIF,EEIF,0,CMIF,OSCFIF"/>
       <register name="IPR2" addr="0xFA2" mask="11110111" bits="CCP2IP,TMR3IP,HLVDIP,BCLIP,EEIP,0,CMIP,OSCFIP"/>
 
-      <register name="EECON1" addr="0xFA6" bits="0,RD,WR,WREN,WRERR,FREE,CFGS,EEPGD"/>
+      <register name="EECON1" addr="0xFA6" bits="RD,WR,WREN,WRERR,FREE,0,CFGS,EEPGD"/>
       <register name="EECON2" addr="0xFA7" bits=""/>
       <register name="EEDATA" addr="0xFA8" bits=""/>
       <register name="EEADR"  addr="0xFA9" bits=""/>
+      <register name="EEADRH" addr="0xFAA" mask="00000011" bits=""/>
 
       <register name="RCSTA" addr="0xFAB" bits="RX9D,OERR,FERR,ADDEN,CREN,SREN,RX9,SPEN"/>
       <register name="TXSTA" addr="0xFAC" bits="TX9D,TRMT,BRGH,SENDB,SYNC,TXEN,TX9,CSRC"/>
@@ -42,7 +43,7 @@
       <register name="SPBRG" addr="0xFAF" bits=""/>
       <register name="SPBRGH" addr="0xFB0" bits=""/>
 
-      <register name="T3CON" addr="0xFB1" bits="TMR3ON,TMR3CS,T3SYNC,T3CCP2,T3CKPS0,T3CKPS1,T3CCP1,RD16"/>
+      <register name="T3CON" addr="0xFB1" bits="TMR3ON,TMR3CS,T3SYNC,T3CCP1,T3CKPS0,T3CKPS1,T3CCP2,RD16"/>
       <register name="TMR3L" addr="0xFB2" bits=""/>
       <register name="TMR3H" addr="0xFB3" bits=""/>
 
@@ -61,7 +62,7 @@
       <register name="CCPR1L"  addr="0xFBE" bits=""/>
       <register name="CCPR1H"  addr="0xFBF" bits=""/>
 
-      <register name="ADCON2" addr="0xFC0" bits="ADCS0,ADCS1,ADCS2,ACQT0,ACQT1,ACQT2,ACQT3,ADFM"/>
+      <register name="ADCON2" addr="0xFC0" bits="ADCS0,ADCS1,ADCS2,ACQT0,ACQT1,ACQT2,0,ADFM"/>
       <register name="ADCON1" addr="0xFC1" reset="00001111" bits="PCFG0,PCFG1,PCFG2,PCFG3,VCFG0,VCFG1,0,0"/>
       <register name="ADCON0" addr="0xFC2" bits="ADON,GO|GO/DONE|NOT_DONE,CHS0,CHS1,CHS2,CHS3,0,0"/>
       <register name="ADRESL" addr="0xFC3" bits=""/>
@@ -86,7 +87,7 @@
       <register name="WDTCON" addr="0xFD1" mask="00000001" bits="SWDTEN,0,0,0,0,0,0,0"/>
       <register name="HLVDCON" addr="0xFD2" bits="HLVDL0,HLVDL1,HLVDL2,HLVDL3,HLVDEN,0,0,0"/>
       <register name="OSCCON" addr="0xFD3" reset="01100000" mask="11110011"
-                bits="SCS0|SCS,SCS1,FLTS,IOFS,IRCF0,IRCF1,IRCF2,IDLEN"/>
+                bits="SCS0|SCS,SCS1,IOFS,OSTS,IRCF0,IRCF1,IRCF2,IDLEN"/>
 
       <register name="T0CON" addr="0xFD5"
                 bits="PS0|T0PS0,PS1|T0PS1,PS2|T0PS2,PSA,T0SE,T0CS,T08BIT,TMR0ON"/>
@@ -94,12 +95,4 @@
       <register name="TMR0H" addr="0xFD7" bits=""/>
   </regblock>
 
-  <!-- 1536 bytes GPR: banks 0-5 contiguous 0x000-0x5FF.
-       Access Bank RAM is bank0 low half 0x000-0x07F (core resolves). -->
-  <datablock name="RAM0" start="0x0000" end="0x00FF"/>
-  <datablock name="RAM1" start="0x0100" end="0x01FF"/>
-  <datablock name="RAM2" start="0x0200" end="0x02FF"/>
-  <datablock name="RAM3" start="0x0300" end="0x03FF"/>
-  <datablock name="RAM4" start="0x0400" end="0x04FF"/>
-  <datablock name="RAM5" start="0x0500" end="0x05FF"/>
 </parts>

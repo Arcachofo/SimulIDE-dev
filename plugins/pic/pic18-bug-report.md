@@ -72,6 +72,23 @@ plugin as a whole, not only PIC18.
   computes the clock itself, treating 3 and 7 as FRC.
 - **Fixed in:** ADC commit (see git log)
 
+### BUG-7 — EECON1 bit positions wrong (RD/WR/WREN)
+- **Severity:** High for EEPROM (writes/reads hit the wrong bits)
+- **Location:** `plugins/pic/resources/PIC/p18F45x0/p18F4520_regs.xml`
+- **Found by:** comparing the register XML with the 18F4620/18F4520 bit map
+  while adding the 4620. `18F4520_test9` did not catch it: the test firmware
+  used the same wrong bit numbers as the XML.
+- **Root cause:** EECON1 was declared `0,RD,WR,WREN,...` (RD at bit 1).
+  Datasheet: `RD` bit 0, `WR` bit 1, `WREN` bit 2, `WRERR` bit 3,
+  `FREE` bit 4, `CFGS` bit 6, `EEPGD` bit 7.
+- **Fix:** bit list corrected. `make_mssp_tests.py` test9 regenerated to
+  set WREN/WR/RD at the datasheet positions. Test9 still passes.
+- **Fixed in:** sibling-device commit (see git log)
+
+Same review also corrected T3CON (`T3CCP1` bit 3, `T3CCP2` bit 6),
+OSCCON (`IOFS` bit 2, `OSTS` bit 3) and ADCON2 (bit 6 unimplemented,
+`ADFM` bit 7). Those bits were unused by the bound modules.
+
 ### BUG-6 — CMCON and CVRCON bit positions wrong in the 4520 register XML
 - **Severity:** Medium (comparator/CVREF would read and write the wrong bits)
 - **Location:** `plugins/pic/resources/PIC/p18F45x0/p18F4520_regs.xml`

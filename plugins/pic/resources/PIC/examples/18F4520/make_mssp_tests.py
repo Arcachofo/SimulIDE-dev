@@ -51,12 +51,12 @@ c.lab('main')
 c.MOVLW(0); c.MOVWF(TRISA)
 c.MOVLW(0x55); c.MOVWF(EEADR)
 c.MOVLW(0xA6); c.MOVWF(EEDATA)
-c.BSF(EECON1,3)                    # WREN
+c.BSF(EECON1,2)                    # WREN (EECON1 bit2)
 c.MOVLW(0x55); c.MOVWF(EECON2)
 c.MOVLW(0xAA); c.MOVWF(EECON2)
-c.BSF(EECON1,2)                    # WR
-c.lab('pollw'); c.BTFSC(EECON1,2); c.BRA('pollw')  # loop while WR=1
-c.BSF(EECON1,1)                    # RD=1
+c.BSF(EECON1,1)                    # WR   (EECON1 bit1)
+c.lab('pollw'); c.BTFSC(EECON1,1); c.BRA('pollw')  # loop while WR=1
+c.BSF(EECON1,0)                    # RD=1 (EECON1 bit0)
 c.MOVF(EEDATA,0); c.MOVWF(LATA)
 c.lab('spin'); c.BRA('spin')
 c.resolve()

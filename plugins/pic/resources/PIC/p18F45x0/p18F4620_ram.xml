@@ -1,0 +1,19 @@
+<parts>
+  <!-- PIC18F4620: 3968 bytes GPR, banks 0-14, 0x000-0xF7F.
+       Access Bank RAM is 0x000-0x07F (core resolves). -->
+  <datablock name="RAM0"  start="0x0000" end="0x00FF"/>
+  <datablock name="RAM1"  start="0x0100" end="0x01FF"/>
+  <datablock name="RAM2"  start="0x0200" end="0x02FF"/>
+  <datablock name="RAM3"  start="0x0300" end="0x03FF"/>
+  <datablock name="RAM4"  start="0x0400" end="0x04FF"/>
+  <datablock name="RAM5"  start="0x0500" end="0x05FF"/>
+  <datablock name="RAM6"  start="0x0600" end="0x06FF"/>
+  <datablock name="RAM7"  start="0x0700" end="0x07FF"/>
+  <datablock name="RAM8"  start="0x0800" end="0x08FF"/>
+  <datablock name="RAM9"  start="0x0900" end="0x09FF"/>
+  <datablock name="RAM10" start="0x0A00" end="0x0AFF"/>
+  <datablock name="RAM11" start="0x0B00" end="0x0BFF"/>
+  <datablock name="RAM12" start="0x0C00" end="0x0CFF"/>
+  <datablock name="RAM13" start="0x0D00" end="0x0DFF"/>
+  <datablock name="RAM14" start="0x0E00" end="0x0F7F"/>
+</parts>

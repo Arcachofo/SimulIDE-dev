@@ -1,0 +1,10 @@
+<parts>
+  <!-- 1536 bytes GPR: banks 0-5 contiguous 0x000-0x5FF.
+       Access Bank RAM is bank0 low half 0x000-0x07F (core resolves). -->
+  <datablock name="RAM0" start="0x0000" end="0x00FF"/>
+  <datablock name="RAM1" start="0x0100" end="0x01FF"/>
+  <datablock name="RAM2" start="0x0200" end="0x02FF"/>
+  <datablock name="RAM3" start="0x0300" end="0x03FF"/>
+  <datablock name="RAM4" start="0x0400" end="0x04FF"/>
+  <datablock name="RAM5" start="0x0500" end="0x05FF"/>
+</parts>

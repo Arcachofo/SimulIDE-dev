@@ -38,9 +38,6 @@ Pic18Core::Pic18Core( eMcu* mcu )
     m_TBLPTRU  = regPtr("TBLPTRU");
     m_INTCON   = regPtr("INTCON");
     m_RCON     = regPtr("RCON");
-    m_WREG_SHAD   = regPtr("WREG_SHAD");
-    m_STATUS_SHAD = regPtr("STATUS_SHAD");
-    m_BSR_SHAD    = regPtr("BSR_SHAD");
 
     static const char* fsrL[3] = { "FSR0L", "FSR1L", "FSR2L" };
     static const char* fsrH[3] = { "FSR0H", "FSR1H", "FSR2H" };
@@ -397,19 +394,19 @@ void Pic18Core::setValue( uint8_t f, uint8_t a, uint8_t d, uint8_t v, uint16_t p
 // ---------------------------------------------------------------- misc
 void Pic18Core::saveContext()
 {
-    if( m_WREG_SHAD   && m_WREG )   *m_WREG_SHAD   = *m_WREG;
-    if( m_STATUS_SHAD && m_STATUS ) *m_STATUS_SHAD = *m_STATUS;
-    if( m_BSR_SHAD    && m_BSR )    *m_BSR_SHAD    = *m_BSR;
+    if( m_WREG )   m_WREG_SHAD   = *m_WREG;
+    if( m_STATUS ) m_STATUS_SHAD = *m_STATUS;
+    if( m_BSR )    m_BSR_SHAD    = *m_BSR;
 }
 
 void Pic18Core::restoreContext()
 {
-    if( m_BSR_SHAD && m_BSR ){
-        *m_BSR = *m_BSR_SHAD;
+    if( m_BSR ){
+        *m_BSR = m_BSR_SHAD;
         m_bsr = *m_BSR & 0x0F;
     }
-    if( m_WREG_SHAD   && m_WREG )   *m_WREG   = *m_WREG_SHAD;
-    if( m_STATUS_SHAD && m_STATUS ) *m_STATUS = *m_STATUS_SHAD;
+    if( m_WREG )   *m_WREG   = m_WREG_SHAD;
+    if( m_STATUS ) *m_STATUS = m_STATUS_SHAD;
 }
 
 void Pic18Core::RETURNs( uint8_t s )

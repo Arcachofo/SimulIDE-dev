@@ -558,6 +558,19 @@ All 9 tests (test1-9) pass; PIC14 EEPROM example still loads/runs.
   following RA3, expect 0x81). Mutated expected values fail as expected.
 - Bug found while doing it: BUG-6 in `pic18-bug-report.md`.
 
-Still post-v1: VREF module, PSP, HLVD, ECCP multi-output
+## 14. Sibling device: PIC18F4620
+
+Same core and 40-pin peripheral set as the 4520. Differences are memory:
+64 Kbyte flash (`prog="32768"`), 3968 bytes RAM (`0x000-0xF7F`,
+`p18F4620_ram.xml`), 1024-byte EEPROM (`EEADRH` at `0xFAA`, addressreg
+`EEADR,EEADRH`). FAST shadow context lives in `Pic18Core`, not in data
+memory, so bank 15 RAM does not collide with it.
+
+Smoke: the 4520 core test hex runs on a `p18F4620` circuit (same pinout).
+
+Not a separate module on the 4520/4620: there is no FVR. ADC VREF pins
+and comparator CVREF are already implemented.
+
+Still post-v1: PSP, HLVD, ECCP multi-output
 modes + auto-shutdown, CCP2MX mux, I2C functional test, XINST, sibling
 devices (18F4620, 18F45K20/25K22, USB parts).
