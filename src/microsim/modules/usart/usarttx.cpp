@@ -27,7 +27,10 @@ void UartTx::enable( uint8_t en )
         m_state = usartIDLE;
         m_ioPin->setOutState( true );
     }
-    else m_state = usartSTOPPED;
+    else{
+        m_state = usartSTOPPED;
+        Simulator::self()->cancelEvents( this );
+    }
 }
 
 void UartTx::runEvent()

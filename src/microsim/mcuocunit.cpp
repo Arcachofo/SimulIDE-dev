@@ -92,6 +92,8 @@ void McuOcUnit::sheduleEvents( uint32_t ovf, uint32_t countVal, int rot )
     }
     Simulator::self()->cancelEvents( this );
 
+    if( !m_timer->running() ) return; // Events will be sheduled when Timer starts
+
     if( m_timer->extClocked() ) // Using external clock
     {
         m_extMatch = match;

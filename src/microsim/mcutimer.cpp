@@ -63,11 +63,14 @@ void McuTimer::voltChanged()  // External Clock Pin changed voltage
     if( m_clkState == state ) return;
     if( m_sleeping ) return;
 
-    if( m_clkEdge == 1 )              // Rising
+    if( m_running )                   // Don't count if Timer is stopped
     {
-        if( state && !m_clkState ) clockStep();
+        if( m_clkEdge == 1 )          // Rising
+        {
+            if( state && !m_clkState ) clockStep();
+        }
+        else if( !state && m_clkState ) clockStep();
     }
-    else if( !state && m_clkState ) clockStep();
     m_clkState = state;
 }
 
@@ -136,9 +139,9 @@ void McuTimer::resetTimer()
 
 void McuTimer::sheduleEvents()
 {
-    if( !m_running ) return;
-    if( m_extClock )
+    if( !m_running || m_extClock ) // No events if Timer is stopped or driven by external clock
     {
+        m_ovfTime = 0;
         Simulator::self()->cancelEvents( this );
         for( McuOcUnit* ocUnit : m_ocUnit ) Simulator::self()->cancelEvents( ocUnit );
     }else{

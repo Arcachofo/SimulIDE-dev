@@ -44,6 +44,7 @@ void Interrupt::reset()
     m_enabled = 0;
     m_raised  = false;
     m_continuous = false;
+    m_ram[m_flagReg] &= ~m_flagMask; // Writing 0 to the register doesn't clear some flags
 }
 
 void Interrupt::enableFlag( uint8_t en )
