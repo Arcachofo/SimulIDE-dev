@@ -72,6 +72,21 @@ plugin as a whole, not only PIC18.
   computes the clock itself, treating 3 and 7 as FRC.
 - **Fixed in:** ADC commit (see git log)
 
+### BUG-6 — CMCON and CVRCON bit positions wrong in the 4520 register XML
+- **Severity:** Medium (comparator/CVREF would read and write the wrong bits)
+- **Location:** `plugins/pic/resources/PIC/p18F45x0/p18F4520_regs.xml`
+- **Found by:** datasheet check while implementing the comparators
+  (`18F4520_test11`, `18F4520_test12` design).
+- **Root cause:** written from memory. CMCON had `C1OUT,C2OUT` at bits 3-4
+  and `CIS` at bit 5; the datasheet has `C2OUT` bit 7, `C1OUT` bit 6,
+  `C2INV` bit 5, `C1INV` bit 4, `CIS` bit 3, `CM2:0` bits 2-0. CVRCON had
+  `VREF` and `CVREN`/`CVROE` in the wrong places; the datasheet has
+  `CVREN` bit 7, `CVROE` 6, `CVRR` 5, `CVRSS` 4, `CVR3:0` 3-0.
+- **Fix:** bit lists corrected to the datasheet layout. CMCON also gets
+  `reset="00000111"` and `mask="00111111"` so the read-only C1OUT/C2OUT
+  bits are not writable by firmware.
+- **Fixed in:** comparator commit (see git log)
+
 ---
 
 ## Observed, not fixed (plugin)

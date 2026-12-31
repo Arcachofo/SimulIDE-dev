@@ -92,6 +92,9 @@
                   adcpins="PORTA0,PORTA1,PORTA2,PORTA3,PORTA5,PORTE0,PORTE1,PORTE2,PORTB2,PORTB3,PORTB1,PORTB4,PORTB0"
                   vrefpins="PORTA3,PORTA2"/>
 
+  <comp name="COMP1" type="40" configregsA="CMCON" configregsB="CVRCON" interrupt="CM" />
+  <comp name="COMP2" type="40" configregsA="CMCON" configregsB="CVRCON" interrupt="CM" />
+
   <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
                   dataregs="EEDATA"
                   addressreg="EEADR"

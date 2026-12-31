@@ -46,8 +46,10 @@
       <register name="TMR3L" addr="0xFB2" bits=""/>
       <register name="TMR3H" addr="0xFB3" bits=""/>
 
-      <register name="CMCON"  addr="0xFB4" bits="CM0,CM1,CM2,C1OUT,C2OUT,CIS,0,0"/>
-      <register name="CVRCON" addr="0xFB5" bits="CVR0,CVR1,CVR2,CVR3,VREF,0,CVREN,CVROE"/>
+      <!-- Output bits C1OUT/C2OUT are read-only (mask 0): comparators set them. -->
+      <register name="CMCON"  addr="0xFB4" reset="00000111" mask="00111111"
+                bits="CM0,CM1,CM2,CIS,C1INV,C2INV,C1OUT,C2OUT"/>
+      <register name="CVRCON" addr="0xFB5" bits="CVR0,CVR1,CVR2,CVR3,CVRSS,CVRR,CVROE,CVREN"/>
       <register name="ECCP1AS" addr="0xFB6" bits="CCP1AS0,CCP1AS1,CCP1AS2,CCP1AS3,CCP1AS4,CCP1AS5,0,ECCP1ASE"/>
       <register name="PWM1CON" addr="0xFB7" bits="P1DC0,P1DC1,P1DC2,P1DC3,P1DC4,P1DC5,P1D0,P1M"/>
       <register name="BAUDCON" addr="0xFB8" bits="ABDEN,WUE,0,BRG16,SCKP,0,RCIDL,ABDOVF"/>

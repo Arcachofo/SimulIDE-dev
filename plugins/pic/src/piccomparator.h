@@ -134,3 +134,33 @@ class PicComp20 : public PicComp
 
     protected:
 };
+
+// PIC18F4520: two comparators sharing CMCON (CM2:0 mode, CIS, C1INV/C2INV,
+// C1OUT/C2OUT) and CVRCON (CVREF divider). One object per comparator.
+class PicComp18 : public PicComp
+{
+    public:
+        PicComp18( eMcu* mcu, QString name );
+        ~PicComp18();
+
+        virtual void setup() override;
+
+        virtual void configureA( uint8_t newCMCON ) override;
+        virtual void configureB( uint8_t newCVRCON ) override;
+        virtual void voltChanged() override;
+
+    protected:
+        double cvrefVoltage();
+        bool   compare();
+
+        int     m_n;             // Comparator number (1 or 2)
+        uint8_t m_cvrCfg;        // Last CVRCON value written
+        McuPin* m_RA[6];         // RA0..RA5
+
+        regBits_t m_CM;
+        regBits_t m_CIS;
+        regBits_t m_CVR;
+        regBits_t m_CVREN;
+        regBits_t m_CVRR;
+        regBits_t m_CVRSS;
+};

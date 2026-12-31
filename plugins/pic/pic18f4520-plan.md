@@ -536,6 +536,28 @@ All 9 tests (test1-9) pass; PIC14 EEPROM example still loads/runs.
   details beyond "raise at end of conversion", ADCON1 PCFG POR defaults
   depending on PBADEN.
 
-Still post-v1: comparators/CVR, VREF, PSP, HLVD, ECCP multi-output
+## 13. Comparators + CVREF (implemented)
+
+- New `PicComp18` (comparator type 40) in `piccomparator.{h,cpp}`, one
+  object per comparator (`COMP1`, `COMP2`), both sharing CMCON and
+  CVRCON through `configregsA/B`. Interrupt: `CM` (CMIE/CMIF).
+- CM2:0 modes follow DS39631 Figure 20-1: 001 C1 + output RA4;
+  010/011 two independent (011 with outputs RA4/RA5); 100/101 two
+  common-reference with RA3 as shared VIN+ (101 with outputs); 110 four
+  inputs multiplexed, VIN+ = CVREF, CIS swaps VIN- to RA3/RA2; 000/111 off.
+- C1INV/C2INV invert the output; C1OUT/C2OUT are written through
+  `m_regOverride` (CMCON watchers run before the store, so the output
+  bit must be part of the override value).
+- CVREF: CVRR=1 `VRSRC*CVR/24`, CVRR=0 `VRSRC/4 + VRSRC*CVR/32`;
+  VRSRC = VDD, or VREF+ - VREF- when CVRSS=1 (recomputed when the
+  comparator inputs change, not on VREF pin changes alone).
+- Not implemented: CVROE (CVREF output on RA2), comparator output
+  timing/response delays, sleep behaviour of CMIF.
+- Tests: `18F4520_test11` (CVREF level/range, CIS mode 110, C1INV
+  inversion, expect 0x05) and `18F4520_test12` (mode 001 output pin RA4
+  following RA3, expect 0x81). Mutated expected values fail as expected.
+- Bug found while doing it: BUG-6 in `pic18-bug-report.md`.
+
+Still post-v1: VREF module, PSP, HLVD, ECCP multi-output
 modes + auto-shutdown, CCP2MX mux, I2C functional test, XINST, sibling
 devices (18F4620, 18F45K20/25K22, USB parts).

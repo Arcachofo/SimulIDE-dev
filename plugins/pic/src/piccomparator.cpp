@@ -17,6 +17,7 @@ PicComp* PicComp::createComparator( eMcu* mcu, QString name, int type ) // Stati
         case 03: return new PicComp03( mcu, name );
         case 11: return new PicComp11( mcu, name );
         case 12: return new PicComp12( mcu, name );
+        case 40: return new PicComp18( mcu, name );
         default: return nullptr;
     }
 }
@@ -315,4 +316,131 @@ void PicComp20::configureA( uint8_t newCMxCON0 )
 void PicComp20::configureB( uint8_t newCMxCON1 )
 {
 
+}
+
+//-------------------------------------------------------------
+// Type 40: 18F4520 comparators -------------------------------
+
+PicComp18::PicComp18( eMcu* mcu, QString name )
+         : PicComp( mcu, name )
+{
+    m_n = name.right(1).toInt();
+    m_cvrCfg = 0;
+    for( int i=0; i<6; ++i ) m_RA[i] = nullptr;
+}
+PicComp18::~PicComp18(){}
+
+void PicComp18::setup()
+{
+    for( int i=0; i<6; ++i ) m_RA[i] = m_mcu->getMcuPin( "PORTA"+QString::number(i) );
+
+    QString n = QString::number( m_n );
+    m_CM    = getRegBits( "CM0,CM1,CM2", m_mcu );
+    m_CIS   = getRegBits( "CIS", m_mcu );
+    m_CINV  = getRegBits( "C"+n+"INV", m_mcu );
+    m_COUT  = getRegBits( "C"+n+"OUT", m_mcu );
+    m_CVR   = getRegBits( "CVR0,CVR1,CVR2,CVR3", m_mcu );
+    m_CVREN = getRegBits( "CVREN", m_mcu );
+    m_CVRR  = getRegBits( "CVRR", m_mcu );
+    m_CVRSS = getRegBits( "CVRSS", m_mcu );
+}
+
+void PicComp18::configureA( uint8_t newCMCON ) // CMCON written (watcher runs before the store)
+{
+    uint8_t mode = getRegBitsVal( newCMCON, m_CM );
+    bool cis = getRegBitsBool( newCMCON, m_CIS );
+    m_inv = getRegBitsBool( newCMCON, m_CINV );
+
+    bool en = false, fix = false, out = false;
+    McuPin* pinN = nullptr;
+    McuPin* pinP = nullptr;
+    McuPin* pinO = nullptr;
+
+    if( m_n == 1 )  // C1: VIN- RA0 (RA3 if CIS in mode 6), VIN+ RA3, output RA4
+    {
+        switch( mode ){
+            case 1: en = true; out = true; break; // One independent comparator with output
+            case 2: en = true;             break; // Two independent comparators
+            case 3: en = true; out = true; break; // Two independent comparators with outputs
+            case 4: en = true;             break; // Two common reference comparators
+            case 5: en = true; out = true; break; // Two common reference comparators with outputs
+            case 6: en = true; fix = true; break; // Four inputs multiplexed: VIN+ = CVREF
+            default:                       break;
+        }
+        if( en ){
+            pinN = (mode == 6 && cis) ? m_RA[3] : m_RA[0];
+            pinP = fix ? nullptr : m_RA[3];
+            pinO = out ? m_RA[4] : nullptr;
+        }
+    }
+    else            // C2: VIN- RA1 (RA2 if CIS in mode 6), VIN+ RA2 (indep) or RA3 (common), output RA5
+    {
+        switch( mode ){
+            case 2: en = true;             break;
+            case 3: en = true; out = true; break;
+            case 4: en = true;             break;
+            case 5: en = true; out = true; break;
+            case 6: en = true; fix = true; break;
+            default:                       break;
+        }
+        if( en ){
+            pinN = (mode == 6 && cis) ? m_RA[2] : m_RA[1];
+            pinP = fix ? nullptr : ( (mode == 2 || mode == 3) ? m_RA[2] : m_RA[3] );
+            pinO = out ? m_RA[5] : nullptr;
+        }
+    }
+
+    m_enabled = en;
+    m_fixVref = fix;
+    connect( pinN, pinP, pinO ); // Calls voltChanged() when enabled
+    if( !en ) m_compOut = false;
+
+    // Keep this comparator's output bit in the value the watcher is about to store.
+    int v = (m_mcu->m_regOverride >= 0) ? m_mcu->m_regOverride : newCMCON;
+    v = m_compOut ? (v | m_COUT.mask) : (v & ~m_COUT.mask);
+    m_mcu->m_regOverride = v;
+}
+
+void PicComp18::configureB( uint8_t newCVRCON ) // CVRCON written
+{
+    m_cvrCfg = newCVRCON;
+    if( m_enabled && m_fixVref ) voltChanged();
+}
+
+void PicComp18::voltChanged()
+{
+    if( !m_enabled ) return;
+    if( m_fixVref ) m_vref = cvrefVoltage();
+
+    bool out = compare();
+    if( out != m_compOut )
+    {
+        m_compOut = out;
+        if( m_interrupt ) m_interrupt->raise();
+        if( m_pinOut ) m_pinOut->setOutState( m_compOut );
+    }
+    if( m_compOut ) setRegBits( m_COUT );
+    else            clearRegBits( m_COUT );
+}
+
+bool PicComp18::compare()
+{
+    double vP = m_fixVref ? m_vref : m_pinP->getVoltage();
+    bool out = vP > m_pinN->getVoltage();
+    return m_inv ? !out : out;
+}
+
+// CVREF: CVRR=1: VRSRC*CVR/24; CVRR=0: VRSRC/4 + VRSRC*CVR/32.
+// VRSRC = VDD-VSS, or VREF+ - VREF- when CVRSS=1.
+double PicComp18::cvrefVoltage()
+{
+    if( !getRegBitsBool( m_cvrCfg, m_CVREN ) ) return 0;
+
+    double vRange = m_mcu->vdd();
+    if( getRegBitsBool( m_cvrCfg, m_CVRSS ) && m_RA[3] && m_RA[2] )
+        vRange = m_RA[3]->getVoltage() - m_RA[2]->getVoltage();
+
+    uint8_t cvr = getRegBitsVal( m_cvrCfg, m_CVR );
+    if( getRegBitsBool( m_cvrCfg, m_CVRR ) ) return vRange*cvr/24.0;
+    return vRange/4.0 + vRange*cvr/32.0;
 }
