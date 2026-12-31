@@ -474,3 +474,25 @@ Verification (headless BatchTest, `simulide -nogui -test <folder>`):
 - All three pass. PIC14 example circuit (16F1826_T0) still loads/runs.
 - Firmware generators kept next to the circuits (`make_test1.py`,
   `make_test23.py`); they emit the `.hex` files (incl. config words).
+
+## 10. CCP (post-v1 Phase 6a, implemented)
+
+- `PicCreator::createCcpUnit` now also instantiates for `Pic18`.
+  Existing `PicCcpUnit` routing matches the 4520: capture/compare →
+  TIMER1, PWM → TIMER2. CCP1 (ECCP1) is bound single-output to P1A/RC2;
+  the multi-output ECCP modes (P1B/C/D/E) and the `CCP2MX` pin mux
+  (CCP2 is bound to RC1) are not implemented. `ECCP1AS`/`PWM1CON`
+  auto-shutdown not implemented.
+- `PicCcpUnit::setup()` now calls subunit `setup()` (DCxB duty bits,
+  GO/DONE bit) — previously never called for any PIC core.
+- `PicOcUnit::configure()` / `PicPwmUnit::configure()` now schedule the
+  first match event on enable (previously, if CCPRx was written before
+  CCPxCON, the first match waited for the next timer overflow).
+- Device XML adds `<ccpunit>` for CCP1 (PORTC2) and CCP2 (PORTC1), type 00.
+
+Tests (`18F4520_test4..6.*`, generator `make_ccp_tests.py`):
+- test4: CCP1 PWM mode (PR2=99, CCPR1L=25) — PWM-match interrupt counter.
+- test5: CCP1 compare(set pin, Timer1 match=100) wired RC2→RC1 →
+  CCP2 capture rising; captured CCPR2L == 100 exactly.
+- test6: CCP1 compare-set polled via PORTC2 read-back.
+All pass, together with test1-3 regression.

@@ -85,6 +85,7 @@ void PicCreator::createCcpUnit( QDomElement* c )
     PicCcpUnit* ccpUnit = nullptr;
     if     ( m_core == "Pic14" ) ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
     else if( m_core == "Pic14e") ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
+    else if( m_core == "Pic18" ) ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() ); // CCP1=ECCP1 (single-output PWM in v1), CCP2 standard
     if( !ccpUnit ) return;
 
     m_eMcu->addModule( ccpUnit );

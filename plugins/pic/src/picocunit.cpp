@@ -70,6 +70,11 @@ void PicOcUnit::configure( uint8_t CCPxM )  // CCPxM0,CCPxM1,CCPxM2,CCPxM3
         m_enabled = true;
         m_ocPin->setOutState( false ); // Enabling, start low state
     }
+    // Schedule the compare match now: CCPRx may have been written before
+    // this configure() call (ocrWrite* only schedules when already enabled),
+    // otherwise the first match would wait for the next timer overflow.
+    if( m_enabled && m_timer && m_timer->running() )
+        sheduleEvents( m_timer->ovfMatch(), m_timer->getCount() );
 }
 
 void PicOcUnit::ocrWriteL( uint8_t val )
@@ -131,6 +136,9 @@ void PicPwmUnit::configure( uint8_t newCCPxCON )
     m_ocPin->controlPin( true, false ); // Connect/Disconnect PORT
     m_ocPin->setOutState( false );
     m_enabled = true;
+
+    if( m_timer && m_timer->running() )
+        sheduleEvents( m_timer->ovfMatch(), m_timer->getCount() );
 }
 
 void  PicPwmUnit::sheduleEvents( uint32_t ovf, uint32_t countVal, int ) // Use CCPRxL + 2 bits from CCPxCON

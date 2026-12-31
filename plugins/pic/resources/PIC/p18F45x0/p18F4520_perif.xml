@@ -47,6 +47,19 @@
                        interrupt="TMR3"
                        prescalers="1,2,4,8"/>
 
+  <!-- CCP1 = ECCP1: capture/compare on TIMER1, single-output PWM on TIMER2
+       (P1A=RC2). Multi-output ECCP modes and CCP2MX pin mux not in v1:
+       CCP2 is bound to RC1 (CCP2MX=1 default). -->
+  <ccpunit name="CCP1" type="00" configregsA="CCP1CON"
+                        ccpreg="CCPR1L,CCPR1H"
+                        pin="PORTC2"
+                        interrupt="CCP1" />
+
+  <ccpunit name="CCP2" type="00" configregsA="CCP2CON"
+                        ccpreg="CCPR2L,CCPR2H"
+                        pin="PORTC1"
+                        interrupt="CCP2" />
+
   <wdt name="WDT" type="01" configregsA="WDTCON"
                   prescalers="1"/>
 

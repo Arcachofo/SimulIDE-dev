@@ -30,6 +30,13 @@ PicCcpUnit::~PicCcpUnit()
 
 void PicCcpUnit::setup()
 {
+    // Sub-units need their setup() too (DCxB bits for PWM duty low bits,
+    // GO/DONE bit for compare special-event). Safe for all PIC cores:
+    // PicIcUnit has no setup override, the others only capture reg bits.
+    m_capUnit->setup();
+    m_comUnit->setup();
+    if( m_pwmUnit ) m_pwmUnit->setup();
+
     McuTimer* timer1 = m_mcu->getTimer("TIMER1");
     McuTimer* timer2 = m_mcu->getTimer("TIMER2");
 
