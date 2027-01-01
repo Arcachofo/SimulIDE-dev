@@ -52,7 +52,8 @@ void PicSpi::setMode( spiMode_t mode )
 
     m_dataOutPin = m_MOSI;
     m_dataInPin  = m_MISO;
-    Simulator::self()->cancelEvents( this );
+    Simulator::self()->cancelEvents( this );  // Byte in progress is lost
+    m_toggleSck = false;
 
     if( mode == SPI_OFF )
     {
@@ -77,12 +78,22 @@ void PicSpi::setMode( spiMode_t mode )
     {
         m_clkPin->controlPin( false, false );
         m_clkPin->changeCallBack( this, true );
-        if( m_useSS && m_SS ) m_SS->changeCallBack( this, true );
+        if( m_SS ) m_SS->changeCallBack( this, m_useSS );
+        if( m_useSS && m_SS ) ssChanged( !m_SS->getInpState() );
 
         m_enabled  = false;
         m_bitCount = 0;
         updateClock();            // Current state of SCK is not an edge
         SpiModule::voltChanged(); // Enabled from now if SS is low or not used
+    }
+}
+
+void PicSpi::ssChanged( bool enable ) // Slave mode: SDO is not driven while SS is high
+{
+    if( enable ) m_dataOutPin->controlPin( true, false ); // Direction given by TRIS
+    else{
+        m_dataOutPin->setPinMode( input );
+        m_dataOutPin->controlPin( true, true );
     }
 }
 
@@ -105,7 +116,7 @@ void PicSpi::writeStatus( uint8_t newSSPSTAT ) // SSPSTAT is being written
 
 void PicSpi::writeSpiReg( uint8_t newSSPBUF ) // SSPBUF is being written
 {
-    if( m_mode == SPI_SLAVE && m_enabled && m_bitCount ) // Byte in progress: SSPBUF can't be written
+    if( byteInProgress() )     // SSPBUF can't be written
     {
         setRegBits( m_WCOL );
         m_mcu->m_regOverride = *m_dataReg;
@@ -118,6 +129,12 @@ void PicSpi::writeSpiReg( uint8_t newSSPBUF ) // SSPBUF is being written
     updtClock();
     m_clkState = m_tailEdge; // Clock is Idle: first step is a setup, also if CKP changed
     StartTransaction();
+}
+
+bool PicSpi::byteInProgress()
+{
+    if( m_mode == SPI_MASTER ) return m_toggleSck;
+    return m_mode == SPI_SLAVE && m_enabled && m_bitCount;
 }
 
 void PicSpi::endTransaction()

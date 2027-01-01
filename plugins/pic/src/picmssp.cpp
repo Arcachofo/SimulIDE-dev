@@ -52,7 +52,9 @@ void PicMssp::configureA( uint8_t SSPCON )
             case 4:                              // SPI Slave, SS pin enabled
             case 5:{                             // SPI Slave, SS pin disabled
                 spiMode = SPI_SLAVE;
-                m_spiUnit->m_useSS = !(mode == 5);
+                bool useSS = mode == 4;
+                if( m_spiUnit->m_useSS != useSS ) m_spiUnit->setMode( SPI_OFF ); // Configure SS and SDO pins again
+                m_spiUnit->m_useSS = useSS;
             } break;
             case 6: twiMode = TWI_SLAVE;  break; // I2C Slave, 7-bit address
             case 7: twiMode = TWI_SLAVE;  break; // I2C Slave, 10-bit address

@@ -9,11 +9,15 @@
 #include "iopin.h"
 #include "e_mcu.h"
 #include "mcuinterrupts.h"
+#include "regwatcher.h"
+#include "simulator.h"
 
 AvrSpi::AvrSpi( eMcu* mcu, QString name )
       : McuSpi( mcu, name )
 {
     m_sleepMode = stopNoClkIO;
+    m_speed2x   = false;
+    m_flagsRead = 0;
 }
 AvrSpi::~AvrSpi(){}
 
@@ -31,6 +35,17 @@ void AvrSpi::setup()
     m_CPOL  = getRegBits( "CPOL"+n, m_mcu );
     m_CPHA  = getRegBits( "CPHA"+n, m_mcu );
     m_SPI2X = getRegBits( "SPI2X"+n, m_mcu );
+    m_SPIF  = getRegBits( "SPIF"+n, m_mcu );
+    m_WCOL  = getRegBits( "WCOL"+n, m_mcu );
+
+    watchRegNames( "SPSR"+n, R_READ, this, &AvrSpi::statusRead, m_mcu );
+    watchRegNames( "SPDR"+n, R_READ, this, &AvrSpi::dataRead, m_mcu );
+}
+
+void AvrSpi::initialize()
+{
+    McuSpi::initialize();
+    m_flagsRead = 0;
 }
 
 void AvrSpi::sleep( int mode )
@@ -55,8 +70,12 @@ void AvrSpi::voltChanged() // Slave mode: SCK or SS changed
 
 void AvrSpi::setMode( spiMode_t mode )
 {
-    if     ( mode == m_mode ) return;
-    else if( mode == SPI_OFF )
+    if( mode == m_mode ) return;
+
+    Simulator::self()->cancelEvents( this );  // Byte in progress is lost
+    m_toggleSck = false;
+
+    if( mode == SPI_OFF )
     {
         m_MOSI->controlPin( false, false );
         m_MISO->controlPin( false, false );
@@ -129,18 +148,41 @@ void AvrSpi::writeStatus( uint8_t newSPSR ) // SPSR is being written
 
 void AvrSpi::writeSpiReg( uint8_t newSPDR ) // SPDR is being written
 {
-    /// SPIF is cleared by first reading the SPI Status Register with SPIF set,
-    /// then accessing the SPI Data Register (SPDR).
+    clearFlags();
     m_interrupt->clearFlag();          // Clear Iterrupt flag
 
-    if( m_mode == SPI_SLAVE && m_enabled && m_bitCount ) // Byte in progress: SPDR can't be written
+    if( byteInProgress() )             // SPDR can't be written
     {
-        m_mcu->m_regOverride = *m_dataReg; /// TODO: WCOL
+        setRegBits( m_WCOL );
+        m_mcu->m_regOverride = *m_dataReg;
         return;
     }
     m_srReg = newSPDR;
 
     if( m_mode != SPI_OFF ) StartTransaction(); // Slave: first bit must be ready before first edge
+}
+
+bool AvrSpi::byteInProgress()
+{
+    if( m_mode == SPI_MASTER ) return m_toggleSck;
+    return m_mode == SPI_SLAVE && m_enabled && m_bitCount;
+}
+
+void AvrSpi::statusRead( uint8_t )
+{
+    if( m_mcu->isCpuRead() ) m_flagsRead = *m_statReg & (m_SPIF.mask | m_WCOL.mask);
+}
+
+void AvrSpi::dataRead( uint8_t )
+{
+    if( m_mcu->isCpuRead() ) clearFlags();
+}
+
+void AvrSpi::clearFlags() // SPIF and WCOL are cleared by reading SPSR with the flag set, then accessing SPDR
+{
+    if( m_flagsRead & m_SPIF.mask ) m_interrupt->clearFlag();
+    if( m_flagsRead & m_WCOL.mask ) clearRegBits( m_WCOL );
+    m_flagsRead = 0;
 }
 
 void AvrSpi::endTransaction()

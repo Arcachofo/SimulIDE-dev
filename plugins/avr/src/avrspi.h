@@ -16,6 +16,7 @@ class AvrSpi : public McuSpi
         ~AvrSpi();
 
         virtual void setup() override;
+        virtual void initialize() override;
         virtual void sleep( int mode ) override;
         virtual void voltChanged() override;
 
@@ -28,8 +29,15 @@ class AvrSpi : public McuSpi
 
     protected:
         void updateSpeed();
+        bool byteInProgress();
+
+        void statusRead( uint8_t );
+        void dataRead( uint8_t );
+        void clearFlags();
 
         bool m_speed2x;
+
+        uint8_t m_flagsRead; // SPIF and WCOL read as 1: cleared at next access to SPDR
 
         regBits_t m_SPR;
         regBits_t m_SPE;
@@ -38,4 +46,6 @@ class AvrSpi : public McuSpi
         regBits_t m_CPOL;
         regBits_t m_CPHA;
         regBits_t m_SPI2X;
+        regBits_t m_SPIF;
+        regBits_t m_WCOL;
 };

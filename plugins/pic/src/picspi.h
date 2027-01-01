@@ -21,6 +21,7 @@ class PicSpi : public McuSpi
         virtual void initialize() override;
 
         virtual void setMode( spiMode_t mode ) override;
+        virtual void ssChanged( bool enable ) override;
         virtual void configureA( uint8_t newSSPCON ) override;
         virtual void writeStatus( uint8_t newSSPSTAT ) override;
         virtual void writeSpiReg( uint8_t newSSPBUF ) override;
@@ -29,6 +30,7 @@ class PicSpi : public McuSpi
 
     protected:
         void updtClock();
+        bool byteInProgress();
 
         bool m_clkPol;
         bool m_clkPha;
