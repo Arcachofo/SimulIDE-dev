@@ -25,7 +25,7 @@ void McuOcUnit::initialize()
 {
     m_comMatch = 0;
     m_extMatch = 0;
-    m_ocPin->controlPin( false, false );
+    if( m_ocPin ) m_ocPin->controlPin( false, false );
 
     clear();
 }
@@ -58,7 +58,7 @@ void McuOcUnit::comMatch()
 
 void McuOcUnit::drivePin( ocAct_t act, uint64_t time )
 {
-    if( !act ) return;
+    if( !act || !m_ocPin ) return;
     bool pinState = false;
 
     if     ( act == ocTOG ) pinState = !m_ocPin->getOutState();
@@ -70,7 +70,7 @@ void McuOcUnit::drivePin( ocAct_t act, uint64_t time )
 
 void McuOcUnit::setPinSate( bool state, uint64_t time )
 {
-    m_ocPin->scheduleState( state, time );
+    if( m_ocPin ) m_ocPin->scheduleState( state, time );
 }
 
 void McuOcUnit::sheduleEvents( uint32_t ovf, uint32_t countVal, int rot )
