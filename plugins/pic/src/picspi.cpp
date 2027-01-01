@@ -24,6 +24,7 @@ void PicSpi::setup()
     m_SSPEN = getRegBits("SSPEN", m_mcu );
     m_CKP   = getRegBits("CKP", m_mcu );
     m_CKE   = getRegBits("CKE", m_mcu );
+    m_WCOL  = getRegBits("WCOL", m_mcu );
 }
 
 void PicSpi::initialize()
@@ -77,6 +78,11 @@ void PicSpi::setMode( spiMode_t mode )
         m_clkPin->controlPin( false, false );
         m_clkPin->changeCallBack( this, true );
         if( m_useSS && m_SS ) m_SS->changeCallBack( this, true );
+
+        m_enabled  = false;
+        m_bitCount = 0;
+        updateClock();            // Current state of SCK is not an edge
+        SpiModule::voltChanged(); // Enabled from now if SS is low or not used
     }
 }
 
@@ -99,20 +105,19 @@ void PicSpi::writeStatus( uint8_t newSSPSTAT ) // SSPSTAT is being written
 
 void PicSpi::writeSpiReg( uint8_t newSSPBUF ) // SSPBUF is being written
 {
+    if( m_mode == SPI_SLAVE && m_enabled && m_bitCount ) // Byte in progress: SSPBUF can't be written
+    {
+        setRegBits( m_WCOL );
+        m_mcu->m_regOverride = *m_dataReg;
+        return;
+    }
     m_srReg = newSSPBUF;
+    if( m_mode == SPI_SLAVE ) StartTransaction(); // First bit must be ready before first edge
     if( m_mode != SPI_MASTER ) return;
 
     updtClock();
     m_clkState = m_tailEdge; // Clock is Idle: first step is a setup, also if CKP changed
     StartTransaction();
-}
-
-void PicSpi::voltChanged() // Slave mode: SCK or SS changed
-{
-    SpiModule::voltChanged();
-
-    // CKE = 0: last bit is sampled in the last edge, there is no other edge to end this byte
-    if( m_mode == SPI_SLAVE && m_bitCount == 8 && m_sampleEdge == m_tailEdge ) endTransaction();
 }
 
 void PicSpi::endTransaction()

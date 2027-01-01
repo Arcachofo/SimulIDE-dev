@@ -28,7 +28,6 @@ class PicSpi : public McuSpi
         virtual void sleep( int mode ) override;
 
     protected:
-        virtual void voltChanged() override;
         void updtClock();
 
         bool m_clkPol;
@@ -47,4 +46,5 @@ class PicSpi : public McuSpi
         regBits_t m_SSPEN;
         regBits_t m_CKP;
         regBits_t m_CKE;
+        regBits_t m_WCOL;
 };

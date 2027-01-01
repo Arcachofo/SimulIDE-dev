@@ -129,13 +129,18 @@ void AvrSpi::writeStatus( uint8_t newSPSR ) // SPSR is being written
 
 void AvrSpi::writeSpiReg( uint8_t newSPDR ) // SPDR is being written
 {
-    m_srReg = newSPDR;
-
     /// SPIF is cleared by first reading the SPI Status Register with SPIF set,
     /// then accessing the SPI Data Register (SPDR).
     m_interrupt->clearFlag();          // Clear Iterrupt flag
 
-    if( m_mode == SPI_MASTER ) StartTransaction();
+    if( m_mode == SPI_SLAVE && m_enabled && m_bitCount ) // Byte in progress: SPDR can't be written
+    {
+        m_mcu->m_regOverride = *m_dataReg; /// TODO: WCOL
+        return;
+    }
+    m_srReg = newSPDR;
+
+    if( m_mode != SPI_OFF ) StartTransaction(); // Slave: first bit must be ready before first edge
 }
 
 void AvrSpi::endTransaction()
