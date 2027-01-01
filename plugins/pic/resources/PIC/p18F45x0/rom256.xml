@@ -1,0 +1,7 @@
+<parts>
+  <!-- Data EEPROM of 256 bytes -->
+  <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
+                  dataregs="EEDATA"
+                  addressreg="EEADR"
+                  interrupt="EE" />
+</parts>

@@ -1,0 +1,26 @@
+<parts>
+  <!-- Peripherals of the 40-pin chips -->
+  <interrupts>
+        <interrupt name="PSP"    enable="PSPIE"  flag="PSPIF"                 vector="0x0004"/>
+  </interrupts>
+
+  <port name="PORTD" pins="8" outreg="PORTD,LATD" dirreg="!TRISD">
+  </port>
+
+  <port name="PORTE" pins="4" outreg="PORTE,LATE" dirreg="!TRISE" inpmask="00000111" resetpin="PORTE3">
+  </port>
+
+  <!-- Enhanced CCP. pins: P1A, P1B, P1C, P1D. fault: FLT0 -->
+  <ccpunit name="CCP1" type="18" configregsA="CCP1CON"
+                        ccpreg="CCPR1L,CCPR1H"
+                        pin="PORTC2" pins="PORTC2,PORTD5,PORTD6,PORTD7" fault="PORTB0"
+                        interrupt="CCP1" />
+
+  <adc name="ADC" type="30" bits="10" configregsA="ADCON0" configregsB="ADCON1" configregsC="ADCON2"
+                  dataregs="ADRESL,ADRESH"
+                  interrupt="AD"
+                  prescalers="2,8,32,0,4,16,64,0"
+                  adcpins="PORTA0,PORTA1,PORTA2,PORTA3,PORTA5,PORTE0,PORTE1,PORTE2,PORTB2,PORTB3,PORTB1,PORTB4,PORTB0"
+                  vrefpins="PORTA3,PORTA2"/>
+
+</parts>

@@ -5,7 +5,7 @@
 
 #include "picadc.h"
 #include "picvref.h"
-#include "mcupin.h"
+#include "picpin.h"
 #include "e_mcu.h"
 #include "datautils.h"
 #include "regwatcher.h"
@@ -21,6 +21,7 @@ PicAdc* PicAdc::createAdc( eMcu* mcu, QString name, int type )
         case 11: return new PicAdc11( mcu, name ); break;
         case 20: return new PicAdc20( mcu, name ); break;
         case 30: return new PicAdc18( mcu, name ); break; // PIC18F4520
+        case 31: return new PicAdc18( mcu, name, true ); break; // PIC18F2520
         default: return nullptr;
    }
 }
@@ -426,9 +427,13 @@ PicAdc3::~PicAdc3(){}
 //------------------------------------------------------
 //-- PIC ADC Type 30 p18F4520 --------------------------
 
-PicAdc18::PicAdc18( eMcu* mcu, QString name )
+PicAdc18::PicAdc18( eMcu* mcu, QString name, bool pins28 )
         : PicAdc( mcu, name )
 {
+    m_pins28 = pins28;
+    m_acquiring = false;
+    m_adcs = 0;
+    m_acqt = 0;
     m_vcfg = 0;
     m_mode = 0xFF; // force PCFG decode on first ADCON1 write
 }
@@ -439,10 +444,51 @@ void PicAdc18::setup()
 {
     PicAdc::setup();
 
+    for( McuPin* pin : m_adcPin )
+        if( pin ) static_cast<PicPin*>( pin )->setAnalogZero();
+
     m_ADSC = getRegBits("ADCS0,ADCS1,ADCS2", m_mcu ); // in ADCON2
     m_CHS  = getRegBits("CHS0,CHS1,CHS2,CHS3", m_mcu ); // in ADCON0
     m_PCFG = getRegBits("PCFG0,PCFG1,PCFG2,PCFG3", m_mcu ); // in ADCON1
     m_VCFG = getRegBits("VCFG0,VCFG1", m_mcu ); // in ADCON1
+    m_ACQT = getRegBits("ACQT0,ACQT1,ACQT2", m_mcu ); // in ADCON2
+}
+
+void PicAdc18::initialize()
+{
+    PicAdc::initialize();
+    m_acquiring = false;
+}
+
+void PicAdc18::startConversion()
+{
+    if( !m_enabled ) return;
+
+    static const uint8_t acqTad[8] = { 0, 2, 4, 6, 8, 12, 16, 20 };
+
+    m_adcClock = (m_adcs & 3) == 3; // ADCS = x11: own RC oscillator
+    uint64_t tad = m_adcClock ? 4*1e6 : m_mcu->psInst()*m_prescList[m_adcs]/4;
+    m_convTime   = 12*tad;
+
+    if( m_acqt && !m_acquiring ) // Voltage is sampled at the end of acquisition time
+    {
+        m_converting = true;
+        m_acquiring  = true;
+        Simulator::self()->addEvent( acqTad[m_acqt]*tad, this );
+        return;
+    }
+    m_acquiring = false;
+
+    uint channel = m_channel;
+    if( m_pins28 && channel > 4 ) m_channel = channel < 8 ? 0xFF : channel-3; // Position in list of pins
+    PicAdc::startConversion();
+    m_channel = channel;
+}
+
+void PicAdc18::runEvent()
+{
+    if( m_acquiring ) startConversion();
+    else              PicAdc::runEvent();
 }
 
 void PicAdc18::configureA( uint8_t newADCON0 ) // ADCON0: ADON, GO/DONE, CHS
@@ -451,6 +497,11 @@ void PicAdc18::configureA( uint8_t newADCON0 ) // ADCON0: ADON, GO/DONE, CHS
     m_channel = getRegBitsVal(  newADCON0, m_CHS );
 
     bool convert = getRegBitsBool( newADCON0, m_GODO );
+    if( m_converting && !(convert && m_enabled) ) // Conversion aborted
+    {
+        Simulator::self()->cancelEvents( this );
+        m_converting = m_acquiring = false;
+    }
     if( !m_converting && convert ) startConversion();
 }
 
@@ -470,7 +521,10 @@ void PicAdc18::configureB( uint8_t newADCON1 ) // ADCON1: PCFG, VCFG
     else                  analog = (1 << (15 - mode)) - 1;
 
     for( uint i=0; i<m_adcPin.size(); ++i )
-        if( m_adcPin[i] ) m_adcPin[i]->setAnalog( (analog >> i) & 1 );
+    {
+        uint channel = (m_pins28 && i > 4) ? i+3 : i;
+        if( m_adcPin[i] ) m_adcPin[i]->setAnalog( (analog >> channel) & 1 );
+    }
 }
 
 void PicAdc18::configureC( uint8_t newADCON2 ) // ADCON2: ADCS, ACQT, ADFM
@@ -479,10 +533,8 @@ void PicAdc18::configureC( uint8_t newADCON2 ) // ADCON2: ADCS, ACQT, ADFM
 
     // ADCS2:0 -> FOSC/2, FOSC/8, FOSC/32, FRC, FOSC/4, FOSC/16, FOSC/64, FRC
     // (FRC is 011 and 111; the XML prescaler list holds 0 for those).
-    uint8_t prs = getRegBitsVal( newADCON2, m_ADSC );
-    m_adcClock = (prs == 3 || prs == 7);
-    if( m_adcClock ) m_convTime = 4*12*1e6;
-    else             m_convTime = m_mcu->psInst()*12*m_prescList[prs]/4; // 12 TAD, TAD in FOSC periods
+    m_adcs = getRegBitsVal( newADCON2, m_ADSC );
+    m_acqt = getRegBitsVal( newADCON2, m_ACQT );
 }
 
 void PicAdc18::updtVref()

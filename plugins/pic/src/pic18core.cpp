@@ -75,6 +75,10 @@ Pic18Core::Pic18Core( eMcu* mcu )
     m_STATUS_SHAD = 0;
     m_BSR_SHAD    = 0;
     for( uint32_t &addr : m_stack ) addr = 0;
+    for( uint16_t &config : m_config ) config = 0xFFFF;
+
+    uint8_t block = mcu->pgmPage(); // Bytes
+    m_holding.assign( block ? block : 32, 0xFF );
 
     // Access Bank RAM size: lowest SFR (PORTA on 4520 = 0xF80) => 0x80.
     uint16_t lowSfr = mcu->getRegAddress("PORTA");
@@ -658,8 +662,7 @@ void Pic18Core::decode( uint16_t w )
             uint32_t ptr = tblPtr();
             int mode = w & 0x03;
             if( mode == 3 ) ptr++;
-            uint16_t word = (ptr >> 1) < m_progSize ? m_progMem[ptr >> 1] : 0; // Not implemented: 0
-            if( m_TABLAT ) *m_TABLAT = (ptr & 1) ? uint8_t(word >> 8) : uint8_t(word);
+            if( m_TABLAT ) *m_TABLAT = tblRead( ptr );
             if( mode == 1 ) ptr++; else if( mode == 2 ) ptr--;
             setTblPtr( ptr );
             m_mcu->cyclesDone = 2;
@@ -669,11 +672,7 @@ void Pic18Core::decode( uint16_t w )
             uint32_t ptr = tblPtr();
             int mode = w & 0x03;
             if( mode == 3 ) ptr++;
-            uint32_t wi = ptr >> 1;
-            if( wi < m_progSize && m_TABLAT ){
-                if( ptr & 1 ) m_progMem[wi] = (m_progMem[wi] & 0x00FF) | (uint16_t(*m_TABLAT) << 8);
-                else          m_progMem[wi] = (m_progMem[wi] & 0xFF00) | *m_TABLAT;
-            }
+            if( m_TABLAT ) m_holding[ptr % m_holding.size()] = *m_TABLAT; // Written to memory by EECON1
             if( mode == 1 ) ptr++; else if( mode == 2 ) ptr--;
             setTblPtr( ptr );
             m_mcu->cyclesDone = 2;
@@ -773,6 +772,41 @@ void Pic18Core::decode( uint16_t w )
         default:
             return; // unknown: NOP
     }
+}
+
+uint8_t Pic18Core::tblRead( uint32_t ptr )
+{
+    uint32_t wordAddr = ptr >> 1;
+    uint16_t word = 0;                       // Not implemented: 0
+
+    if( wordAddr < m_progSize ) word = m_progMem[wordAddr];
+    else if( wordAddr >= 0x180000 && wordAddr < 0x180007 ) // Configuration words
+    {
+        static const uint16_t used[7] = { 0xCF00, 0x1F1F, 0x8700, 0x00C5, 0xC00F, 0xE00F, 0x400F };
+        int n = wordAddr-0x180000;
+        word = m_config[n] & used[n];
+    }
+    return (ptr & 1) ? word >> 8 : word & 0xFF;
+}
+
+void Pic18Core::writeFlash( bool erase )
+{
+    uint32_t size  = erase ? 64 : m_holding.size();
+    uint32_t start = tblPtr() & ~(size-1);
+
+    for( uint32_t i=0; i<size; ++i )
+    {
+        uint32_t wordAddr = (start+i) >> 1;
+        if( wordAddr >= m_progSize ) break;
+
+        uint16_t word = erase ? 0xFFFF : m_holding[i]; // Writing only changes bits from 1 to 0
+        if( erase )      m_progMem[wordAddr]  = word;
+        else if( i & 1 ) m_progMem[wordAddr] &= (word<<8) | 0x00FF;
+        else             m_progMem[wordAddr] &= word | 0xFF00;
+    }
+    if( !erase ) m_holding.assign( size, 0xFF );
+
+    m_mcu->cyclesDone += 2*1e9/m_mcu->psInst(); // CPU is stopped for 2 ms
 }
 
 uint32_t Pic18Core::tblPtr()

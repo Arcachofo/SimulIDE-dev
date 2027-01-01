@@ -216,4 +216,29 @@ Shared modules (they change other PICs too):
 Firmware of tests 1, 3, 4 and 5 had to be corrected, it relied on these faults: PREINC that decremented, TMR2IP = 0 after
 reset, and PEIE = 0 with a peripheral interrupt.
 
-Not done yet: CCP2MX, ECCP modes, IDLEN, buffer of TMR0H and RD16, flash writes, OERR cleared by CREN = 0, flags set to 1 by software.
+## Models and gaps added on 2027-01-01
+
+New models: 18F2420, 2520, 2525, 2620, 4420, 4525. Registers, masks, reset values, RAM, program memory and EEPROM of the 8 chips were compared with Microchip's device files. Common data is in `PIC/p18F45x0`: `pins28_*` and `pins40_*` hold what depends on the package.
+
+Added, from DS39631E:
+
+- CCP (`pic18ccp.cpp`): CCP2MX, Timer1 or Timer3 for capture and compare, duty cycle latched at each period, only CCP2 starts the ADC, no CCPxIF in PWM mode.
+- ECCP1: half-bridge with dead band, full-bridge forward and reverse, polarity, direction change, auto-shutdown (FLT0, comparators, program) and restart. 28 pin chips: auto-shutdown of CCP1.
+- Timers: buffer of TMR0H and RD16, 32.768 kHz oscillator of Timer1 used by Timer1 and Timer3, synchronized external clock stops in Sleep.
+- IDLEN, clock changed while timers, EUSART or I2C are running.
+- Program memory: holding registers, erase of 64 bytes, block write (32 or 64 bytes), CPU stopped 2 ms, configuration words read by TBLRD.
+- EUSART overrun (OERR), interrupt flags set by software, ADC acquisition time, conversion aborted with GO = 0, channels of 28 pin chips.
+- RE0-RE2 can be outputs: `inpmask` of PORTE was wrong.
+
+Changes in modules shared with other PICs:
+
+- Compare modes 8 and 9 don't change the pin at Timer overflow, and the match value is loaded when the mode is set.
+- CCPxIF is not raised in PWM mode.
+- Timers and EUSART follow a clock change done by the program.
+- EUSART overrun keeps the two bytes received before.
+- Timer1 oscillator uses the prescaler and the counter can be read.
+- A special event only starts the ADC if ADON = 1.
+
+Only in PIC18 by now: an analog pin reads 0. Other PICs do the same (ANSEL), but 3 examples of 12F675 don't clear ANSEL and would stop.
+
+Left out: PSP, HLVD, extended instruction set (XINST), auto-baud and wake-up of the EUSART, synchronous EUSART, two-speed start-up, fail-safe clock monitor, user IDs, device ID, writes to configuration words.

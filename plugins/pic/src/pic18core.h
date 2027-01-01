@@ -32,6 +32,9 @@ class Pic18Core : public Mcu8bits
 
         void wdtReset();
         void setStvren( bool s ) { m_stvren = s; } // From CONFIG4L
+        void setConfigWord( uint8_t n, uint16_t data ) { if( n < 7 ) m_config[n] = data; } // Read by TBLRD
+
+        void writeFlash( bool erase );             // Row or block at TBLPTR
 
     protected:
         virtual void decode( uint16_t instr );
@@ -57,6 +60,7 @@ class Pic18Core : public Mcu8bits
         uint16_t getFSR( int n );
         void     setFSR( int n, uint16_t v );
         uint32_t tblPtr();
+        uint8_t  tblRead( uint32_t ptr );
         void     setTblPtr( uint32_t ptr );
         void     setBSR( uint8_t v ) { m_bsr = v & 0x0F; }
         uint8_t* regPtr( const char* name );
@@ -137,6 +141,9 @@ class Pic18Core : public Mcu8bits
         bool     m_stvren;          // Reset at stack full or underflow
         bool     m_stackReset;      // Reset at the end of this instruction
         bool     m_resetDone;
+
+        uint16_t m_config[7];       // CONFIG1 to CONFIG7
+        std::vector<uint8_t> m_holding; // Holding registers: data of next write to program memory
 
         std::vector<Pic18Interrupt*> m_ints;
 };

@@ -22,7 +22,7 @@ class PicEeprom : public McuEeprom
         virtual void configureA( uint8_t newEECON1 ) override;
         virtual void configureB( uint8_t newEECON2 ) override;
 
-    private:
+    protected:
         uint64_t m_nextCycle;
         bool m_writeEnable;
 
@@ -33,4 +33,18 @@ class PicEeprom : public McuEeprom
         regBits_t m_WREN;
         regBits_t m_WR;
         regBits_t m_RD;
+};
+
+class PicEeprom18 : public PicEeprom // Also erases and writes program memory
+{
+    public:
+        PicEeprom18( eMcu* mcu, QString name );
+        ~PicEeprom18();
+
+        virtual void setup() override;
+        virtual void configureA( uint8_t newEECON1 ) override;
+
+    private:
+        regBits_t m_CFGS;
+        regBits_t m_FREE;
 };

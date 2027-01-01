@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "piceeprom.h"
+#include "pic18core.h"
 #include "datautils.h"
 #include "e_mcu.h"
 #include "simulator.h"
@@ -81,6 +82,46 @@ void PicEeprom::configureB( uint8_t newEECON2 )
         }
     }
     m_mcu->m_regOverride = 0; // Don't write value (this is not a physical register).
+}
+
+//------------------------------------------------------
+//-- PIC18 ---------------------------------------------
+
+PicEeprom18::PicEeprom18( eMcu* mcu, QString name )
+           : PicEeprom( mcu, name )
+{
+}
+PicEeprom18::~PicEeprom18(){}
+
+void PicEeprom18::setup()
+{
+    PicEeprom::setup();
+    m_CFGS = getRegBits("CFGS", m_mcu );
+    m_FREE = getRegBits("FREE", m_mcu );
+}
+
+void PicEeprom18::configureA( uint8_t newEECON1 )
+{
+    bool config = getRegBitsBool( newEECON1, m_CFGS );
+    bool flash  = getRegBitsBool( newEECON1, m_EEPGD );
+
+    if( !config && !flash ){ PicEeprom::configureA( newEECON1 ); return; }
+
+    bool unlocked = m_writeEnable && m_mcu->cycle() == m_nextCycle; // 0x55 and 0xAA written just before
+    m_writeEnable = false;
+    m_nextCycle = 0;
+
+    if( unlocked && getRegBitsBool( newEECON1, m_WREN ) && getRegBitsBool( newEECON1, m_WR ) )
+    {
+        Pic18Core* core = dynamic_cast<Pic18Core*>( m_mcu->cpu() );
+        if( core && !config )               /// Configuration words can't be written by the program
+        {
+            core->writeFlash( getRegBitsBool( newEECON1, m_FREE ) );
+            newEECON1 &= ~m_FREE.mask;
+            m_interrupt->raise();
+        }
+    }
+    m_mcu->m_regOverride = (newEECON1 & ~(m_WR.mask | m_RD.mask)) | m_wrMask;
 }
 
 /*void PicEeprom::writeEeprom()

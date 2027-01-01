@@ -129,13 +129,26 @@
     <file>PIC/packages/20pin.package</file>
     <file>PIC/packages/28pin.package</file>
     <file>PIC/packages/40pin.package</file>
+    <file>PIC/p18F2420.mcu</file>
+    <file>PIC/p18F2520.mcu</file>
+    <file>PIC/p18F2525.mcu</file>
+    <file>PIC/p18F2620.mcu</file>
+    <file>PIC/p18F4420.mcu</file>
     <file>PIC/p18F4520.mcu</file>
+    <file>PIC/p18F4525.mcu</file>
     <file>PIC/p18F4620.mcu</file>
+    <file>PIC/p18F45x0/p18F4420_ram.xml</file>
     <file>PIC/p18F45x0/p18F4520_int.xml</file>
     <file>PIC/p18F45x0/p18F4520_perif.xml</file>
     <file>PIC/p18F45x0/p18F4520_ram.xml</file>
     <file>PIC/p18F45x0/p18F4520_regs.xml</file>
     <file>PIC/p18F45x0/p18F4620_ram.xml</file>
+    <file>PIC/p18F45x0/pins28_perif.xml</file>
+    <file>PIC/p18F45x0/pins28_regs.xml</file>
+    <file>PIC/p18F45x0/pins40_perif.xml</file>
+    <file>PIC/p18F45x0/pins40_regs.xml</file>
+    <file>PIC/p18F45x0/rom1024.xml</file>
+    <file>PIC/p18F45x0/rom256.xml</file>
     <file>PIC/pic/pic12_regs.xml</file>
     <file>PIC/pic/pic14e_regs.xml</file>
     <file>PIC/pic/pic14_regs.xml</file>

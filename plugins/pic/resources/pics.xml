@@ -51,7 +51,13 @@
         <item name="p16F887" package="PIC/p16F88x/p16F887" data="PIC/p16F887"></item>
     </itemset>
     <itemset category="PIC/p18F" type="MCU">
+        <item name="p18F2420" package="PIC/packages/28pin" data="PIC/p18F2420"></item>
+        <item name="p18F2520" package="PIC/packages/28pin" data="PIC/p18F2520"></item>
+        <item name="p18F2525" package="PIC/packages/28pin" data="PIC/p18F2525"></item>
+        <item name="p18F2620" package="PIC/packages/28pin" data="PIC/p18F2620"></item>
+        <item name="p18F4420" package="PIC/packages/40pin" data="PIC/p18F4420"></item>
         <item name="p18F4520" package="PIC/packages/40pin" data="PIC/p18F4520"></item>
+        <item name="p18F4525" package="PIC/packages/40pin" data="PIC/p18F4525"></item>
         <item name="p18F4620" package="PIC/packages/40pin" data="PIC/p18F4620"></item>
     </itemset>
     <itemset category="PIC/p16F (Enhanced)" type="MCU">

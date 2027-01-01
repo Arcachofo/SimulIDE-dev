@@ -12,4 +12,8 @@ class PicSleep : public McuSleep
     public:
         PicSleep( eMcu* mcu, QString name );
         ~PicSleep();
+
+        virtual void setup() override;
+
+        void setIdle( uint8_t idle );
 };

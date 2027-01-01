@@ -13,6 +13,9 @@ class Pic18Interrupt : public Interrupt
         Pic18Interrupt( QString name, uint16_t vector, eMcu* mcu );
         ~Pic18Interrupt();
 
+        virtual void raise( uint8_t v=1 ) override;
+        void flagWritten( uint8_t f ); // Flag written by software
+
         // Executed by Pic18Core::checkInterrupts()
 
         void setIpBits( regBits_t bits ) { m_ipBits = bits; }

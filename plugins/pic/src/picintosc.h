@@ -5,7 +5,15 @@
 
 #pragma once
 
+#include <QList>
+
 #include "mcuintosc.h"
+
+class PicClocked // Module with times calculated from the clock of the MCU
+{
+    public:
+        virtual void clockChanged()=0;
+};
 
 class PicIntOsc : public McuIntOsc
 {
@@ -19,8 +27,14 @@ class PicIntOsc : public McuIntOsc
 
  static PicIntOsc* createIntOsc( eMcu* mcu, QString name, QString type );
 
+ static void addClocked( eMcu* mcu, PicClocked* module ); // Call clockChanged() if clock changes
+
     protected:
+        void setClock( double freq );
+
         bool m_cfgWordCtrl;
+
+        QList<PicClocked*> m_clocked;
 };
 
 class PicIntOsc00 : public PicIntOsc

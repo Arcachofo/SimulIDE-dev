@@ -15,7 +15,6 @@
         <interrupt name="USART_T" enable="TXIE"  flag="TXIF"                  vector="0x0004"/>
         <interrupt name="USART_R" enable="RCIE"  flag="RCIF"                  vector="0x0004"/>
         <interrupt name="AD"     enable="ADIE"   flag="ADIF"                  vector="0x0004"/>
-        <interrupt name="PSP"    enable="PSPIE"  flag="PSPIF"                 vector="0x0004"/>
         <interrupt name="CCP2"   enable="CCP2IE" flag="CCP2IF"                vector="0x0004"/>
         <interrupt name="TMR3"   enable="TMR3IE" flag="TMR3IF"                vector="0x0004"/>
         <interrupt name="HLVD"   enable="HLVDIE" flag="HLVDIF"                vector="0x0004"/>

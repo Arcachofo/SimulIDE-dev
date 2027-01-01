@@ -7,6 +7,7 @@
 #include "e_mcu.h"
 #include "simulator.h"
 #include "datautils.h"
+#include "regwatcher.h"
 
 McuTimer* PicTimer::createTimer( eMcu* mcu, QString name, int type  ) // Static
 {
@@ -23,6 +24,7 @@ PicTimer::PicTimer(  eMcu* mcu, QString name )
         : McuTimer( mcu, name )
 {
     m_sleepMode = 0xFF;
+    m_buffered  = false;
 }
 PicTimer::~PicTimer(){}
 
@@ -32,6 +34,57 @@ void PicTimer::initialize()
 
     m_ovfMatch  = m_maxCount;
     m_ovfPeriod = m_ovfMatch + 1;
+
+    if( m_countH ) *m_countH = 0; // Buffer: used when TMRxL is written at Reset
+
+    PicIntOsc::addClocked( m_mcu, this );
+}
+
+uint64_t PicTimer::tickTime() { return m_prescaler*m_mcu->psInst(); }
+
+void PicTimer::clockChanged()
+{
+    if( !m_extClock ) setPsPerTick( tickTime() );
+}
+
+void PicTimer::useBuffer( bool b )
+{
+    if( b == m_buffered ) return;
+    updtCount();
+    m_buffered = b;
+    if( !b && m_countH ) *m_countH = m_countVal>>8 & 0xFF;
+}
+
+void PicTimer::countWriteL( uint8_t val )
+{
+    if( !m_buffered ){ McuTimer::countWriteL( val ); return; }
+
+    updtCount();
+    *m_countL = val;
+    m_countVal = val;
+    if( m_maxCount > 0xFF ) m_countVal |= *m_countH<<8;
+    m_timeOffset = 0;             // Prescaler is cleared
+    updtCycles();
+}
+
+void PicTimer::countWriteH( uint8_t val )
+{
+    if( !m_buffered ) McuTimer::countWriteH( val );
+}
+
+void PicTimer::updtCount( uint8_t val )
+{
+    if( !m_buffered ){ McuTimer::updtCount( val ); return; }
+
+    if( !m_running ) return;
+    calcCounter();
+    *m_countL = m_countVal & 0xFF;
+}
+
+void PicTimer::countReadL( uint8_t )
+{
+    updtCount();
+    if( m_buffered && m_maxCount > 0xFF && m_mcu->isCpuRead() ) *m_countH = m_countVal>>8 & 0xFF;
 }
 
 /*void PicTimer::addOcUnit( McuOcUnit* ocUnit )
@@ -93,6 +146,12 @@ void PicTimer0::setup()
     m_PS   = getRegBits("PS0,PS1,PS2", m_mcu );
     m_TMR0ON = getRegBits("TMR0ON", m_mcu );  // PIC18 T0CON only (mask 0 on PIC14)
     m_T08BIT = getRegBits("T08BIT", m_mcu );  // PIC18 T0CON only
+
+    if( m_T08BIT.mask )
+    {
+        m_buffered = true;
+        watchRegNames("TMR0L", R_READ, static_cast<PicTimer*>( this ), &PicTimer::countReadL, m_mcu );
+    }
 }
 
 void PicTimer0::initialize()
@@ -111,6 +170,7 @@ void PicTimer0::configureA( uint8_t NewOPTION )
         uint16_t newMax = getRegBitsBool( NewOPTION, m_T08BIT ) ? 0x00FF : 0xFFFF;
         if( newMax != m_maxCount ){
             updtCount();
+            m_countVal &= newMax;
             m_maxCount  = newMax;
             m_ovfMatch  = newMax;
             m_ovfPeriod = newMax + 1;
@@ -123,7 +183,7 @@ void PicTimer0::configureA( uint8_t NewOPTION )
          m_prescaler = 1;                    // Prescaler asigned to Watchdog
     else setPrescIndex( ps );                // Prescaler asigned to TIMER0
 
-    m_psPerTick = m_prescaler*m_mcu->psInst();
+    setPsPerTick( tickTime() );
 
     m_clkEdge = !getRegBitsBool( NewOPTION, m_T0SE ); // 1: rising edge (T0SE = 0)
 
@@ -187,7 +247,7 @@ void PicTimer2::configureA( uint8_t NewT2CON )
     uint8_t postc = getRegBitsVal( NewT2CON, m_TOUTPS );
 
     setPrescIndex( presc );
-    setPsPerTick( m_prescaler*m_mcu->psInst() );
+    setPsPerTick( tickTime() );
     m_postscaler = postc+1;
     m_matches = 0;
 
@@ -212,6 +272,9 @@ PicTimer16bit::PicTimer16bit( eMcu* mcu, QString name )
              : PicTimer( mcu, name )
 {
     m_maxCount = 0xFFFF;
+    m_RD16  = 0;
+    m_t1Osc = false;
+    m_t1sync = 0;
 }
 PicTimer16bit::~PicTimer16bit(){}
 
@@ -222,10 +285,16 @@ void PicTimer16bit::setup()
     m_T1SYNC  = getRegBits("T1SYNC", m_mcu );
 
     m_TMR1ON = getRegBits("TMR1ON", m_mcu );
+
+    if( !m_mcu->bitRegs()->contains("RD16") ) return; // PIC18: same bit in T1CON and T3CON
+    m_RD16 = 0x80;
+    watchRegNames("TMR"+m_name.right(1)+"L", R_READ, static_cast<PicTimer*>( this ), &PicTimer::countReadL, m_mcu );
 }
 
 void PicTimer16bit::configureA( uint8_t NewT1CON )
 {
+    useBuffer( NewT1CON & m_RD16 );
+
     m_t1sync = getRegBitsVal( NewT1CON, m_T1SYNC ) ? 0 : 1; // Used for sleep mode
 
     uint8_t ps = getRegBitsVal( NewT1CON, m_T1CKPS );
@@ -241,34 +310,15 @@ void PicTimer16bit::configureA( uint8_t NewT1CON )
     if( en != m_running ) enable( en );
 }
 
-void PicTimer16bit::sheduleEvents()
+uint64_t PicTimer16bit::tickTime()
 {
-    if( m_running && m_t1Osc ) /// TODO: RC oscillator // 32.768 KHz Oscillator
-    {
-        uint64_t circTime = Simulator::self()->circTime();
-        m_psPerTick = 30517578; // Sim cycs per Timer tick for 32.768 KHz
-
-        uint32_t ovfPeriod = m_ovfPeriod;
-        if( m_countVal > m_ovfMatch ) ovfPeriod = m_maxCount+1; // OVF before counter: count to maxCount and restart
-
-        uint64_t time2ovf = (ovfPeriod-m_countVal)*m_psPerTick; // cycles in ps
-        if( m_timeOffset ) time2ovf -= m_psPerTick-m_timeOffset;
-
-        uint64_t ovfTime = circTime + time2ovf;// Absolute simulation time (ps) when OVF will occur
-
-        if( m_ovfTime != ovfTime )
-        {
-            m_ovfTime = ovfTime;
-            Simulator::self()->cancelEvents( this );
-            Simulator::self()->addEvent( time2ovf, this );
-        }
-    }
-    else McuTimer::sheduleEvents();
+    if( m_t1Osc ) return 30517578*(uint64_t)m_prescaler; // 32.768 KHz Oscillator
+    return PicTimer::tickTime();
 }
 
 void PicTimer16bit::sleep( int mode )
 {
-    m_sleepMode = m_mode ? (m_t1sync & m_mode) : 0xFF;
+    m_sleepMode = (m_mode && !m_t1sync) ? 0 : 0xFF; // Only keeps running with asynchronous external clock or Oscillator
     McuTimer::sleep( mode );
 }
 
@@ -290,8 +340,8 @@ void PicTimer160::setup()
 
 void PicTimer160::configureClock()
 {
-    m_psPerTick = m_prescaler*m_mcu->psInst();
-    enableExtClock( m_mode == 1 );
+    enableExtClock( m_mode == 1 && !m_t1Osc );
+    setPsPerTick( tickTime() );
 }
 
 //--------------------------------------------------
@@ -312,24 +362,17 @@ void PicTimer161::setup()
 
 void PicTimer161::configureClock()
 {
-    switch( m_mode ) {
-    case 0:
-        m_psPerTick = m_prescaler*m_mcu->psInst();
-        enableExtClock( false );
-        break;
-    case 1:
-        m_psPerTick = m_prescaler*m_mcu->psInst()/4;
-        enableExtClock( false );
-        break;
-    case 2:
-        if( m_t1Osc ) ; /// TODO: If T1OSCEN = 1: Crystal oscillator on T1OSI/T1OSO pins
-        else          enableExtClock( true );
-        break;
-    case 3: break;
-        /// TODO: Timer1 clock source is Capacitive Sensing Oscillator (CAPOSC)
-    } 
+    m_t1Osc = m_t1Osc && m_mode == 2; // Crystal oscillator on T1OSI/T1OSO pins
 
+    /// TODO: mode 3: Timer1 clock source is Capacitive Sensing Oscillator (CAPOSC)
+    if( m_mode < 3 ) enableExtClock( m_mode == 2 && !m_t1Osc );
+    setPsPerTick( tickTime() );
+}
 
+uint64_t PicTimer161::tickTime()
+{
+    uint64_t time = PicTimer16bit::tickTime();
+    return m_mode == 1 ? time/4 : time; // FOSC
 }
 
 //--------------------------------------------------
@@ -348,17 +391,30 @@ void PicTimer3::setup()
     m_T3CKPS = getRegBits("T3CKPS0,T3CKPS1", m_mcu );
     m_TMR3CS = getRegBits("TMR3CS", m_mcu );
     m_T3SYNC = getRegBits("T3SYNC", m_mcu );
+
+    m_T1OSCEN = getRegBits("T1OSCEN", m_mcu ); // Timer1 oscillator is used by both
+    m_RD16 = 0x80;
+    watchRegNames("TMR3L", R_READ, static_cast<PicTimer*>( this ), &PicTimer::countReadL, m_mcu );
+    watchRegNames("T1CON", R_WRITE, this, &PicTimer3::t1conWritten, m_mcu );
+}
+
+void PicTimer3::t1conWritten( uint8_t NewT1CON )
+{
+    m_t1Osc = m_mode && getRegBitsBool( NewT1CON, m_T1OSCEN );
+    configureClock();
 }
 
 void PicTimer3::configureA( uint8_t NewT3CON )
 {
+    useBuffer( NewT3CON & m_RD16 );
+
     m_t1sync = getRegBitsVal( NewT3CON, m_T3SYNC ) ? 0 : 1; // used for sleep mode
-    m_t1Osc  = false;                                        // no T1OSCEN equivalent
 
     uint8_t ps = getRegBitsVal( NewT3CON, m_T3CKPS );
     setPrescIndex( ps );
 
-    m_mode = getRegBitsVal( NewT3CON, m_TMR3CS );
+    m_mode  = getRegBitsVal( NewT3CON, m_TMR3CS );
+    m_t1Osc = m_mode && getRegBitsBool( m_T1OSCEN );
     configureClock();
 
     bool en = getRegBitsBool( NewT3CON, m_TMR3ON );
@@ -367,7 +423,7 @@ void PicTimer3::configureA( uint8_t NewT3CON )
 
 void PicTimer3::configureClock()
 {
-    m_psPerTick = m_prescaler*m_mcu->psInst();
-    enableExtClock( m_mode == 1 ); // TMR3CS=1: external clock on RC0/T13CKI
+    enableExtClock( m_mode == 1 && !m_t1Osc ); // TMR3CS=1: external clock on RC0/T13CKI or Timer1 oscillator
+    setPsPerTick( tickTime() );
 }
 

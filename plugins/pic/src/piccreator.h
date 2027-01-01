@@ -8,6 +8,8 @@
 #include "mcucreator.h"
 
 
+class Pic18Ccp;
+
 class PicCreator : public McuCreator
 {
     public:
@@ -20,6 +22,8 @@ class PicCreator : public McuCreator
         void createInterrupt( QDomElement* el ) override;
         void watchIntFlag( Interrupt* iv, QString flag ) override;
         Cpu8bits* createCore( eMcu* eMcu ) override;
+
+        Pic18Ccp* m_ccp2 = nullptr; // PIC18: CCP2MX
 
         int progMemValue();
         McuEeprom* newEeprom( QString name );

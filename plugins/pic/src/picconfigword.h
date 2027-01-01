@@ -6,6 +6,8 @@
 #pragma once
 
 #include "mcuconfigword.h"
+
+class Pic18Ccp;
 #include "e-element.h"
 
 class McuPin;
@@ -87,4 +89,9 @@ class PicConfigWord06 : public PicConfigWord
         ~PicConfigWord06();
 
         virtual bool setCfgWord( uint16_t addr, uint16_t data ) override;
+
+        void setCcp2( Pic18Ccp* ccp2 ) { m_ccp2 = ccp2; }
+
+    private:
+        Pic18Ccp* m_ccp2;
 };

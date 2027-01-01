@@ -36,6 +36,7 @@
 #include "picvref.h"
 #include "picwdt.h"
 #include "piceeprom.h"
+#include "pic18ccp.h"
 #include "picconfigword.h"
 #include "picintosc.h"
 #include "picsleep.h"
@@ -75,7 +76,8 @@ void PicCreator::createInterrupt( QDomElement* el )
 
 void PicCreator::watchIntFlag( Interrupt* iv, QString flag ) // Writing 1 to a flag doesn't clear it
 {
-    watchBitNames( flag, R_WRITE, iv, &Interrupt::flagWritten, m_eMcu );
+    if( m_core == "Pic18" ) watchBitNames( flag, R_WRITE, static_cast<Pic18Interrupt*>( iv ), &Pic18Interrupt::flagWritten, m_eMcu );
+    else                    watchBitNames( flag, R_WRITE, iv, &Interrupt::flagWritten, m_eMcu );
 }
 
 void PicCreator::createCfgWord( QDomElement* e )
@@ -87,6 +89,10 @@ void PicCreator::createCfgWord( QDomElement* e )
     if( !cfgWord ) return;
 
     m_eMcu->setCfgWord( cfgWord );
+
+    PicConfigWord06* cfgWord06 = dynamic_cast<PicConfigWord06*>( cfgWord );
+    if( cfgWord06 ) cfgWord06->setCcp2( m_ccp2 );
+    m_ccp2 = nullptr;
 
     QDomNode node = e->firstChild();
     while( !node.isNull() )
@@ -108,12 +114,28 @@ void PicCreator::createCcpUnit( QDomElement* c )
     PicCcpUnit* ccpUnit = nullptr;
     if     ( m_core == "Pic14" ) ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
     else if( m_core == "Pic14e") ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
-    else if( m_core == "Pic18" ) ccpUnit = new PicCcpUnit( m_eMcu, c->attribute("name"), c->attribute("type").toInt() ); // CCP1=ECCP1 (single-output PWM in v1), CCP2 standard
+    else if( m_core == "Pic18" ) ccpUnit = new Pic18Ccp( m_eMcu, c->attribute("name"), c->attribute("type").toInt() );
     if( !ccpUnit ) return;
 
     m_eMcu->addModule( ccpUnit );
 
-    ccpUnit->setPin( m_eMcu->getMcuPin( c->attribute("pin") ) );
+    McuPin* pin = m_eMcu->getMcuPin( c->attribute("pin") );
+    if( m_core == "Pic18" )
+    {
+        McuPin* altPin = nullptr;
+        McuPin* fault  = nullptr;
+        if( c->hasAttribute("altpin") ) altPin = m_eMcu->getMcuPin( c->attribute("altpin") );
+        if( c->hasAttribute("fault") )  fault  = m_eMcu->getMcuPin( c->attribute("fault") );
+
+        std::vector<McuPin*> pwmPins;
+        if( c->hasAttribute("pins") )
+            for( QString name : c->attribute("pins").split(",") ) pwmPins.emplace_back( m_eMcu->getMcuPin( name ) );
+
+        Pic18Ccp* ccp18 = static_cast<Pic18Ccp*>( ccpUnit );
+        ccp18->setPins( pin, altPin, pwmPins, fault );
+        if( altPin ) m_ccp2 = ccp18;
+    }
+    else ccpUnit->setPin( pin );
 
     QStringList regs = c->attribute("ccpreg").split(",");
     QString lowByte  = regs.value(0);
@@ -166,6 +188,7 @@ int PicCreator::progMemValue()
 
 McuEeprom* PicCreator::newEeprom( QString name )
 {
+    if( m_core == "Pic18" ) return new PicEeprom18( m_eMcu, name );
     return new PicEeprom( m_eMcu, name );
 }
 

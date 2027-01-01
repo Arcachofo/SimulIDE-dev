@@ -39,7 +39,7 @@ void PicWdt::initialize()
 
 void PicWdt::runEvent()
 {
-    if( m_sleeping )
+    if( m_mcu->state() == mcuSleeping )
     {
         m_mcu->cpu()->exitSleep(); // TO bit in the Status register is cleared
         m_mcu->sleep( false );     // Next instruction is executed here

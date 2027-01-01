@@ -175,7 +175,7 @@ class PicAdc3 : public PicAdc
 class PicAdc18 : public PicAdc
 {
     public:
-        PicAdc18( eMcu* mcu, QString name );
+        PicAdc18( eMcu* mcu, QString name, bool pins28=false );
         ~PicAdc18();
 
         virtual void setup() override;
@@ -183,10 +183,20 @@ class PicAdc18 : public PicAdc
         virtual void configureB( uint8_t newADCON1 ) override;
         virtual void configureC( uint8_t newADCON2 ) override;
 
+        virtual void initialize() override;
+        virtual void runEvent() override;
+        virtual void startConversion() override;
+
     protected:
         virtual void updtVref() override;
 
+        bool m_pins28;      // Channels 5, 6 and 7 don't exist
+        bool m_acquiring;   // Conversion starts after acquisition time
+        uint8_t m_adcs;
+        uint8_t m_acqt;
+
         regBits_t m_PCFG;
         regBits_t m_VCFG;
+        regBits_t m_ACQT;
         uint8_t m_vcfg;
 };

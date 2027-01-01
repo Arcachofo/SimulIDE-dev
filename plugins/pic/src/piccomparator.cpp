@@ -416,11 +416,11 @@ void PicComp18::voltChanged()
     if( out != m_compOut )
     {
         m_compOut = out;
+        writeRegBits( m_COUT, out ); // Used by the callbacks of this interrupt
         if( m_interrupt ) m_interrupt->raise();
         if( m_pinOut ) m_pinOut->setOutState( m_compOut );
     }
-    if( m_compOut ) setRegBits( m_COUT );
-    else            clearRegBits( m_COUT );
+    writeRegBits( m_COUT, m_compOut );
 }
 
 bool PicComp18::compare()

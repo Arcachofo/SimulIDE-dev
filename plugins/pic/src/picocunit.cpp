@@ -4,6 +4,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include "picocunit.h"
+#include "pic18ccp.h"
 #include "datautils.h"
 #include "mcupin.h"
 #include "e_mcu.h"
@@ -13,6 +14,7 @@ PicPwmUnit* PicOcUnit::createPwmUnit( eMcu* mcu, QString name, int type ) // Sta
 {
     if( type == 00 ) return new PicPwmUnit00( mcu, name );
     if( type == 01 ) return new PicPwmUnit01( mcu, name );
+    if( type == 18 ) return new Pic18Pwm( mcu, name );
     return nullptr;
 }
 
@@ -21,12 +23,22 @@ PicOcUnit::PicOcUnit( eMcu* mcu, QString name )
 {
     m_enhanced = name.contains("+");
     m_resetTimer = false;
+    m_specEvent  = false;
+    m_startAdc   = true;
 }
 PicOcUnit::~PicOcUnit( ){}
 
 void PicOcUnit::setup()
 {
     m_GODO = getRegBits("GO/DONE", m_mcu );
+    m_ADON = getRegBits("ADON", m_mcu );
+}
+
+void PicOcUnit::initialize()
+{
+    McuOcUnit::initialize();
+    m_resetTimer = false;
+    m_specEvent  = false;
 }
 
 void PicOcUnit::runEvent()  // Compare match
@@ -45,7 +57,8 @@ void PicOcUnit::runEvent()  // Compare match
          uint64_t cycles = m_timer->psPerTick();
          Simulator::self()->addEvent( cycles, this ); // Reset Timer next Timer cycle
 
-         m_mcu->writeReg( m_GODO.regAddr, *m_GODO.reg | m_GODO.mask );  // Set ADC GO/DONE bit
+         if( m_startAdc && getRegBitsBool( m_ADON ) ) // ADC must be enabled
+             m_mcu->writeReg( m_GODO.regAddr, *m_GODO.reg | m_GODO.mask );  // Set ADC GO/DONE bit
     }
     m_interrupt->raise();   // Trigger interrupt
     drivePin( m_comAct );
@@ -59,8 +72,8 @@ void PicOcUnit::configure( uint8_t CCPxM )  // CCPxM0,CCPxM1,CCPxM2,CCPxM3
 
     switch( CCPxM ) {
     case 2: setOcActs( ocTOG, ocNON );     break; // Toggle OC Pin - by ci (works in non-enhanced real device)
-    case 8: setOcActs( ocSET, ocCLR );     break; // Set OC Pin
-    case 9: setOcActs( ocCLR, ocSET );     break; // Clear OC Pin
+    case 8: setOcActs( ocSET, ocNON );     break; // Set OC Pin
+    case 9: setOcActs( ocCLR, ocNON );     break; // Clear OC Pin
     case 10: ctrlPin = false;              break; // Only interrupt
     case 11: ctrlPin = false; m_specEvent = true; // Special event
     }
@@ -70,6 +83,7 @@ void PicOcUnit::configure( uint8_t CCPxM )  // CCPxM0,CCPxM1,CCPxM2,CCPxM3
         m_enabled = true;
         m_ocPin->setOutState( false ); // Enabling, start low state
     }
+    if( CCPxM == 8 || CCPxM == 9 ) m_ocPin->setOutState( CCPxM == 9 ); // Initial state: opposite to the one at match
     // Schedule the compare match now: CCPRx may have been written before
     // this configure() call (ocrWrite* only schedules when already enabled),
     // otherwise the first match would wait for the next timer overflow.
@@ -103,8 +117,7 @@ void PicPwmUnit::runEvent()  // Compare match
 {
     if( !m_enabled ) return;
 
-    m_interrupt->raise();   // Trigger interrupt
-    drivePin( m_comAct );
+    drivePin( m_comAct );   // CCPxIF is not used in PWM mode
 }
 
 void PicPwmUnit::configure( uint8_t newCCPxCON )

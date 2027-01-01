@@ -6,11 +6,32 @@
 #pragma once
 
 #include "mcuuart.h"
+#include "usartrx.h"
+#include "picintosc.h"
 #include "mcutypes.h"
+#include "datautils.h"
 
 class McuTimer;
 
-class PicUsart : public McuUsart
+class PicUsart;
+
+class PicUartRx : public UartRx // Overrun: bytes in FIFO are kept and reception stops until CREN is cleared
+{
+    public:
+        PicUartRx( PicUsart* usart, eMcu* mcu, QString name );
+        ~PicUartRx();
+
+        virtual void initialize() override;
+        virtual void enable( uint8_t en ) override;
+        virtual void runEvent() override;
+        virtual void voltChanged() override;
+
+    private:
+        PicUsart* m_picUsart;
+        bool m_overrun;
+};
+
+class PicUsart : public McuUsart, public PicClocked
 {
     public:
         PicUsart( eMcu* mcu, QString name, int number );
@@ -26,6 +47,10 @@ class PicUsart : public McuUsart
         virtual void frameSent( uint8_t data ) override;
 
         virtual void setRxFlags( uint16_t frame ) override;
+
+        void setOverrun() { setRegBits( m_OERR ); }
+
+        virtual void clockChanged() override { setBaurrate(); }
 
         void setSPBRGL( uint8_t val );
         void setSPBRGH( uint8_t val );

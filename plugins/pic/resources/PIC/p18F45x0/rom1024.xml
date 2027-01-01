@@ -1,0 +1,11 @@
+<parts>
+  <!-- Data EEPROM of 1024 bytes -->
+  <regblock name="SFR1" start="0x0F80" end="0x0FDF">
+      <register name="EEADRH" addr="0xFAA" mask="00000011" bits=""/>
+  </regblock>
+
+  <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
+                  dataregs="EEDATA"
+                  addressreg="EEADR,EEADRH"
+                  interrupt="EE" />
+</parts>

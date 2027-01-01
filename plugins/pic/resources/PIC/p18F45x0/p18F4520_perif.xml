@@ -1,6 +1,6 @@
 <parts>
-  <!-- v1 scope: ports + timers + interrupts + CCP + MSSP + EUSART + data EEPROM.
-       Other SFRs are declared (storage) in p18F4520_regs.xml. -->
+  <!-- Peripherals common to PIC18F2420/2520/4420/4520 and PIC18F2525/2620/4525/4620.
+       Not simulated: PSP, HLVD, synchronous USART and auto-baud (only their registers exist). -->
 
   <port name="PORTA" pins="8" outreg="PORTA,LATA" dirreg="!TRISA">
   </port>
@@ -13,12 +13,6 @@
   </port>
 
   <port name="PORTC" pins="8" outreg="PORTC,LATC" dirreg="!TRISC">
-  </port>
-
-  <port name="PORTD" pins="8" outreg="PORTD,LATD" dirreg="!TRISD">
-  </port>
-
-  <port name="PORTE" pins="4" outreg="PORTE,LATE" dirreg="!TRISE" inpmask="00001000" resetpin="PORTE3">
   </port>
 
   <intosc name="intosc" type="18" configregsA="OSCCON" configregsB="OSCTUNE"
@@ -47,17 +41,10 @@
                        interrupt="TMR3"
                        prescalers="1,2,4,8"/>
 
-  <!-- CCP1 = ECCP1: capture/compare on TIMER1, single-output PWM on TIMER2
-       (P1A=RC2). Multi-output ECCP modes and CCP2MX pin mux not in v1:
-       CCP2 is bound to RC1 (CCP2MX=1 default). -->
-  <ccpunit name="CCP1" type="00" configregsA="CCP1CON"
-                        ccpreg="CCPR1L,CCPR1H"
-                        pin="PORTC2"
-                        interrupt="CCP1" />
-
-  <ccpunit name="CCP2" type="00" configregsA="CCP2CON"
+  <!-- CCP1 is in pins28_perif.xml and pins40_perif.xml. altpin: pin of CCP2 if CCP2MX = 0 -->
+  <ccpunit name="CCP2" type="18" configregsA="CCP2CON"
                         ccpreg="CCPR2L,CCPR2H"
-                        pin="PORTC1"
+                        pin="PORTC1" altpin="PORTB3"
                         interrupt="CCP2" />
 
   <msspunit name="MSSP1" type="00" configregsA="SSPCON1" >
@@ -85,20 +72,8 @@
       <trunit type="rx" pin="PORTC7" register="RCREG" interrupt="USART_R" />
   </usart>
 
-  <adc name="ADC" type="30" bits="10" configregsA="ADCON0" configregsB="ADCON1" configregsC="ADCON2"
-                  dataregs="ADRESL,ADRESH"
-                  interrupt="AD"
-                  prescalers="2,8,32,0,4,16,64,0"
-                  adcpins="PORTA0,PORTA1,PORTA2,PORTA3,PORTA5,PORTE0,PORTE1,PORTE2,PORTB2,PORTB3,PORTB1,PORTB4,PORTB0"
-                  vrefpins="PORTA3,PORTA2"/>
-
   <comp name="COMP1" type="40" configregsA="CMCON" configregsB="CVRCON" interrupt="CM" />
   <comp name="COMP2" type="40" configregsA="CMCON" configregsB="CVRCON" interrupt="CM" />
-
-  <rom name="ROM" configregsA="EECON1" configregsB="EECON2"
-                  dataregs="EEDATA"
-                  addressreg="EEADR,EEADRH"
-                  interrupt="EE" />
 
   <wdt name="WDT" type="18" configregsA="WDTCON"
                   prescalers="1"/>

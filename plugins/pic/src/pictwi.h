@@ -6,11 +6,12 @@
 #pragma once
 
 #include "mcutwi.h"
+#include "picintosc.h"
 
 class eMcu;
 //class McuPin;
 
-class PicTwi : public McuTwi
+class PicTwi : public McuTwi, public PicClocked
 {
     public:
         PicTwi( eMcu* mcu, QString name );
@@ -26,6 +27,8 @@ class PicTwi : public McuTwi
         virtual void writeStatus( uint8_t newSSPSTAT ) override;
         virtual void writeTwiReg( uint8_t newSSPBUF ) override;
         virtual void readTwiReg( uint8_t val ) override;
+
+        virtual void clockChanged() override;
 
         virtual void setMode( twiMode_t mode ) override;
         virtual void writeByte() override;

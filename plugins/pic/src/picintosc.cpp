@@ -33,6 +33,22 @@ PicIntOsc::PicIntOsc( eMcu* mcu, QString name )
 }
 PicIntOsc::~PicIntOsc(){}
 
+void PicIntOsc::addClocked( eMcu* mcu, PicClocked* module )
+{
+    PicIntOsc* intOsc = dynamic_cast<PicIntOsc*>( mcu->intOsc() );
+    if( intOsc && !intOsc->m_clocked.contains( module ) ) intOsc->m_clocked.append( module );
+}
+
+void PicIntOsc::setClock( double freq )
+{
+    uint64_t psInst = m_mcu->psInst();
+    m_mcu->setFreq( freq );
+    m_psInst = m_mcu->psInst()/2;
+
+    if( m_mcu->psInst() == psInst ) return;
+    for( PicClocked* module : m_clocked ) module->clockChanged();
+}
+
 void PicIntOsc::stamp()
 {
     m_configFreq = m_mcu->freq();
@@ -83,8 +99,7 @@ bool PicIntOsc00::freqChanged()
 {
     bool intOsc = !m_cfgWordCtrl || m_clkInIO; // Not controlled by CONFIG1 or controlled and set to INTOSC
     double freq = intOsc ? m_intOscFreq : m_mcu->component()->uiFreq();
-    m_mcu->setFreq( freq );
-    m_psInst = m_mcu->psInst()/2;
+    setClock( freq );
     //QString msg = intOsc ? "Internal" : "External";
     //qDebug() << msg<< "Clock"<< freq << "Hz" <<"\n";
     return true;
@@ -114,8 +129,7 @@ void PicIntOsc01::configureA( uint8_t newOSCCON )
 bool PicIntOsc01::freqChanged()
 {
     double freq = m_clkInIO ? m_intOscFreq : m_mcu->component()->uiFreq(); // Not controlled by CONFIG1 or controlled and set to INTOSC
-    m_mcu->setFreq( freq );
-    m_psInst = m_mcu->psInst()/2;
+    setClock( freq );
     return true;
 }
 
@@ -169,8 +183,7 @@ bool PicIntOsc02::freqChanged()
     bool intOsc = !m_cfgWordCtrl || m_clkInIO; // Not controlled by CONFIG1 or controlled and set to INTOSC
     double freq = intOsc ? m_intOscFreq : m_mcu->component()->uiFreq();
 
-    m_mcu->setFreq( freq );
-    m_psInst = m_mcu->psInst()/2;
+    setClock( freq );
     return true;
 }
 
@@ -185,8 +198,7 @@ PicIntOsc03::~PicIntOsc03(){}
 void PicIntOsc03::initialize()
 {
     m_intOscFreq = 4*1e6*m_multiplier;
-    m_mcu->setFreq( m_intOscFreq );
-    m_psInst = m_mcu->psInst()/2;
+    setClock( m_intOscFreq );
 }
 
 // -------------------------------------------
@@ -200,8 +212,7 @@ PicIntOsc04::~PicIntOsc04(){}
 void PicIntOsc04::initialize()
 {
     double freq = m_clkInIO ? 4*1e6 : m_mcu->component()->uiFreq();
-    m_mcu->setFreq( freq );
-    m_psInst = m_mcu->psInst()/2;
+    setClock( freq );
 }
 
 // -------------------------------------------
@@ -270,7 +281,6 @@ bool PicIntOsc18::freqChanged()
     }
     else freq = m_mcu->component()->uiFreq()*m_multiplier; // HSPLL: x4
 
-    m_mcu->setFreq( freq );
-    m_psInst = m_mcu->psInst()/2;
+    setClock( freq );
     return true;
 }

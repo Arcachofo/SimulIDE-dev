@@ -6,8 +6,9 @@
 #pragma once
 
 #include "mcutimer.h"
+#include "picintosc.h"
 
-class PicTimer : public McuTimer
+class PicTimer : public McuTimer, public PicClocked
 {
     public:
         PicTimer( eMcu* mcu, QString name );
@@ -20,7 +21,19 @@ class PicTimer : public McuTimer
         virtual void configureA( uint8_t val ) override;
         virtual void configureB( uint8_t val ) override;
 
+        virtual void countWriteL( uint8_t val ) override;
+        virtual void countWriteH( uint8_t val ) override;
+        virtual void updtCount( uint8_t val=0 ) override;
+        void countReadL( uint8_t val );
+
+        virtual void clockChanged() override;
+
     protected:
+        virtual uint64_t tickTime(); // Period of a tick in ps with the internal clock
+        void useBuffer( bool b );
+
+        bool m_buffered; // PIC18: High byte register is a buffer, loaded at Low byte read and used at Low byte write
+
         //virtual void configureClock();
         //void configureExtClock();
 };
@@ -95,7 +108,9 @@ class PicTimer16bit : public PicTimer
 
     protected:
         virtual void configureClock(){;}
-        virtual void sheduleEvents() override;
+        virtual uint64_t tickTime() override;
+
+        uint8_t m_RD16; // Mask of RD16 bit (PIC18)
 
         bool m_t1Osc;
         uint8_t m_t1sync;
@@ -132,7 +147,7 @@ class PicTimer161 : public PicTimer16bit
 
     protected:
         virtual void configureClock() override;
-        //virtual void sheduleEvents() override;
+        virtual uint64_t tickTime() override;
 };
 
 class PicTimer3 : public PicTimer16bit
@@ -146,6 +161,7 @@ class PicTimer3 : public PicTimer16bit
 
     protected:
         virtual void configureClock() override;
+        void t1conWritten( uint8_t NewT1CON );
 
         regBits_t m_TMR3ON;
         regBits_t m_T3CKPS;

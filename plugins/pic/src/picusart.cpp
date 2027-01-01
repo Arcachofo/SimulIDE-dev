@@ -12,14 +12,63 @@
 #include "datautils.h"
 #include "regwatcher.h"
 
+PicUartRx::PicUartRx( PicUsart* usart, eMcu* mcu, QString name )
+         : UartRx( usart, mcu, name )
+{
+    m_picUsart = usart;
+    m_overrun  = false;
+    m_fifoSize = 2;
+    m_fifoP    = -1;
+}
+PicUartRx::~PicUartRx(){}
+
+void PicUartRx::initialize()
+{
+    UartRx::initialize();
+    m_overrun = false;
+    m_fifoP   = -1;
+}
+
+void PicUartRx::enable( uint8_t en )
+{
+    int fifoP = m_fifoP;
+    UartRx::enable( en );
+    m_fifoP   = fifoP;     // Bytes already received can be read
+    m_overrun = false;
+}
+
+void PicUartRx::voltChanged()
+{
+    if( !m_overrun ) UartRx::voltChanged();
+}
+
+void PicUartRx::runEvent()
+{
+    bool stopBit = m_state == usartRECEIVE && m_currentBit == m_framesize-1;
+    bool ignored = mDATABITS == 9 && m_ignoreData && !(m_frame & 1<<9); // Address detection: data is not loaded
+    if( stopBit && !ignored && m_fifoP == m_fifoSize-1 )
+    {
+        m_overrun = true;  // This byte is lost
+        m_picUsart->setOverrun();
+        rxEnd();
+    }
+    else UartRx::runEvent();
+}
+
+//------------------------------------------------------
+
 PicUsart::PicUsart( eMcu* mcu,  QString name, int number )
         : McuUsart( mcu, name, number )
 {
+    delete m_receiver;
+    m_receiver = new PicUartRx( this, mcu, mcu->getId()+"-"+name+"Rx" );
 }
 PicUsart::~PicUsart(){}
 
 void PicUsart::setup()
 {
+    PicIntOsc::addClocked( m_mcu, this );
+
     m_sleepMode = 0xFF;
     m_sender->setSleepMode( 0xFF );
     m_receiver->setSleepMode( 0xFF );
@@ -104,6 +153,8 @@ void PicUsart::configureB( uint8_t newRCSTA ) // RCSTA changed
     bool rxEn = getRegBitsVal( newRCSTA, m_rxEn );
     if( rxEn != m_receiver->isEnabled() ) m_receiver->enable( rxEn );
 
+    if( !rxEn ) m_mcu->m_regOverride = newRCSTA & ~m_OERR.mask; // CREN = 0 clears overrun error
+
     bool adden = getRegBitsBool( newRCSTA, m_ADDEN );
     m_receiver->ignoreData( adden );
 }
@@ -162,8 +213,7 @@ void PicUsart::setRxFlags( uint16_t frame )
 {
     if( dataBits() == 9 ) setBit9Rx( ( frame & (1<<8) ) ? 1 : 0 );
 
-    writeRegBits( m_FERR, frame & frameError );  // frameError
-    writeRegBits( m_OERR, frame & dataOverrun ); // overrun error
+    writeRegBits( m_FERR, frame & frameError );  // frameError. Overrun: PicUartRx
     //writeRegBits(     , frame & parityError);  // parityError
 }
 

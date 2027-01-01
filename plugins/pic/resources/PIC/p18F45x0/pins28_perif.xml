@@ -1,0 +1,21 @@
+<parts>
+  <!-- Peripherals of the 28-pin chips -->
+
+  <port name="PORTE" pins="4" outreg="PORTE" pinmask="00001000" resetpin="PORTE3">
+  </port>
+
+  <!-- Standard CCP with auto-shutdown. fault: FLT0 -->
+  <ccpunit name="CCP1" type="18" configregsA="CCP1CON"
+                        ccpreg="CCPR1L,CCPR1H"
+                        pin="PORTC2" fault="PORTB0"
+                        interrupt="CCP1" />
+
+  <!-- type 31: channels 5, 6 and 7 do not exist -->
+  <adc name="ADC" type="31" bits="10" configregsA="ADCON0" configregsB="ADCON1" configregsC="ADCON2"
+                  dataregs="ADRESL,ADRESH"
+                  interrupt="AD"
+                  prescalers="2,8,32,0,4,16,64,0"
+                  adcpins="PORTA0,PORTA1,PORTA2,PORTA3,PORTA5,PORTB2,PORTB3,PORTB1,PORTB4,PORTB0"
+                  vrefpins="PORTA3,PORTA2"/>
+
+</parts>

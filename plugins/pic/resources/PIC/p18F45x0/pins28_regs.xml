@@ -1,0 +1,12 @@
+<parts>
+  <!-- SFRs of the 28-pin chips: no ports D and E (only RE3), no PSP, standard CCP1 with auto-shutdown -->
+  <regblock name="SFR1" start="0x0F80" end="0x0FDF">
+      <register name="PORTE" addr="0xF84" mask="00001000" bits="0,0,0,RE3,0,0,0,0"/>
+      <register name="PIE1" addr="0xF9D" mask="01111111" bits="TMR1IE,TMR2IE,CCP1IE,SSPIE,TXIE,RCIE,ADIE,0"/>
+      <register name="PIR1" addr="0xF9E" mask="01001111" bits="TMR1IF,TMR2IF,CCP1IF,SSPIF,TXIF,RCIF,ADIF,0"/>
+      <register name="IPR1" addr="0xF9F" reset="01111111" mask="01111111" bits="TMR1IP,TMR2IP,CCP1IP,SSPIP,TXIP,RCIP,ADIP,0"/>
+      <register name="ECCP1AS" addr="0xFB6" mask="11111100" bits="0,0,PSSAC0,PSSAC1,ECCPAS0,ECCPAS1,ECCPAS2,ECCPASE"/>
+      <register name="PWM1CON" addr="0xFB7" mask="10000000" bits="0,0,0,0,0,0,0,PRSEN"/>
+      <register name="CCP1CON" addr="0xFBD" mask="00111111" bits="CCP1M0,CCP1M1,CCP1M2,CCP1M3,DC1B0,DC1B1,0,0"/>
+  </regblock>
+</parts>

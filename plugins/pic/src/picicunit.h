@@ -10,6 +10,7 @@
 class PicIcUnit : public McuIcUnit
 {
     friend class PicCcpUnit;
+    friend class Pic18Ccp;
 
     public:
         PicIcUnit( eMcu* mcu, QString name );

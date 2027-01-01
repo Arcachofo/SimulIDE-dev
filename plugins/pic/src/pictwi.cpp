@@ -130,6 +130,11 @@ void PicTwi::writeAddrReg( uint8_t newSSPADD )
         m_address = newSSPADD >> 1; // SLAVE Address
 }
 
+void PicTwi::clockChanged()
+{
+    if( m_mcu->regExist("SSPADD") ) writeAddrReg( *m_mcu->getReg("SSPADD") );
+}
+
 void PicTwi::writeStatus( uint8_t newSSPSTAT )
 {
     /// Done by masking //m_mcu->m_regOverride = newTWSR | (*m_statReg & 0b11111100); // Preserve Status bits

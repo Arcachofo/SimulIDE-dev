@@ -57,7 +57,7 @@ a.org(4)
 a.INCF(CNT,1); a.MOVLW(40); a.CPFSGT(CNT); a.BRA('wr')
 a.MOVLW(40); a.MOVWF(CNT)
 a.lab('wr'); a.MOVF(CNT,0); a.MOVWF(LATA)
-a.BCF(PIR1,2)          # CCP1IF
+a.BCF(PIR1,1)          # TMR2IF (CCP1IF is not used in PWM mode)
 a.RETFIE(0)
 a.org(16)
 a.lab('main')
@@ -67,7 +67,7 @@ a.MOVLW(25); a.MOVWF(CCPR1L)
 a.MOVLW(0);  a.MOVWF(CCPR1H)
 a.MOVLW(0x04); a.MOVWF(T2CON)      # TMR2ON, prescaler 1, postscale 1
 a.MOVLW(0x0C); a.MOVWF(CCP1CON)    # PWM mode, DC1B=00 -> duty 25/100
-a.BSF(PIE1,2)                      # CCP1IE
+a.BSF(PIE1,1)                      # TMR2IE
 a.MOVLW(0xC0); a.MOVWF(INTCON)     # GIE, PEIE (IPEN=0)
 a.lab('spin'); a.BRA('spin')
 a.resolve()

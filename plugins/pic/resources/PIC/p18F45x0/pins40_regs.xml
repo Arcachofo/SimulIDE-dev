@@ -1,0 +1,17 @@
+<parts>
+  <!-- SFRs of the 40-pin chips: ports D and E, PSP and Enhanced CCP1 -->
+  <regblock name="SFR1" start="0x0F80" end="0x0FDF">
+      <register name="PORTD" addr="0xF83" bits="RD0,RD1,RD2,RD3,RD4,RD5,RD6,RD7"/>
+      <register name="PORTE" addr="0xF84" mask="00001111" bits="RE0,RE1,RE2,RE3,0,0,0,0"/>
+      <register name="LATD" addr="0xF8C" bits="LATD0,LATD1,LATD2,LATD3,LATD4,LATD5,LATD6,LATD7"/>
+      <register name="LATE" addr="0xF8D" mask="00000111" bits="LATE0,LATE1,LATE2,0,0,0,0,0"/>
+      <register name="TRISD" addr="0xF95" reset="11111111" bits="TRISD0,TRISD1,TRISD2,TRISD3,TRISD4,TRISD5,TRISD6,TRISD7"/>
+      <register name="TRISE" addr="0xF96" reset="00000111" mask="00010111" bits="TRISE0,TRISE1,TRISE2,0,PSPMODE,IBOV,OBF,IBF"/>
+      <register name="PIE1" addr="0xF9D" bits="TMR1IE,TMR2IE,CCP1IE,SSPIE,TXIE,RCIE,ADIE,PSPIE"/>
+      <register name="PIR1" addr="0xF9E" mask="11001111" bits="TMR1IF,TMR2IF,CCP1IF,SSPIF,TXIF,RCIF,ADIF,PSPIF"/>
+      <register name="IPR1" addr="0xF9F" reset="11111111" bits="TMR1IP,TMR2IP,CCP1IP,SSPIP,TXIP,RCIP,ADIP,PSPIP"/>
+      <register name="ECCP1AS" addr="0xFB6" bits="PSSBD0,PSSBD1,PSSAC0,PSSAC1,ECCPAS0,ECCPAS1,ECCPAS2,ECCPASE"/>
+      <register name="PWM1CON" addr="0xFB7" bits="PDC0,PDC1,PDC2,PDC3,PDC4,PDC5,PDC6,PRSEN"/>
+      <register name="CCP1CON" addr="0xFBD" bits="CCP1M0,CCP1M1,CCP1M2,CCP1M3,DC1B0,DC1B1,P1M0,P1M1"/>
+  </regblock>
+</parts>

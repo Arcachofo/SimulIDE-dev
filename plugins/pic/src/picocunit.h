@@ -12,6 +12,7 @@ class PicPwmUnit;
 class PicOcUnit : public McuOcUnit
 {
         friend class PicCcpUnit;
+        friend class Pic18Ccp;
 
     public:
         PicOcUnit( eMcu* mcu, QString name );
@@ -20,8 +21,10 @@ class PicOcUnit : public McuOcUnit
 static PicPwmUnit* createPwmUnit( eMcu* mcu, QString name, int type );
 
         virtual void setup() override;
-        //virtual void initialize() override;
+        virtual void initialize() override;
         virtual void runEvent() override;
+
+        void setMatch( uint16_t match ) { m_comMatch = match; }
 
         virtual void configure( uint8_t CCPxM ) override;
         virtual void ocrWriteL( uint8_t val ) override;
@@ -31,8 +34,10 @@ static PicPwmUnit* createPwmUnit( eMcu* mcu, QString name, int type );
         bool m_enhanced;
         bool m_specEvent;
         bool m_resetTimer;
+        bool m_startAdc;      // Special event starts a conversion
 
         regBits_t m_GODO;
+        regBits_t m_ADON;
 };
 
 class PicPwmUnit : public McuOcUnit

@@ -12,6 +12,8 @@ PicPin::PicPin( McuPort* port, int i, QString id, Component* mcu )
       : McuPin( port, i, id, mcu )
 {
     m_extIntTrigger = pinFalling;
+    m_portState  = false;
+    m_analogZero = false;
 }
 PicPin::~PicPin() {}
 

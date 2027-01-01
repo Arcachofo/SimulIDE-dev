@@ -6,6 +6,7 @@
 #include <QDebug>
 
 #include "picconfigword.h"
+#include "pic18ccp.h"
 #include "picintosc.h"
 #include "picwdt.h"
 #include "pic18core.h"
@@ -278,6 +279,7 @@ bool PicConfigWord05::setCfgWord( uint16_t addr, uint16_t data )
 PicConfigWord06::PicConfigWord06( eMcu* mcu, QString name )
                : PicConfigWord( mcu, name )
 {
+    m_ccp2 = nullptr;
 }
 PicConfigWord06::~PicConfigWord06(){}
 
@@ -287,6 +289,9 @@ bool PicConfigWord06::setCfgWord( uint16_t addr, uint16_t data )
     if( !ok ) return true;
 
     McuIntOsc* intOsc = m_mcu->intOsc();
+
+    Pic18Core* core = dynamic_cast<Pic18Core*>( m_mcu->cpu() );
+    if( core ) core->setConfigWord( addr, data );
 
     if( addr == 0x0000 ) // CONFIG1H in high byte: FOSC<3:0> = bits 11-8
     {
@@ -320,15 +325,15 @@ bool PicConfigWord06::setCfgWord( uint16_t addr, uint16_t data )
         if( wdt ) wdt->setPostscaler( data >> 9 );
         configWdt( (data >> 8) & 0x01 );
     }
-    else if( addr == 0x0002 ) // CONFIG3H in high byte: MCLRE = bit7, PBADEN = bit1
+    else if( addr == 0x0002 ) // CONFIG3H in high byte: MCLRE = bit7, PBADEN = bit1, CCP2MX = bit0
     {
         if( m_mcu->regExist("ADCON1") ) // Reset value of PCFG bits: PORTB pins are analog or digital
             (*m_mcu->regInfo())["ADCON1"].resetVal = (data & 0x0200) ? 0 : 7;
         configRst( (data >> 8) & 0x80 );
+        if( m_ccp2 ) m_ccp2->useAltPin( !(data & 0x0100) ); // CCP2MX
     }
     else if( addr == 0x0003 ) // CONFIG4L in low byte: STVREN = bit0, XINST = bit6 (v1: log only)
     {
-        Pic18Core* core = dynamic_cast<Pic18Core*>( m_mcu->cpu() );
         if( core ) core->setStvren( data & 1 );
         if( data & 0x40 ) qDebug()<<"      XINST:    Enabled (not implemented, legacy decode used)";
     }
