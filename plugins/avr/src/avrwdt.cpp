@@ -32,6 +32,17 @@ void AvrWdt::setup()
     m_WDP02 = getRegBits("WDP0,WDP1,WDP2", m_mcu );
 
     m_WDRF = getRegBits("WDRF", m_mcu );
+
+    m_resetFlags = 0; // Reset flags are in the same register, sometimes with other bits
+    for( QString flag : {"PORF","EXTRF","BORF","WDRF","JTRF"} )
+        if( m_mcu->bitMasks()->contains( flag ) ) m_resetFlags |= getRegBits( flag, m_mcu ).mask;
+
+    m_sramStart = 0;
+    for( QString reg : m_mcu->regInfo()->keys() )
+    {
+        uint32_t addr = m_mcu->regInfo()->value( reg ).address;
+        if( addr >= m_sramStart ) m_sramStart = addr+1;
+    }
 }
 
 void AvrWdt::initialize()
@@ -59,10 +70,8 @@ void AvrWdt::runEvent()
         if( m_ovfInter ) m_interrupt->raise();
         else if( m_ovfReset ) // No interrupt, just Reset
         {
-            qDebug() << "AvrWdt::runEvent - Watchdog Reset\n";
-            setRegBits( m_WDRF );   // MCUSR.WDRF
-            m_mcu->sleep( false );  // Reset wakes up the MCU
-            m_mcu->cpu()->reset();
+            mcuReset();
+            if( m_mcu->state() != mcuStopped ) return; // Events already sheduled at reset
         }
         Simulator::self()->addEvent( m_ovfPeriod, this );
     }
@@ -71,9 +80,32 @@ void AvrWdt::runEvent()
 void AvrWdt::callBack() // WDT Overflow Interrupt just executed
 {
     if( !m_wdtFuse && m_disabled ) return;
-    qDebug() << "AvrWdt::callBack - Watchdog Reset\n";
-    setRegBits( m_WDRF );
-    m_mcu->cpu()->reset();
+
+    m_allowChanges = false;
+    m_ovfInter = false;         // Called from a CPU step: reset when it is finished
+    Simulator::self()->cancelEvents( this );
+    Simulator::self()->addEvent( 1, this );
+}
+
+void AvrWdt::mcuReset() // Same as Reset pin, but RAM and EEPROM keep their values
+{
+    if( m_mcu->state() == mcuStopped ) return; // Reset pin is active
+    qDebug() << "AvrWdt::mcuReset - Watchdog Reset\n";
+
+    uint8_t flags = (*m_WDRF.reg & m_resetFlags) | m_WDRF.mask;
+
+    uint8_t* ram = m_mcu->getRam();
+    std::vector<uint8_t> sram( ram+m_sramStart, ram+m_mcu->ramSize() );
+    std::vector<uint8_t> eeprom;
+    for( uint i=0; i<m_mcu->romSize(); ++i ) eeprom.emplace_back( m_mcu->getRomValue( i ) );
+
+    m_mcu->hardReset( true );
+
+    std::copy( sram.begin(), sram.end(), ram+m_sramStart );
+    for( uint i=0; i<eeprom.size(); ++i ) m_mcu->setRomValue( i, eeprom[i] );
+    *m_WDRF.reg = (*m_WDRF.reg & ~m_resetFlags) | flags;
+
+    m_mcu->hardReset( false );
 }
 
 void AvrWdt::configureA( uint8_t newWDTCSR ) // WDTCSR Written
@@ -113,6 +145,14 @@ void AvrWdt::wdtEnable()
 
 void AvrWdt::reset()
 {
+    if( m_mcu->state() == mcuStopped ) // MCU reset
+    {
+        AvrWdt::initialize();
+        clearRegBits( m_WDCE ); // Can't be cleared by writing 0 to the register
+        clearRegBits( m_WDE );
+        clearRegBits( m_WDP02 );
+        if( m_interrupt ) m_interrupt->exitCallBack( this, false );
+    }
     Simulator::self()->cancelEvents( this );
     if( m_wdtFuse || !m_disabled ) Simulator::self()->addEvent( m_ovfPeriod, this );
 }
@@ -135,6 +175,22 @@ void AvrWdt00::setup()
     m_WDIF = getRegBits("WDIF", m_mcu );
     m_WDIE = getRegBits("WDIE", m_mcu );
     m_WDP3 = getRegBits("WDP3", m_mcu );
+}
+
+void AvrWdt00::reset()
+{
+    AvrWdt::reset();
+    if( m_mcu->state() == mcuStopped ) clearRegBits( m_WDP3 );
+}
+
+void AvrWdt00::mcuReset()
+{
+    AvrWdt::mcuReset();
+    if( m_mcu->state() == mcuStopped ) return;
+
+    setRegBits( m_WDE ); // WDE is always set while WDRF is set: Watchdog keeps running with the shortest time
+    m_ovfReset = true;
+    wdtEnable();
 }
 
 void AvrWdt00::configureA( uint8_t newWDTCSR ) // WDTCSR Written
@@ -278,16 +334,8 @@ void AvrWdt02::runEvent()
     }
     if( m_ovfTime && now >= m_ovfTime )
     {
-        qDebug() << "AvrWdt::runEvent - Watchdog Reset\n";
-        initialize();            // WDTCR = 0 after reset
-        m_startTime = now;
-        clearRegBits( m_WDTOE );
-        clearRegBits( m_WDE );
-        clearRegBits( m_WDP02 );
-        setRegBits( m_WDRF );
-
-        m_mcu->sleep( false );   // Reset wakes up the MCU
-        m_mcu->cpu()->reset();
+        mcuReset();              // Restarts the Watchdog with WDTCR = 0
+        if( m_mcu->state() != mcuStopped ) return;
     }
     sheduleEvent();
 }

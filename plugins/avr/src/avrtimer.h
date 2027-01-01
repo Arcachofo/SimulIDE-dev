@@ -158,12 +158,17 @@ class AvrTimer822 : public AvrTimer821
         AvrTimer822( eMcu* mcu, QString name );
         ~AvrTimer822();
 
+        virtual void initialize() override;
         virtual void voltChanged() override;
 
         virtual void configureB( uint8_t newASSR ) override;
 
+    protected:
+        virtual void configureClock() override;
+
     private:
         bool m_async;
+        uint16_t m_clkCount; // Edges since last timer step (prescaler)
 
         regBits_t m_AS2;
 };

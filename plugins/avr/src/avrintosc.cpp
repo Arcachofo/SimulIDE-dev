@@ -25,24 +25,30 @@
   TODO ? : adding fuses config
 */
 
-/// Problem:
-/// CKDIV8 fuse is programmed by default, setting div factor to 8
-/// So the frequency set in properties widget is always divided by 8
+/// CKDIV8 fuse is programmed by default, setting div factor to 8 (reset value of CLKPR = 3)
+/// The frequency set in properties widget is the one after reset: already divided by the reset value of CLKPR
 
 AvrIntOsc::AvrIntOsc( eMcu* mcu, QString name )
          : McuIntOsc( mcu, name )
 {
+    m_prIndex  = 0;
+    m_rstIndex = 0;
 }
 AvrIntOsc::~AvrIntOsc(){}
 
 void AvrIntOsc::setup()
 {
     m_CLKPS = getRegBits("CLKPS0,CLKPS1,CLKPS2,CLKPS3", m_mcu );
+
+    if( m_mcu->regInfo()->contains("CLKPR") )
+        m_rstIndex = getRegBitsVal( m_mcu->regInfo()->value("CLKPR").resetVal, m_CLKPS );
+    m_prIndex = m_rstIndex;
 }
 
 void AvrIntOsc::reset()
 {
-    m_prIndex = 0;
+    m_prIndex = m_rstIndex;
+    freqChanged();
 }
 
 void AvrIntOsc::configureA( uint8_t newCLKPR ) // it's faster to calculate bit shift than using prescalers list from XML
@@ -60,7 +66,7 @@ void AvrIntOsc::configureA( uint8_t newCLKPR ) // it's faster to calculate bit s
 bool AvrIntOsc::freqChanged()
 {
     double freq = m_mcu->component()->uiFreq(); // Frequency set in UI
-    m_intOscFreq = freq/(1 << m_prIndex);
+    m_intOscFreq = freq*(1 << m_rstIndex)/(1 << m_prIndex);
     m_mcu->setFreq( m_intOscFreq );
     return true;
 }

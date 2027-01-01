@@ -22,6 +22,7 @@ class AvrIntOsc : public McuIntOsc
 
     private:
         uint8_t m_prIndex;
+        uint8_t m_rstIndex; // m_prIndex after reset
 
         regBits_t m_CLKPS;
 };

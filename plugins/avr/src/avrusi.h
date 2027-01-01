@@ -35,6 +35,8 @@ class AvrUsi : public McuModule, public eElement
         inline void shiftData();
         inline void setOutput();
         inline void toggleClock();
+        bool getClkState();
+        void clockChanged( bool clkState );
         void dataRegWritten( uint8_t newUSIDR );
 
         bool m_twi;

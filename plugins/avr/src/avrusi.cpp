@@ -27,7 +27,7 @@ AvrUsi::~AvrUsi(){}
 void AvrUsi::setup()
 {
     m_dataReg   = m_mcu->getReg("USIDR");
-    m_bufferReg = m_mcu->getReg("USIBR");
+    m_bufferReg = m_mcu->regExist("USIBR") ? m_mcu->getReg("USIBR") : nullptr; // Not in tiny2313
 
     m_USITC  = getRegBits("USITC", m_mcu );
     m_USICLK = getRegBits("USICLK", m_mcu );
@@ -52,6 +52,8 @@ void AvrUsi::reset()
     m_usiClk   = false;
     m_clkEdge  = false;
     m_clkState = false;
+    m_sdaState = false;
+    m_DoState  = false;
     m_clockMode = 0;
     m_mode = 0;
     m_counter = 0;
@@ -75,6 +77,16 @@ void AvrUsi::voltChanged()  // Clk Pin changed
         m_sdaState = sdaState;
     }
 
+    clockChanged( clkState );
+}
+
+bool AvrUsi::getClkState() // If not connected, only the program can move the Clk Pin
+{
+    return m_CKpin->isConnected() ? m_CKpin->getInpState() : getRegBitsBool( m_CKbit );
+}
+
+void AvrUsi::clockChanged( bool clkState )
+{
     if( m_clkState == clkState ) return;
     if( m_extClk ){
         if( !m_usiClk ) stepCounter();              // Counter Both edges
@@ -113,6 +125,7 @@ void AvrUsi::configureA( uint8_t newUSICR )
         if( m_spi != spi ){
             m_spi = spi;
             if( m_DOpin ) m_DOpin->controlPin( spi, false );
+            if( spi ) setOutput();              // DO follows bit 7 of USIDR
         }
         if( m_twi != twi ){
             m_twi = twi;
@@ -145,7 +158,10 @@ void AvrUsi::configureA( uint8_t newUSICR )
         }
         if( m_extClk != extClk ){            // Activate/Deactivate External Clock
             m_extClk = extClk;
-            if( m_CKpin ) m_CKpin->changeCallBack( this, extClk );
+            if( m_CKpin ){
+                if( extClk ) m_clkState = getClkState();
+                m_CKpin->changeCallBack( this, extClk );
+            }
         }
         if( m_timer != timer ){
             m_timer = timer;
@@ -154,10 +170,10 @@ void AvrUsi::configureA( uint8_t newUSICR )
     }
     if( m_mode )
     {
+        m_usiClk = getRegBitsBool( newUSICR, m_USICLK );
+
         bool usiTc = getRegBitsBool( newUSICR, m_USITC ); // toggles the USCK/SCL Pin
         if( usiTc ) toggleClock();                        // USITC always toggles Clock (PORT Register)
-
-        m_usiClk = getRegBitsBool( newUSICR, m_USICLK );
 
         if( !m_timer )
         {
@@ -193,11 +209,13 @@ void AvrUsi::dataRegWritten( uint8_t newUSIDR ) // USIDR is being written
 
 void AvrUsi::stepCounter()  // increment counter
 {
+    bool overflow = ++m_counter == 16;
+    if( overflow ) m_counter = 0;
+
     replaceBits( m_counter, m_USICNT ); // Write m_counter to USI status reg
 
-    if( ++m_counter == 16 ){
-        m_counter = 0;
-        *m_bufferReg = *m_dataReg; // Transfer Data Register content to Buffer Register
+    if( overflow ){
+        if( m_bufferReg ) *m_bufferReg = *m_dataReg; // Transfer Data Register content to Buffer Register
         if( m_interrupt ) m_interrupt->raise();
     }
 }
@@ -221,6 +239,8 @@ void AvrUsi::setOutput() // Set output *m_dataReg & 1<<7
 void AvrUsi::toggleClock()
 {
     writeBitsToReg( m_CKbit, !getRegBitsBool( m_CKbit ), m_mcu );
+
+    if( m_extClk && m_CKpin && !m_CKpin->isConnected() ) clockChanged( getClkState() ); // No voltChanged() without connection
 }
 
 void AvrUsi::setPins( QString pinStr ) // "DO,DI,USCK"

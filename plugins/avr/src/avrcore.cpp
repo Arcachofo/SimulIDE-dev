@@ -33,13 +33,10 @@ AvrCore::AvrCore( eMcu* mcu )
     m_bootStart = 0; // Bootloader start address
     m_pageSize = mcu->pgmPage();
     m_tmpUsed.resize( m_pageSize, 0 );
-    m_tmpPage.resize( m_pageSize, 0 );
+    m_tmpPage.resize( m_pageSize, 0xFFFF );
 
     // SPMCSR
     m_SELFPRGEN = getRegBits("SELFPRGEN", mcu );
-    m_PGERS = getRegBits("PGERS", mcu );
-    m_PGWRT = getRegBits("PGWRT", mcu );
-
 }
 AvrCore::~AvrCore() {}
 
@@ -174,45 +171,32 @@ void AvrCore::writeFlash()
 
     uint32_t z = m_dataMem[R_ZL] | (m_dataMem[R_ZH] << 8);
     if( RAMPZ ) z |= *RAMPZ << 16;
+    z >>= 1;                                     // Word address
 
-    //avr_cycle_timer_cancel(avr, avr_progen_clear, p);
+    uint32_t addr = z & (m_pageSize-1);          // Word in the page
+    uint32_t page = z - addr;                    // First word of the page
+    bool  inFlash = page+m_pageSize <= m_mcu->flashSize();
 
-    if( getRegBitsBool( m_PGERS ) )
+    uint8_t oper = *m_SELFPRGEN.reg & 0b00111110; // These bits are the same in all AVRs
+
+    if( oper & 1<<1 )        // PGERS
     {
-        //z &= ~1;
-        z >>= 1;
-        qDebug() <<"FLASH: Erasing page"<< z/m_pageSize << "at address" << z << "words:"<< m_pageSize;
-        for( int i=0; i<m_pageSize; i++ )
-            m_progMem[z++] = 0xff;
+        qDebug() <<"FLASH: Erasing page"<< page/m_pageSize << "at address" << page << "words:"<< m_pageSize;
+        if( inFlash ) for( int i=0; i<m_pageSize; i++ ) m_progMem[page+i] = 0xFFFF;
     }
-    else if( getRegBitsBool( m_PGWRT ) )
+    else if( oper & 1<<2 )   // PGWRT
     {
-        z &= ~(m_pageSize - 1);
-        z >>= 1;
-        qDebug() << "FLASH: Writing page "<< z/m_pageSize << "at address" << z ;
-
-        for( int i=0; i<m_pageSize; i++)
-        {
-            m_progMem[z++] = m_tmpPage[i];
-            m_tmpPage[i] = 0;
-            m_tmpUsed[i] = 0;
-        }
+        qDebug() << "FLASH: Writing page "<< page/m_pageSize << "at address" << page;
+        if( inFlash ) for( int i=0; i<m_pageSize; i++ ) m_progMem[page+i] = m_tmpPage[i];
+        clearTmpPage();
     }
-    /*else if( avr_regbit_get(avr, p->blbset) )
+    else if( oper & 1<<4 )   // RWWSRE or CTPB
     {
-        qDebug() <<"FLASH: Setting lock bits (ignored)";
-    }*/
-    /*else if( p->flags & AVR_SELFPROG_HAVE_RWW && avr_regbit_get(avr, p->rwwsre))
+        clearTmpPage();
+    }
+    else if( !oper )         // Others: lock bits, fuses and signature (ignored)
     {
-        for( int i=0; i<m_pageSize; i++){
-            m_tmpUsed[i] = 0;
-            m_tmpPage[i] = 0;
-        }
-    }*/
-    else {
         uint16_t r01 = m_dataMem[0] | (m_dataMem[1] << 8);
-        z >>= 1;
-        uint16_t addr = z % m_pageSize;
         qDebug() <<"FLASH: Writing temppage at address"<< addr << "value"<< r01;
 
         if( !m_tmpUsed[addr] )
@@ -221,7 +205,13 @@ void AvrCore::writeFlash()
             m_tmpPage[addr] = r01;
         }
     }
-    clearRegBits( m_SELFPRGEN );
+    *m_SELFPRGEN.reg &= ~0b00111111;
+}
+
+void AvrCore::clearTmpPage() // Erased words are 0xFFFF
+{
+    std::fill( m_tmpPage.begin(), m_tmpPage.end(), 0xFFFF );
+    std::fill( m_tmpUsed.begin(), m_tmpUsed.end(), 0 );
 }
 
 void AvrCore::runStep()

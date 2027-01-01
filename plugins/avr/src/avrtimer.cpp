@@ -518,13 +518,38 @@ AvrTimer822::AvrTimer822( eMcu* mcu, QString name) // mega32 Timer2
            : AvrTimer821( mcu, name )
 {
     m_AS2 = getRegBits("AS2", mcu );
+    m_async = false;
+    m_clkCount = 0;
 }
 AvrTimer822::~AvrTimer822(){}
+
+void AvrTimer822::initialize()
+{
+    AvrTimer821::initialize();
+    m_async = false;
+    m_clkCount = 0;
+    m_clkState = false;
+}
+
+void AvrTimer822::configureClock()
+{
+    AvrTimer::configureClock();
+    if( m_async ) enableExtClock( true ); // Clocked by TOSC1, divided by the prescaler
+}
 
 void AvrTimer822::voltChanged()  // External Clock Pin changed voltage
 {
     if( m_sleeping ) return;
-    McuTimer::voltChanged();
+
+    bool state = m_clockPin->getInpState();
+    if( m_clkState == state ) return;
+    m_clkState = state;
+
+    if( state && m_running && ++m_clkCount >= m_prescaler ) // Counts rising edges
+    {
+        m_clkCount = 0;
+        clockStep();
+    }
     if( m_outputClk ) m_outputClk->setOutState( !m_clkState ); // Opposite state than inputClk
 }
 
@@ -538,6 +563,7 @@ void AvrTimer822::configureB( uint8_t newASSR )
     {
         m_clockPin->setPinMode( input );
         m_clockPin->controlPin( async, async );
+        m_clkCount = 0;
         enableExtClock( async );
     }
     if( m_outputClk )

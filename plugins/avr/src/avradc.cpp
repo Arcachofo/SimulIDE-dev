@@ -13,6 +13,7 @@
 #include "e_mcu.h"
 #include "datautils.h"
 #include "simulator.h"
+#include "regwatcher.h"
 
 AvrAdc* AvrAdc::createAdc( eMcu* mcu, QString name, int type )
 {
@@ -66,6 +67,9 @@ void AvrAdc::setup()
     m_intExt0 = m_mcu->interrupts()->getInterrupt("INT0");
 
     m_vRefN = 0;
+
+    m_acmeReg = m_ADTS.mask && m_ACME.mask && m_ACME.regAddr != m_ADTS.regAddr; // mega64: ACME is in SFIOR, not in ADCSRB
+    if( m_acmeReg ) watchBitNames( "ACME", R_WRITE, this, &AvrAdc::updateAcme, m_mcu );
 }
 
 void AvrAdc::initialize()
@@ -91,6 +95,13 @@ void AvrAdc::configureA( uint8_t newADCSRA ) // ADCSRA
         if( !m_enabled && enabled ) m_initCycles = 12; // First conversion after enabling ADC
         m_enabled = enabled;
         toAdcMux();
+
+        if( !enabled && m_converting ) // ADC switched off: current conversion is terminated
+        {
+            Simulator::self()->cancelEvents( this );
+            m_pendingTime = 0;
+            m_converting  = false;
+        }
     }
 
     uint8_t prs = getRegBitsVal( newADCSRA, m_ADPS );
@@ -109,6 +120,11 @@ void AvrAdc::configureA( uint8_t newADCSRA ) // ADCSRA
             m_initCycles = 0;
             m_convTime = m_mcu->psInst()*13*m_prescList[prs];
         }
+    }
+    if( !m_enabled )                   // ADSC is 0 if there is no conversion
+    {
+        uint8_t value = ( m_mcu->m_regOverride >= 0 ) ? m_mcu->m_regOverride : newADCSRA; // ADIF could be already overriden
+        m_mcu->m_regOverride = value & ~m_ADSC.mask;
     }
 }
 
@@ -145,7 +161,7 @@ void AvrAdc::configureB( uint8_t newADCSRB ) // ADCSRB / SFIOR(Atmega32)
     m_trigger = getRegBitsVal( newADCSRB, m_ADTS );
     if( m_autoTrigger ) autotriggerConf();
 
-    updateAcme( newADCSRB );
+    if( !m_acmeReg ) updateAcme( newADCSRB );
 }
 
 void AvrAdc::updateAcme( uint8_t newVal )
@@ -163,8 +179,16 @@ void AvrAdc::toAdcMux() // Connect Comparator with ADC multiplexer
     if( !m_aComp ) return;
 
     bool connect = m_acme && !m_enabled;
-    if( connect ) m_aComp->setPinN( m_adcPin[m_channel] );
+    if( connect ) m_aComp->setPinN( muxPin() );
     else          m_aComp->setPinN( nullptr );
+}
+
+McuPin* AvrAdc::muxPin() // Pin connected to the Comparator: differential channels don't exist for it
+{
+    int channel = m_channel;
+    if( channel >= (int)m_adcPin.size() ) channel &= 7;
+    if( channel >= (int)m_adcPin.size() ) return nullptr;
+    return m_adcPin[channel];
 }
 
 void AvrAdc::setChannel( uint8_t newADMUX ) // ADMUX
@@ -176,7 +200,7 @@ void AvrAdc::setChannel( uint8_t newADMUX ) // ADMUX
     updtVref();
 
     if( !m_aComp ) return;
-    if( m_acme && !m_enabled ) m_aComp->setPinN( m_adcPin[m_channel] );
+    if( m_acme && !m_enabled ) m_aComp->setPinN( muxPin() );
 }
 
 double AvrAdc::voltToAdc( double volt, double steps )
@@ -285,7 +309,24 @@ void AvrAdc03::setup()
 
     m_MUX = getRegBits("MUX0,MUX1,MUX2,MUX3,MUX4", m_mcu );
 
-    m_fixedVref = 2.6;
+    bool old = m_mcu->regInfo()->contains("SFIOR"); // mega16, 32, 64, 128
+    m_fixedVref = 2.56;
+    m_lowVref = old ? 0    : 1.1;  // REFS = 10: reserved in the old ones
+    m_bandgap = old ? 1.22 : 1.1;
+}
+
+void AvrAdc03::updtVref()
+{
+    double vRefP = 0;
+
+    switch( m_refSelect ){
+        case 1: vRefP = m_aVccPin->getVoltage(); break; // AVcc
+        case 2: vRefP = m_lowVref;               break; // Internal 1.1 V
+        case 3: vRefP = m_fixedVref;             break; // Internal 2.56 V
+    }
+    m_aRefPin->setVoltage( vRefP );
+
+    m_vRefP = m_aRefPin->getVoltage();
 }
 
 void AvrAdc03::startConversion()
@@ -298,12 +339,11 @@ void AvrAdc03::startConversion()
 void AvrAdc03::specialConv()
 {
     m_converting = true;
+    updtVref();
 
-    if     ( m_channel == 30 ) m_adcValue = voltToAdc( 1.22, 1024 ); // Single ended
+    if     ( m_channel == 30 ) m_adcValue = voltToAdc( m_bandgap, 1024 ); // Single ended
     else if( m_channel == 31 ) m_adcValue = 0;
     else{
-        updtVref();
-
         int chP,chN;
         double gain = 1;
 
@@ -320,7 +360,7 @@ void AvrAdc03::specialConv()
                 case 15: chP = 3; chN = 2; gain = 200; break;
             }
         }else{
-            chP = m_channel & 3;
+            chP = m_channel & 7;
             if( m_channel < 24 ) chN = 1;
             else                 chN = 2;
         }
@@ -328,9 +368,12 @@ void AvrAdc03::specialConv()
         double voltN = m_adcPin[chN+m_chOffset]->getVoltage();
         if( voltP < 0 ) voltP = 0;
         if( voltN < 0 ) voltN = 0;
-        m_adcValue = voltToAdc( (voltP-voltN)*gain, 512 );
-        if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
+        int value = voltToAdc( (voltP-voltN)*gain, 512 ); // Two's complement, 10 bits
+        if     ( value >  511 ) value =  511;
+        else if( value < -512 ) value = -512;
+        m_adcValue = value & 0x3FF;
     }
+    if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
     Simulator::self()->addEvent( m_convTime, this );
 }
 

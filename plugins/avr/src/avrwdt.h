@@ -29,6 +29,7 @@ class AvrWdt : public McuWdt
 
     protected:
         void wdtEnable();
+        virtual void mcuReset();
         virtual void updtPrescaler( uint8_t newWDTCSR ){;}
 
         bool m_allowChanges;
@@ -41,6 +42,9 @@ class AvrWdt : public McuWdt
         regBits_t m_WDP02;
 
         regBits_t m_WDRF;
+
+        uint8_t  m_resetFlags; // Mask of all reset flags
+        uint32_t m_sramStart;  // First address after registers
 };
 
 class AvrWdt00 : public AvrWdt
@@ -52,6 +56,11 @@ class AvrWdt00 : public AvrWdt
         virtual void setup() override;
 
         virtual void configureA( uint8_t newWDTCSR ) override;
+
+        virtual void reset() override;
+
+    protected:
+        virtual void mcuReset() override;
 
     private:
         virtual void updtPrescaler( uint8_t newWDTCSR ) override;

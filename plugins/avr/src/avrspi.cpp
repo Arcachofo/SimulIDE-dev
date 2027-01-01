@@ -26,7 +26,7 @@ void AvrSpi::setup()
 
     m_SPR   = getRegBits( "SPR"+n+"0,SPR"+n+"1", m_mcu );
     m_SPE   = getRegBits( "SPE"+n, m_mcu );
-    m_DODR  = getRegBits( "DODR"+n, m_mcu );
+    m_DORD  = getRegBits( "DORD"+n, m_mcu );
     m_MSTR  = getRegBits( "MSTR"+n, m_mcu );
     m_CPOL  = getRegBits( "CPOL"+n, m_mcu );
     m_CPHA  = getRegBits( "CPHA"+n, m_mcu );
@@ -103,7 +103,7 @@ void AvrSpi::configureA( uint8_t newSPCR ) // SPCR is being written
     spiMode_t mode = master ? SPI_MASTER : SPI_SLAVE;
     setMode( mode );
 
-    m_lsbFirst  = getRegBitsBool( newSPCR, m_DODR ); // Data order
+    m_lsbFirst  = getRegBitsBool( newSPCR, m_DORD ); // Data order
 
     bool clkPol = getRegBitsBool( newSPCR, m_CPOL ); // Clock polarity
     m_leadEdge = clkPol ? Clock_Falling : Clock_Rising;

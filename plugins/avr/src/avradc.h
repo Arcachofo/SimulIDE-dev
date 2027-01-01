@@ -42,8 +42,10 @@ class AvrAdc : public McuAdc
         double voltToAdc( double volt, double steps );
 
         void toAdcMux();
+        McuPin* muxPin();
 
         bool m_acme;
+        bool m_acmeReg;     // ACME is not in the register of ADTS
         bool m_autoTrigger;
         bool m_freeRunning;
         uint m_initCycles;
@@ -120,6 +122,10 @@ class AvrAdc03 : public AvrAdc00
 
     protected:
         virtual void specialConv() override;
+        virtual void updtVref() override;
+
+        double m_lowVref;
+        double m_bandgap;
 };
 
 class AvrAdc04 : public AvrAdc03

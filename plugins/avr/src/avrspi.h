@@ -33,7 +33,7 @@ class AvrSpi : public McuSpi
 
         regBits_t m_SPR;
         regBits_t m_SPE;
-        regBits_t m_DODR;
+        regBits_t m_DORD;
         regBits_t m_MSTR;
         regBits_t m_CPOL;
         regBits_t m_CPHA;

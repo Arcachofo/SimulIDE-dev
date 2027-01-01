@@ -25,6 +25,7 @@ class AvrCore : public Mcu8bits
 
     private:
         void writeFlash();
+        void clearTmpPage();
 
         bool m_enableInt; // SEI: interrupts are enabled after next instruction
         bool m_wakeUp;    // Next step is the wake up from SLEEP
@@ -36,8 +37,6 @@ class AvrCore : public Mcu8bits
         std::vector<uint16_t> m_tmpPage;
 
         regBits_t m_SELFPRGEN;
-        regBits_t m_PGERS;
-        regBits_t m_PGWRT;
 
 
         uint16_t m_rampzAddr;
