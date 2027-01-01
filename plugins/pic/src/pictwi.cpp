@@ -106,15 +106,19 @@ void PicTwi::configureB( uint8_t newSSPCON2 )
     if( m_mode == TWI_MASTER )
     {
         bool rcen  = getRegBitsBool( newSSPCON2, m_RCEN );
-        if( rcen )
+        bool acken = getRegBitsBool( newSSPCON2, m_ACKEN );
+        bool waitAck = m_i2cState == I2C_ACK && !m_masterACK; // Byte received, ACK not started yet
+
+        if( rcen && ( m_i2cState == I2C_IDLE || ( waitAck && !acken ) ) ) // Read a byte, ACK is a separate action
+        {
+            m_masterACK = false;
+            masterRead( true );
+        }
+        if( acken && ( m_i2cState == I2C_READ || m_i2cState == I2C_ACK ) ) // Send ACK/NACK, RCEN is already 0
         {
             m_sendACK   = !getRegBitsBool( newSSPCON2, m_ACKDT ); // ACK State to send
-            m_masterACK = getRegBitsBool( newSSPCON2, m_ACKEN ); // Send ACK action
-
-            //if( m_twiState == TWI_MRX_ADR_ACK    // We sent Slave Address + R and received ACK
-            // || m_twiState == TWI_MRX_DATA_ACK ) // We sent data and received ACK
-            if( m_i2cState == I2C_IDLE ) masterRead( m_sendACK );     // Read a byte and send ACK/NACK
-            if( m_masterACK && !m_sendACK ) clearRegBits( m_RW );
+            m_masterACK = true;
+            if( !m_sendACK ) clearRegBits( m_RW );
         }
     }
 }
@@ -201,6 +205,7 @@ void PicTwi::setTwiState( twiState_t state )  // Set new Status value
     {
         //*m_dataReg = m_rxReg; // Save data received into SSPBUF  // Done in readByte()
         clearRegBits( m_ACKEN );
+        m_interrupt->raise();   // End of Acknowledge sequence
     }
     else if( state == TWI_SRX_ADR_DATA_ACK || state == TWI_SRX_ADR_DATA_NACK   //Slave Addr received
           || state == TWI_SRX_GEN_DATA_ACK || state == TWI_SRX_GEN_DATA_NACK ) //Slave Data received
@@ -226,6 +231,7 @@ void PicTwi::readByte()
 {
     *m_dataReg = m_rxReg; // Save data received into SSPBUF
     setRegBits( m_BF );
+    if( m_mode == TWI_MASTER ) clearRegBits( m_RCEN ); // Receive finished
     m_interrupt->raise();
     TwiModule::readByte();
 }
