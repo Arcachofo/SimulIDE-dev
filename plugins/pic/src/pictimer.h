@@ -66,8 +66,13 @@ class PicTimer2 : public PicTimer8bit
         virtual void configureA( uint8_t NewT2CON ) override;
         virtual void configureB( uint8_t NewPR2 ) override;
 
+        virtual void initialize() override;
+        virtual void runEvent() override;
+
     protected:
         uint8_t m_ps;
+        uint8_t m_postscaler;  // 1 interrupt each N matches
+        uint8_t m_matches;
         //uint8_t* m_PR2;
 
         regBits_t m_TMR2ON;

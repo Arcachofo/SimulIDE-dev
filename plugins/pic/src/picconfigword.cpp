@@ -7,6 +7,8 @@
 
 #include "picconfigword.h"
 #include "picintosc.h"
+#include "picwdt.h"
+#include "pic18core.h"
 #include "simulator.h"
 #include "mcupin.h"
 #include "e_mcu.h"
@@ -300,27 +302,34 @@ bool PicConfigWord06::setCfgWord( uint16_t addr, uint16_t data )
             case 3:  clO = true;       msg += "RC:       CLKOUT on RA6, RC on RA7"; break;
             case 4:  clO = true;       msg += "EC:       CLKOUT on RA6, CLKIN on RA7"; break;
             case 5:  ioO = true;       msg += "ECIO:     I/O on RA6, CLKIN on RA7"; break;
-            case 6:  msg += "HSPLL:    Crystal OSC2/OSC1, PLL x4";
-                     if( intOsc ) intOsc->setMultiplier( 4 );
-                     break;
+            case 6:  msg += "HSPLL:    Crystal OSC2/OSC1, PLL x4"; break;
             case 7:  ioO = true;       msg += "RCIO:     I/O on RA6, RC on RA7"; break;
             case 8:  ioI = ioO = true; msg += "INTOSCIO: I/O on RA6/RA7"; break;
             case 9:  ioI = true; clO = true; msg += "INTOSC:   CLKOUT RA6, I/O RA7"; break;
             default: clO = true;       msg += "RC:       CLKOUT on RA6, RC on RA7"; break;
         }
         qDebug()<<msg;
-        if( intOsc ) intOsc->configPins( ioI, ioO, clO );
+        if( intOsc ){
+            intOsc->setMultiplier( fosc == 6 ? 4 : 1 );
+            intOsc->configPins( ioI, ioO, clO );
+        }
     }
-    else if( addr == 0x0001 ) // CONFIG2H in high byte: WDTEN = bit0
+    else if( addr == 0x0001 ) // CONFIG2H in high byte: WDTEN = bit0, WDTPS = bits 4-1
     {
+        PicWdt18* wdt = dynamic_cast<PicWdt18*>( m_mcu->watchDog() );
+        if( wdt ) wdt->setPostscaler( data >> 9 );
         configWdt( (data >> 8) & 0x01 );
     }
-    else if( addr == 0x0002 ) // CONFIG3H in high byte: MCLRE = bit7
+    else if( addr == 0x0002 ) // CONFIG3H in high byte: MCLRE = bit7, PBADEN = bit1
     {
+        if( m_mcu->regExist("ADCON1") ) // Reset value of PCFG bits: PORTB pins are analog or digital
+            (*m_mcu->regInfo())["ADCON1"].resetVal = (data & 0x0200) ? 0 : 7;
         configRst( (data >> 8) & 0x80 );
     }
-    else if( addr == 0x0003 ) // CONFIG4L in low byte: XINST = bit6 (v1: log only)
+    else if( addr == 0x0003 ) // CONFIG4L in low byte: STVREN = bit0, XINST = bit6 (v1: log only)
     {
+        Pic18Core* core = dynamic_cast<Pic18Core*>( m_mcu->cpu() );
+        if( core ) core->setStvren( data & 1 );
         if( data & 0x40 ) qDebug()<<"      XINST:    Enabled (not implemented, legacy decode used)";
     }
     qDebug()<<"";

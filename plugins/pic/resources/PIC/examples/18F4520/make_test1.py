@@ -89,6 +89,7 @@ LFSR(0, 0x120)
 MOVLW(0xA5); MOVWF(POSTINC0)    # [0x120]=A5, FSR0 -> 0x121
 MOVLW(0xFF); MOVF(PLUSW0, 0)    # W = [FSR0-1] = A5
 MOVWF(TMP2); fold(TMP2)         # FSR0 still 0x121
+LFSR(0, 0x11F)
 MOVF(PREINC0, 0)                # FSR0 -> 0x120, W = A5
 MOVWF(TMP2); fold(TMP2)
 

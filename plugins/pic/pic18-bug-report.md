@@ -183,3 +183,37 @@ test firmware/model, not in the plugin:
   and runs.
 - No files under `src/` were modified (`git diff -- src/` empty at
   every step).
+
+---
+
+## Corrections of 2027-01-01 (checked against DS39631E)
+
+Every instruction was compared with a model of the datasheet, 63 small programs check the peripherals, and reset values,
+masks and bit names were compared with Microchip's description of the chip. Where this section and the text above differ
+(OBS-3, GOTCHA-1), this one is right.
+
+Core (`pic18core`):
+- PCLATH/PCLATU are only loaded when PCL is read; writing PCL jumps.
+- PREINC increments before the access; PLUSW, INDF of INDF and addresses without memory as in the chip.
+- RLNCF/RRNCF rotate, DAW, BRA takes 2 cycles, flags when STATUS is the destination, TBLRD past the end of the flash.
+- Stack: 31 levels, TOS and STKPTR can be written, STKFUL/STKUNF, reset when STVREN = 1.
+- RESET, watchdog and stack resets also reset the peripherals and keep the RAM; RCON tells the cause.
+
+Interrupts: the core looks at the flags, the enable bits, GIEH/GIEL/IPEN and the priority after each instruction. No
+interrupt is lost, a high one can interrupt a low one, RETFIE sets the right enable bit, INT0 is always high.
+
+Clock and watchdog: OSCCON and OSCTUNE (`PicIntOsc18`), HSPLL x4 / no PLL, watchdog of 4 ms with WDTPS and SWDTEN (`PicWdt18`).
+
+Data files: reset values (IPR1, IPR2, RCON, TRISE, TXSTA, BAUDCON, ADCON1, T0CON...), masks and names; pull-ups with RBPU; change
+interrupt only in RB4-RB7.
+
+Shared modules (they change other PICs too):
+- Flags: clearing one keeps the others pending. PEIE is used in PIC14 and PIC14e.
+- SPI: polarity of CKE, speed, TMR2/2, BF. SPI no longer touches SSPBUF writes of I2C: the I2C master sends data again.
+- Timer0 T0SE, Timer2 postscaler only for the interrupt, USART BRG16, ADC conversion time, watchdog reset.
+- PORTB in bank 2 (16F87x, 16F88x, 16F72), INTCON in banks 2 and 3 (16F88), BAUDCTL of 16F88x.
+
+Firmware of tests 1, 3, 4 and 5 had to be corrected, it relied on these faults: PREINC that decremented, TMR2IP = 0 after
+reset, and PEIE = 0 with a peripheral interrupt.
+
+Not done yet: CCP2MX, ECCP modes, IDLEN, buffer of TMR0H and RD16, flash writes, OERR cleared by CREN = 0, flags set to 1 by software.

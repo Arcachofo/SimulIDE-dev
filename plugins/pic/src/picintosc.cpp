@@ -5,6 +5,7 @@
 
 #include "picintosc.h"
 #include "datautils.h"
+#include "regwatcher.h"
 #include "simulator.h"
 #include "mcupin.h"
 #include "e_mcu.h"
@@ -19,6 +20,7 @@ PicIntOsc* PicIntOsc::createIntOsc( eMcu* mcu, QString name, QString type )
     else if( type == "02" ) return new PicIntOsc02( mcu, name ); // 16F1825
     else if( type == "03" ) return new PicIntOsc03( mcu, name ); // 10F2xx
     else if( type == "04" ) return new PicIntOsc04( mcu, name ); // 12F50x
+    else if( type == "18" ) return new PicIntOsc18( mcu, name ); // 18F4520
     return nullptr;
 }
 
@@ -202,3 +204,73 @@ void PicIntOsc04::initialize()
     m_psInst = m_mcu->psInst()/2;
 }
 
+// -------------------------------------------
+
+PicIntOsc18::PicIntOsc18( eMcu* mcu, QString name )
+           : PicIntOsc( mcu, name )
+{
+    m_ircf   = 4;
+    m_scs    = 0;
+    m_pllen  = false;
+    m_intsrc = false;
+}
+PicIntOsc18::~PicIntOsc18(){}
+
+void PicIntOsc18::setup()
+{
+    m_SCS    = getRegBits("SCS0,SCS1", m_mcu );
+    m_IRCF   = getRegBits("IRCF0,IRCF1,IRCF2", m_mcu );
+    m_IOFS   = getRegBits("IOFS", m_mcu );
+    m_OSTS   = getRegBits("OSTS", m_mcu );
+    m_PLLEN  = getRegBits("PLLEN", m_mcu );
+    m_INTSRC = getRegBits("INTSRC", m_mcu );
+    m_T1OSCEN = getRegBits("T1OSCEN", m_mcu );
+
+    watchRegNames( "OSCCON", R_READ, this, &PicIntOsc18::readOSCCON, m_mcu );
+}
+
+void PicIntOsc18::configureA( uint8_t newOSCCON )
+{
+    m_ircf = getRegBitsVal( newOSCCON, m_IRCF );
+    m_scs  = getRegBitsVal( newOSCCON, m_SCS );
+
+    if( m_scs == 1 && !getRegBitsBool( m_T1OSCEN ) ) m_scs = 0; // Timer1 oscillator must be enabled
+    m_cfgWordCtrl = (m_scs == 0);
+
+    freqChanged();
+}
+
+void PicIntOsc18::readOSCCON( uint8_t val ) // Status bits: oscillators are ready at once
+{
+    bool primary = m_scs == 0;
+    bool intOsc  = m_scs > 1 || (primary && m_clkInIO);
+
+    val &= ~(m_IOFS.mask | m_OSTS.mask);
+    if( primary && !m_clkInIO )            val |= m_OSTS.mask;
+    if( intOsc && (m_ircf || m_intsrc) )   val |= m_IOFS.mask;
+    m_mcu->m_regOverride = val;
+}
+
+void PicIntOsc18::configureB( uint8_t newOSCTUNE )
+{
+    m_pllen  = getRegBitsBool( newOSCTUNE, m_PLLEN );
+    m_intsrc = getRegBitsBool( newOSCTUNE, m_INTSRC );
+    freqChanged();
+}
+
+bool PicIntOsc18::freqChanged()
+{
+    double freq = 0;
+    if( m_scs == 1 ) freq = 32768;                      // Secondary: Timer1 oscillator
+    else if( m_scs > 1 || m_clkInIO )                   // Internal oscillator block
+    {
+        if( m_ircf ) freq = 8*1e6/(1<<(7-m_ircf));      // 125 kHz to 8 MHz
+        else         freq = m_intsrc ? 31250 : 31*1e3;
+        if( m_scs == 0 && m_pllen && m_ircf > 5 ) freq *= 4; // PLL: 4 and 8 MHz, internal oscillator as primary
+    }
+    else freq = m_mcu->component()->uiFreq()*m_multiplier; // HSPLL: x4
+
+    m_mcu->setFreq( freq );
+    m_psInst = m_mcu->psInst()/2;
+    return true;
+}

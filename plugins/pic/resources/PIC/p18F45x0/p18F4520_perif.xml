@@ -5,8 +5,8 @@
   <port name="PORTA" pins="8" outreg="PORTA,LATA" dirreg="!TRISA">
   </port>
 
-  <port name="PORTB" pins="8" outreg="PORTB,LATB" dirreg="!TRISB">
-    <interrupt name="RB" mask="11111111"/>
+  <port name="PORTB" pins="8" outreg="PORTB,LATB" dirreg="!TRISB" pullups="!RBPU">
+    <interrupt name="RB" mask="11110000"/>
     <extint    name="INT"  pin="PORTB0" configbits="INTEDG0"/>
     <extint    name="INT1" pin="PORTB1" configbits="INTEDG1"/>
     <extint    name="INT2" pin="PORTB2" configbits="INTEDG2"/>
@@ -21,7 +21,7 @@
   <port name="PORTE" pins="4" outreg="PORTE,LATE" dirreg="!TRISE" inpmask="00001000" resetpin="PORTE3">
   </port>
 
-  <intosc name="intosc" type="00" configregsA="OSCCON"
+  <intosc name="intosc" type="18" configregsA="OSCCON" configregsB="OSCTUNE"
                         clockpins="PORTA6,PORTA7" />
 
   <timer name="TIMER0" type="800" configregsA="T0CON"
@@ -100,7 +100,7 @@
                   addressreg="EEADR,EEADRH"
                   interrupt="EE" />
 
-  <wdt name="WDT" type="01" configregsA="WDTCON"
+  <wdt name="WDT" type="18" configregsA="WDTCON"
                   prescalers="1"/>
 
   <configwords name="cfgWord" type="06">

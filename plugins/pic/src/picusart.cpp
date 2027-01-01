@@ -25,6 +25,8 @@ void PicUsart::setup()
     m_receiver->setSleepMode( 0xFF );
 
     m_enabled = false;
+    m_speedx2 = false;
+    m_brg16   = false;
     m_SPBRG  = nullptr;
     m_SPBRGL = nullptr;
     m_SPBRGH = nullptr;
@@ -45,6 +47,8 @@ void PicUsart::setup()
         m_SPBRGH = m_mcu->getReg("SPBRGH");
         watchRegNames("SPBRGH", R_WRITE, this, &PicUsart::setSPBRGH, m_mcu );
     }
+
+    if( m_mcu->bitRegs()->contains("BRG16") ) watchBitNames("BRG16", R_WRITE, this, &PicUsart::setBRG16, m_mcu );
 
     m_SPEN = getRegBits("SPEN", m_mcu );
     m_BRGH = getRegBits("BRGH", m_mcu );
@@ -116,12 +120,19 @@ void PicUsart::setSPBRGH(  uint8_t val )
     setBaurrate();
 }
 
+void PicUsart::setBRG16( uint8_t val )
+{
+    m_brg16 = val > 0;
+    setBaurrate();
+}
+
 void PicUsart::setBaurrate( uint8_t )
 {
-    uint64_t mult = 16;
-    if( m_speedx2 ) mult = 4;
+    uint64_t mult = 16;            // FOSC/64
+    if( m_speedx2 ) mult /= 4;     // FOSC/16
+    if( m_brg16   ) mult /= 4;     // FOSC/16 or FOSC/4
     uint16_t SPBRG = *m_SPBRGL;
-    if( m_SPBRGH ) SPBRG |= (uint16_t)*m_SPBRGH << 8;
+    if( m_SPBRGH && m_brg16 ) SPBRG |= (uint16_t)*m_SPBRGH << 8;
     setPeriod( mult*(SPBRG+1)*m_mcu->psInst() ); // period in picoseconds
 }
 

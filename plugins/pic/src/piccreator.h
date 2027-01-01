@@ -17,6 +17,8 @@ class PicCreator : public McuCreator
         void createCfgWord( QDomElement* e ) override;
         void createCcpUnit( QDomElement* c ) override;
         void createMsspUnit( QDomElement* c ) override;
+        void createInterrupt( QDomElement* el ) override;
+        void watchIntFlag( Interrupt* iv, QString flag ) override;
         Cpu8bits* createCore( eMcu* eMcu ) override;
 
         int progMemValue();

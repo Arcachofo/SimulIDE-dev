@@ -114,7 +114,7 @@
         <mapped                  addr="0x103" mapto="0x03"/><!-- STATUS -->
         <mapped                  addr="0x104" mapto="0x04"/><!-- FSR -->
         <register name="WDTCON"  addr="0x105" reset="00001000" bits=""/>
-        <mapped                  addr="0x106" mapto="0x04"/><!-- PORTB -->
+        <mapped                  addr="0x106" mapto="0x06"/><!-- PORTB -->
         
         <register name="CM1CON0" addr="0x107" mask="11110111"
                   bits="C1CH0,C1CH1,C1R,0,C1POL,C1OE,C1OUT,C1ON"/>
@@ -145,7 +145,7 @@
                   bits="FVREN,0,PULSR,PULSS,C2REN,C1SEN,SR0,SR1"/>
                   
         <mapped                  addr="0x186" mapto="0x86"/><!-- TRISB -->
-        <register name="BAUDCTL" addr="0x187" bits=""/>
+        <register name="BAUDCTL" addr="0x187" reset="01000000" mask="11011011" bits="ABDEN,WUE,0,BRG16,SCKP,0,RCIDL,ABDOVF"/>
         <register name="ANSEL"   addr="0x188" reset="11111111" />
         <register name="ANSELH"  addr="0x189" reset="00111111" mask="00111111"/>
         <mapped                  addr="0x18A" mapto="0x0A"/><!-- PCLATH -->

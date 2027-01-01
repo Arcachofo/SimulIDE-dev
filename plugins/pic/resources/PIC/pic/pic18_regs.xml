@@ -31,19 +31,19 @@
       <register name="POSTINC0" addr="0xFEE" bits=""/>
       <register name="INDF0"   addr="0xFEF" bits=""/>
 
-      <register name="INTCON3" addr="0xFF0" bits="INT1IF,INT2IF,0,INT1IE,INT2IE,0,INT1IP,INT2IP"/>
-      <register name="INTCON2" addr="0xFF1" bits="RBIP,INT0IP,TMR0IP,0,INTEDG2,INTEDG1,INTEDG0,RBPU"/>
+      <register name="INTCON3" addr="0xFF0" reset="11000000" mask="11011011" bits="INT1IF,INT2IF,0,INT1IE,INT2IE,0,INT1IP,INT2IP"/>
+      <register name="INTCON2" addr="0xFF1" reset="11110101" mask="11110101" bits="RBIP,0,TMR0IP,0,INTEDG2,INTEDG1,INTEDG0,RBPU"/>
       <register name="INTCON"  addr="0xFF2" bits="RBIF,INT0IF,TMR0IF,RBIE,INT0IE,TMR0IE,GIEL|PEIE,GIEH|GIE"/>
       <register name="PRODL"   addr="0xFF3" bits=""/>
       <register name="PRODH"   addr="0xFF4" bits=""/>
       <register name="TABLAT"  addr="0xFF5" bits=""/>
       <register name="TBLPTRL" addr="0xFF6" bits=""/>
       <register name="TBLPTRH" addr="0xFF7" bits=""/>
-      <register name="TBLPTRU" addr="0xFF8" mask="00011111" bits=""/>
+      <register name="TBLPTRU" addr="0xFF8" mask="00111111" bits=""/>
       <register name="PCL"     addr="0xFF9" bits=""/>
       <register name="PCLATH"  addr="0xFFA" bits=""/>
       <register name="PCLATU"  addr="0xFFB" mask="00011111" bits=""/>
-      <register name="STKPTR"  addr="0xFFC" bits="SP0,SP1,SP2,SP3,SP4,0,STKUNF,STKFUL"/>
+      <register name="STKPTR"  addr="0xFFC" mask="11011111" bits="SP0,SP1,SP2,SP3,SP4,0,STKUNF,STKFUL"/>
       <register name="TOSL"    addr="0xFFD" bits=""/>
       <register name="TOSH"    addr="0xFFE" bits=""/>
       <register name="TOSU"    addr="0xFFF" mask="00011111" bits=""/>

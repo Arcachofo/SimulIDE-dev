@@ -22,7 +22,11 @@ class PicWdt : public McuWdt
 
         virtual void sleep( int mode ) override;
 
+ static void mcuReset( eMcu* mcu ); // Reset from inside the chip: RAM and EEPROM keep their values
+
     protected:
+        void wdtReset();
+
         bool m_wdtSoft;
 };
 
@@ -54,4 +58,23 @@ class PicWdt01 : public PicWdt
     private:
         regBits_t m_SWDTEN;
         regBits_t m_WDTPS;
+};
+
+class PicWdt18 : public PicWdt // Postscaler in CONFIG2H
+{
+    public:
+        PicWdt18( eMcu* mcu, QString name );
+        ~PicWdt18();
+
+        virtual void setup() override;
+        virtual void initialize() override;
+
+        void configureA( uint8_t newWDTCON ) override;
+
+        void setPostscaler( uint8_t ps ) { m_postscaler = ps & 0x0F; }
+
+    private:
+        uint8_t m_postscaler;
+
+        regBits_t m_SWDTEN;
 };

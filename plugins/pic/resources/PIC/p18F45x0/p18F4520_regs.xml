@@ -6,38 +6,38 @@
       <register name="PORTB" addr="0xF81" bits="RB0,RB1,RB2,RB3,RB4,RB5,RB6,RB7"/>
       <register name="PORTC" addr="0xF82" bits="RC0,RC1,RC2,RC3,RC4,RC5,RC6,RC7"/>
       <register name="PORTD" addr="0xF83" bits="RD0,RD1,RD2,RD3,RD4,RD5,RD6,RD7"/>
-      <register name="PORTE" addr="0xF84" mask="00011111" bits="RE0,RE1,RE2,RE3,PSPMODE,0,0,0"/>
+      <register name="PORTE" addr="0xF84" mask="00001111" bits="RE0,RE1,RE2,RE3,0,0,0,0"/>
 
       <register name="LATA" addr="0xF89" bits="LATA0,LATA1,LATA2,LATA3,LATA4,LATA5,LATA6,LATA7"/>
       <register name="LATB" addr="0xF8A" bits="LATB0,LATB1,LATB2,LATB3,LATB4,LATB5,LATB6,LATB7"/>
       <register name="LATC" addr="0xF8B" bits="LATC0,LATC1,LATC2,LATC3,LATC4,LATC5,LATC6,LATC7"/>
       <register name="LATD" addr="0xF8C" bits="LATD0,LATD1,LATD2,LATD3,LATD4,LATD5,LATD6,LATD7"/>
-      <register name="LATE" addr="0xF8D" mask="00001111" bits="LATE0,LATE1,LATE2,LATE3,0,0,0,0"/>
+      <register name="LATE" addr="0xF8D" mask="00000111" bits="LATE0,LATE1,LATE2,0,0,0,0,0"/>
 
       <register name="TRISA" addr="0xF92" reset="11111111" bits="TRISA0,TRISA1,TRISA2,TRISA3,TRISA4,TRISA5,TRISA6,TRISA7"/>
       <register name="TRISB" addr="0xF93" reset="11111111" bits="TRISB0,TRISB1,TRISB2,TRISB3,TRISB4,TRISB5,TRISB6,TRISB7"/>
       <register name="TRISC" addr="0xF94" reset="11111111" bits="TRISC0,TRISC1,TRISC2,TRISC3,TRISC4,TRISC5,TRISC6,TRISC7"/>
       <register name="TRISD" addr="0xF95" reset="11111111" bits="TRISD0,TRISD1,TRISD2,TRISD3,TRISD4,TRISD5,TRISD6,TRISD7"/>
-      <register name="TRISE" addr="0xF96" reset="00011111" mask="00011111" bits="TRISE0,TRISE1,TRISE2,TRISE3,PSPMODE,0,0,0"/>
+      <register name="TRISE" addr="0xF96" reset="00000111" mask="00010111" bits="TRISE0,TRISE1,TRISE2,0,PSPMODE,IBOV,OBF,IBF"/>
 
-      <register name="OSCTUNE" addr="0xF9B" mask="00011111" bits="TUN0,TUN1,TUN2,TUN3,TUN4,0,0,0"/>
+      <register name="OSCTUNE" addr="0xF9B" mask="11011111" bits="TUN0,TUN1,TUN2,TUN3,TUN4,0,PLLEN,INTSRC"/>
 
       <register name="PIE1" addr="0xF9D" bits="TMR1IE,TMR2IE,CCP1IE,SSPIE,TXIE,RCIE,ADIE,PSPIE"/>
-      <register name="PIR1" addr="0xF9E" bits="TMR1IF,TMR2IF,CCP1IF,SSPIF,TXIF,RCIF,ADIF,PSPIF"/>
-      <register name="IPR1" addr="0xF9F" bits="TMR1IP,TMR2IP,CCP1IP,SSPIP,TXIP,RCIP,ADIP,PSPIP"/>
+      <register name="PIR1" addr="0xF9E" mask="11001111" bits="TMR1IF,TMR2IF,CCP1IF,SSPIF,TXIF,RCIF,ADIF,PSPIF"/>
+      <register name="IPR1" addr="0xF9F" reset="11111111" bits="TMR1IP,TMR2IP,CCP1IP,SSPIP,TXIP,RCIP,ADIP,PSPIP"/>
 
-      <register name="PIE2" addr="0xFA0" mask="11110111" bits="CCP2IE,TMR3IE,HLVDIE,BCLIE,EEIE,0,CMIE,OSCFIE"/>
-      <register name="PIR2" addr="0xFA1" mask="11110111" bits="CCP2IF,TMR3IF,HLVDIF,BCLIF,EEIF,0,CMIF,OSCFIF"/>
-      <register name="IPR2" addr="0xFA2" mask="11110111" bits="CCP2IP,TMR3IP,HLVDIP,BCLIP,EEIP,0,CMIP,OSCFIP"/>
+      <register name="PIE2" addr="0xFA0" mask="11011111" bits="CCP2IE,TMR3IE,HLVDIE,BCLIE,EEIE,0,CMIE,OSCFIE"/>
+      <register name="PIR2" addr="0xFA1" mask="11011111" bits="CCP2IF,TMR3IF,HLVDIF,BCLIF,EEIF,0,CMIF,OSCFIF"/>
+      <register name="IPR2" addr="0xFA2" reset="11011111" mask="11011111" bits="CCP2IP,TMR3IP,HLVDIP,BCLIP,EEIP,0,CMIP,OSCFIP"/>
 
-      <register name="EECON1" addr="0xFA6" bits="RD,WR,WREN,WRERR,FREE,0,CFGS,EEPGD"/>
+      <register name="EECON1" addr="0xFA6" mask="11011111" bits="RD,WR,WREN,WRERR,FREE,0,CFGS,EEPGD"/>
       <register name="EECON2" addr="0xFA7" bits=""/>
       <register name="EEDATA" addr="0xFA8" bits=""/>
       <register name="EEADR"  addr="0xFA9" bits=""/>
       <register name="EEADRH" addr="0xFAA" mask="00000011" bits=""/>
 
       <register name="RCSTA" addr="0xFAB" bits="RX9D,OERR,FERR,ADDEN,CREN,SREN,RX9,SPEN"/>
-      <register name="TXSTA" addr="0xFAC" bits="TX9D,TRMT,BRGH,SENDB,SYNC,TXEN,TX9,CSRC"/>
+      <register name="TXSTA" addr="0xFAC" reset="00000010" mask="11111101" bits="TX9D,TRMT,BRGH,SENDB,SYNC,TXEN,TX9,CSRC"/>
       <register name="TXREG" addr="0xFAD" bits=""/>
       <register name="RCREG" addr="0xFAE" bits=""/>
       <register name="SPBRG" addr="0xFAF" bits=""/>
@@ -51,45 +51,45 @@
       <register name="CMCON"  addr="0xFB4" reset="00000111" mask="00111111"
                 bits="CM0,CM1,CM2,CIS,C1INV,C2INV,C1OUT,C2OUT"/>
       <register name="CVRCON" addr="0xFB5" bits="CVR0,CVR1,CVR2,CVR3,CVRSS,CVRR,CVROE,CVREN"/>
-      <register name="ECCP1AS" addr="0xFB6" bits="CCP1AS0,CCP1AS1,CCP1AS2,CCP1AS3,CCP1AS4,CCP1AS5,0,ECCP1ASE"/>
-      <register name="PWM1CON" addr="0xFB7" bits="P1DC0,P1DC1,P1DC2,P1DC3,P1DC4,P1DC5,P1D0,P1M"/>
-      <register name="BAUDCON" addr="0xFB8" bits="ABDEN,WUE,0,BRG16,SCKP,0,RCIDL,ABDOVF"/>
+      <register name="ECCP1AS" addr="0xFB6" bits="PSSBD0,PSSBD1,PSSAC0,PSSAC1,ECCPAS0,ECCPAS1,ECCPAS2,ECCPASE"/>
+      <register name="PWM1CON" addr="0xFB7" bits="PDC0,PDC1,PDC2,PDC3,PDC4,PDC5,PDC6,PRSEN"/>
+      <register name="BAUDCON" addr="0xFB8" reset="01000000" mask="10111011" bits="ABDEN,WUE,0,BRG16,SCKP|TXCKP,RXDTP,RCIDL,ABDOVF"/>
 
-      <register name="CCP2CON" addr="0xFBA" bits="CCP2M0,CCP2M1,CCP2M2,CCP2M3,DC2B0,DC2B1,0,0"/>
+      <register name="CCP2CON" addr="0xFBA" mask="00111111" bits="CCP2M0,CCP2M1,CCP2M2,CCP2M3,DC2B0,DC2B1,0,0"/>
       <register name="CCPR2L"  addr="0xFBB" bits=""/>
       <register name="CCPR2H"  addr="0xFBC" bits=""/>
       <register name="CCP1CON" addr="0xFBD" bits="CCP1M0,CCP1M1,CCP1M2,CCP1M3,DC1B0,DC1B1,P1M0,P1M1"/>
       <register name="CCPR1L"  addr="0xFBE" bits=""/>
       <register name="CCPR1H"  addr="0xFBF" bits=""/>
 
-      <register name="ADCON2" addr="0xFC0" bits="ADCS0,ADCS1,ADCS2,ACQT0,ACQT1,ACQT2,0,ADFM"/>
-      <register name="ADCON1" addr="0xFC1" reset="00001111" bits="PCFG0,PCFG1,PCFG2,PCFG3,VCFG0,VCFG1,0,0"/>
-      <register name="ADCON0" addr="0xFC2" bits="ADON,GO|GO/DONE|NOT_DONE,CHS0,CHS1,CHS2,CHS3,0,0"/>
+      <register name="ADCON2" addr="0xFC0" mask="10111111" bits="ADCS0,ADCS1,ADCS2,ACQT0,ACQT1,ACQT2,0,ADFM"/>
+      <register name="ADCON1" addr="0xFC1" reset="00000000" mask="00111111" bits="PCFG0,PCFG1,PCFG2,PCFG3,VCFG0,VCFG1,0,0"/>
+      <register name="ADCON0" addr="0xFC2" mask="00111111" bits="ADON,GO|GO/DONE|NOT_DONE,CHS0,CHS1,CHS2,CHS3,0,0"/>
       <register name="ADRESL" addr="0xFC3" bits=""/>
       <register name="ADRESH" addr="0xFC4" bits=""/>
 
       <register name="SSPCON2" addr="0xFC5" bits="SEN,RSEN,PEN,RCEN,ACKEN,ACKDT,ACKSTAT,GCEN|CGEN"/>
       <register name="SSPCON1" addr="0xFC6" bits="SSPM0,SSPM1,SSPM2,SSPM3,CKP,SSPEN,SSPOV,WCOL"/>
-      <register name="SSPSTAT" addr="0xFC7" bits="BF,UA,RW|NOT_WRITE,S,P,D_A|NOT_ADDRESS,CKE,SMP"/>
+      <register name="SSPSTAT" addr="0xFC7" mask="11000000" bits="BF,UA,RW|NOT_WRITE,S,P,D_A|NOT_ADDRESS,CKE,SMP"/>
       <register name="SSPADD"  addr="0xFC8" bits=""/>
       <register name="SSPBUF"  addr="0xFC9" bits=""/>
 
-      <register name="T2CON" addr="0xFCA" reset="01111000" bits="T2CKPS0,T2CKPS1,TMR2ON,TOUTPS0,TOUTPS1,TOUTPS2,TOUTPS3,0"/>
+      <register name="T2CON" addr="0xFCA" reset="00000000" mask="01111111" bits="T2CKPS0,T2CKPS1,TMR2ON,TOUTPS0,TOUTPS1,TOUTPS2,TOUTPS3,0"/>
       <register name="PR2"   addr="0xFCB" reset="11111111" bits=""/>
       <register name="TMR2"  addr="0xFCC" bits=""/>
 
-      <register name="T1CON" addr="0xFCD" bits="TMR1ON,TMR1CS,T1SYNC,T1OSCEN,T1CKPS0,T1CKPS1,T1RUN,RD16"/>
+      <register name="T1CON" addr="0xFCD" mask="10111111" bits="TMR1ON,TMR1CS,T1SYNC,T1OSCEN,T1CKPS0,T1CKPS1,T1RUN,RD16"/>
       <register name="TMR1L" addr="0xFCE" bits=""/>
       <register name="TMR1H" addr="0xFCF" bits=""/>
 
-      <register name="RCON"   addr="0xFD0" reset="00011111" mask="11011111"
+      <register name="RCON"   addr="0xFD0" reset="01011100" mask="11011111"
                 bits="NOT_BOR,NOT_POR,NOT_PD,NOT_TO,NOT_RI,0,SBOREN,IPEN"/>
       <register name="WDTCON" addr="0xFD1" mask="00000001" bits="SWDTEN,0,0,0,0,0,0,0"/>
-      <register name="HLVDCON" addr="0xFD2" bits="HLVDL0,HLVDL1,HLVDL2,HLVDL3,HLVDEN,0,0,0"/>
-      <register name="OSCCON" addr="0xFD3" reset="01100000" mask="11110011"
-                bits="SCS0|SCS,SCS1,IOFS,OSTS,IRCF0,IRCF1,IRCF2,IDLEN"/>
+      <register name="HLVDCON" addr="0xFD2" reset="00000101" mask="10011111" bits="HLVDL0,HLVDL1,HLVDL2,HLVDL3,HLVDEN,IRVST,0,VDIRMAG"/>
+      <register name="OSCCON" addr="0xFD3" reset="01000000" mask="11110011"
+                bits="SCS0,SCS1,IOFS,OSTS,IRCF0,IRCF1,IRCF2,IDLEN"/>
 
-      <register name="T0CON" addr="0xFD5"
+      <register name="T0CON" addr="0xFD5" reset="11111111"
                 bits="PS0|T0PS0,PS1|T0PS1,PS2|T0PS2,PSA,T0SE,T0CS,T08BIT,TMR0ON"/>
       <register name="TMR0L" addr="0xFD6" bits=""/>
       <register name="TMR0H" addr="0xFD7" bits=""/>

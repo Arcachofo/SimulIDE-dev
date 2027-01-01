@@ -96,3 +96,32 @@ class PicIntOsc04 : public PicIntOsc
     protected:
 };
 
+class PicIntOsc18 : public PicIntOsc // PIC18F: PLL and 3 clock sources
+{
+    public:
+        PicIntOsc18( eMcu* mcu, QString name );
+        ~PicIntOsc18();
+
+        virtual void setup() override;
+
+        virtual void configureA( uint8_t newOSCCON ) override;
+        virtual void configureB( uint8_t newOSCTUNE ) override;
+
+        void readOSCCON( uint8_t val );
+
+        virtual bool freqChanged() override;
+
+    protected:
+        uint8_t m_ircf;
+        uint8_t m_scs;
+        bool m_pllen;
+        bool m_intsrc;
+
+        regBits_t m_SCS;
+        regBits_t m_IRCF;
+        regBits_t m_IOFS;
+        regBits_t m_OSTS;
+        regBits_t m_PLLEN;
+        regBits_t m_INTSRC;
+        regBits_t m_T1OSCEN;
+};

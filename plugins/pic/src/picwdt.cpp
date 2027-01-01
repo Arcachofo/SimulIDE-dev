@@ -5,7 +5,7 @@
 
 #include "picwdt.h"
 #include "e_mcu.h"
-#include "cpu8bits.h"
+#include "pic18core.h"
 #include "simulator.h"
 #include "datautils.h"
 
@@ -13,6 +13,7 @@ PicWdt* PicWdt::createWdt( eMcu* mcu, QString name, int type )
 {
     switch( type ){
     case 01: return new PicWdt01( mcu, name ); break;
+    case 18: return new PicWdt18( mcu, name ); break;
     default: return new PicWdt00( mcu, name ); break;
     }
 }
@@ -40,8 +41,8 @@ void PicWdt::runEvent()
 {
     if( m_sleeping )
     {
-        m_mcu->sleep( false );
         m_mcu->cpu()->exitSleep(); // TO bit in the Status register is cleared
+        m_mcu->sleep( false );     // Next instruction is executed here
     }
     else
     {
@@ -50,11 +51,41 @@ void PicWdt::runEvent()
         if( m_ovfInter ) m_interrupt->raise();
         if( m_ovfReset )
         {
-            qDebug() << "McuWdt::runEvent - Watchdog Reset\n";
-            m_mcu->cpu()->reset();
+            wdtReset();
+            return;            // Next event already sheduled at reset
         }
         if( m_ovfPeriod ) Simulator::self()->addEvent( m_ovfPeriod, this );
     }
+}
+
+void PicWdt::wdtReset()
+{
+    if( m_mcu->state() == mcuStopped ) return; // Reset pin is active
+    qDebug() << "PicWdt::wdtReset - Watchdog Reset\n";
+
+    Pic18Core* pic18 = dynamic_cast<Pic18Core*>( m_mcu->cpu() );
+    if( pic18 ){ pic18->wdtReset(); return; }
+
+    uint8_t* status = m_mcu->cpu()->getStatus();
+    uint8_t* pcon   = m_mcu->regExist("PCON") ? m_mcu->getReg("PCON") : nullptr;
+
+    uint8_t statusVal = *status;
+    uint8_t pconVal   = pcon ? *pcon : 0;
+
+    mcuReset( m_mcu );
+
+    *status = (*status & ~0x1F) | (statusVal & 0x0F); // TO = 0, PD and flags don't change
+    if( pcon ) *pcon = pconVal;                       // Power-on and Brown-out bits don't change
+}
+
+void PicWdt::mcuReset( eMcu* mcu ) // Static
+{
+    std::vector<uint8_t> eeprom;
+    for( uint i=0; i<mcu->romSize(); ++i ) eeprom.emplace_back( mcu->getRomValue( i ) );
+
+    mcu->hardReset( true );
+    for( uint i=0; i<eeprom.size(); ++i ) mcu->setRomValue( i, eeprom[i] );
+    mcu->hardReset( false );
 }
 
 void PicWdt::reset()
@@ -118,7 +149,40 @@ void PicWdt01::setup()
 
 void PicWdt01::configureA( uint8_t newWDTCON ) // WDTCON Written
 {
+    bool oldSoft = m_wdtSoft;
     m_wdtSoft   = getRegBitsBool( newWDTCON, m_SWDTEN );
     setPrescIndex( getRegBitsVal( newWDTCON, m_WDTPS ) );
     m_ovfPeriod = m_clkPeriod*m_prescaler;
+    if( m_wdtSoft != oldSoft && !m_wdtFuse ) reset(); // Enabled or disabled by software
+}
+
+//------------------------------------------------------
+//-- PIC Wdt Type 18 PIC18F ----------------------------
+
+PicWdt18::PicWdt18( eMcu* mcu, QString name )
+        : PicWdt( mcu, name )
+{
+    m_clkPeriod  = 4*1e9; // 4 ms
+    m_postscaler = 15;    // 1:32768 in an erased chip
+}
+PicWdt18::~PicWdt18(){}
+
+void PicWdt18::setup()
+{
+    m_SWDTEN = getRegBits("SWDTEN", m_mcu );
+}
+
+void PicWdt18::initialize()
+{
+    m_wdtSoft   = false;
+    m_ovfInter  = false;
+    m_ovfReset  = true;
+    m_ovfPeriod = m_clkPeriod<<m_postscaler;
+}
+
+void PicWdt18::configureA( uint8_t newWDTCON ) // WDTCON Written
+{
+    bool oldSoft = m_wdtSoft;
+    m_wdtSoft = getRegBitsBool( newWDTCON, m_SWDTEN );
+    if( m_wdtSoft != oldSoft && !m_wdtFuse ) reset(); // Enabled or disabled by software
 }

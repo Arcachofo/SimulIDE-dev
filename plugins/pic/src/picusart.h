@@ -29,6 +29,7 @@ class PicUsart : public McuUsart
 
         void setSPBRGL( uint8_t val );
         void setSPBRGH( uint8_t val );
+        void setBRG16( uint8_t val );
         void setBaurrate( uint8_t val=0 );
 
         virtual void sleep( int mode ) override;
@@ -37,6 +38,7 @@ class PicUsart : public McuUsart
         bool m_enabled;
 
         bool m_speedx2;
+        bool m_brg16;
 
         uint8_t*  m_PIR1;
         uint8_t*  m_TXSTA;

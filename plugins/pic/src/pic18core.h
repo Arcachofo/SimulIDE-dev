@@ -28,16 +28,10 @@ class Pic18Core : public Mcu8bits
 
         virtual uint RET_ADDR() override;
 
-        // Interrupt helper interface used by Pic18Interrupt
-        bool     isHighPriority( Pic18Interrupt* iv );
-        bool     globalSatisfied( Pic18Interrupt* iv );
-        void     updateGlobals( uint8_t val = 0 );
-        void     updatePriorities( uint8_t val = 0 );
-        void     saveContext();
-        void     restoreContext();
-        void     enterInterrupt( bool high );  // clear GIEH/GIEL in INTCON, disable host
-        void     exitInterrupt( bool high );   // restore GIEH/GIEL in INTCON
-        bool     ipenEnabled();
+        virtual void exitSleep() override;
+
+        void wdtReset();
+        void setStvren( bool s ) { m_stvren = s; } // From CONFIG4L
 
     protected:
         virtual void decode( uint16_t instr );
@@ -52,12 +46,13 @@ class Pic18Core : public Mcu8bits
         // --- memory helpers ---
         uint16_t mapAddr( uint16_t addr );
         uint16_t resolveAddr( uint8_t f, uint8_t a );
+        uint16_t indirectAddr( uint16_t addr );       // effective address of INDFn, POSTINCn..., FSRn updated
+        bool     isIndirect( uint16_t addr );
         uint8_t  rawRead( uint16_t phys );
         void     rawWrite( uint16_t phys, uint8_t v );
-        uint16_t beginAccess( uint8_t f, uint8_t a ); // returns effective phys, remembers post-inc/dec
-        void     endAccess();
+        uint16_t getAddr( uint8_t f, uint8_t a );     // effective address of an instruction
         void     syncStackRegs();
-        void     syncStackFromRegs();
+        void     writeStackReg( uint16_t addr );
 
         uint16_t getFSR( int n );
         void     setFSR( int n, uint16_t v );
@@ -70,7 +65,6 @@ class Pic18Core : public Mcu8bits
         uint8_t add( uint8_t v1, uint8_t v2, uint8_t cy );
         uint8_t sub( uint8_t v1, uint8_t v2, uint8_t bw ); // C = no-borrow
         void    setZN( uint8_t v );
-        void    setValue( uint8_t f, uint8_t a, uint8_t d, uint8_t v, uint16_t phys );
 
         void incDefault()
         {
@@ -85,6 +79,12 @@ class Pic18Core : public Mcu8bits
         }
         void skipNext();            // skip following instruction (1 or 2 words), +1/+2 cycles
         static bool isTwoWordFirst( uint16_t w );
+
+        // --- interrupts and resets ---
+        void checkInterrupts();
+        void saveContext();
+        void restoreContext();
+        void deviceReset( uint8_t rcon );
 
         // --- instruction implementations ---
         // Byte-oriented: f, a given; d = destination (0 WREG, 1 f)
@@ -122,9 +122,6 @@ class Pic18Core : public Mcu8bits
         uint16_t m_STATUSaddr;
         uint16_t m_STKPTRaddr;
         uint16_t m_TOSLaddr, m_TOSHaddr, m_TOSUaddr;
-        uint16_t m_INTCONaddr;
-        uint16_t m_PIE1addr, m_PIE2addr, m_IPR1addr, m_IPR2addr;
-        uint16_t m_INTCON2addr, m_INTCON3addr, m_RCONaddr;
         uint16_t m_INDFaddr[3];
         uint16_t m_PLUSWaddr[3];
         uint16_t m_PREINCaddr[3];
@@ -133,17 +130,13 @@ class Pic18Core : public Mcu8bits
 
         uint8_t  m_bsr;
         uint8_t  m_accessLimit;     // f < accessLimit+... Access Bank RAM size (0x80 on 4520)
-        uint32_t m_stack[31];       // WORD addresses
+        uint32_t m_stack[32];       // WORD addresses, 1 to 31
         uint8_t  m_stkPtr;          // number of entries (0..31)
         bool     m_stkFull;
         bool     m_stkUnf;
-
-        int      m_accFsr;          // pending post-inc/dec FSR index (-1 = none)
-        int      m_accMode;         // 0 none, +1 post-inc, -1 post-dec
-
-        regBits_t m_GIEHbits;
-        regBits_t m_GIELbits;
-        regBits_t m_IPENbits;
+        bool     m_stvren;          // Reset at stack full or underflow
+        bool     m_stackReset;      // Reset at the end of this instruction
+        bool     m_resetDone;
 
         std::vector<Pic18Interrupt*> m_ints;
 };

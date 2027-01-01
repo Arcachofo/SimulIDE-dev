@@ -20,6 +20,8 @@
 #include "regwatcher.h"
 #include "e_mcu.h"
 #include "mcuinterrupts.h"
+#include "picwdt.h"
+#include "simulator.h"
 
 Pic18Core::Pic18Core( eMcu* mcu )
          : Mcu8bits( mcu )
@@ -64,21 +66,15 @@ Pic18Core::Pic18Core( eMcu* mcu )
     m_TOSLaddr   = mcu->getRegAddress("TOSL");
     m_TOSHaddr   = mcu->getRegAddress("TOSH");
     m_TOSUaddr   = mcu->getRegAddress("TOSU");
-    m_PIE1addr   = mcu->getRegAddress("PIE1");
-    m_PIE2addr   = mcu->getRegAddress("PIE2");
-    m_IPR1addr   = mcu->getRegAddress("IPR1");
-    m_IPR2addr   = mcu->getRegAddress("IPR2");
-    m_INTCON2addr = mcu->getRegAddress("INTCON2");
-    m_INTCON3addr = mcu->getRegAddress("INTCON3");
-    m_RCONaddr    = mcu->getRegAddress("RCON");
-    m_INTCONaddr  = mcu->getRegAddress("INTCON");
-
     m_bsr = 0;
     m_stkPtr = 0;
     m_stkFull = false;
     m_stkUnf  = false;
-    m_accFsr = -1;
-    m_accMode = 0;
+    m_stvren  = true;           // Value of an erased chip
+    m_WREG_SHAD   = 0;
+    m_STATUS_SHAD = 0;
+    m_BSR_SHAD    = 0;
+    for( uint32_t &addr : m_stack ) addr = 0;
 
     // Access Bank RAM size: lowest SFR (PORTA on 4520 = 0xF80) => 0x80.
     uint16_t lowSfr = mcu->getRegAddress("PORTA");
@@ -86,15 +82,6 @@ Pic18Core::Pic18Core( eMcu* mcu )
     if( m_accessLimit == 0 ) m_accessLimit = 0x60;
 
     watchBitNames( "BSR0,BSR1,BSR2,BSR3", R_WRITE, this, &Pic18Core::setBSR, mcu );
-
-    m_GIEHbits = getRegBits( "GIEH", mcu );
-    m_GIELbits = getRegBits( "GIEL", mcu );
-    m_IPENbits = getRegBits( "IPEN", mcu );
-
-    watchBitNames( "GIEH,GIEL", R_WRITE, this, &Pic18Core::updateGlobals, mcu );
-    watchBitNames( "IPEN", R_WRITE, this, &Pic18Core::updateGlobals, mcu );
-    watchRegNames( "IPR1,IPR2,INTCON2,INTCON3", R_WRITE, this, &Pic18Core::updatePriorities, mcu );
-    watchRegNames( "PIE1,PIE2", R_WRITE, this, &Pic18Core::updateGlobals, mcu );
 
     // Collect Pic18 interrupts and bind their IP (priority) bit.
     static const char* intNames[20] = {
@@ -104,7 +91,7 @@ Pic18Core::Pic18Core( eMcu* mcu )
         "HLVD", "BCL", "EE", "CM", "OSCF"
     };
     static const char* ipBits[20] = {
-        "INT0IP", "RBIP", "TMR0IP", "INT1IP", "INT2IP",
+        "",       "RBIP", "TMR0IP", "INT1IP", "INT2IP",
         "TMR1IP", "TMR2IP", "CCP1IP", "SSPIP", "TXIP",
         "RCIP", "ADIP", "PSPIP", "CCP2IP", "TMR3IP",
         "HLVDIP", "BCLIP", "EEIP", "CMIP", "OSCFIP"
@@ -114,7 +101,9 @@ Pic18Core::Pic18Core( eMcu* mcu )
         if( !iv ) continue;
         Pic18Interrupt* piv = dynamic_cast<Pic18Interrupt*>( iv );
         if( !piv ) continue;
-        piv->setIpBits( getRegBits( ipBits[i], mcu ) );
+        QString ipBit = ipBits[i];                  // INT0 has no priority bit: always high
+        if( !ipBit.isEmpty() ) piv->setIpBits( getRegBits( ipBit, mcu ) );
+        piv->setPeripheral( i > 4 );                // Needs PEIE if IPEN = 0
         m_ints.push_back( piv );
     }
 
@@ -132,84 +121,103 @@ void Pic18Core::reset()
     Cpu8bits::reset();
 
     m_bsr = 0;
-    m_stkPtr = 0;
+    m_stkPtr  = 0;
     m_stkFull = false;
-    m_stkUnf = false;
-    m_accFsr = -1;
-    m_accMode = 0;
+    m_stkUnf  = false;
 
     if( m_WREG ) *m_WREG = 0;
     syncStackRegs();
     setPC( 0 );
-    updateGlobals( 0 );
-    updatePriorities( 0 );
+    m_mcu->interrupts()->enableGlobal( 0 ); // Interrupts are executed by checkInterrupts()
+}
+
+// Reset from inside the chip: RAM and EEPROM keep their values.
+// rcon: status bits of RCON after the Reset (table 4-3)
+void Pic18Core::deviceReset( uint8_t rcon )
+{
+    bool full = m_stkFull;      // Only cleared by Power-on Reset or by the program
+    bool unf  = m_stkUnf;
+
+    PicWdt::mcuReset( m_mcu );
+    m_resetDone  = true;
+    m_stackReset = false;
+
+    m_stkFull = full;
+    m_stkUnf  = unf;
+    syncStackRegs();
+    if( m_RCON ) *m_RCON = (*m_RCON & ~0x1F) | (rcon & 0x1F);
+}
+
+void Pic18Core::wdtReset() // Watchdog: NOT_TO=0
+{
+    deviceReset( m_RCON ? *m_RCON & ~0x08 : 0 );
 }
 
 void Pic18Core::setPC( uint32_t pc )
 {
     m_PC = pc & 0xFFFFF;                    // 21-bit byte PC => 20-bit word index
-    uint32_t bytePc = m_PC << 1;
-    if( m_PCLaddr    != 0xFFFF ) m_dataMem[m_PCLaddr]    =  bytePc        & 0xFF;
-    if( m_PCLATHaddr != 0xFFFF ) m_dataMem[m_PCLATHaddr] = (bytePc >>  8) & 0xFF;
-    if( m_PCLATUaddr != 0xFFFF ) m_dataMem[m_PCLATUaddr] = (bytePc >> 16) & 0xFF;
+    if( m_PCLaddr != 0xFFFF ) m_dataMem[m_PCLaddr] = (m_PC << 1) & 0xFF; // PCLATH and PCLATU only change when PCL is read
 }
 
 uint Pic18Core::RET_ADDR()
 {
-    return m_stkPtr ? m_stack[m_stkPtr-1] : m_RET_ADDR;
+    return m_stkPtr ? m_stack[m_stkPtr] : m_RET_ADDR;
 }
 
 // ---------------------------------------------------------------- stack
 void Pic18Core::syncStackRegs()
 {
-    if( m_STKPTR ) *m_STKPTR = (m_stkPtr & 0x1F) | (m_stkFull ? 0x80 : 0) | (m_stkUnf ? 0x40 : 0);
-    uint32_t byteTos = (m_stkPtr ? m_stack[m_stkPtr-1] : 0) << 1;
+    if( m_STKPTR ) *m_STKPTR = m_stkPtr | (m_stkFull ? 0x80 : 0) | (m_stkUnf ? 0x40 : 0);
+    uint32_t byteTos = (m_stkPtr ? m_stack[m_stkPtr] : 0) << 1;
     if( m_TOSL ) *m_TOSL =  byteTos        & 0xFF;
     if( m_TOSH ) *m_TOSH = (byteTos >>  8) & 0xFF;
     if( m_TOSU ) *m_TOSU = (byteTos >> 16) & 0x1F;
 }
 
-void Pic18Core::syncStackFromRegs()
+void Pic18Core::writeStackReg( uint16_t addr ) // STKPTR only moves the pointer, TOSU:TOSH:TOSL change the top of the stack
 {
     if( !m_STKPTR || !m_TOSL || !m_TOSH || !m_TOSU ) return;
-    m_stkFull = *m_STKPTR & 0x80;
-    m_stkUnf  = *m_STKPTR & 0x40;
-    uint8_t sp = *m_STKPTR & 0x1F;
-    if( sp > 31 ) sp = 31;
-    uint32_t byteTos = ((*m_TOSU & 0x1F) << 16) | (uint32_t(*m_TOSH) << 8) | *m_TOSL;
-    if( sp == 0 ){ m_stkPtr = 0; return; }
-    if( sp < m_stkPtr ) m_stkPtr = sp;
-    else if( sp > m_stkPtr ){
-        for( uint8_t i=m_stkPtr; i<sp; ++i ) m_stack[i] = byteTos >> 1;
-        m_stkPtr = sp;
+
+    if( addr == m_STKPTRaddr )
+    {
+        m_stkFull = *m_STKPTR & 0x80;
+        m_stkUnf  = *m_STKPTR & 0x40;
+        m_stkPtr  = *m_STKPTR & 0x1F;
     }
-    m_stack[m_stkPtr-1] = byteTos >> 1;
+    else if( m_stkPtr ) m_stack[m_stkPtr] = (((*m_TOSU & 0x1F) << 16) | (*m_TOSH << 8) | *m_TOSL) >> 1;
+
+    syncStackRegs();
 }
 
 void Pic18Core::PUSH_STACK( uint32_t addr )
 {
-    if( m_stkPtr >= 31 ){                    // overflow: lose oldest entry
+    if( m_stkPtr < 31 ) m_stack[++m_stkPtr] = addr; // Full: last entry is not overwritten
+
+    if( m_stkPtr == 31 )
+    {
         m_stkFull = true;
-        for( int i=0; i<30; ++i ) m_stack[i] = m_stack[i+1];
-        m_stack[30] = addr;
-    }else m_stack[m_stkPtr++] = addr;
+        m_stackReset = m_stvren;
+    }
     syncStackRegs();
 }
 
 uint32_t Pic18Core::POP_STACK()
 {
-    if( m_stkPtr == 0 ){
+    uint32_t addr = 0;
+    if( m_stkPtr ) addr = m_stack[m_stkPtr--];
+    else{
         m_stkUnf = true;
-        syncStackRegs();
-        return 0;
+        m_stackReset = m_stvren;
     }
-    uint32_t v = m_stack[--m_stkPtr];
     syncStackRegs();
-    return v;
+    return addr;
 }
 
 // ---------------------------------------------------------------- memory
-uint16_t Pic18Core::mapAddr( uint16_t addr ) { return m_mcu->getMapperAddr( addr ); }
+uint16_t Pic18Core::mapAddr( uint16_t addr )    // 0xFFFF: not implemented
+{
+    return addr < 4096 ? m_mcu->getMapperAddr( addr ) : 0xFFFF;
+}
 
 uint16_t Pic18Core::resolveAddr( uint8_t f, uint8_t a )
 {
@@ -217,47 +225,64 @@ uint16_t Pic18Core::resolveAddr( uint8_t f, uint8_t a )
     return ((m_bsr & 0x0F) << 8) | f;                            // Banked via BSR
 }
 
-// kind: 0 INDF, 1 PLUSW, 2 PREINC, 3 POSTDEC, 4 POSTINC ; -1 = not indirect
-static int indirectKindAt( uint16_t phys, uint16_t* tab0, uint16_t* tab1,
-                           uint16_t* tab2, uint16_t* tab3, uint16_t* tab4, int &n )
+bool Pic18Core::isIndirect( uint16_t addr )
 {
-    uint16_t* tabs[5] = { tab0, tab1, tab2, tab3, tab4 };
-    for( int k=0; k<5; ++k )
-        for( int i=0; i<3; ++i )
-            if( tabs[k][i] != 0xFFFF && phys == tabs[k][i] ){ n = i; return k; }
-    return -1;
+    for( int i=0; i<3; ++i )
+        if( addr == m_INDFaddr[i]    || addr == m_PLUSWaddr[i]  || addr == m_PREINCaddr[i]
+         || addr == m_POSTDECaddr[i] || addr == m_POSTINCaddr[i] ) return true;
+    return false;
 }
 
-uint8_t Pic18Core::rawRead( uint16_t phys )
+uint16_t Pic18Core::indirectAddr( uint16_t addr )
 {
-    return Mcu8bits::GET_RAM( mapAddr( phys ) );
+    if( !isIndirect( addr ) ) return addr;
+
+    for( int i=0; i<3; ++i )
+    {
+        uint16_t fsr = getFSR( i );
+        if     ( addr == m_INDFaddr[i]    ) ;
+        else if( addr == m_PLUSWaddr[i]   ) fsr += int8_t(*m_WREG);
+        else if( addr == m_PREINCaddr[i]  ) setFSR( i, ++fsr );
+        else if( addr == m_POSTDECaddr[i] ) setFSR( i, fsr-1 );
+        else if( addr == m_POSTINCaddr[i] ) setFSR( i, fsr+1 );
+        else continue;
+
+        fsr &= 0xFFF;
+        return isIndirect( fsr ) ? 0xFFFF : fsr;  // Indirect registers can't be accessed indirectly: read 0, write nothing
+    }
+    return addr;
 }
 
-void Pic18Core::rawWrite( uint16_t phys, uint8_t v )
+uint8_t Pic18Core::rawRead( uint16_t addr ) // addr: effective address
 {
-    phys = mapAddr( phys );
+    addr = mapAddr( addr );
+    if( addr == 0xFFFF ) return 0;
 
-    if( phys == m_PCLaddr ){
+    if( addr == m_PCLaddr )     // High bytes are loaded to PCLATH and PCLATU
+    {
+        if( m_PCLATHaddr != 0xFFFF ) m_dataMem[m_PCLATHaddr] = (m_PC >>  7) & 0xFF;
+        if( m_PCLATUaddr != 0xFFFF ) m_dataMem[m_PCLATUaddr] = (m_PC >> 15) & 0x1F;
+    }
+    return Mcu8bits::GET_RAM( addr );
+}
+
+void Pic18Core::rawWrite( uint16_t addr, uint8_t v )
+{
+    addr = mapAddr( addr );
+    if( addr == 0xFFFF ) return;
+
+    Mcu8bits::SET_RAM( addr, v );
+
+    if( addr == m_PCLaddr )     // Jump
+    {
         uint32_t bytePc = v;
         if( m_PCLATHaddr != 0xFFFF ) bytePc |= uint32_t(m_dataMem[m_PCLATHaddr]) << 8;
         if( m_PCLATUaddr != 0xFFFF ) bytePc |= uint32_t(m_dataMem[m_PCLATUaddr] & 0x1F) << 16;
-        Mcu8bits::SET_RAM( phys, v );
-        setPC( bytePc >> 1 );            // writing PCL jumps (bit0 unimplemented)
-        return;
+        setPC( bytePc >> 1 );   // bit 0 is always 0
+        m_mcu->cyclesDone = 2;
     }
-
-    bool stackReg = (phys == m_STKPTRaddr || phys == m_TOSLaddr ||
-                     phys == m_TOSHaddr   || phys == m_TOSUaddr );
-    Mcu8bits::SET_RAM( phys, v );
-    if( stackReg ) syncStackFromRegs();
-
-    // Watchers fire inside writeReg() BEFORE the new byte is stored, so
-    // updateGlobals()/updatePriorities() (which read RAM) would see the
-    // old value. Re-evaluate them here, after the store.
-    if( phys == m_INTCONaddr || phys == m_RCONaddr ||
-        phys == m_PIE1addr   || phys == m_PIE2addr ) updateGlobals( 0 );
-    else if( phys == m_IPR1addr   || phys == m_IPR2addr ||
-             phys == m_INTCON2addr || phys == m_INTCON3addr ) updatePriorities( 0 );
+    else if( addr == m_STKPTRaddr || addr == m_TOSLaddr
+          || addr == m_TOSHaddr   || addr == m_TOSUaddr ) writeStackReg( addr );
 }
 
 uint16_t Pic18Core::getFSR( int n )
@@ -273,80 +298,14 @@ void Pic18Core::setFSR( int n, uint16_t v )
     if( m_FSR_H[n] ) *m_FSR_H[n] = (v >> 8) & 0x0F;
 }
 
-// Compute effective address of an indirect slot. PREINC applies its
-// decrement immediately; POSTINC/POSTDEC are applied by the caller/endAccess.
-uint16_t Pic18Core::beginAccess( uint8_t f, uint8_t a )
+uint16_t Pic18Core::getAddr( uint8_t f, uint8_t a )
 {
-    uint16_t phys = mapAddr( resolveAddr( f, a ) );
-    m_accFsr = -1;
-    m_accMode = 0;
-
-    int n = -1;
-    int kind = indirectKindAt( phys, m_INDFaddr, m_PLUSWaddr, m_PREINCaddr,
-                               m_POSTDECaddr, m_POSTINCaddr, n );
-    if( kind < 0 ) return phys;
-
-    uint16_t fsr = getFSR( n );
-    switch( kind ){
-        case 0: break;                                   // INDFn
-        case 1: fsr = (fsr + int8_t(*m_WREG)) & 0xFFF;   // PLUSWn
-                return mapAddr( fsr );
-        case 2: fsr = (fsr - 1) & 0xFFF;                 // PREINCn
-                setFSR( n, fsr );
-                return mapAddr( fsr );
-        case 3: m_accFsr = n; m_accMode = -1; break;     // POSTDECn
-        case 4: m_accFsr = n; m_accMode =  1; break;     // POSTINCn
-    }
-    return mapAddr( fsr );
+    return indirectAddr( resolveAddr( f, a ) );
 }
 
-void Pic18Core::endAccess()
-{
-    if( m_accFsr >= 0 ){
-        setFSR( m_accFsr, (getFSR( m_accFsr ) + m_accMode) & 0xFFF );
-        m_accFsr = -1;
-        m_accMode = 0;
-    }
-}
+uint8_t Pic18Core::GET_RAM( uint16_t addr ) { return rawRead( indirectAddr( addr ) ); }
 
-uint8_t Pic18Core::GET_RAM( uint16_t addr )
-{
-    // addr is a physical (already resolved) address.
-    uint16_t p = mapAddr( addr );
-    m_accFsr = -1; m_accMode = 0;
-    int n = -1;
-    int kind = indirectKindAt( p, m_INDFaddr, m_PLUSWaddr, m_PREINCaddr,
-                               m_POSTDECaddr, m_POSTINCaddr, n );
-    uint8_t v;
-    if( kind < 0 ){ v = rawRead( p ); return v; }
-    uint16_t fsr = getFSR( n );
-    uint16_t eff;
-    switch( kind ){
-        case 1: eff = (fsr + int8_t(*m_WREG)) & 0xFFF; v = rawRead( eff ); return v;
-        case 2: fsr = (fsr - 1) & 0xFFF; setFSR( n, fsr ); return rawRead( fsr );
-        case 3: v = rawRead( fsr ); setFSR( n, (fsr - 1) & 0xFFF ); return v;
-        case 4: v = rawRead( fsr ); setFSR( n, (fsr + 1) & 0xFFF ); return v;
-        default: return rawRead( fsr );                  // INDFn
-    }
-}
-
-void Pic18Core::SET_RAM( uint16_t addr, uint8_t v )
-{
-    uint16_t p = mapAddr( addr );
-    int n = -1;
-    int kind = indirectKindAt( p, m_INDFaddr, m_PLUSWaddr, m_PREINCaddr,
-                               m_POSTDECaddr, m_POSTINCaddr, n );
-    if( kind < 0 ){ rawWrite( p, v ); return; }
-
-    uint16_t fsr = getFSR( n );
-    switch( kind ){
-        case 1: rawWrite( (fsr + int8_t(*m_WREG)) & 0xFFF, v ); return;
-        case 2: fsr = (fsr - 1) & 0xFFF; setFSR( n, fsr ); rawWrite( fsr, v ); return;
-        case 3: rawWrite( fsr, v ); setFSR( n, (fsr - 1) & 0xFFF ); return;
-        case 4: rawWrite( fsr, v ); setFSR( n, (fsr + 1) & 0xFFF ); return;
-        default: rawWrite( fsr, v ); return;             // INDFn
-    }
-}
+void Pic18Core::SET_RAM( uint16_t addr, uint8_t v ) { rawWrite( indirectAddr( addr ), v ); }
 
 // ---------------------------------------------------------------- ALU
 uint8_t Pic18Core::add( uint8_t v1, uint8_t v2, uint8_t cy )
@@ -381,16 +340,6 @@ void Pic18Core::setZN( uint8_t v )
     write_S_Bit( P18N, v & 0x80 );
 }
 
-// Write result to W (d=0) or f (d=1). phys is the already-begun access target.
-// STATUS guard: flag-affecting ops with d=1,f=STATUS update flags only.
-void Pic18Core::setValue( uint8_t f, uint8_t a, uint8_t d, uint8_t v, uint16_t phys )
-{
-    (void)f; (void)a;
-    if( d == 0 ){ if( m_WREG ) *m_WREG = v; return; }
-    if( phys == mapAddr(m_STATUSaddr) ) return;
-    rawWrite( phys, v );
-}
-
 // ---------------------------------------------------------------- misc
 void Pic18Core::saveContext()
 {
@@ -419,14 +368,24 @@ void Pic18Core::RETURNs( uint8_t s )
 void Pic18Core::RETFIEs( uint8_t s )
 {
     if( s ) restoreContext();
-    RETI();    // sets host reti flag; exitInt() restores GIE bit next step
+    setPC( POP_STACK() );
+    m_mcu->cyclesDone = 2;
+
+    // Enable again the interrupts that were disabled at the vector: high priority if they are disabled, else low priority
+    if( !m_INTCON ) return;
+    bool low = m_RCON && (*m_RCON & 0x80) && (*m_INTCON & 0x80);
+    *m_INTCON |= low ? 0x40 : 0x80;
 }
 
 void Pic18Core::SLEEPins()
 {
+    if( m_mcu->interrupts()->pending() ) return;        // Some enabled interrupt is waiting: same as a NOP
+
     if( m_RCON ){ *m_RCON &= ~0x04; *m_RCON |= 0x08; }  // NOT_PD=0, NOT_TO=1
     m_mcu->sleep( true );
 }
+
+void Pic18Core::exitSleep() { if( m_RCON ) *m_RCON &= ~0x08; } // Woken up by Watchdog: NOT_TO=0
 
 void Pic18Core::CLRWDTins()
 {
@@ -435,55 +394,33 @@ void Pic18Core::CLRWDTins()
 }
 
 // ---------------------------------------------------------------- interrupts
-bool Pic18Core::ipenEnabled()
+// List of pending interrupts: flag and enable bit are 1. The global enable bits and the priority are read here,
+// after each instruction. There is no "running interrupt" in the chip: only GIEH and GIEL decide.
+void Pic18Core::checkInterrupts()
 {
-    return m_IPENbits.reg && m_IPENbits.mask && getRegBitsBool( m_IPENbits );
-}
+    if( !m_INTCON || !(*m_INTCON & 0x80) ) return;  // GIE/GIEH = 0: all disabled
 
-bool Pic18Core::isHighPriority( Pic18Interrupt* iv )
-{
-    return !ipenEnabled() || iv->isHighIp();
-}
+    bool peie = *m_INTCON & 0x40;                   // PEIE/GIEL
+    bool ipen = m_RCON && (*m_RCON & 0x80);
 
-bool Pic18Core::globalSatisfied( Pic18Interrupt* iv )
-{
-    bool gieh = m_GIEHbits.reg && m_GIEHbits.mask && getRegBitsBool( m_GIEHbits );
-    if( !ipenEnabled() ) return gieh;
-    bool giel = m_GIELbits.reg && m_GIELbits.mask && getRegBitsBool( m_GIELbits );
-    return isHighPriority( iv ) ? gieh : giel;
-}
-
-void Pic18Core::enterInterrupt( bool high )
-{
-    if( m_INTCON ) *m_INTCON &= high ? ~0x80 : ~0x40;   // GIEH / GIEL cleared by HW
-    m_mcu->interrupts()->enableGlobal( 0 );
-}
-
-void Pic18Core::exitInterrupt( bool high )
-{
-    if( m_INTCON ) *m_INTCON |= high ? 0x80 : 0x40;
-}
-
-void Pic18Core::updateGlobals( uint8_t )
-{
-    bool gieh = m_GIEHbits.reg && m_GIEHbits.mask && getRegBitsBool( m_GIEHbits );
-    bool giel = m_GIELbits.reg && m_GIELbits.mask && getRegBitsBool( m_GIELbits );
-    bool en = ipenEnabled() ? (gieh || giel) : gieh;
-    m_mcu->interrupts()->enableGlobal( en ? 1 : 0 );
-
-    for( Pic18Interrupt* piv : m_ints ){
-        if( piv->raised() && piv->enabled() && globalSatisfied( piv ) )
-            m_mcu->interrupts()->addToPending( piv );
-        else
-            m_mcu->interrupts()->remFromPending( piv );
-    }
-    updatePriorities( 0 );
-}
-
-void Pic18Core::updatePriorities( uint8_t )
-{
+    bool high = false;
+    bool low  = false;
     for( Pic18Interrupt* piv : m_ints )
-        piv->setPriority( (!ipenEnabled() || piv->isHighIp()) ? 2 : 1 );
+    {
+        if( !piv->raised() || !piv->enabled() ) continue;
+        if( ipen ){
+            if( piv->isHighIp() ) high = true;
+            else if( peie )       low  = true;
+        }
+        else if( peie || !piv->isPeripheral() ) high = true;
+    }
+    if( !high && !low ) return;
+
+    saveContext();                                  // Fast Register Stack is used by all interrupts
+    *m_INTCON &= high ? ~0x80 : ~0x40;
+    PUSH_STACK( m_PC );
+    setPC( high ? 0x0004 : 0x000C );                // Words: 0x0008, 0x0018
+    m_mcu->cyclesDone += 2;
 }
 
 // ---------------------------------------------------------------- decode helpers
@@ -515,13 +452,15 @@ enum {
 
 void Pic18Core::doByteOp( uint8_t op, uint8_t f, uint8_t d, uint8_t a )
 {
-    uint16_t phys = beginAccess( f, a );
-    uint8_t old = rawRead( phys );
+    uint16_t addr = getAddr( f, a );
+    bool noRead = op == BOP_MOVWF || op == BOP_CLRF || op == BOP_SETF; // Only write
+    uint8_t old = noRead ? 0 : rawRead( addr );
     uint8_t w = m_WREG ? *m_WREG : 0;
     uint8_t nv = old;
     bool toF = d != 0;
     bool skip = false;
     bool writeBack = true;
+    bool flags = true;      // Does it change STATUS bits?
 
     switch( op ){
         case BOP_ADDWF:  nv = add( old, w, 0 ); break;
@@ -535,24 +474,24 @@ void Pic18Core::doByteOp( uint8_t op, uint8_t f, uint8_t d, uint8_t a )
         case BOP_RLCF: { uint8_t c = (*m_STATUS >> P18C) & 1;
                          nv = uint8_t(old << 1) | c;
                          write_S_Bit( P18C, old & 0x80 ); setZN( nv ); break; }
-        case BOP_RLNCF:  nv = uint8_t(old << 1); setZN( nv ); break;
+        case BOP_RLNCF:  nv = uint8_t(old << 1) | (old >> 7); setZN( nv ); break;
         case BOP_RRCF: { uint8_t c = (*m_STATUS >> P18C) & 1;
                          write_S_Bit( P18C, old & 0x01 );
                          nv = uint8_t(old >> 1) | (c << 7); setZN( nv ); break; }
-        case BOP_RRNCF:  nv = old >> 1; setZN( nv ); break;
+        case BOP_RRNCF:  nv = uint8_t(old << 7) | (old >> 1); setZN( nv ); break;
         case BOP_SUBFWB: nv = sub( w, old, (*m_STATUS & (1<<P18C)) ? 0 : 1 ); break;
         case BOP_SUBWF:  nv = sub( old, w, 0 ); break;
         case BOP_SUBWFB: nv = sub( old, w, (*m_STATUS & (1<<P18C)) ? 0 : 1 ); break;
-        case BOP_SWAPF:  nv = uint8_t((old << 4) | (old >> 4)); break;
+        case BOP_SWAPF:  nv = uint8_t((old << 4) | (old >> 4)); flags = false; break;
         case BOP_XORWF:  nv = old ^ w; setZN( nv ); break;
-        case BOP_DECFSZ: nv = old - 1; skip = (nv == 0); break;
-        case BOP_DCFSNZ: nv = old - 1; skip = (nv != 0); break;
-        case BOP_INCFSZ: nv = old + 1; skip = (nv == 0); break;
-        case BOP_INFSNZ: nv = old + 1; skip = (nv != 0); break;
+        case BOP_DECFSZ: nv = old - 1; skip = (nv == 0); flags = false; break;
+        case BOP_DCFSNZ: nv = old - 1; skip = (nv != 0); flags = false; break;
+        case BOP_INCFSZ: nv = old + 1; skip = (nv == 0); flags = false; break;
+        case BOP_INFSNZ: nv = old + 1; skip = (nv != 0); flags = false; break;
         case BOP_CLRF:   nv = 0; toF = true; write_S_Bit( P18Z, true ); break;
-        case BOP_SETF:   nv = 0xFF; toF = true; break;
+        case BOP_SETF:   nv = 0xFF; toF = true; flags = false; break;
         case BOP_NEGF:   nv = sub( 0, old, 0 ); toF = true; break;
-        case BOP_MOVWF:  nv = w; toF = true; break;
+        case BOP_MOVWF:  nv = w; toF = true; flags = false; break;
         case BOP_MULWF: { uint16_t p = uint16_t(w) * old;
                           if( m_PRODL ) *m_PRODL =  p       & 0xFF;
                           if( m_PRODH ) *m_PRODH = (p >> 8) & 0xFF;
@@ -564,8 +503,11 @@ void Pic18Core::doByteOp( uint8_t op, uint8_t f, uint8_t d, uint8_t a )
         default: writeBack = false; break;
     }
 
-    if( writeBack ) setValue( f, a, toF ? 1 : 0, nv, phys );
-    endAccess();
+    if( writeBack )
+    {
+        if( !toF ) *m_WREG = nv;
+        else if( !flags || mapAddr( addr ) != m_STATUSaddr ) rawWrite( addr, nv ); // STATUS as destination: only flags are updated
+    }
     if( skip ) skipNext();
 }
 
@@ -577,8 +519,16 @@ void Pic18Core::runStep()
     m_mcu->cyclesDone = 0;
     incDefault();
     m_RET_ADDR = m_PC;
+    m_stackReset = false;
+    m_resetDone  = false;
 
     decode( instr );
+
+    if( m_mcu->interrupts()->pending() && m_mcu->state() == mcuRunning ) checkInterrupts();
+
+    if( m_stackReset ) deviceReset( m_RCON ? *m_RCON : 0 ); // Stack full or underflow
+
+    if( m_resetDone ) Simulator::self()->cancelEvents( m_mcu ); // Reset inside an instruction: next one is sheduled when this one ends
 }
 
 void Pic18Core::decode( uint16_t w )
@@ -604,8 +554,9 @@ void Pic18Core::decode( uint16_t w )
             PUSH_STACK( m_PC );
             setPC( m_PC + offset );
             m_mcu->cyclesDone = 2;
-        }else{                                       // BRA: 1 cycle
+        }else{                                       // BRA
             setPC( m_PC + offset );
+            m_mcu->cyclesDone = 2;
         }
         return;
     }
@@ -635,6 +586,8 @@ void Pic18Core::decode( uint16_t w )
             if( fn < 3 ) setFSR( fn, k );
             return;
         }
+        if( w & 0x0800 ) return;                     // E8xx..EBxx: not used
+
         // Conditional branches E0xx..E7xx
         int code = (w >> 8) & 0x07;
         bool take = false;
@@ -661,17 +614,16 @@ void Pic18Core::decode( uint16_t w )
     if( major4 == 0x8 || major4 == 0x9 || major4 == 0xA || major4 == 0xB || major4 == 0x7 ){
         uint8_t b = (w >> 9) & 0x07;
         uint8_t a = (w >> 8) & 0x01;
-        uint16_t phys = beginAccess( f, a );
-        uint8_t old = rawRead( phys );
+        uint16_t addr = getAddr( f, a );
+        uint8_t old = rawRead( addr );
         bool skip = false;
         switch( major4 ){
-            case 0x8: rawWrite( phys, old |  (1<<b) ); break;             // BSF
-            case 0x9: rawWrite( phys, old & ~(1<<b) ); break;             // BCF
-            case 0x7: rawWrite( phys, old ^  (1<<b) ); break;             // BTG
+            case 0x8: rawWrite( addr, old |  (1<<b) ); break;             // BSF
+            case 0x9: rawWrite( addr, old & ~(1<<b) ); break;             // BCF
+            case 0x7: rawWrite( addr, old ^  (1<<b) ); break;             // BTG
             case 0xA: skip = (old & (1<<b)) != 0; break;                  // BTFSS
             case 0xB: skip = (old & (1<<b)) == 0; break;                  // BTFSC
         }
-        endAccess();
         if( skip ) skipNext();
         return;
     }
@@ -686,27 +638,27 @@ void Pic18Core::decode( uint16_t w )
             case 0x0005: PUSH_STACK( m_PC ); return;                 // PUSH
             case 0x0006: (void)POP_STACK(); return;                  // POP
             case 0x0007: {                                           // DAW
-                uint8_t v = *m_WREG;
-                uint8_t adj = 0;
-                if( (*m_STATUS & (1<<P18DC)) || (v & 0x0F) > 9 ) adj += 0x06;
-                if( (*m_STATUS & (1<<P18C))  || (v >> 4)     > 9 ) adj += 0x60;
-                uint16_t r = uint16_t(v) + adj;
-                *m_WREG = uint8_t(r);
-                write_S_Bit( P18C, adj != 0 );
-                (void)r;
+                uint16_t v = *m_WREG;
+                if( (*m_STATUS & (1<<P18DC)) || (v & 0x0F) > 9 ) v += 0x06;
+                if( (*m_STATUS & (1<<P18C))  ||  v > 0x9F )        // High digit, with the carry of the low one
+                {
+                    v += 0x60;
+                    write_S_Bit( P18C, true );
+                }
+                *m_WREG = uint8_t(v);
                 return; }
             case 0x0010: RETFIEs(0); return;
             case 0x0011: RETFIEs(1); return;
             case 0x0012: RETURNs(0); return;
             case 0x0013: RETURNs(1); return;
-            case 0x00FF: reset(); return;                            // RESET
+            case 0x00FF: deviceReset( *m_RCON & ~0x10 ); return;     // RESET: NOT_RI=0
             default: break;
         }
         if( w >= 0x0008 && w <= 0x000B ){                            // TBLRD
             uint32_t ptr = tblPtr();
             int mode = w & 0x03;
             if( mode == 3 ) ptr++;
-            uint16_t word = (ptr >> 1) < m_progSize ? m_progMem[ptr >> 1] : 0xFFFF;
+            uint16_t word = (ptr >> 1) < m_progSize ? m_progMem[ptr >> 1] : 0; // Not implemented: 0
             if( m_TABLAT ) *m_TABLAT = (ptr & 1) ? uint8_t(word >> 8) : uint8_t(word);
             if( mode == 1 ) ptr++; else if( mode == 2 ) ptr--;
             setTblPtr( ptr );
@@ -825,7 +777,7 @@ void Pic18Core::decode( uint16_t w )
 
 uint32_t Pic18Core::tblPtr()
 {
-    uint32_t u = m_TBLPTRU ? (*m_TBLPTRU & 0x1F) : 0;
+    uint32_t u = m_TBLPTRU ? (*m_TBLPTRU & 0x3F) : 0;
     uint32_t h = m_TBLPTRH ? *m_TBLPTRH : 0;
     uint32_t l = m_TBLPTRL ? *m_TBLPTRL : 0;
     return (u << 16) | (h << 8) | l;
@@ -833,8 +785,8 @@ uint32_t Pic18Core::tblPtr()
 
 void Pic18Core::setTblPtr( uint32_t ptr )
 {
-    ptr &= 0x1FFFFF;
+    ptr &= 0x3FFFFF;
     if( m_TBLPTRL ) *m_TBLPTRL =  ptr        & 0xFF;
     if( m_TBLPTRH ) *m_TBLPTRH = (ptr >>  8) & 0xFF;
-    if( m_TBLPTRU ) *m_TBLPTRU = (ptr >> 16) & 0x1F;
+    if( m_TBLPTRU ) *m_TBLPTRU = (ptr >> 16) & 0x3F;
 }

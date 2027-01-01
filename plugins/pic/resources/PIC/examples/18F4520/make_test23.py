@@ -108,6 +108,7 @@ b.MOVLW(99); b.MOVWF(PR2)
 b.MOVLW(0x04); b.MOVWF(T2CON)  # TMR2ON, prescaler 1, postscale 1
 b.BSF(PIE1,1)                  # TMR2IE
 b.BSF(INTCON2,2)               # TMR0IP = 1 (high)
+b.BCF(0x9F,1)                  # IPR1: TMR2IP = 0 (low), reset value is 1
 b.BSF(RCON,7)                  # IPEN = 1
 b.MOVLW(0xC8); b.MOVWF(T0CON)  # TMR0 on, 8-bit, PSA=1 -> 25.6us ovf
 b.MOVLW(0xE0); b.MOVWF(INTCON) # GIEH|GIEL|TMR0IE

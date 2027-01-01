@@ -18,7 +18,7 @@ class PicSpi : public McuSpi
         ~PicSpi();
 
         virtual void setup() override;
-        //virtual void initialize() override;
+        virtual void initialize() override;
 
         virtual void setMode( spiMode_t mode ) override;
         virtual void configureA( uint8_t newSSPCON ) override;
@@ -28,6 +28,8 @@ class PicSpi : public McuSpi
         virtual void sleep( int mode ) override;
 
     protected:
+        virtual void voltChanged() override;
+        void updtClock();
 
         bool m_clkPol;
         bool m_clkPha;

@@ -112,7 +112,7 @@
                   
          <mapped                addr="0x106" mapto="0x06"/><!-- PORTB -->
         <mapped                 addr="0x10A" mapto="0x0A"/><!-- PCLATH -->
-        <mapped                 addr="0x10B" apto="0x0B"/><!-- INTCON -->
+        <mapped                 addr="0x10B" mapto="0x0B"/><!-- INTCON -->
         <register name="EEDATA" addr="0x10C" />
         <register name="EEADR"  addr="0x10D" />
         <register name="EEDATH" addr="0x10E" />
@@ -130,7 +130,7 @@
         <mapped                 addr="0x184" mapto="0x04"/><!-- FSR -->
          <mapped                addr="0x186" mapto="0x86"/><!-- TRISB -->
         <mapped                 addr="0x18A" mapto="0x0A"/><!-- PCLATH -->
-        <mapped                 addr="0x18B" apto="0x0B"/><!-- INTCON -->
+        <mapped                 addr="0x18B" mapto="0x0B"/><!-- INTCON -->
         <register name="EECON1" addr="0x18C" 
                   bits="RD,WR,WREN,WRERR,FREE,0,0,EEPGD" />
         <register name="EECON2"  addr="0x18D" />

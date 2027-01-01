@@ -227,7 +227,7 @@ void PicTwi::readByte()
 
 void PicTwi::readTwiReg( uint8_t val )
 {
-    clearRegBits( m_BF );
+    if( m_mcu->isCpuRead() ) clearRegBits( m_BF );
 }
 
 void PicTwi::sleep( int mode )

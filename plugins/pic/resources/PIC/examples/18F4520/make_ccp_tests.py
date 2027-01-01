@@ -68,7 +68,7 @@ a.MOVLW(0);  a.MOVWF(CCPR1H)
 a.MOVLW(0x04); a.MOVWF(T2CON)      # TMR2ON, prescaler 1, postscale 1
 a.MOVLW(0x0C); a.MOVWF(CCP1CON)    # PWM mode, DC1B=00 -> duty 25/100
 a.BSF(PIE1,2)                      # CCP1IE
-a.MOVLW(0x80); a.MOVWF(INTCON)     # GIEH (IPEN=0)
+a.MOVLW(0xC0); a.MOVWF(INTCON)     # GIE, PEIE (IPEN=0)
 a.lab('spin'); a.BRA('spin')
 a.resolve()
 pass
@@ -94,7 +94,7 @@ b.MOVLW(0); b.MOVWF(CCPR1H)
 b.MOVLW(0x08); b.MOVWF(CCP1CON)    # compare: set pin on match
 b.MOVLW(0x05); b.MOVWF(CCP2CON)    # capture: rising edge every
 b.BSF(PIE1,2); b.BSF(PIE2,0)       # CCP1IE, CCP2IE
-b.MOVLW(0x80); b.MOVWF(INTCON)
+b.MOVLW(0xC0); b.MOVWF(INTCON)     # GIE, PEIE
 b.lab('spin'); b.BRA('spin')
 b.resolve()
 pass

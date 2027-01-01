@@ -72,9 +72,10 @@ void PicAdc::endConversion()
 
 void PicAdc::setAdcClock( uint8_t prs )
 {
-    m_adcClock = (prs == 3);
+    m_adcClock = (prs & 3) == 3; // ADCS = x11: own RC oscillator
+    if( prs >= m_prescList.size() ) prs &= 3;
     if( m_adcClock ) m_convTime = 4*12*1e6;
-    else             m_convTime = m_mcu->psInst()*12*m_prescList[prs];
+    else             m_convTime = m_mcu->psInst()*12*m_prescList[prs]/4; // 12 TAD, TAD in FOSC periods
 }
 
 void PicAdc::sleep( int mode )
@@ -98,7 +99,7 @@ void PicAdc00::setup()
 {
     PicAdc::setup();
 
-    m_ADSC = getRegBits("ADSC0,ADCS1", m_mcu );
+    m_ADSC = getRegBits("ADCS0,ADCS1", m_mcu );
     m_CHS  = getRegBits("CHS0,CHS1,CHS2", m_mcu );
     m_PCFG = getRegBits("PCFG0,PCFG1,PCFG2,PCFG3", m_mcu );
 }
@@ -166,7 +167,7 @@ void PicAdc01::setup()
 
     m_leftAdjust = false; // 8 bits
 
-    m_ADSC = getRegBits( "ADSC0,ADCS1", m_mcu );
+    m_ADSC = getRegBits( "ADCS0,ADCS1", m_mcu );
     m_CHS  = getRegBits( "CHS0,CHS1,CHS2", m_mcu );
     m_PCFG = getRegBits( "PCFG0,PCFG1,PCFG2", m_mcu );
 }
@@ -309,7 +310,7 @@ void PicAdc10::setup()
 {
     PicAdc1::setup();
 
-    m_ADSC = getRegBits("ADSC0,ADCS1", m_mcu );
+    m_ADSC = getRegBits("ADCS0,ADCS1", m_mcu );
     m_CHS  = getRegBits("CHS0,CHS1,CHS2,CHS3", m_mcu );
     m_VCFG = getRegBits("VCFG0,VCFG1", m_mcu );
 
@@ -342,7 +343,7 @@ void PicAdc11::setup()
 {
     PicAdc1::setup();
 
-    m_ADSC = getRegBits("ADSC0,ADCS1,ADCS2", m_mcu );
+    m_ADSC = getRegBits("ADCS0,ADCS1,ADCS2", m_mcu );
     m_CHS  = getRegBits("CHS0,CHS1,CHS2", m_mcu );
     m_VCFG = getRegBits("VCFG", m_mcu );
 }
@@ -481,7 +482,7 @@ void PicAdc18::configureC( uint8_t newADCON2 ) // ADCON2: ADCS, ACQT, ADFM
     uint8_t prs = getRegBitsVal( newADCON2, m_ADSC );
     m_adcClock = (prs == 3 || prs == 7);
     if( m_adcClock ) m_convTime = 4*12*1e6;
-    else             m_convTime = m_mcu->psInst()*12*m_prescList[prs];
+    else             m_convTime = m_mcu->psInst()*12*m_prescList[prs]/4; // 12 TAD, TAD in FOSC periods
 }
 
 void PicAdc18::updtVref()

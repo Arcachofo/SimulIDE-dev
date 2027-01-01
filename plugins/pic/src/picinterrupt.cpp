@@ -15,21 +15,40 @@ PicInterrupt::PicInterrupt( QString name, uint16_t vector, eMcu* mcu )
     m_autoClear = false;
     //m_remember  = true;
 
+    m_peripheral = false;
+    m_peie = false;
+
     m_wakeup = 0xFF; // Any interrupt triggered during sleep will wakeup MCU
 }
 PicInterrupt::~PicInterrupt(){}
 
-/*void PicInterrupt::execute()
+void PicInterrupt::reset()
 {
-    clearRegBits( m_GIE );
-    m_interrupts->enableGlobal( 0 ); // Disable interrupts
-    Interrupt::execute();
+    Interrupt::reset();
+    m_peie = false;
 }
 
-void PicInterrupt::exitInt()
+void PicInterrupt::raise( uint8_t v )
 {
-    setRegBits( m_GIE );
-    m_interrupts->enableGlobal( 1 );  // Enable interrupts
-    Interrupt::exitInt();
-}*/
+    Interrupt::raise( v );
+    updatePending();
+}
 
+void PicInterrupt::peieWritten( uint8_t en )
+{
+    m_peie = en > 0;
+    updatePending();
+}
+
+void PicInterrupt::enableWritten( uint8_t ) // Called after enableFlag()
+{
+    updatePending();
+}
+
+void PicInterrupt::updatePending() // With PEIE = 0 it waits until PEIE is set
+{
+    if( !m_peripheral ) return;
+
+    if( m_raised && m_enabled && m_peie ) m_interrupts->addToPending( this );
+    else                                  m_interrupts->remFromPending( this );
+}

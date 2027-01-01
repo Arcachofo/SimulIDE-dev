@@ -1,11 +1,6 @@
 <parts>
-    <!-- No enable= on <interrupts>: Pic18Core watches INTCON.GIEH/GIEL and
-         RCON.IPEN itself (dual global enables do not fit the host's single
-         global flag directly; see Pic18Core::updateGlobals).
-         All vectors are the HIGH vector in WORD addresses (byte 0x0008);
-         Pic18Interrupt selects low vector (word 0x000C, byte 0x0018) at
-         execute time from IPEN + the per-source IP bit.
-         Priority is assigned by Pic18Core from the IP bits (updatePriorities). -->
+    <!-- No enable= on <interrupts>: Pic18Core reads GIEH, GIEL, IPEN and the IP bits itself and selects
+         the vector (word 0x0004 = byte 0x0008, or word 0x000C = byte 0x0018): see Pic18Core::checkInterrupts -->
     <interrupts>
         <interrupt name="RESET"                                  priority="2" vector="0x0000"/>
         <interrupt name="INT"    enable="INT0IE" flag="INT0IF"                vector="0x0004"/>

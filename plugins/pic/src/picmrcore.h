@@ -20,7 +20,7 @@ class PicMrCore : public Mcu8bits
         virtual void reset();
         virtual void runStep() override;
 
-        virtual uint RET_ADDR() override { return m_stack[m_sp]; }
+        virtual uint RET_ADDR() override { return m_stack[(m_sp ? m_sp : m_stackSize)-1]; } // Last address pushed
 
     protected:
         virtual void decode( uint16_t instr );

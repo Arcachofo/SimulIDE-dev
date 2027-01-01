@@ -58,6 +58,6 @@
                   
         <register name="EECON2" addr="0x9D" />
     </regblock>
-    <datablock name="GPR1" start="0x00A0" end="0x00DF"mapto="0x0020"/>
+    <datablock name="GPR1" start="0x00A0" end="0x00DF" mapto="0x0020"/>
     
 </parts>

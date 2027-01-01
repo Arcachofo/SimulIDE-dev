@@ -9,6 +9,7 @@
 #include "e_mcu.h"
 #include "mcuinterrupts.h"
 #include "simulator.h"
+#include "mcutimer.h"
 
 PicSpi::PicSpi( eMcu* mcu, QString name )
       : McuSpi( mcu, name )
@@ -25,9 +26,25 @@ void PicSpi::setup()
     m_CKE   = getRegBits("CKE", m_mcu );
 }
 
+void PicSpi::initialize()
+{
+    McuSpi::initialize();
+    m_clkPol = false;
+    m_clkPha = true;     // CKE = 0
+}
+
+void PicSpi::updtClock() // Half period of SCK
+{
+    if( m_prescaler ) m_clockPeriod = m_mcu->psInst()*m_prescaler/8; // FOSC/4, /16, /64
+    else{                                                            // TMR2 output/2
+        McuTimer* timer2 = m_mcu->getTimer("TIMER2");
+        if( timer2 ) m_clockPeriod = (timer2->ovfMatch()+1)*timer2->psPerTick();
+    }
+}
+
 void PicSpi::setMode( spiMode_t mode )
 {
-    m_clockPeriod = 4*m_mcu->psInst()*m_prescaler/2;
+    updtClock();
 
     if( mode == m_mode ) return;
     m_mode = mode;
@@ -52,6 +69,7 @@ void PicSpi::setMode( spiMode_t mode )
     if( mode == SPI_MASTER )
     {
         m_clkPin->controlPin( true, false );
+        m_clkPin->setOutState( m_clkPol ); // Idle level
         m_dataOutPin->setOutState( true );
     }
     else if( mode == SPI_SLAVE )
@@ -69,12 +87,12 @@ void PicSpi::configureA( uint8_t newSSPCON ) // SSPCON is being written
     m_leadEdge = m_clkPol ? Clock_Falling : Clock_Rising;
     m_tailEdge = m_clkPol ? Clock_Rising  : Clock_Falling;
 
-    if( m_mode == SPI_MASTER ) m_clkPin->setOutState( m_clkPol );
+    if( m_mode == SPI_MASTER ) m_clkPin->setOutState( m_clkPol ); // If not enabled yet: done in setMode()
 }
 
 void PicSpi::writeStatus( uint8_t newSSPSTAT ) // SSPSTAT is being written
 {
-    m_clkPha = getRegBitsBool( newSSPSTAT, m_CKE ); // Clock phase
+    m_clkPha = !getRegBitsBool( newSSPSTAT, m_CKE ); // Clock phase: CKE = 1 is CPHA = 0
     m_sampleEdge = ( m_clkPol == m_clkPha ) ? Clock_Rising : Clock_Falling;
 
 }
@@ -82,16 +100,26 @@ void PicSpi::writeStatus( uint8_t newSSPSTAT ) // SSPSTAT is being written
 void PicSpi::writeSpiReg( uint8_t newSSPBUF ) // SSPBUF is being written
 {
     m_srReg = newSSPBUF;
-    *m_statReg |= 1;
+    if( m_mode != SPI_MASTER ) return;
 
-    if( m_mode == SPI_MASTER ) StartTransaction();
+    updtClock();
+    m_clkState = m_tailEdge; // Clock is Idle: first step is a setup, also if CKP changed
+    StartTransaction();
+}
+
+void PicSpi::voltChanged() // Slave mode: SCK or SS changed
+{
+    SpiModule::voltChanged();
+
+    // CKE = 0: last bit is sampled in the last edge, there is no other edge to end this byte
+    if( m_mode == SPI_SLAVE && m_bitCount == 8 && m_sampleEdge == m_tailEdge ) endTransaction();
 }
 
 void PicSpi::endTransaction()
 {
     SpiModule::endTransaction();
     *m_dataReg = m_srReg;
-    *m_statReg &= ~1;
+    *m_statReg |= 1;     // BF: byte received. Cleared when SSPBUF is read (PicTwi::readTwiReg)
     m_interrupt->raise();
 }
 

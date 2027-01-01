@@ -14,9 +14,16 @@ class PicInterrupt : public Interrupt
         PicInterrupt( QString name, uint16_t vector, eMcu* mcu );
         ~PicInterrupt();
 
-        //virtual void execute() override;
-        //virtual void exitInt() override;
+        virtual void reset() override;
+        virtual void raise( uint8_t v=1 ) override;
+
+        void setPeripheral( bool p ) { m_peripheral = p; } // Interrupts of PIR registers: enabled also by PEIE
+        void peieWritten( uint8_t en );
+        void enableWritten( uint8_t en );
 
     private:
-        //regBits_t m_GIE;
+        void updatePending();
+
+        bool m_peripheral;
+        bool m_peie;
 };

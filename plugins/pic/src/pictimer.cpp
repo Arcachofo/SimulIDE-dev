@@ -125,7 +125,7 @@ void PicTimer0::configureA( uint8_t NewOPTION )
 
     m_psPerTick = m_prescaler*m_mcu->psInst();
 
-    m_clkEdge = getRegBitsVal( NewOPTION, m_T0SE );
+    m_clkEdge = !getRegBitsBool( NewOPTION, m_T0SE ); // 1: rising edge (T0SE = 0)
 
     uint8_t mode = getRegBitsVal( NewOPTION, m_T0CS );
     if( mode != m_mode )
@@ -159,13 +159,37 @@ void PicTimer2::setup()
     m_TOUTPS = getRegBits("TOUTPS0,TOUTPS1,TOUTPS2,TOUTPS3", m_mcu );
 }
 
+void PicTimer2::initialize()
+{
+    PicTimer8bit::initialize();
+    m_postscaler = 1;
+    m_matches = 0;
+}
+
+void PicTimer2::runEvent() // TMR2 = PR2: postscaler only divides the interrupt
+{
+    bool match = m_running && m_countVal <= m_ovfMatch;
+    if( match && ++m_matches < m_postscaler )
+    {
+        Interrupt* interrupt = m_interrupt;
+        m_interrupt = nullptr;
+        McuTimer::runEvent();
+        m_interrupt = interrupt;
+        return;
+    }
+    if( match ) m_matches = 0;
+    McuTimer::runEvent();
+}
+
 void PicTimer2::configureA( uint8_t NewT2CON )
 {
     uint8_t presc = getRegBitsVal( NewT2CON, m_T2CKPS );
     uint8_t postc = getRegBitsVal( NewT2CON, m_TOUTPS );
 
     setPrescIndex( presc );
-    m_psPerTick = m_prescaler* (postc+1)*m_mcu->psInst();
+    setPsPerTick( m_prescaler*m_mcu->psInst() );
+    m_postscaler = postc+1;
+    m_matches = 0;
 
     bool en = getRegBitsBool( NewT2CON, m_TMR2ON );
     if( en != m_running ) enable( en );
@@ -173,8 +197,11 @@ void PicTimer2::configureA( uint8_t NewT2CON )
 
 void PicTimer2::configureB( uint8_t NewPR2 )
 {
+    if( NewPR2 == m_ovfMatch ) return;
+    updtCount();
     m_ovfMatch  = NewPR2;
     m_ovfPeriod = m_ovfMatch + 1;
+    sheduleEvents();
 }
 
 //--------------------------------------------------
@@ -222,7 +249,7 @@ void PicTimer16bit::sheduleEvents()
         m_psPerTick = 30517578; // Sim cycs per Timer tick for 32.768 KHz
 
         uint32_t ovfPeriod = m_ovfPeriod;
-        if( m_countVal > m_ovfMatch ) ovfPeriod += m_maxCount; // OVF before counter: next OVF missed
+        if( m_countVal > m_ovfMatch ) ovfPeriod = m_maxCount+1; // OVF before counter: count to maxCount and restart
 
         uint64_t time2ovf = (ovfPeriod-m_countVal)*m_psPerTick; // cycles in ps
         if( m_timeOffset ) time2ovf -= m_psPerTick-m_timeOffset;

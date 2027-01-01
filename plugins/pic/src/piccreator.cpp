@@ -55,6 +55,29 @@ Cpu8bits* PicCreator::createCore( eMcu* eMcu )
     return nullptr;
 }
 
+void PicCreator::createInterrupt( QDomElement* el )
+{
+    McuCreator::createInterrupt( el );
+
+    if( m_core != "Pic14" && m_core != "Pic14e" ) return; // Pic18: done by Pic18Core
+
+    QString enable = el->attribute("enable");
+    QString flag   = el->attribute("flag");
+    if( enable.isEmpty() || !m_eMcu->bitRegs()->contains("PEIE") ) return;
+    if( m_eMcu->bitRegs()->value( flag ) == m_eMcu->getRegAddress("INTCON") ) return; // Doesn't need PEIE
+
+    PicInterrupt* iv = static_cast<PicInterrupt*>( m_eMcu->interrupts()->getInterrupt( el->attribute("name") ) );
+    if( !iv ) return;
+    iv->setPeripheral( true );
+    watchBitNames( enable, R_WRITE, iv, &PicInterrupt::enableWritten, m_eMcu );
+    watchBitNames( "PEIE", R_WRITE, iv, &PicInterrupt::peieWritten, m_eMcu );
+}
+
+void PicCreator::watchIntFlag( Interrupt* iv, QString flag ) // Writing 1 to a flag doesn't clear it
+{
+    watchBitNames( flag, R_WRITE, iv, &Interrupt::flagWritten, m_eMcu );
+}
+
 void PicCreator::createCfgWord( QDomElement* e )
 {
     QString name = e->attribute("name");
