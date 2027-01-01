@@ -74,6 +74,7 @@ void SpiModule::voltChanged() // Called in Slave mode on SCK or SS changes
     updateClock();
 
     bool enabled = true;
+    bool edge    = m_clkState == Clock_Rising || m_clkState == Clock_Falling;
     if( m_useSS && m_SS ) enabled = !m_SS->getInpState(); // SS active LOW
 
     if( enabled != m_enabled ) // Enabling or Disabling
@@ -82,16 +83,16 @@ void SpiModule::voltChanged() // Called in Slave mode on SCK or SS changes
         {
             m_clkPin->changeCallBack( this, true );
             resetSR();
-            if( m_dataOutPin ) m_dataOutPin->scheduleState( (m_srReg & m_outBit)>0, 0 );// Write one bit (Only if dataOut Pin exist)
+            writeSlaveBit();
+            if( m_useSS && m_SS ) edge = false;     // SCK could change while disabled
         }else{                                      // Disabling
             m_clkPin->changeCallBack( this, false );
-            m_srReg = 0;// Reset SPI Logic
+            if( m_bitCount ) m_srReg = 0;// Reset SPI Logic (if no bit was sent yet, byte to send is still valid)
         }
         if( m_useSS && m_SS ) ssChanged( enabled ); // Used by AVR
         m_enabled = enabled;
     }
-    if( !enabled ) return;
-    if( m_clkState == Clock_High || m_clkState == Clock_Low ) return; // Not an Edge
+    if( !enabled || !edge ) return;
 
     step();
 }
@@ -109,6 +110,13 @@ void SpiModule::endTransaction()
 void SpiModule::StartTransaction()
 {
     //qDebug() <<"SpiModule::StartTransaction"<<this->getId() << m_mode<<m_bitCount;
+    if( m_mode == SPI_SLAVE ) // New byte to send: first bit must be ready before first edge
+    {
+        if( m_bitCount ) return;
+        resetSR();
+        if( m_enabled && m_sampleEdge == m_leadEdge ) writeSlaveBit();
+        return;
+    }
     resetSR();
     Simulator::self()->cancelEvents( this );
     if( m_sampleEdge == m_leadEdge ) // Sample in first Leading Edge => setup now
@@ -133,8 +141,37 @@ void SpiModule::resetSR()
     }
 }
 
+void SpiModule::writeSlaveBit() // m_srReg is not shifted in Slave mode (Only if dataOut Pin exist)
+{
+    uint8_t outBit = m_lsbFirst ? 1<<m_bitCount : 0x80>>m_bitCount;
+    if( m_dataOutPin ) m_dataOutPin->scheduleState( (m_srReg & outBit)>0, 0 );
+}
+
+void SpiModule::slaveStep()
+{
+    if( m_clkState == m_sampleEdge )         // Read one bit: byte received is saved in m_txReg
+    {
+        bool bit = m_dataInPin->getInpState();
+        if( m_lsbFirst ) m_txReg = (m_txReg>>1) | (bit ? 0x80 : 0);
+        else             m_txReg = (m_txReg<<1) | (bit ? 1 : 0);
+
+        m_bitCount++;
+        if( m_bitCount == 8 && m_sampleEdge != m_leadEdge ) endSlaveByte(); // CPHA=1: last bit sampled in last edge
+    }else{
+        if( m_bitCount == 8 ) endSlaveByte();
+        writeSlaveBit();
+    }
+}
+
+void SpiModule::endSlaveByte()
+{
+    m_srReg = m_txReg;
+    endTransaction();   // Next byte to send can be written to m_srReg here
+}
+
 void SpiModule::step()
 {
+    if( m_mode == SPI_SLAVE ) { slaveStep(); return; }
     if( m_mode == SPI_MASTER ) keepClocking();
 
     //qDebug() <<"SpiModule::step"<< m_elmId << m_bitCount;
@@ -181,6 +218,8 @@ void SpiModule::setMode( spiMode_t mode )
         if( !m_MOSI || !m_clkPin ) { m_mode = SPI_OFF; return; }
         m_dataOutPin = m_MISO;
         m_dataInPin  = m_MOSI;
+        m_enabled  = false;
+        m_bitCount = 0;
         m_clkPin->changeCallBack( this, true );
 
         if( m_SS ){

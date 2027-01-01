@@ -46,6 +46,9 @@ class MAINMODULE_EXPORT SpiModule : public eClockedDevice, public TransModule
 
     protected:
         void step();
+        void slaveStep();
+        void writeSlaveBit();
+        void endSlaveByte();
         void resetSR();
         inline void keepClocking();
 

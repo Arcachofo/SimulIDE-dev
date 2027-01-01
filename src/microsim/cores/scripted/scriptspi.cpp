@@ -76,7 +76,7 @@ void ScriptSpi::byteReceived( uint8_t data )
 void ScriptSpi::sendByte( uint8_t data )
 {
     m_srReg = data;
-    if( m_mode == SPI_MASTER ) StartTransaction();
+    if( m_mode != SPI_OFF ) StartTransaction();
 }
 
 void ScriptSpi::endTransaction()
