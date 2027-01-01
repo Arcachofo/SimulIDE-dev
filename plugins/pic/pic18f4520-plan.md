@@ -340,7 +340,6 @@ New:
 - `plugins/pic/resources/PIC/p18F45x0/p18F4520_perif.xml`
 - `plugins/pic/resources/PIC/p18F45x0/p18F4520.package` (or reuse 40pin)
 - `plugins/pic/resources/PIC/p18F4520.mcu`
-- `plugins/pic/resources/PIC/examples/18F4520/...` test circuits + hex
 
 Changed:
 - `plugins/pic/src/piccreator.cpp/.h` — `createCore`, `progMemValue`,
@@ -412,8 +411,8 @@ Cross-check encodings/cycles against datasheet opcode table and XC8 `.lst`.
 6. Phase 5 port LAT binding + timers (TMR0 8-bit, TMR1, TMR2; TMR0 16-bit
    and TMR3 if timebox allows) with tests 6-7.
 7. Phase 3b dual-priority interrupts; re-run tests 6-7 in both IPEN modes.
-8. Regression pass (test 8), `pic.qrc`/`pics.xml` final check, example
-   circuits under `resources/PIC/examples/18F4520/`.
+8. Regression pass (test 8), `pic.qrc`/`pics.xml` final check, test
+   circuits.
 
 ## 8. Errata found during implementation (supersede sections above)
 
@@ -463,8 +462,9 @@ Implemented in this tree:
 - Ports via existing `PicPort` (`outreg="PORTx,LATx"` pattern); timers
   TMR0 (800), TMR1 (160), TMR2 (820), TMR3 (830); WDT type 01 declared.
 
-Verification (headless BatchTest, `simulide -nogui -test <folder>`):
-- `resources/PIC/examples/18F4520/18F4520_test1.*` — ALU/flags (with
+Verification (headless BatchTest, `simulide -nogui -test <folder>`).
+The test circuits are not in this repository: workspace of MCU_expert.
+- `18F4520_test1.*` — ALU/flags (with
   MOVFF STATUS capture), MULWF, LFSR/FSR indirect modes, banked access,
   CALL/RETURN, DECFSZ loop, bit ops, MOVFF, TBLRD, conditional branch;
   hand-assembled firmware, expected PORTA from an independent model.

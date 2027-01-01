@@ -178,7 +178,7 @@ test firmware/model, not in the plugin:
 
 ## Verification summary for the fixes above
 
-- `18F4520_test1..9` (repo `resources/PIC/examples/18F4520/`) — all pass.
+- `18F4520_test1..9` (test circuits, kept in the workspace of MCU_expert) — all pass.
 - PIC14 smoke: `16F1826_T0` example (modified `PicTimer0`) still loads
   and runs.
 - No files under `src/` were modified (`git diff -- src/` empty at
