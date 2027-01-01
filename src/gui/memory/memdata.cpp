@@ -145,13 +145,40 @@ bool MemData::loadHex( QVector<int>* toData, QString file, bool resize, int bits
     int nBytes;
     int type;
     int checksum;
-    int hiByte;
-    uint16_t data;
     int dataEnd = toData->size()-1;
     int WordSize = bits/8;
     if( WordSize < 1 ) WordSize = 1;
 
     bool ok;
+
+    // Addresses in hex files are byte addresses: a line can start or end in the middle of a word.
+    int wordAddr = -1; // Word being joined, -1: none
+    uint32_t word = 0;
+    uint32_t mask = 0; // Bits of this word present in the file
+
+    auto writeWord = [&]() -> bool
+    {
+        if( wordAddr < 0 ) return true;
+        int wAddr = wordAddr;
+        wordAddr = -1;
+
+        if( resize ){
+            dataEnd++;
+            toData->resize( dataEnd+1 );
+        }
+        if( wAddr <= dataEnd )
+        {
+            toData->replace( wAddr, (toData->at( wAddr ) & ~mask) | word ); // Keep bytes not in the file
+            return true;
+        }
+        uint16_t cfgWord = word | ~mask; // Bytes not in the file: erased
+        if( m_eMcu && m_eMcu->setCfgWord( wAddr, cfgWord ) ) return true;
+
+        qDebug() << "    Warning: PGM End reached at Line"<<QString::number( nLine )
+                 <<"\n    Address:"<<"0x"+QString::number( wAddr, 16 )<<"> PMG End:"<<"0x"+QString::number( dataEnd, 16 ).toUpper()
+                 <<"\n    TODO: Config word ??"<<"\n";
+        return false;
+    };
 
     for( QString line : lineList )
     {
@@ -174,12 +201,11 @@ bool MemData::loadHex( QVector<int>* toData, QString file, bool resize, int bits
         checksum += nBytes;
 
         addr = addrBase+line.mid( 2, 4 ).toInt( &ok, 16 );
-        addr /= WordSize;
         checksum += line.mid( 2, 2 ).toInt( &ok, 16 );
         checksum += line.mid( 4, 2 ).toInt( &ok, 16 );
 
         type = line.mid( 6, 2 ).toInt( &ok, 16 );
-        if     ( type == 1 ) return true; // Reached End Of File
+        if     ( type == 1 ) { writeWord(); return true; } // Reached End Of File
         else if( type == 2 );             // Extended Segment Address
         else if( type == 4 );             // Extended Linear Address
         else if( type != 0 )
@@ -189,46 +215,32 @@ bool MemData::loadHex( QVector<int>* toData, QString file, bool resize, int bits
         }
         checksum += type;
         int i;
-        for( i=8; i<8+nBytes*2; i+=2*WordSize )
+        for( i=8; i<8+nBytes*2; i+=2 )
         {
-            data = line.mid( i, 2 ).toInt( &ok, 16 );
-            checksum += data;
+            uint32_t byte = line.mid( i, 2 ).toInt( &ok, 16 );
+            checksum += byte;
+            if( type != 0 ) continue;
 
-            if( WordSize == 2 ){
-                hiByte = line.mid( i+2, 2 ).toInt( &ok, 16 );
-                data += (hiByte<<8);
-                checksum += hiByte;
-            }
-            if( type == 2 )
+            if( addr/WordSize != wordAddr )
             {
-                addrBase = (line.mid( 8, 4 ).toInt( &ok, 16 ))*16;
-                qDebug() <<"    Extended Segment Address:"<< "0x"+QString::number( addrBase, 16 ).toUpper();
-                continue;
+                if( !writeWord() ) return true;
+                wordAddr = addr/WordSize;
+                word = mask = 0;
             }
-            if( type == 4 )
-            {
-                addrBase = (line.mid( 8, 4 ).toInt( &ok, 16 ))<<16;
-                qDebug() <<"    Extended Linear Address:"<< "0x"+QString::number( addrBase, 16 ).toUpper();
-                continue;
-            }
-            if( resize ){
-                dataEnd++;
-                toData->resize( dataEnd+1 );
-            }
-            //qDebug()<< "MemData::loadHex"<<addrBase/WordSize<< addr <<data;
-            if( addr > dataEnd ){
-                bool ok = false;
-                if( m_eMcu ) ok = m_eMcu->setCfgWord( addr, data );
-                if( !ok )
-                {
-                    qDebug() << "    Warning: PGM End reached at Line"<<QString::number( nLine )
-                             <<"\n    Address:"<<"0x"+QString::number( addr, 16 )<<"> PMG End:"<<"0x"+QString::number( dataEnd, 16 ).toUpper()
-                             <<"\n    TODO: Config word ??"<<"\n";
-                    return true;
-                }
-            }
-            else toData->replace( addr, data );
+            int shift = 8*(addr%WordSize); // Little-endian
+            word = (word & ~(0xFFu<<shift)) | byte<<shift;
+            mask |= 0xFFu<<shift;
             addr++;
+        }
+        if( type == 2 )
+        {
+            addrBase = (line.mid( 8, 4 ).toInt( &ok, 16 ))*16;
+            qDebug() <<"    Extended Segment Address:"<< "0x"+QString::number( addrBase, 16 ).toUpper();
+        }
+        else if( type == 4 )
+        {
+            addrBase = (line.mid( 8, 4 ).toInt( &ok, 16 ))<<16;
+            qDebug() <<"    Extended Linear Address:"<< "0x"+QString::number( addrBase, 16 ).toUpper();
         }
         checksum += line.mid( i, 2 ).toInt( &ok, 16 );
         if( checksum & 0xFF ){
