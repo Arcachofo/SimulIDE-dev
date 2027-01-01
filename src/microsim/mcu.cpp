@@ -329,6 +329,9 @@ void Mcu::initialize()
 void Mcu::stamp()
 {
     m_eMcu.reset();
+    m_eMcu.clearRam();
+    if( !m_eMcu.m_saveEepr )
+        for( uint i=0; i<m_eMcu.romSize(); ++i ) m_eMcu.setRomValue( i, 0xFF );
 
     if( m_resetPin ){
         m_resetPin->changeCallBack( this );

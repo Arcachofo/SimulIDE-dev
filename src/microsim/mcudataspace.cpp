@@ -35,7 +35,8 @@ void DataSpace::initialize()
 {
     m_isCpuRead = true;   // RAM read is cpu read by default
 
-    for( uint i=0; i<m_dataMem.size(); i++ ) writeReg( i, 0, false );
+    std::vector<bool> isReg = registerMap();
+    for( uint i=0; i<m_dataMem.size(); i++ ) if( isReg[i] ) writeReg( i, 0, false ); // RAM is not affected by Reset
 
     for( QString regName : m_regInfo.keys() )  // Set Registers Reset Values
     {
@@ -46,6 +47,20 @@ void DataSpace::initialize()
             m_dataMem[regInfo.address] = regInfo.resetVal;
         }
     }
+}
+
+void DataSpace::clearRam() // Simulation start
+{
+    std::vector<bool> isReg = registerMap();
+    for( uint i=0; i<m_dataMem.size(); i++ ) if( !isReg[i] ) m_dataMem[i] = 0;
+}
+
+std::vector<bool> DataSpace::registerMap() // Addresses used by Registers
+{
+    std::vector<bool> isReg( m_dataMem.size(), false );
+    for( const regInfo_t &regInfo : m_regInfo ) isReg[regInfo.address] = true;
+    for( uint16_t addr : m_writeSignals.keys() ) if( addr < isReg.size() ) isReg[addr] = true;
+    return isReg;
 }
 
 uint8_t DataSpace::readReg( uint16_t addr )

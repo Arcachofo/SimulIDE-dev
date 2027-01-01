@@ -19,6 +19,7 @@ class MAINMODULE_EXPORT DataSpace
         ~DataSpace();
 
         void initialize();
+        void clearRam();
 
         uint32_t ramSize()  { return m_ramSize; }
         uint8_t  getRamValue( int address );
@@ -48,6 +49,8 @@ class MAINMODULE_EXPORT DataSpace
         int m_regOverride;                         // Register value is overriden at write time
 
     protected:
+        std::vector<bool> registerMap();
+
         uint16_t m_regStart;                       // First address of SFR section
         uint16_t m_regEnd;                         // Last  address of SFR Section
 

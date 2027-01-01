@@ -85,9 +85,6 @@ void eMcu::reset()
     else qDebug() << "ERROR: eMcu::reset NULL Cpu";
 
     for( McuPort* mcuPort : m_mcuPorts ) mcuPort->readPort( 0 ); // Update Pin Input register
-
-    if( !m_saveEepr )
-        for( uint i=0; i<m_romSize; ++i ) setRomValue( i, 0xFF );
 }
 
 void eMcu::hardReset( bool r )
