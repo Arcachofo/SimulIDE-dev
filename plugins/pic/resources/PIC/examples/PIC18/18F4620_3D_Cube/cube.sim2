@@ -1,0 +1,43 @@
+<circuit version="2.1.0-RC1" rev="261223" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" links="0" width="3200" height="2400" >
+
+<item itemtype="TextComponent" CircId="TextComponent-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-252,-260" rotation="0" hflip="1" vflip="1" label="TextComponent-1" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="24 _px" Fixed_Width="false" Text="3D cube" />
+
+<item itemtype="TextComponent" CircId="TextComponent-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-252,-220" rotation="0" hflip="1" vflip="1" label="TextComponent-2" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#a00000" Font_Size="14 _px" Fixed_Width="false" Text="Move the joystick with the mouse to turn the cube. Its small button changes the solid. Key M: work without the multiplier." />
+
+<item itemtype="MCU" CircId="p18F4620-1" mainComp="false" Show_id="true" Show_Val="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="PIC18F4620" idLabPos="-20,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="8 MHz" ForceFreq="false" Program="cube.hex" Auto_Load="true" saveEepr="false" Rst_enabled="false" Ext_Osc="false" Wdt_enabled="false" Clk_Out="false" />
+
+<item itemtype="St7735" CircId="St7735-3" mainComp="false" Show_id="true" Show_Val="false" Pos="360,0" rotation="0" hflip="1" vflip="1" label="ST7735" idLabPos="-24,-188" labelrot="0" valLabPos="-16,20" valLabRot="0" Width="128 _px" Height="160 _px" Scale="2" />
+
+<item itemtype="KY023" CircId="KY023-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-176,-72" rotation="0" hflip="1" vflip="1" label="Joystick" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="TextComponent" CircId="TextComponent-5" mainComp="false" Show_id="false" Show_Val="false" Pos="-252,-28" rotation="0" hflip="1" vflip="1" label="TextComponent-5" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="13 _px" Fixed_Width="false" Text="Joystick" />
+
+<item itemtype="Push" CircId="Push-6" mainComp="false" Show_id="false" Show_Val="false" Pos="128,64" rotation="0" hflip="1" vflip="1" label="Multiplier" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Key="M" />
+
+<item itemtype="Ground" CircId="Ground-7" mainComp="false" Show_id="false" Show_Val="false" Pos="160,88" rotation="0" hflip="1" vflip="1" label="Ground-7" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="TextComponent" CircId="TextComponent-8" mainComp="false" Show_id="false" Show_Val="false" Pos="96,36" rotation="0" hflip="1" vflip="1" label="TextComponent-8" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="13 _px" Fixed_Width="false" Text="Multiplier" />
+
+<item itemtype="TextComponent" CircId="TextComponent-9" mainComp="false" Show_id="false" Show_Val="false" Pos="-252,268" rotation="0" hflip="1" vflip="1" label="TextComponent-9" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#606060" Font_Size="11 _px" Fixed_Width="false" Text="To turn a solid, each corner needs 10 multiplications. The PIC18 has a hardware multiplier, and makes them very fast.&#xa;Press M to multiply with additions, like the PICs without multiplier, and look at the time of the mathematics (MATH) on the display.&#xa;The faces that look at the lamp are brighter. The lamp is up at the left, behind you.&#xa;To add your own solid, look at &#x22;solids.h&#x22;. The program is in the folder &#x22;cube&#x22; (C, MPLAB XC8)." />
+
+<item itemtype="Connector" uid="Connector-10" startpinid="p18F4620-1-PORTD4" endpinid="St7735-3-PinDC" pointList="56,112,96,112,96,112,96,200,96,200,340,200,340,200,340,182" />
+
+<item itemtype="Connector" uid="Connector-11" startpinid="p18F4620-1-PORTC7" endpinid="St7735-3-PinRS" pointList="56,120,88,120,88,120,88,208,88,208,348,208,348,208,348,182" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="p18F4620-1-PORTC6" endpinid="St7735-3-PinCS" pointList="56,128,80,128,80,128,80,216,80,216,356,216,356,216,356,182" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="p18F4620-1-PORTC5" endpinid="St7735-3-PinDI" pointList="56,136,72,136,72,136,72,224,72,224,364,224,364,224,364,182" />
+
+<item itemtype="Connector" uid="Connector-14" startpinid="p18F4620-1-PORTC3" endpinid="St7735-3-PinCK" pointList="-8,144,-24,144,-24,144,-24,232,-24,232,372,232,372,232,372,182" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="KY023-4-sw" endpinid="p18F4620-1-PORTB7" pointList="-172,-36,-172,-8,-172,-8,-40,-8,-40,-8,-40,-40,-40,-40,72,-40,72,-40,72,8,72,8,56,8" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="KY023-4-vry" endpinid="p18F4620-1-PORTA0" pointList="-180,-36,-180,16,-180,16,-8,16" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="KY023-4-vrx" endpinid="p18F4620-1-PORTA1" pointList="-188,-36,-188,24,-188,24,-8,24" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="p18F4620-1-PORTB0" endpinid="Push-6-pinP0" pointList="56,64,112,64" />
+
+<item itemtype="Connector" uid="Connector-19" startpinid="Push-6-switch0pinN" endpinid="Ground-7-Gnd" pointList="144,64,160,64,160,64,160,72" />
+
+</circuit>

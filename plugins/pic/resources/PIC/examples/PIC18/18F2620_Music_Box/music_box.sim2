@@ -1,0 +1,107 @@
+<circuit version="2.1.0-RC1" rev="261223" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="2000000" animate="0" anicurr="0" ansi="0" links="0" width="3200" height="2400" >
+
+<item itemtype="TextComponent" CircId="TextComponent-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-228,-300" rotation="0" hflip="1" vflip="1" label="TextComponent-1" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="24 _px" Fixed_Width="false" Text="Music box" />
+
+<item itemtype="TextComponent" CircId="TextComponent-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-228,-260" rotation="0" hflip="1" vflip="1" label="TextComponent-2" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#a00000" Font_Size="14 _px" Fixed_Width="false" Text="Turn on the sound of your computer. Next song: key N. Turn the crank to play faster or slower." />
+
+<item itemtype="MCU" CircId="p18F2620-1" mainComp="false" Show_id="true" Show_Val="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="PIC18F2620" idLabPos="-20,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="8 MHz" ForceFreq="false" Program="music_box.hex" Auto_Load="true" saveEepr="false" Rst_enabled="false" Ext_Osc="false" Wdt_enabled="false" Clk_Out="false" />
+
+<item itemtype="Hd44780" CircId="Hd44780-3" mainComp="false" Show_id="false" Show_Val="false" Pos="128,-112" rotation="0" hflip="1" vflip="1" label="Hd44780-3" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Potentiometer" CircId="Potentiometer-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-128,16" rotation="-90" hflip="1" vflip="1" label="Crank" idLabPos="-16,-24" labelrot="90" valLabPos="-16,20" valLabRot="0" Resistance="10 kΩ" Value_Ohm="5000 Ω" />
+
+<item itemtype="Rail" CircId="Rail-5" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-168,-24" rotation="0" hflip="1" vflip="1" label="Rail-5" idLabPos="-16,-24" labelrot="0" valLabPos="-28,-9" valLabRot="0" Voltage="5 V" />
+
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="false" Show_Val="false" Pos="-128,64" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="TextComponent" CircId="TextComponent-7" mainComp="false" Show_id="false" Show_Val="false" Pos="-228,12" rotation="0" hflip="1" vflip="1" label="TextComponent-7" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="13 _px" Fixed_Width="false" Text="Crank" />
+
+<item itemtype="Push" CircId="Push-8" mainComp="false" Show_id="false" Show_Val="false" Pos="264,64" rotation="0" hflip="1" vflip="1" label="Push-8" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Key="N" />
+
+<item itemtype="Ground" CircId="Ground-9" mainComp="false" Show_id="false" Show_Val="false" Pos="304,96" rotation="0" hflip="1" vflip="1" label="Ground-9" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="TextComponent" CircId="TextComponent-10" mainComp="false" Show_id="false" Show_Val="false" Pos="236,36" rotation="0" hflip="1" vflip="1" label="TextComponent-10" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="13 _px" Fixed_Width="false" Text="Next song" />
+
+<item itemtype="Resistor" CircId="Resistor-11" mainComp="false" Show_id="false" Show_Val="false" Pos="72,192" rotation="0" hflip="1" vflip="1" label="Resistor-11" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Resistance="1 kΩ" />
+
+<item itemtype="Node" CircId="Node-12" mainComp="false" Pos="120,192" />
+
+<item itemtype="Resistor" CircId="Resistor-13" mainComp="false" Show_id="false" Show_Val="false" Pos="168,192" rotation="0" hflip="1" vflip="1" label="Resistor-13" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Resistance="10 kΩ" />
+
+<item itemtype="Node" CircId="Node-14" mainComp="false" Pos="216,192" />
+
+<item itemtype="Capacitor" CircId="Capacitor-15" mainComp="false" Show_id="false" Show_Val="false" Pos="120,232" rotation="90" hflip="1" vflip="1" label="Capacitor-15" idLabPos="-16,-24" labelrot="-90" valLabPos="-16,20" valLabRot="0" Capacitance="47 nF" />
+
+<item itemtype="Capacitor" CircId="Capacitor-16" mainComp="false" Show_id="false" Show_Val="false" Pos="216,232" rotation="90" hflip="1" vflip="1" label="Capacitor-16" idLabPos="-16,-24" labelrot="-90" valLabPos="-16,20" valLabRot="0" Capacitance="4.7 nF" />
+
+<item itemtype="Capacitor" CircId="Capacitor-17" mainComp="false" Show_id="false" Show_Val="false" Pos="272,192" rotation="0" hflip="1" vflip="1" label="Capacitor-17" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Capacitance="1 µF" />
+
+<item itemtype="Ground" CircId="Ground-18" mainComp="false" Show_id="false" Show_Val="false" Pos="120,280" rotation="0" hflip="1" vflip="1" label="Ground-18" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Ground" CircId="Ground-19" mainComp="false" Show_id="false" Show_Val="false" Pos="216,280" rotation="0" hflip="1" vflip="1" label="Ground-19" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="AudioOut" CircId="AudioOut-20" mainComp="false" Show_id="false" Show_Val="false" Pos="344,200" rotation="0" hflip="1" vflip="1" label="Speaker" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Impedance="100 kΩ" />
+
+<item itemtype="Ground" CircId="Ground-21" mainComp="false" Show_id="false" Show_Val="false" Pos="312,248" rotation="0" hflip="1" vflip="1" label="Ground-21" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="TextComponent" CircId="TextComponent-22" mainComp="false" Show_id="false" Show_Val="false" Pos="380,188" rotation="0" hflip="1" vflip="1" label="TextComponent-22" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="13 _px" Fixed_Width="false" Text="Amplifier and&#xa;speaker" />
+
+<item itemtype="TextComponent" CircId="TextComponent-23" mainComp="false" Show_id="false" Show_Val="false" Pos="60,172" rotation="0" hflip="1" vflip="1" label="TextComponent-23" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="11 _px" Fixed_Width="false" Text="1 kΩ" />
+
+<item itemtype="TextComponent" CircId="TextComponent-24" mainComp="false" Show_id="false" Show_Val="false" Pos="156,172" rotation="0" hflip="1" vflip="1" label="TextComponent-24" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="11 _px" Fixed_Width="false" Text="10 kΩ" />
+
+<item itemtype="TextComponent" CircId="TextComponent-25" mainComp="false" Show_id="false" Show_Val="false" Pos="144,228" rotation="0" hflip="1" vflip="1" label="TextComponent-25" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="11 _px" Fixed_Width="false" Text="47 nF" />
+
+<item itemtype="TextComponent" CircId="TextComponent-26" mainComp="false" Show_id="false" Show_Val="false" Pos="240,228" rotation="0" hflip="1" vflip="1" label="TextComponent-26" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="11 _px" Fixed_Width="false" Text="4.7 nF" />
+
+<item itemtype="TextComponent" CircId="TextComponent-27" mainComp="false" Show_id="false" Show_Val="false" Pos="260,172" rotation="0" hflip="1" vflip="1" label="TextComponent-27" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#000080" Font_Size="11 _px" Fixed_Width="false" Text="1 µF" />
+
+<item itemtype="TextComponent" CircId="TextComponent-28" mainComp="false" Show_id="false" Show_Val="false" Pos="-228,308" rotation="0" hflip="1" vflip="1" label="TextComponent-28" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="-4 _px" Border="0 _px" Color="#ffffdc" Opacity="0" Font="Helvetica" Font_Color="#606060" Font_Size="11 _px" Fixed_Width="false" Text="The PIC makes the sound with very fast pulses (PWM). Wide pulses are a high voltage, narrow pulses are a low voltage.&#xa;The resistors and the capacitors remove the pulses, and only the music goes to the speaker. Look at both sides with an oscilloscope!&#xa;6 notes can sound at the same time. To add your own song, look at songs.h. The program is in the folder &#x22;music_box&#x22; (C, MPLAB XC8)." />
+
+<item itemtype="Connector" uid="Connector-29" startpinid="p18F2620-1-PORTB7" endpinid="Hd44780-3-PinRS" pointList="40,8,144,8,144,8,144,-104" />
+
+<item itemtype="Connector" uid="Connector-30" startpinid="p18F2620-1-PORTB6" endpinid="Hd44780-3-PinRW" pointList="40,16,152,16,152,16,152,-104" />
+
+<item itemtype="Connector" uid="Connector-31" startpinid="p18F2620-1-PORTB5" endpinid="Hd44780-3-PinEn" pointList="40,24,160,24,160,24,160,-104" />
+
+<item itemtype="Connector" uid="Connector-32" startpinid="p18F2620-1-PORTB4" endpinid="Hd44780-3-dataPin4" pointList="40,32,200,32,200,32,200,-104" />
+
+<item itemtype="Connector" uid="Connector-33" startpinid="p18F2620-1-PORTB3" endpinid="Hd44780-3-dataPin5" pointList="40,40,208,40,208,40,208,-104" />
+
+<item itemtype="Connector" uid="Connector-34" startpinid="p18F2620-1-PORTB2" endpinid="Hd44780-3-dataPin6" pointList="40,48,216,48,216,48,216,-104" />
+
+<item itemtype="Connector" uid="Connector-35" startpinid="p18F2620-1-PORTB1" endpinid="Hd44780-3-dataPin7" pointList="40,56,224,56,224,56,224,-104" />
+
+<item itemtype="Connector" uid="Connector-36" startpinid="p18F2620-1-PORTA0" endpinid="Potentiometer-4-PinM" pointList="-8,16,-112,16" />
+
+<item itemtype="Connector" uid="Connector-37" startpinid="Rail-5-outnod" endpinid="Potentiometer-4-PinB" pointList="-152,-24,-128,-24,-128,-24,-128,0" />
+
+<item itemtype="Connector" uid="Connector-38" startpinid="Potentiometer-4-PinA" endpinid="Ground-6-Gnd" pointList="-128,32,-128,48" />
+
+<item itemtype="Connector" uid="Connector-39" startpinid="p18F2620-1-PORTB0" endpinid="Push-8-pinP0" pointList="40,64,248,64" />
+
+<item itemtype="Connector" uid="Connector-40" startpinid="Push-8-switch0pinN" endpinid="Ground-9-Gnd" pointList="280,64,304,64,304,64,304,80" />
+
+<item itemtype="Connector" uid="Connector-41" startpinid="p18F2620-1-PORTC2" endpinid="Resistor-11-lPin" pointList="-8,104,-32,104,-32,104,-32,192,-32,192,56,192" />
+
+<item itemtype="Connector" uid="Connector-42" startpinid="Resistor-11-rPin" endpinid="Node-12-0" pointList="88,192,120,192" />
+
+<item itemtype="Connector" uid="Connector-43" startpinid="Node-12-1" endpinid="Resistor-13-lPin" pointList="120,192,152,192" />
+
+<item itemtype="Connector" uid="Connector-44" startpinid="Resistor-13-rPin" endpinid="Node-14-0" pointList="184,192,216,192" />
+
+<item itemtype="Connector" uid="Connector-45" startpinid="Node-12-2" endpinid="Capacitor-15-lPin" pointList="120,192,120,216" />
+
+<item itemtype="Connector" uid="Connector-46" startpinid="Capacitor-15-rPin" endpinid="Ground-18-Gnd" pointList="120,248,120,264" />
+
+<item itemtype="Connector" uid="Connector-47" startpinid="Node-14-1" endpinid="Capacitor-16-lPin" pointList="216,192,216,216" />
+
+<item itemtype="Connector" uid="Connector-48" startpinid="Capacitor-16-rPin" endpinid="Ground-19-Gnd" pointList="216,248,216,264" />
+
+<item itemtype="Connector" uid="Connector-49" startpinid="Node-14-2" endpinid="Capacitor-17-lPin" pointList="216,192,256,192" />
+
+<item itemtype="Connector" uid="Connector-50" startpinid="Capacitor-17-rPin" endpinid="AudioOut-20-lPin" pointList="288,192,328,192" />
+
+<item itemtype="Connector" uid="Connector-51" startpinid="AudioOut-20-rPin" endpinid="Ground-21-Gnd" pointList="328,200,312,200,312,200,312,232" />
+
+</circuit>
