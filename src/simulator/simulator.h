@@ -38,6 +38,7 @@ class Pin;
 class MAINMODULE_EXPORT Simulator : public QObject
 {
         friend class eNode;
+        friend class IoPin;
 
     Q_OBJECT
     public:

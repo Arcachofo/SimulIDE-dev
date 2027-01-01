@@ -344,7 +344,7 @@ void Simulator::forceCurrent( const QList<QVector<Pin*>>& joints ) // There are 
 
 void Simulator::solveCircuit()
 {
-    while( m_changedNode || m_nonLinear || !m_converged ) // Also Proccess changes gererated in voltChanged()
+    while( m_changedNode || m_voltChanged || m_nonLinear || !m_converged ) // Also Proccess changes gererated in voltChanged()
     {
         if( m_changedNode ) solveMatrix();
 
@@ -372,9 +372,10 @@ void Simulator::solveCircuit()
         m_NLstep = 0;
         while( m_voltChanged )
         {
-            m_voltChanged->added = false;
-            m_voltChanged->voltChanged();
-            m_voltChanged = m_voltChanged->nextChanged;
+            eElement* el = m_voltChanged;
+            m_voltChanged = el->nextChanged; // voltChanged() can add not connected Pins to the list
+            el->added = false;
+            el->voltChanged();
         }
         if( m_state < SIM_RUNNING ) break;    // Loop broken without converging
     }

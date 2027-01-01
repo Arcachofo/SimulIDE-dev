@@ -172,6 +172,7 @@ void IoPin::setPinMode( pinMode_t mode )
     }
     if( m_pinMode > input ) IoPin::setOutState( m_outState );
     else                    updtState();
+    floatingChanged();
 
     if( !Simulator::self()->isRunning() ) IoPin::updateStep();
 }
@@ -212,7 +213,16 @@ void IoPin::setOutState( bool high ) // Set Output to Hight or Low
     }else{
         m_outVolt = high ? m_outHighV : m_outLowV;
         ePin::stampCurrent( m_outVolt*m_admit );
-}   }
+    }
+    floatingChanged();
+}
+
+void IoPin::floatingChanged() // Not connected: there is no eNode to call voltChanged()
+{
+    if( m_enode || added || !Simulator::self()->isRunning() ) return;
+    added = true;
+    Simulator::self()->addToChangedList( this );
+}
 
 void IoPin::updtOutVolt() // Output voltages changed: update Pin voltage without changing the state
 {
@@ -267,6 +277,7 @@ void IoPin::setPullup( double p ) // previous 1e5
 
     if     ( m_stateZ )           stampZ();
     else if( m_pinMode < output ) updtState();
+    floatingChanged();
     update();
 }
 

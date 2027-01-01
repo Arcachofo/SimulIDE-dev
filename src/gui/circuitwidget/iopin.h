@@ -99,6 +99,7 @@ class MAINMODULE_EXPORT IoPin : public Pin, public eElement
         void paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w ) override;
 
         void setUserInverted( bool invert );
+        void floatingChanged();
 
         inline void updtState()
         {
