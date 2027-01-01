@@ -25,6 +25,7 @@ PicComp* PicComp::createComparator( eMcu* mcu, QString name, int type ) // Stati
 PicComp::PicComp( eMcu* mcu, QString name )
        : McuComp( mcu, name )
 {
+    m_inv = false;
 }
 PicComp::~PicComp(){}
 
@@ -92,6 +93,7 @@ void PicComp::connect( McuPin* pinN, McuPin* pinP, McuPin* pinOut )
 PicComp0::PicComp0( eMcu* mcu, QString name )
         : PicComp( mcu, name )
 {
+    m_cis = false;
 }
 PicComp0::~PicComp0(){}
 

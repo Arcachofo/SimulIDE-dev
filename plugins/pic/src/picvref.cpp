@@ -31,22 +31,18 @@ void PicVref::configureA( uint8_t newVRCON )
 {
     m_enabled = getRegBitsBool( newVRCON, m_VREN );
 
-    bool     vrr = getRegBitsBool( newVRCON, m_VRR );
-    uint8_t mode = getRegBitsVal( newVRCON, m_VR );
-    if( mode != m_mode || vrr != m_vrr )
-    {
-        m_mode = mode;
-        m_vrr = vrr;
+    bool vrr = getRegBitsBool( newVRCON, m_VRR );
+    m_mode   = getRegBitsVal( newVRCON, m_VR );
 
-        if( m_enabled ){
-            double vdd = m_mcu->vdd();
-            if( vrr ) m_vref = vdd*mode/24; /// TODO: get Vdd or use VrefP
-            else      m_vref = vdd/4+vdd*mode/32;
-        }
-        else m_vref = 0;
+    if( m_enabled )
+    {
+        double vdd = m_mcu->vdd();
+        if( vrr ) m_vref = vdd*m_mode/24; /// TODO: get Vdd or use VrefP
+        else      m_vref = vdd/4+vdd*m_mode/32;
     }
+    else m_vref = 0;
+
     bool vroe = getRegBitsBool( newVRCON, m_VROE );
-    m_vroe = vroe;
     if( m_pinOut )     /// TODO: Add VrefP/VrefN option to ladder
     {
         // VDD-┬-8R-R-..16 Stages..-R-8R-┬-GND
@@ -83,6 +79,8 @@ void PicVref::configureA( uint8_t newVRCON )
 PicVrefE::PicVrefE( eMcu* mcu, QString name )
         : McuVref( mcu, name )
 {
+    m_adcVref = 0;
+    m_dacVref = 0;
 }
 PicVrefE::~PicVrefE(){}
 

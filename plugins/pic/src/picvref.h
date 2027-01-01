@@ -21,9 +21,6 @@ class PicVref : public McuVref
     protected:
         //virtual void setMode( uint8_t mode ) override;
 
-        bool m_vrr;
-        bool m_vroe;
-
         regBits_t m_VREN;
         regBits_t m_VROE;
         regBits_t m_VRR;
