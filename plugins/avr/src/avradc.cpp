@@ -466,11 +466,14 @@ void AvrAdc11::setChannel( uint8_t newADMUX )  // ADMUX
     AvrAdc::setChannel( newADMUX );
     uint8_t refSel2 = getRegBitsVal( newADMUX, m_REFS2 );
     m_refSelect |= refSel2 << 2;
+    updtVref();
 }
 
 void AvrAdc11::startConversion()
 {
     if( !m_enabled ) return;
+
+    updtVref();
 
     m_adcValue = 0;
     int chP = -1;
@@ -497,7 +500,6 @@ void AvrAdc11::startConversion()
     }
 
     m_converting = true;
-    updtVref();
 
     if( chP >= 0 )
     {
@@ -507,8 +509,8 @@ void AvrAdc11::startConversion()
         if( voltN < 0 ) voltN = 0;
 
         m_adcValue = voltToAdc( (voltP-voltN)*gain, 512 );
-        if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
     }
+    if( m_adcValue > m_maxValue ) m_adcValue = m_maxValue;
     Simulator::self()->addEvent( m_convTime, this );
 }
 

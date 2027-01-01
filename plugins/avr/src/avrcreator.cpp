@@ -72,6 +72,7 @@ void AvrCreator::watchIntFlag( Interrupt* iv, QString flag )
 Interrupt* AvrCreator::newInterrupt( QString name, uint16_t vector )
 {
     m_eMcu->interrupts()->setNestAll( true ); // Priority only used to choose between pending interrupts
+    if( name == "WDT" ) return new AvrWdtInterrupt( name, vector, m_eMcu );
     return new AutoClearInterrupt( name, vector, m_eMcu );
 }
 

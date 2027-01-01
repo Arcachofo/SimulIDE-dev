@@ -7,6 +7,9 @@
 
 #include "mcuintosc.h"
 
+class AvrTimer;
+class AvrTimer801;
+
 class AvrIntOsc : public McuIntOsc
 {
     public:
@@ -25,4 +28,7 @@ class AvrIntOsc : public McuIntOsc
         uint8_t m_rstIndex; // m_prIndex after reset
 
         regBits_t m_CLKPS;
+
+        std::vector<AvrTimer*>    m_timers;
+        std::vector<AvrTimer801*> m_timers801;
 };

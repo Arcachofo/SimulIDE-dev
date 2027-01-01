@@ -178,8 +178,59 @@ AvrTimer8bit::AvrTimer8bit( eMcu* mcu, QString name )
             : AvrTimer( mcu, name )
 {
     m_maxCount = 0xFF;
+    m_async    = false;
+    m_clkCount = 0;
 }
 AvrTimer8bit::~AvrTimer8bit(){}
+
+void AvrTimer8bit::initialize()
+{
+    AvrTimer::initialize();
+    m_async    = false;
+    m_clkCount = 0;
+    m_clkState = false;
+}
+
+void AvrTimer8bit::configureClock()
+{
+    AvrTimer::configureClock();
+    if( m_async ) enableExtClock( true ); // Clocked by TOSC1, divided by the prescaler
+}
+
+void AvrTimer8bit::voltChanged()  // External Clock Pin changed voltage
+{
+    if( !m_async ){ AvrTimer::voltChanged(); return; }
+    if( m_sleeping ) return;
+
+    bool state = m_clockPin->getInpState();
+    if( m_clkState == state ) return;
+    m_clkState = state;
+
+    if( state && m_running && ++m_clkCount >= m_prescaler ) // Counts rising edges
+    {
+        m_clkCount = 0;
+        clockStep();
+    }
+    if( m_outputClk ) m_outputClk->setOutState( !m_clkState ); // Opposite state than inputClk
+}
+
+void AvrTimer8bit::setAsync( bool async ) // Asynchronous Timer: clock in TOSC1
+{
+    if( m_async == async || !m_clockPin ) return;
+    m_async = async;
+
+    m_clockPin->setPinMode( input );
+    m_clockPin->controlPin( async, async );
+    m_clkCount = 0;
+    enableExtClock( async );
+
+    if( m_outputClk )
+    {
+        m_outputClk->setPinMode( output );
+        m_outputClk->setOutState( !m_clkState ); // Opposite state than inputClk
+        m_outputClk->controlPin( async, async );
+    }
+}
 
 void AvrTimer8bit::updtWgm()
 {
@@ -434,7 +485,15 @@ void AvrTimer820::setup()
     m_WGM10 = getRegBits( "WGM"+n+"0,WGM"+n+"1", m_mcu );
     m_WGM32 = getRegBits( "WGM"+n+"2", m_mcu );
 
-    m_AS2 = getRegBits("AS2", m_mcu );
+    m_AS2   = getRegBits("AS2", m_mcu );
+    m_EXCLK = getRegBits("EXCLK", m_mcu );
+    if( m_EXCLK.mask ) watchRegNames( "ASSR", R_WRITE, this, &AvrTimer820::asyncChanged, m_mcu );
+}
+
+void AvrTimer820::asyncChanged( uint8_t newASSR )
+{
+    /// TODO: AS2 without EXCLK: 32 kHz crystal. Timer still runs with CPU clock
+    setAsync( getRegBitsBool( newASSR, m_AS2 ) && getRegBitsBool( newASSR, m_EXCLK ) );
 }
 
 void AvrTimer820::sleep( int mode ) // Timer2 also runs in Power-save and Extended Standby
@@ -518,60 +577,12 @@ AvrTimer822::AvrTimer822( eMcu* mcu, QString name) // mega32 Timer2
            : AvrTimer821( mcu, name )
 {
     m_AS2 = getRegBits("AS2", mcu );
-    m_async = false;
-    m_clkCount = 0;
 }
 AvrTimer822::~AvrTimer822(){}
 
-void AvrTimer822::initialize()
-{
-    AvrTimer821::initialize();
-    m_async = false;
-    m_clkCount = 0;
-    m_clkState = false;
-}
-
-void AvrTimer822::configureClock()
-{
-    AvrTimer::configureClock();
-    if( m_async ) enableExtClock( true ); // Clocked by TOSC1, divided by the prescaler
-}
-
-void AvrTimer822::voltChanged()  // External Clock Pin changed voltage
-{
-    if( m_sleeping ) return;
-
-    bool state = m_clockPin->getInpState();
-    if( m_clkState == state ) return;
-    m_clkState = state;
-
-    if( state && m_running && ++m_clkCount >= m_prescaler ) // Counts rising edges
-    {
-        m_clkCount = 0;
-        clockStep();
-    }
-    if( m_outputClk ) m_outputClk->setOutState( !m_clkState ); // Opposite state than inputClk
-}
-
 void AvrTimer822::configureB( uint8_t newASSR )
 {
-    bool async = getRegBitsBool( newASSR, m_AS2 );
-    if( m_async == async ) return;
-    m_async = async;
-
-    if( m_clockPin )
-    {
-        m_clockPin->setPinMode( input );
-        m_clockPin->controlPin( async, async );
-        m_clkCount = 0;
-        enableExtClock( async );
-    }
-    if( m_outputClk )
-    {
-        m_outputClk->setPinMode( output );
-        m_outputClk->setOutState( !m_clkState ); // Opposite state than inputClk
-        m_outputClk->controlPin( async, async );
-    }
+    setAsync( getRegBitsBool( newASSR, m_AS2 ) );
 }
 
 //--------------------------------------------------

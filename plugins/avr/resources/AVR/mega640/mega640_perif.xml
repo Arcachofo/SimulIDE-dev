@@ -64,8 +64,9 @@
     <icunit name="IC1" pin="PORTD4" icreg="ICR1L,ICR1H" bits="ICES1,ICNC1" interrupt="T1CAP"/>
   </timer>
 
-  <timer name="TIMER2" type="820" configregsA="TCCR2A" configregsB="TCCR2B" counter="TCNT2"
-         interrupt="T2_OVF" prescalers="0,1,8,32,64,128,256,1024" prselect="CS20,CS21,CS22">
+  <timer name="TIMER2" type="820" clockpin="PORTG4,PORTG3" configregsA="TCCR2A" configregsB="TCCR2B"
+         counter="TCNT2" interrupt="T2_OVF" prescalers="0,1,8,32,64,128,256,1024"
+         prselect="CS20,CS21,CS22">
     <ocunit name="OC2A" pin="PORTB4" ocreg="OCR2A" bits="COM2A0,COM2A1" interrupt="T2COA"/>
     <ocunit name="OC2B" pin="PORTH6" ocreg="OCR2B" bits="COM2B0,COM2B1" interrupt="T2COB"/>
   </timer>

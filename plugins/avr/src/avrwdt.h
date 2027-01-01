@@ -6,8 +6,24 @@
 #pragma once
 
 #include "mcuwdt.h"
+#include "mcuinterrupts.h"
 
 class eMcu;
+class AvrWdt00;
+
+class AvrWdtInterrupt : public AutoClearInterrupt // Informs Watchdog when it is executed
+{
+    public:
+        AvrWdtInterrupt( QString name, uint16_t vector, eMcu* mcu );
+        ~AvrWdtInterrupt();
+
+        virtual void execute() override;
+
+        void setWdt( AvrWdt00* wdt ) { m_wdt = wdt; }
+
+    private:
+        AvrWdt00* m_wdt;
+};
 
 class AvrWdt : public McuWdt
 {
@@ -24,8 +40,6 @@ class AvrWdt : public McuWdt
         virtual void configureA( uint8_t newWDTCSR ) override;
 
         virtual void reset() override;
-
-        virtual void callBack() override;
 
     protected:
         void wdtEnable();
@@ -56,6 +70,8 @@ class AvrWdt00 : public AvrWdt
         virtual void setup() override;
 
         virtual void configureA( uint8_t newWDTCSR ) override;
+
+        void intExecuted();
 
         virtual void reset() override;
 

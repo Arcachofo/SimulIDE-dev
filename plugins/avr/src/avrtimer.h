@@ -35,6 +35,8 @@ class AvrTimer : public McuTimer
         virtual void configureA( uint8_t newTCCRXA ) override;
         virtual void configureB( uint8_t newTCCRXB ) override;
 
+        void freqChanged() { if( m_prIndex ) configureClock(); } // CPU frequency changed
+
     protected:
         virtual void updtWgm(){;}
         virtual void configureClock();
@@ -63,11 +65,19 @@ class AvrTimer8bit : public AvrTimer
         AvrTimer8bit( eMcu* mcu, QString name );
         ~AvrTimer8bit();
 
+        virtual void initialize() override;
+        virtual void voltChanged() override;
+
         virtual void topReg0Changed( uint8_t val ) override;
 
     protected:
         virtual void updtWgm() override;
+        virtual void configureClock() override;
+        void setAsync( bool async );
 
+    private:
+        bool m_async;        // Clocked by TOSC1
+        uint16_t m_clkCount; // Edges in TOSC1 since last timer step (prescaler)
 };
 
 class AvrTimer800 : public AvrTimer8bit
@@ -90,6 +100,8 @@ class AvrTimer801 : public McuTimer
         virtual void initialize() override;
 
         virtual void configureA( uint8_t newTCCRX ) override;
+
+        void freqChanged() { if( m_prIndex ) configureClock(); } // CPU frequency changed
 
     protected:
         void configureClock();
@@ -133,7 +145,10 @@ class AvrTimer820 : public AvrTimer8bit
         virtual void configureB( uint8_t newTCCRXB ) override;
 
     private:
+        void asyncChanged( uint8_t newASSR );
+
         regBits_t m_AS2;
+        regBits_t m_EXCLK;
 };
 
 class AvrTimer821 : public AvrTimer8bit
@@ -158,17 +173,9 @@ class AvrTimer822 : public AvrTimer821
         AvrTimer822( eMcu* mcu, QString name );
         ~AvrTimer822();
 
-        virtual void initialize() override;
-        virtual void voltChanged() override;
-
         virtual void configureB( uint8_t newASSR ) override;
 
-    protected:
-        virtual void configureClock() override;
-
     private:
-        bool m_async;
-        uint16_t m_clkCount; // Edges since last timer step (prescaler)
 
         regBits_t m_AS2;
 };

@@ -67,8 +67,10 @@ void AvrWdt::runEvent()
     }
     else // McuWdt::runEvent();
     {
-        if( m_ovfInter ) m_interrupt->raise();
-        else if( m_ovfReset ) // No interrupt, just Reset
+        bool pending = m_ovfReset && m_interrupt && m_interrupt->raised(); // Interrupt not executed since last overflow
+
+        if( m_ovfInter && !pending ) m_interrupt->raise();
+        else if( m_ovfReset || m_wdtFuse ) // No interrupt, just Reset
         {
             mcuReset();
             if( m_mcu->state() != mcuStopped ) return; // Events already sheduled at reset
@@ -77,14 +79,12 @@ void AvrWdt::runEvent()
     }
 }
 
-void AvrWdt::callBack() // WDT Overflow Interrupt just executed
+void AvrWdt00::intExecuted() // In interrupt and reset mode WDIE is cleared by hardware: reset at next overflow
 {
-    if( !m_wdtFuse && m_disabled ) return;
-
-    m_allowChanges = false;
-    m_ovfInter = false;         // Called from a CPU step: reset when it is finished
-    Simulator::self()->cancelEvents( this );
-    Simulator::self()->addEvent( 1, this );
+    if( !m_ovfReset || m_wdtFuse ) return;
+    m_ovfInter = false;
+    clearRegBits( m_WDIE );
+    m_interrupt->enableFlag( 0 );
 }
 
 void AvrWdt::mcuReset() // Same as Reset pin, but RAM and EEPROM keep their values
@@ -138,8 +138,6 @@ void AvrWdt::wdtEnable()
     if( m_wdtFuse || !m_disabled )
     {
         Simulator::self()->addEvent( m_ovfPeriod, this );
-        // In Iterrupt + reset, first execute Interrupt, then reset
-        if( m_interrupt ) m_interrupt->exitCallBack( this, m_ovfInter && m_ovfReset );
     }
 }
 
@@ -151,10 +149,25 @@ void AvrWdt::reset()
         clearRegBits( m_WDCE ); // Can't be cleared by writing 0 to the register
         clearRegBits( m_WDE );
         clearRegBits( m_WDP02 );
-        if( m_interrupt ) m_interrupt->exitCallBack( this, false );
     }
     Simulator::self()->cancelEvents( this );
     if( m_wdtFuse || !m_disabled ) Simulator::self()->addEvent( m_ovfPeriod, this );
+}
+
+//------------------------------------------------------
+//-- AVR WDT Interrupt ---------------------------------
+
+AvrWdtInterrupt::AvrWdtInterrupt( QString name, uint16_t vector, eMcu* mcu )
+               : AutoClearInterrupt( name, vector, mcu )
+{
+    m_wdt = nullptr;
+}
+AvrWdtInterrupt::~AvrWdtInterrupt(){}
+
+void AvrWdtInterrupt::execute()
+{
+    AutoClearInterrupt::execute();
+    if( m_wdt ) m_wdt->intExecuted();
 }
 
 //------------------------------------------------------
@@ -175,6 +188,9 @@ void AvrWdt00::setup()
     m_WDIF = getRegBits("WDIF", m_mcu );
     m_WDIE = getRegBits("WDIE", m_mcu );
     m_WDP3 = getRegBits("WDP3", m_mcu );
+
+    AvrWdtInterrupt* wdtInt = dynamic_cast<AvrWdtInterrupt*>( m_interrupt );
+    if( wdtInt ) wdtInt->setWdt( this );
 }
 
 void AvrWdt00::reset()
@@ -203,7 +219,7 @@ void AvrWdt00::configureA( uint8_t newWDTCSR ) // WDTCSR Written
     }
     else newWDTCSR = overrideBits( newWDTCSR, m_WDIF ); // Keep WDIF flag
 
-    m_ovfInter = getRegBitsVal( newWDTCSR, m_WDIE );
+    m_ovfInter = getRegBitsVal( newWDTCSR, m_WDIE ) && !m_wdtFuse; // Enabled by fuse: only reset
 
     bool allowed = m_allowChanges;
     AvrWdt::configureA( newWDTCSR );
@@ -214,6 +230,7 @@ void AvrWdt00::configureA( uint8_t newWDTCSR ) // WDTCSR Written
         newWDTCSR = overrideBits( newWDTCSR, m_WDP02 ); // Keep old WDP
         newWDTCSR = overrideBits( newWDTCSR, m_WDP3 );  // Keep old WDP
     }
+    if( m_wdtFuse ) newWDTCSR |= m_WDE.mask;            // WDE always 1
     m_mcu->m_regOverride = newWDTCSR;
 }
 
@@ -246,6 +263,7 @@ void AvrWdt01::configureA( uint8_t newWDTCSR ) // WDTCSR Written
         newWDTCSR = overrideBits( newWDTCSR, m_WDP02 ); // Keep old WDP
         m_mcu->m_regOverride = newWDTCSR;
     }
+    if( m_wdtFuse ) m_mcu->m_regOverride = newWDTCSR | m_WDE.mask; // WDE always 1
 }
 
 void AvrWdt01::updtPrescaler( uint8_t newWDTCSR )

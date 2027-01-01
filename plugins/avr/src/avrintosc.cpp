@@ -6,6 +6,7 @@
 //#include <QDebug>
 
 #include "avrintosc.h"
+#include "avrtimer.h"
 #include "e_mcu.h"
 #include "mcu.h"
 #include "datautils.h"
@@ -43,6 +44,16 @@ void AvrIntOsc::setup()
     if( m_mcu->regInfo()->contains("CLKPR") )
         m_rstIndex = getRegBitsVal( m_mcu->regInfo()->value("CLKPR").resetVal, m_CLKPS );
     m_prIndex = m_rstIndex;
+
+    for( int i=0; i<6; ++i ) // Timers must be updated when frequency changes
+    {
+        QString n = QString::number( i );
+        if( !m_mcu->regExist("TCNT"+n) && !m_mcu->regExist("TCNT"+n+"L") ) continue;
+
+        McuTimer* timer = m_mcu->getTimer("TIMER"+n);
+        if     ( AvrTimer*    t = dynamic_cast<AvrTimer*>( timer )    ) m_timers.emplace_back( t );
+        else if( AvrTimer801* t = dynamic_cast<AvrTimer801*>( timer ) ) m_timers801.emplace_back( t );
+    }
 }
 
 void AvrIntOsc::reset()
@@ -68,5 +79,8 @@ bool AvrIntOsc::freqChanged()
     double freq = m_mcu->component()->uiFreq(); // Frequency set in UI
     m_intOscFreq = freq*(1 << m_rstIndex)/(1 << m_prIndex);
     m_mcu->setFreq( m_intOscFreq );
+
+    for( AvrTimer*    timer : m_timers    ) timer->freqChanged();
+    for( AvrTimer801* timer : m_timers801 ) timer->freqChanged();
     return true;
 }
