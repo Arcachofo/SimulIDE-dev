@@ -16,6 +16,10 @@ McuComp::McuComp( eMcu* mcu, QString name )
     m_pinN = nullptr;
     m_pinOut = nullptr;
     m_enabled = false;
+    m_fixVref = false;
+    m_compOut = false;
+    m_vref = 0;
+    m_mode = 0;
 }
 McuComp::~McuComp(){}
 

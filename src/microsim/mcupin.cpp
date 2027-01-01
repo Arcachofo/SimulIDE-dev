@@ -26,6 +26,9 @@ McuPin::McuPin( McuPort* port, int i, QString id, Component* mcu )
     m_extIntTrigger = pinLow;
 
     m_outState = false;
+    m_portState = false;
+    m_isOut     = false;
+    m_portMode  = input;
     m_openColl = false;
     m_puMask   = false;
     m_outMask  = false;

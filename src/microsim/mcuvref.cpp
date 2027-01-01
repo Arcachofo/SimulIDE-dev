@@ -13,6 +13,9 @@ McuVref::McuVref( eMcu* mcu, QString name )
        , eElement( mcu->getId()+"-"+name )
 {
     m_pinOut = nullptr;
+    m_enabled = false;
+    m_mode = 0;
+    m_vref = 0;
 }
 McuVref::~McuVref(){}
 
