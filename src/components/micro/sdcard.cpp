@@ -105,6 +105,8 @@ void SdCard::stamp()
 
     resetCard();
 
+    m_leadEdge = Clock_Falling; // Sample in rising edge, byte ends at last sample: valid for modes 0 and 3
+    m_tailEdge = Clock_Rising;
     if( m_diskImage ) SpiModule::setMode( SPI_SLAVE );
     else              SpiModule::setMode( SPI_OFF );
 
