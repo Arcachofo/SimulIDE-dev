@@ -5,3 +5,13 @@ Analog;REPO/200/Analog
 Arduino;REPO/200/Arduino
 Digipot;REPO/200/Digipot
 Tools;REPO/200/Tools
+Legacy_74;REPO/110/Legacy_74
+Legacy_CD;REPO/110/Legacy_CD
+Legacy_Tools;REPO/110/Legacy_Tools
+Legacy_DigPot;REPO/110/Legacy_DigPot
+Legacy_LedDisplay;REPO/110/Legacy_LedDisplay
+Legacy_Other;REPO/110/Legacy_Other
+Legacy_USSR;REPO/110/Legacy_USSR
+Legacy_Keys;REPO/110/Legacy_Keys
+Legacy_Ternary;REPO/110/Legacy_Ternary
+Legacy_Shields;REPO/110/Legacy_Shields
