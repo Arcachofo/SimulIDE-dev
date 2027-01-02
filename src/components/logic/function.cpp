@@ -114,6 +114,7 @@ Function::~Function(){}
 void Function::stamp()
 {
     IoComponent::initState();
+    clearErrors();
 
     for( uint i=0; i<m_inpPin.size(); ++i ) m_inpPin[i]->changeCallBack( this );
 

@@ -138,6 +138,8 @@ bool PlotBase::propNotFound( QString prop, QString val )
 
 void PlotBase::initialize()
 {
+    clearErrors();
+
     if( Simulator::self()->simState() == SIM_STARTING )
     {
         for( int i=0; i<m_numChannels; ++i ) // Channels connected by Tunnel name: Pins will stamp their admitance

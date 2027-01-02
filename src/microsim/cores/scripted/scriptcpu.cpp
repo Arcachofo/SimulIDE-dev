@@ -358,6 +358,7 @@ void ScriptCpu::reset()
     m_value = "";
     m_testRunning = false;
     m_testResult  = -1;
+    clearErrors();
 
     if( m_reset ) callFunction( m_reset );
 }

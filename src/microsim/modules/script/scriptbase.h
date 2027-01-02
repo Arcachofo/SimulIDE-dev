@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <QPair>
+#include <QSet>
+
 #include "angelscript.h"
 #include "as_jit.h"
 
@@ -41,6 +44,7 @@ class ScriptBase : public eElement
 
     protected:
         void printError( asIScriptContext* context );
+        void clearErrors() { m_scriptErrors.clear(); } // Errors will be shown again
         int compileSection( QString sriptFile, QString text );
 
         int m_status;
@@ -55,4 +59,6 @@ class ScriptBase : public eElement
         asIScriptContext* m_context;
 
         asDebugger* m_debugger;
+
+        QSet<QPair<int,int>> m_scriptErrors; // Errors already shown: function Id, line
 };

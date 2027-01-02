@@ -91,6 +91,7 @@ void ScriptBase::setScriptFile( QString scriptFile, bool )
 void ScriptBase::setScript( QString script )
 {
     m_script = script;
+    clearErrors();
 }
 
 int ScriptBase::compileScript()
@@ -198,21 +199,28 @@ void ScriptBase::execute()
 
 void ScriptBase::printError( asIScriptContext* context ) // The execution didn't finish as we had planned. Determine why.
 {
-    if( m_status == asEXECUTION_ABORTED )
-        qDebug() << "The script was aborted before it could finish. Probably it timed out.";
-    else if( m_status == asEXECUTION_EXCEPTION )
-    {
-        qDebug() << "The script ended with an exception." ;
+    bool exception = m_status == asEXECUTION_EXCEPTION;
 
-        // Write some information about the script exception
-        asIScriptFunction* func = context->GetExceptionFunction();
-        if( func ){
-            qDebug() << "func:" << func->GetDeclaration();
-            qDebug() << "modl:" << func->GetModuleName();
-            qDebug() << "sect:" << func->GetScriptSectionName();
-        }
-        qDebug() << "line:" << context->GetExceptionLineNumber();
-        qDebug() << "desc:" << context->GetExceptionString();
+    asIScriptFunction* func = exception ? context->GetExceptionFunction() : nullptr;
+    int col = 0;
+    int line = exception ? context->GetExceptionLineNumber( &col ) : m_status;
+
+    QPair<int,int> error( func ? func->GetId() : -1, line );
+    if( m_scriptErrors.contains( error ) ) return; // This can be called at every event: show each error only once
+    m_scriptErrors.insert( error );
+
+    QString msg;
+    if( exception )                                // Same format as compile errors
+    {
+        QString section = func ? func->GetScriptSectionName() : m_scriptFile;
+        msg = section+" line: "+QString::number( line )+" "+QString::number( col )+" ERROR "+context->GetExceptionString();
+        if( func ) msg += QString(" in ")+func->GetDeclaration();
     }
-    else qDebug() << "The script ended for some unforeseen reason:" << m_status;
+    else if( m_status == asEXECUTION_ABORTED ) msg = m_scriptFile+" ERROR script aborted, probably it timed out";
+    else                                       msg = m_scriptFile+" ERROR script ended with status "+QString::number( m_status );
+
+    msg += " ("+m_elmId+")";
+
+    if( m_debugger ) m_debugger->outPane()->appendLine( msg );
+    qDebug().noquote() << msg;                     // Also shown in Circuit output panel
 }
