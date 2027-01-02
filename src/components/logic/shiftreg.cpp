@@ -128,7 +128,12 @@ void ShiftReg::stamp()
 {
     m_clkPin->changeCallBack( this );
     m_rstPin->changeCallBack( this ); // Reset
-    m_serPin->changeCallBack( this, m_parallelIn ); // Serial/Parallel changes
+    if( m_parallelIn )
+    {
+        m_serPin->changeCallBack( this ); // Serial/Parallel changes
+        if( !m_syncLoad )                 // Async load: follow inputs while loading
+            for( IoPin* pin : m_inpPin ) pin->changeCallBack( this );
+    }
     LogicComponent::stamp();
 }
 
@@ -140,17 +145,7 @@ void ShiftReg::voltChanged()
     bool clkRising = (m_clkState == Clock_Rising);// Get Clk to don't miss any clock changes
     bool     reset = m_rstPin->getInpState();
 
-    bool ldInps = false;
-    if( m_parallelIn )
-    {
-        ldInps = !m_serPin->getInpState(); // High = load parallel
-
-        if( m_ldInps != ldInps ){
-            m_ldInps = ldInps;
-            for( IoPin* pin : m_inpPin )      // Async load: follow inputs while loading
-                pin->changeCallBack( this, ldInps && !m_syncLoad );
-        }
-    }
+    if( m_parallelIn ) m_ldInps = !m_serPin->getInpState(); // High = load parallel
 
     if( reset ) m_nextOutVal = 0;        // Reset shift register
     else if( m_parallelIn && m_ldInps

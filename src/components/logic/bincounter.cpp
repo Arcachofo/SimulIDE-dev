@@ -163,6 +163,9 @@ void BinCounter::stamp()
     m_dirPin->changeCallBack( this, m_bidirectional ); // RCO/RBO depend on direction
     m_countUp = m_dirPin->getInpState();
 
+    if( m_parallelIn && !m_syncLoad )     // Async load: follow inputs while loading
+        for( IoPin* pin : m_inpPin ) pin->changeCallBack( this );
+
     LogicComponent::stamp();
 }
 
