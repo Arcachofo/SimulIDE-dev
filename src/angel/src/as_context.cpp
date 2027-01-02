@@ -1248,6 +1248,10 @@ int asCContext::Execute()
 
 int asCContext::PushState()
 {
+    /// Nested calls are not supported in this context: Prepare() and Unprepare() expect an empty stack.
+    /// The caller will use a separate context.
+    return asERROR;
+
 	// Only allow the state to be pushed when active
 	// TODO: Can we support a suspended state too? So the reuse of
 	//       the context can be done outside the Execute() call?
