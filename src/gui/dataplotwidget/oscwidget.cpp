@@ -6,6 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QWheelEvent>
+#include <QFileDialog>
 
 #include "oscwidget.h"
 #include "thememanager.h"
@@ -365,6 +366,16 @@ void OscWidget::hideChannel( int ch, bool hide )
 
 void OscWidget::on_trackGroup_buttonClicked( int ch )
 { m_oscope->setTracks( ch ); }
+
+void OscWidget::on_exportData_clicked()
+{
+    QString fileName = QFileDialog::getSaveFileName( MainWindow::self(), tr("Export Data"), m_oscope->getExportFile(),
+                                                     tr("CSV files (*.csv);;All files (*.*)") );
+    if( fileName.isEmpty() ) return;
+    if( !fileName.endsWith(".csv", Qt::CaseInsensitive ) ) fileName += ".csv";
+
+    m_oscope->dumpData( fileName );
+}
 
 void OscWidget::closeEvent( QCloseEvent* event )
 {

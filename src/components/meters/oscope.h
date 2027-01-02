@@ -66,6 +66,8 @@ class Oscope : public PlotBase
 
         void expand( bool e ) override;
 
+        void dumpData( QString fn ) override;
+
         DataWidget* dataW() { return m_dataWidget; }
 
     private:

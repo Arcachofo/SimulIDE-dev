@@ -25,6 +25,7 @@ DataChannel::DataChannel( PlotBase* plotBase, QString id )
     m_chTunnel = "";
     m_trigIndex = 0;
     m_pauseOnCond = false;
+    m_connected = false;
 }
 DataChannel::~DataChannel(){}
 

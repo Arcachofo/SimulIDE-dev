@@ -6,6 +6,8 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QGraphicsProxyWidget>
+#include <QTextStream>
+#include <QFile>
 
 #include "oscope.h"
 #include "connector.h"
@@ -17,6 +19,7 @@
 #include "oscwidget.h"
 #include "datawidget.h"
 #include "iopin.h"
+#include "utils.h"
 
 #include "stringprop.h"
 #include "doubleprop.h"
@@ -43,6 +46,8 @@ Oscope::Oscope( QString type, QString id )
     m_numChannels = 4;
     m_trigger = 4;
     m_auto    = 4;
+
+    m_exportFile = changeExt( Circuit::self()->getFilePath(), "_"+id+".csv" );
 
     m_oscWidget  = new OscWidget( CircuitWidget::self(), this );
     m_dataWidget = new DataWidget( nullptr, this );
@@ -342,4 +347,89 @@ void Oscope::setVoltPos( int ch, double vp )
     m_voltPos[ch] = vp;
     m_display->setVPos( ch, vp );
     m_oscWidget->updateVoltPosBox( ch, vp );
+}
+
+void Oscope::dumpData( QString fn ) // Export visible data: one row each time any channel changes
+{
+    QFile file( fn );
+    if( !file.open( QIODevice::WriteOnly | QIODevice::Text ) )
+    {
+        MessageBoxNB( "Oscope", simulideTr("Circuit","Cannot write file %1:\n%2.").arg( fn ).arg( file.errorString() ) );
+        return;
+    }
+    m_exportFile = fn;
+
+    QTextStream out( &file );
+    out.setCodec( "UTF-8" );
+    out.setLocale( QLocale::C );
+
+    int64_t endTime   = m_display->endTime();
+    int64_t startTime = endTime-(int64_t)m_timeDiv*10;
+    if( startTime < 0 ) startTime = 0;
+
+    struct column_t{
+        DataChannel* channel;
+        int64_t timePos;
+        int index;      // Next sample
+        int samples;    // Samples left
+        QString value;  // Last value, empty: not known yet
+    };
+    QVector<column_t> columns;
+
+    out << "Time (s)";
+    for( int ch=0; ch<4; ++ch )
+    {
+        DataChannel* channel = m_channel[ch];
+        if( !channel->m_connected || m_hideCh[ch] ) continue;
+
+        QString name = channel->getChName();
+        if( name.isEmpty() ) name = "Ch"+QString::number( ch+1 );
+        out << ",\"" << name.replace("\"","\"\"") << "\"";
+
+        int size  = channel->m_buffer.size();
+        int index = channel->m_trigIndex;
+        int samples = 1;
+        while( samples < size )       // Go back to the last sample before screen start
+        {
+            int64_t time = channel->m_time.at( index );
+            if( time == 0 || time+m_timePos[ch] <= startTime ) break; // time = 0: empty sample
+
+            int prev = index > 0 ? index-1 : size-1;
+            if( (int64_t)channel->m_time.at( prev ) > time ) break;   // Already overwritten with newer data
+            index = prev;
+            samples++;
+        }
+        columns.append( { channel, m_timePos[ch], index, samples, "" } );
+    }
+    out << "\n";
+
+    int64_t time = startTime;
+    while( true )
+    {
+        int64_t nextTime = endTime;   // Always add a row at screen end
+        for( column_t& column : columns )
+        {
+            DataChannel* channel = column.channel;
+            while( column.samples > 0 )
+            {
+                int64_t sampleTime = channel->m_time.at( column.index );
+                if( sampleTime > 0 ) sampleTime += column.timePos;
+                if( sampleTime > time )
+                {
+                    if( sampleTime < nextTime ) nextTime = sampleTime;
+                    break;
+                }
+                column.value = QString::number( channel->m_buffer.at( column.index ), 'g', 9 );
+                if( ++column.index >= channel->m_buffer.size() ) column.index = 0;
+                column.samples--;
+        }   }
+
+        uint64_t ps = time-startTime;
+        out << ps/1000000000000 << "." << QString::number( ps%1000000000000 ).rightJustified( 12, '0' );
+        for( const column_t& column : columns ) out << "," << column.value;
+        out << "\n";
+
+        if( time >= endTime ) break;
+        time = nextTime;
+    }
 }

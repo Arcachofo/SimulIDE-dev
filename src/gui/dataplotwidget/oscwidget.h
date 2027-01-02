@@ -61,6 +61,8 @@ class OscWidget : public QDialog, private Ui::OscWidget
         void on_hideGroup_buttonClicked( int ch );
         void on_trackGroup_buttonClicked( int ch );
 
+        void on_exportData_clicked();
+
     protected:
         void closeEvent( QCloseEvent* event );
         void resizeEvent( QResizeEvent* ) { plotDisplay->updateValues(); }
