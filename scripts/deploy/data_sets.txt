@@ -1,6 +1,10 @@
 # Component sets without a plugin, used by package_plugins.sh data
 # set;source folder (REPO: $COMPONENTS_REPO, SETS: $COMPONENTS_DIR)
 74;REPO/200/74
+4000;REPO/200/4000
+Adafruit;REPO/200/Adafruit
+Analog_ICs;REPO/200/Analog_ICs
+ICs;REPO/200/ICs
 Analog;REPO/200/Analog
 Arduino;REPO/200/Arduino
 Digipot;REPO/200/Digipot
