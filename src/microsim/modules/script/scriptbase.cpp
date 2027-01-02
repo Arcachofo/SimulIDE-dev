@@ -67,7 +67,7 @@ ScriptBase::ScriptBase( QString name )
 
     m_jit = nullptr;
 #ifdef __x86_64__
-    m_jit = new asCJITCompiler( JIT_NO_SUSPEND | JIT_SYSCALL_NO_ERRORS );
+    m_jit = new asCJITCompiler( JIT_NO_SUSPEND );
     m_aEngine->SetEngineProperty( asEP_INCLUDE_JIT_INSTRUCTIONS, 1 );
     m_aEngine->SetJITCompiler( m_jit );
 #endif
@@ -205,10 +205,12 @@ void ScriptBase::printError( asIScriptContext* context ) // The execution didn't
         qDebug() << "The script ended with an exception." ;
 
         // Write some information about the script exception
-        asIScriptFunction* func = m_context->GetExceptionFunction();
-        qDebug() << "func:" << func->GetDeclaration();
-        qDebug() << "modl:" << func->GetModuleName();
-        qDebug() << "sect:" << func->GetScriptSectionName();
+        asIScriptFunction* func = context->GetExceptionFunction();
+        if( func ){
+            qDebug() << "func:" << func->GetDeclaration();
+            qDebug() << "modl:" << func->GetModuleName();
+            qDebug() << "sect:" << func->GetScriptSectionName();
+        }
         qDebug() << "line:" << context->GetExceptionLineNumber();
         qDebug() << "desc:" << context->GetExceptionString();
     }

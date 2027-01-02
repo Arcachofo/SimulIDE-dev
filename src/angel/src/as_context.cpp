@@ -136,9 +136,22 @@ public:
 
 #endif
 
+static thread_local asIScriptContext* s_activeCtx = nullptr; // Context running in this thread
+
+class ActiveContext // Faster than asPushActiveContext()
+{
+    public:
+        ActiveContext( asIScriptContext* ctx ){ m_last = s_activeCtx; s_activeCtx = ctx; }
+        ~ActiveContext(){ s_activeCtx = m_last; }
+    private:
+        asIScriptContext* m_last;
+};
+
 // interface
 AS_API asIScriptContext *asGetActiveContext()
 {
+    if( s_activeCtx ) return s_activeCtx;
+
 	asCThreadLocalData *tld = asCThreadManager::GetLocalData();
 
 	// tld can be 0 if asGetActiveContext is called before any engine has been created.
@@ -1007,6 +1020,8 @@ int asCContext::Prepare( asIScriptFunction *func )
 // interface
 int asCContext::executeJit0( asIScriptFunction *func )
 {
+    ActiveContext active( this );
+
     if( m_initialFunction == func ) // If the same function is executed again, we can skip a lot of the setup
     {
         m_regs.stackPointer = m_originalStackPointer; // Reset stack pointer
@@ -1018,8 +1033,13 @@ int asCContext::executeJit0( asIScriptFunction *func )
     m_regs.programPointer = m_currentFunction->scriptData->byteCode.AddressOf();
 
     // Set up the internal registers for executing the script function
-    ///PrepareScriptFunction(); // Seeems to do nothing
-    /// This is the meaniful part:
+    /// This is the meaniful part of PrepareScriptFunction():
+    // Object variables must be null before they are used: the script releases them if they are not
+    for( asUINT n=0; n<m_currentFunction->scriptData->objVariablesOnHeap; ++n )
+    {
+        int pos = m_currentFunction->scriptData->objVariablePos[n];
+        *(asPWORD*)&m_regs.stackFramePointer[-pos] = 0;
+    }
     asDWORD vs = m_currentFunction->scriptData->variableSpace;
     m_regs.stackPointer -= vs; //m_currentFunction->scriptData->variableSpace;
 
@@ -1028,6 +1048,26 @@ int asCContext::executeJit0( asIScriptFunction *func )
     asPWORD jitArg = asBC_PTRARG( m_regs.programPointer );
     // Resume JIT operation
     (m_currentFunction->scriptData->jitFunction)(&m_regs, jitArg);
+
+    if( m_status == asEXECUTION_FINISHED ) return m_status;
+
+    // JIT code stopped at an instruction that it can't finish (division by 0, null pointer...) or there was an exception
+    while( true )
+    {
+        if( m_status == asEXECUTION_EXCEPTION && m_exceptionWillBeCaught ) CleanStack( true );
+        if( m_status != asEXECUTION_ACTIVE ) break;
+        ExecuteNext();
+    }
+    if( m_status != asEXECUTION_FINISHED ) // Leave everything ready for next execution
+    {
+        int status = m_status;
+        CleanStack();
+        m_status = (asEContextState)status;
+        m_currentFunction = m_initialFunction;
+        m_regs.stackFramePointer = m_originalStackPointer;
+        m_regs.doProcessSuspend = false;
+        m_doSuspend = false;
+    }
 
     //m_regs.doProcessSuspend = false;
     //m_doSuspend = false;
@@ -1042,6 +1082,8 @@ int asCContext::executeJit0( asIScriptFunction *func )
 
 int asCContext::Execute()
 {
+    ActiveContext active( this );
+
     /// asASSERT( m_engine != 0 );
 
     if( m_status != asEXECUTION_SUSPENDED && m_status != asEXECUTION_PREPARED )
